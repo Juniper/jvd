@@ -571,6 +571,7 @@ class-of-service {
 
 Needs (MANIFEST.json occurrence_requires; same OS):
 - `classifier` (`EXP`): required, for each reference; one of `class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class`, `class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class`
+- `rewrite-rule` (`exp/EXP-REWRITE`, `ieee-802.1/8021P-REWRITE`): required, for each reference; one of `class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class`, `class-of-service/rewrite-rules/rr-exp-ieee8021p-7class`
 
 ## evo/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf
 
@@ -586,6 +587,7 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  *   total 8
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-exp-8class.conf
+ *  - evo/class-of-service/rewrite-rules/rr-exp-8class.conf
  *
  * Peers with: n/a
  * Variables (example values from p1_ptx10003):
@@ -4765,6 +4767,7 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  *   - Classifies on EXP and rewrites both the EXP bits and 802.1p.
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf
+ *  - junos/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf
  *
  * Peers with: n/a
  * Variables (example values from wanedge2_mx10004):
@@ -4801,6 +4804,7 @@ class-of-service {
  *   total 2
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf
  *
  * Peers with: n/a
  * Variables (example values from wanedge1_mx304):

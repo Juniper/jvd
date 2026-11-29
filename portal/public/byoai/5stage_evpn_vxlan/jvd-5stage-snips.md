@@ -298,6 +298,7 @@ class-of-service {
  *   total 1
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf
+ *  - evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf
  *  - evo/class-of-service/scheduler-maps/sm1.conf
  *
  * Peers with: n/a
@@ -364,6 +365,7 @@ class-of-service {
 
 Needs (MANIFEST.json occurrence_requires; same OS):
 - `classifier` (`dscp-classifier`): required, for each reference; one of `class-of-service/classifiers/cl-dscp-classifier-leaf`, `class-of-service/classifiers/cl-dscp-classifier-spine`
+- `rewrite-rule` (`dscp/rw1`): required, for each reference; one of `class-of-service/rewrite-rules/rw-dscp-rw1-leaf`, `class-of-service/rewrite-rules/rw-dscp-rw1-spine`
 
 ## evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf
 
@@ -8523,6 +8525,7 @@ class-of-service {
 
 Needs (MANIFEST.json occurrence_requires; same OS):
 - `classifier` (`dscp-classifier`): required, for each reference; one of `class-of-service/classifiers/cl-dscp-classifier-leaf`, `class-of-service/classifiers/cl-dscp-classifier-spine`
+- `rewrite-rule` (`dscp/rw1`): required, for each reference; one of `class-of-service/rewrite-rules/rw-dscp-rw1-leaf`, `class-of-service/rewrite-rules/rw-dscp-rw1-spine`
 
 ## junos/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite.conf
 
@@ -8537,6 +8540,7 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  *   total 1
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf
+ *  - junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf
  *  - junos/class-of-service/scheduler-maps/sm1.conf
  *
  * Peers with: n/a

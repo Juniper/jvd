@@ -4,7 +4,7 @@
     "dependencies": 3,
     "relationships": 2
   },
-  "dependency_declaration_sha256": "4b7b638102bb4a523c396280628de6a811449cf45338058c963cd0f0792c6709",
+  "dependency_declaration_sha256": "6eeaf168576a087ad7b6c8b7481e60f2eea28662178250fb8370dc6dd0c7267a",
   "description": "Fetch required native snippets and contract records. occurrence_requires projects the approved dependency declaration; candidate provider domains are selections, not unconditional unions. Unsupported versions or selection semantics fail closed.",
   "raw_url_base": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_adv_core_edge/configuration/snips",
   "snip_count": 186,
@@ -230,6 +230,21 @@
             "evo/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class.conf",
             "evo/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf"
           ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "exp/EXP-REWRITE",
+            "ieee-802.1/8021P-REWRITE"
+          ],
+          "providers": [
+            "evo/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf",
+            "evo/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf"
+          ]
         }
       ]
     },
@@ -243,11 +258,12 @@
         "p1_ptx10003",
         "p2_ptx10001-36mr"
       ],
-      "size_bytes": 670,
+      "size_bytes": 730,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_adv_core_edge/configuration/snips/evo/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/classifiers/cl-exp-8class.conf"
+        "evo/class-of-service/classifiers/cl-exp-8class.conf",
+        "evo/class-of-service/rewrite-rules/rr-exp-8class.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -2703,11 +2719,12 @@
       "seen_on": [
         "wanedge2_mx10004"
       ],
-      "size_bytes": 822,
+      "size_bytes": 894,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_adv_core_edge/configuration/snips/junos/class-of-service/interfaces/ifl-exp-classifier-rewrite-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf"
+        "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf",
+        "junos/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -2721,11 +2738,12 @@
       "seen_on": [
         "wanedge1_mx304"
       ],
-      "size_bytes": 655,
+      "size_bytes": 732,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_adv_core_edge/configuration/snips/junos/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf"
+        "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []

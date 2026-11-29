@@ -395,7 +395,7 @@
   "dependencyContract": {
     "schemaVersion": 3,
     "authority": "approved-declaration",
-    "sha256": "c0a47d2c67f713f4e4c47e2967cf0aba45029de1d1460f3396682732074a2d76"
+    "sha256": "512dd471ff625ce29151189ebdc0057037ab28b13766560f74c180f0d0257391"
   },
   "occurrenceBindings": [
     {
