@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-27T21:06:19.506Z",
-  "snippetSourceDigest": "2108b24541e51869545d476f6196819127cd7f4d555158229fecedb288b1e9e3",
+  "generatedAt": "2026-11-29T16:39:57.837Z",
+  "snippetSourceDigest": "11eabf029e15f849bb1396f6e703c5bc4d799e387c5a73c27b98f2f0b32e2c41",
   "counts": {
     "total": 2700,
     "junos": 1410,
@@ -4620,6 +4620,11 @@
           "note": null
         },
         {
+          "raw": "evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+          "id": "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf",
+          "note": null
+        },
+        {
           "raw": "evo/class-of-service/scheduler-maps/sm1.conf",
           "id": "5stage_evpn_vxlan/evo/class-of-service/scheduler-maps/sm1",
           "note": null
@@ -4627,7 +4632,7 @@
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Interface with congestion notification profile cnp and scheduler map sm1, and the DSCP classifier and rewrite rule on unit 0\n * Seen on:\n *   Junos: (none)\n *   EVO: storage-leaf1_qfx5130-32cd\n * Count:\n *   storage-leaf1_qfx5130-32cd 1\n *   total 1\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf\n *  - evo/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from storage-leaf1_qfx5130-32cd):\n *   $COS_INTF  e.g. et-0/0/2\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            congestion-notification-profile cnp;\n            scheduler-map sm1;\n            unit 0 {\n                classifiers {\n                    dscp dscp-classifier;\n                }\n                rewrite-rules {\n                    dscp rw1;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Interface with congestion notification profile cnp and scheduler map sm1, and the DSCP classifier and rewrite rule on unit 0\n * Seen on:\n *   Junos: (none)\n *   EVO: storage-leaf1_qfx5130-32cd\n * Count:\n *   storage-leaf1_qfx5130-32cd 1\n *   total 1\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf\n *  - evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf\n *  - evo/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from storage-leaf1_qfx5130-32cd):\n *   $COS_INTF  e.g. et-0/0/2\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            congestion-notification-profile cnp;\n            scheduler-map sm1;\n            unit 0 {\n                classifiers {\n                    dscp dscp-classifier;\n                }\n                rewrite-rules {\n                    dscp rw1;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -4644,7 +4649,7 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "5921c6f045c10e84150a5c933e2cb22c5321276ed4c56bf0474f8c02c37ad77e"
+      "recordSha256": "15b62a92586b86507979b5789ee809923ef7d30da26a06874892df048acb0151"
     },
     {
       "id": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
@@ -4708,6 +4713,20 @@
             "evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
             "evo/class-of-service/classifiers/cl-dscp-classifier-spine.conf"
           ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "dscp/rw1"
+          ],
+          "providers": [
+            "evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+            "evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
+          ]
         }
       ],
       "sourceText": "/*\n * Topic: Interface with scheduler map sm1, and the DSCP classifier and rewrite rule on unit 0\n * Seen on:\n *   Junos: (none)\n *   EVO: storage-leaf1_qfx5130-32cd storage-leaf2_qfx5130-32cd storage-spine1_qfx5220-32cd storage-spine2_qfx5220-32cd superspine1_qfx5230-64cd superspine2_qfx5230-64cd\n * Count:\n *   storage-leaf1_qfx5130-32cd 3\n *   storage-leaf2_qfx5130-32cd 2\n *   storage-spine1_qfx5220-32cd 34\n *   storage-spine2_qfx5220-32cd 34\n *   superspine1_qfx5230-64cd 66\n *   superspine2_qfx5230-64cd 66\n *   total 205\n * Pair with:\n *  - evo/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from storage-leaf1_qfx5130-32cd):\n *   $COS_INTF  e.g. et-0/0/0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            scheduler-map sm1;\n            unit 0 {\n                classifiers {\n                    dscp dscp-classifier;\n                }\n                rewrite-rules {\n                    dscp rw1;\n                }\n            }\n        }\n    }\n}\n",
@@ -4727,7 +4746,7 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "c967dde7d0547f30dca36e2a366227087b6dafdce398f803ee73e5bdbdc1633f"
+      "recordSha256": "59c2fe4afc7d134ffc8b4a934269b454fa685a8954f6e2ec02d48a035e6ee987"
     },
     {
       "id": "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf",
@@ -17944,6 +17963,20 @@
             "junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
             "junos/class-of-service/classifiers/cl-dscp-classifier-spine.conf"
           ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "dscp/rw1"
+          ],
+          "providers": [
+            "junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+            "junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
+          ]
         }
       ],
       "sourceText": "/*\n * Topic: Interface with scheduler map sm1, the DSCP classifier and the DSCP rewrite rule\n * Seen on:\n *   Junos: compute-leaf1_qfx5120-48ym compute-leaf2_qfx5120-48ym compute-spine1_qfx5210-64c compute-spine2_qfx5210-64c services-spine1_qfx5210-64c services-spine2_qfx5210-64c\n *   EVO: (none)\n * Count:\n *   compute-leaf1_qfx5120-48ym 2\n *   compute-leaf2_qfx5120-48ym 2\n *   compute-spine1_qfx5210-64c 34\n *   compute-spine2_qfx5210-64c 34\n *   services-spine1_qfx5210-64c 66\n *   services-spine2_qfx5210-64c 66\n *   total 204\n * Pair with:\n *  - junos/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from compute-leaf1_qfx5120-48ym):\n *   $COS_INTF  e.g. et-0/0/48\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            scheduler-map sm1;\n            classifiers {\n                dscp dscp-classifier;\n            }\n            rewrite-rules {\n                dscp rw1;\n            }\n        }\n    }\n}\n",
@@ -17963,7 +17996,7 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "1f204cb4f0e9c6c8b6a76c4271304d153b5dd2b2de9e0281efccaa243b2db3b4"
+      "recordSha256": "a0a7bcb41960b64284130a9b11ae57d5ed6a2cc2d649962e7b665cbbf1dbd8d5"
     },
     {
       "id": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
@@ -18002,6 +18035,11 @@
           "note": null
         },
         {
+          "raw": "junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+          "id": "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf",
+          "note": null
+        },
+        {
           "raw": "junos/class-of-service/scheduler-maps/sm1.conf",
           "id": "5stage_evpn_vxlan/junos/class-of-service/scheduler-maps/sm1",
           "note": null
@@ -18009,7 +18047,7 @@
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Interface with scheduler map sm1, and the DSCP classifier and rewrite rule on unit 0\n * Seen on:\n *   Junos: compute-leaf1_qfx5120-48ym\n *   EVO: (none)\n * Count:\n *   compute-leaf1_qfx5120-48ym 1\n *   total 1\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf\n *  - junos/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from compute-leaf1_qfx5120-48ym):\n *   $COS_INTF  e.g. et-0/0/50\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            scheduler-map sm1;\n            unit 0 {\n                classifiers {\n                    dscp dscp-classifier;\n                }\n                rewrite-rules {\n                    dscp rw1;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Interface with scheduler map sm1, and the DSCP classifier and rewrite rule on unit 0\n * Seen on:\n *   Junos: compute-leaf1_qfx5120-48ym\n *   EVO: (none)\n * Count:\n *   compute-leaf1_qfx5120-48ym 1\n *   total 1\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf\n *  - junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf\n *  - junos/class-of-service/scheduler-maps/sm1.conf\n *\n * Peers with: n/a\n * Variables (example values from compute-leaf1_qfx5120-48ym):\n *   $COS_INTF  e.g. et-0/0/50\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            scheduler-map sm1;\n            unit 0 {\n                classifiers {\n                    dscp dscp-classifier;\n                }\n                rewrite-rules {\n                    dscp rw1;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -18026,7 +18064,7 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "25abd8280ee3ce5e099bf3f73ab56bce341462167258b27d5f555f792d9ef95c"
+      "recordSha256": "1c2aab00fef53cca92401653e1870d439280d224ccbca374924e6d32cae20ec6"
     },
     {
       "id": "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf",
@@ -80992,6 +81030,21 @@
             "evo/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class.conf",
             "evo/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf"
           ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "exp/EXP-REWRITE",
+            "ieee-802.1/8021P-REWRITE"
+          ],
+          "providers": [
+            "evo/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf",
+            "evo/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf"
+          ]
         }
       ],
       "sourceText": "/*\n * Topic: EXP classifier with EXP and 802.1p rewrite on a logical interface\n * Seen on:\n *   Junos: (none)\n *   EVO: wanedge3_acx7509 wanedge4_acx7100-48l\n * Count:\n *   wanedge3_acx7509 3\n *   wanedge4_acx7100-48l 3\n *   total 6\n * Highlights:\n *   - Classifies on EXP and rewrites both the EXP bits and 802.1p.\n * Pair with: none\n * Peers with: n/a\n * Variables (example values from wanedge3_acx7509):\n *   $COS_INTF  e.g. et-1/0/0\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                    ieee-802.1 8021P-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
@@ -81015,7 +81068,7 @@
         "Enterprise WAN",
         "Business VPN Services"
       ],
-      "recordSha256": "e2cdf5b61757cf430d566c856e1266fb126bfbd4660bf67e6f1788f2afca7190"
+      "recordSha256": "2cc800829061b6fd8f6f377ccebdfeaa1a13d749610904c3bbffeab508c8f948"
     },
     {
       "id": "ewan_adv_core_edge/evo/class-of-service/interfaces/ifl-exp-classifier-rewrite",
@@ -81054,11 +81107,16 @@
           "raw": "evo/class-of-service/classifiers/cl-exp-8class.conf",
           "id": "ewan_adv_core_edge/evo/class-of-service/classifiers/cl-exp-8class",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-exp-8class.conf",
+          "id": "ewan_adv_core_edge/evo/class-of-service/rewrite-rules/rr-exp-8class",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic:   Per-unit EXP classifier and rewrite application\n * Seen on:\n *   Junos: (none)\n *   EVO: p1_ptx10003 p2_ptx10001-36mr\n * Count:\n *   p1_ptx10003 4\n *   p2_ptx10001-36mr 4\n *   total 8\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-exp-8class.conf\n *\n * Peers with: n/a\n * Variables (example values from p1_ptx10003):\n *   $COS_INTF  e.g. ae2\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic:   Per-unit EXP classifier and rewrite application\n * Seen on:\n *   Junos: (none)\n *   EVO: p1_ptx10003 p2_ptx10001-36mr\n * Count:\n *   p1_ptx10003 4\n *   p2_ptx10001-36mr 4\n *   total 8\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-exp-8class.conf\n *  - evo/class-of-service/rewrite-rules/rr-exp-8class.conf\n *\n * Peers with: n/a\n * Variables (example values from p1_ptx10003):\n *   $COS_INTF  e.g. ae2\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -81079,7 +81137,7 @@
         "Enterprise WAN",
         "Business VPN Services"
       ],
-      "recordSha256": "8471c029f2ca62b06f05646d6235b753f0a3d92aac29a31277c9663163933974"
+      "recordSha256": "d80fa1c32412266ead72f59f0688d194ae9462413f3ef6f42465216d02aaad25"
     },
     {
       "id": "ewan_adv_core_edge/evo/class-of-service/interfaces/ifl-ieee8021p-classifier",
@@ -88244,11 +88302,16 @@
           "raw": "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf",
           "id": "ewan_adv_core_edge/junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf",
+          "id": "ewan_adv_core_edge/junos/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: EXP classifier with EXP and 802.1p rewrite on a logical interface\n * Seen on:\n *   Junos: wanedge2_mx10004\n *   EVO: (none)\n * Count:\n *   wanedge2_mx10004 1\n *   total 1\n * Highlights:\n *   - Classifies on EXP and rewrites both the EXP bits and 802.1p.\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf\n *\n * Peers with: n/a\n * Variables (example values from wanedge2_mx10004):\n *   $COS_INTF  e.g. et-3/3/0\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                    ieee-802.1 8021P-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: EXP classifier with EXP and 802.1p rewrite on a logical interface\n * Seen on:\n *   Junos: wanedge2_mx10004\n *   EVO: (none)\n * Count:\n *   wanedge2_mx10004 1\n *   total 1\n * Highlights:\n *   - Classifies on EXP and rewrites both the EXP bits and 802.1p.\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-7class-exp-be-001.conf\n *  - junos/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf\n *\n * Peers with: n/a\n * Variables (example values from wanedge2_mx10004):\n *   $COS_INTF  e.g. et-3/3/0\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                    ieee-802.1 8021P-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -88269,7 +88332,7 @@
         "Enterprise WAN",
         "Business VPN Services"
       ],
-      "recordSha256": "c297d43773c565af64d7f274b69ab423cfa94eedb42a05f8d9d80f29479364db"
+      "recordSha256": "bd18834db462dbfe520f8757396c7451bbae0c3ac144567ba781fc80e20a340c"
     },
     {
       "id": "ewan_adv_core_edge/junos/class-of-service/interfaces/ifl-exp-classifier-rewrite",
@@ -88306,11 +88369,16 @@
           "raw": "junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf",
           "id": "ewan_adv_core_edge/junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf",
+          "id": "ewan_adv_core_edge/junos/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic:   Per-unit EXP classifier and rewrite application\n * Seen on:\n *   Junos: wanedge1_mx304\n *   EVO: (none)\n * Count:\n *   wanedge1_mx304 2\n *   total 2\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf\n *\n * Peers with: n/a\n * Variables (example values from wanedge1_mx304):\n *   $COS_INTF  e.g. ae2\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic:   Per-unit EXP classifier and rewrite application\n * Seen on:\n *   Junos: wanedge1_mx304\n *   EVO: (none)\n * Count:\n *   wanedge1_mx304 2\n *   total 2\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf\n *\n * Peers with: n/a\n * Variables (example values from wanedge1_mx304):\n *   $COS_INTF  e.g. ae2\n *   $UNIT      e.g. 0\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    exp EXP;\n                }\n                rewrite-rules {\n                    exp EXP-REWRITE;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -88331,7 +88399,7 @@
         "Enterprise WAN",
         "Business VPN Services"
       ],
-      "recordSha256": "a95f93f02e80091c95ed00bdd6a0966ffa665d77f0672d4c6493e223c8eb1844"
+      "recordSha256": "0159166b9646fdd6d4a2e2cfe0c58a871af06e92add8759197d169b57834c713"
     },
     {
       "id": "ewan_adv_core_edge/junos/class-of-service/interfaces/ifl-exp-classifier",
@@ -150055,11 +150123,16 @@
           "raw": "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: DSCP classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an4_acx7024\n * Count:\n *   ag1_1_acx7509 1\n *   ag1_2_acx7100-32c 1\n *   an4_acx7024 1\n *   total 3\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/7\n *   $UNIT      e.g. 3801\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: DSCP classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an4_acx7024\n * Count:\n *   ag1_1_acx7509 1\n *   ag1_2_acx7100-32c 1\n *   an4_acx7024 1\n *   total 3\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/7\n *   $UNIT      e.g. 3801\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150081,7 +150154,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "c21aa24dc46d4b27a0cc75b69cc282305ce68427d76ed50607854d40d1f3df6d"
+      "recordSha256": "89d50a2a4549fb82c578c517d8e8644c98fe0fe03452c8d0d866d1013f6ff226"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-dscp-dscp-ipv6-classifier-rewrite",
@@ -150126,11 +150199,16 @@
           "raw": "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: DSCP and DSCP IPv6 classifiers and rewrite rules on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 266\n *   ag1_2_acx7100-32c 266\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 100\n *   total 832\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/1\n *   $UNIT      e.g. 1\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                    dscp-ipv6 CL-DSCP-IPV6;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: DSCP and DSCP IPv6 classifiers and rewrite rules on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 266\n *   ag1_2_acx7100-32c 266\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 100\n *   total 832\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/1\n *   $UNIT      e.g. 1\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                    dscp-ipv6 CL-DSCP-IPV6;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150152,7 +150230,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "28d12e00e5bd49a760138a50ab5b592d4a7b6a742965ab8006e64fb636fa7687"
+      "recordSha256": "3193408ba8c85b1af0dbe2eb9922dfc57dbea1b5c09c134dfac684198bef272d"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-forwarding-class-high-ieee8021p-rewrite",
@@ -150193,11 +150271,16 @@
           "raw": "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/evo/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-HIGH with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 50\n *   total 250\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1301\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-HIGH;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-HIGH with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 50\n *   total 250\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1301\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-HIGH;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150219,7 +150302,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "876bb6fd4a2ec3d3c787578917c42bcc57638dc19398088b11e2726a85b723d8"
+      "recordSha256": "05e10ecdf5b769b21eb5e43d1365ec418108dfbb97d0bf181a806074cc044d84"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-forwarding-class-llq-ieee8021p-rewrite",
@@ -150264,11 +150347,16 @@
           "raw": "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/evo/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-LLQ with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 150\n *   ag1_2_acx7100-32c 150\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 100\n *   total 600\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/1\n *   $UNIT      e.g. 3501\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LLQ;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-LLQ with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 150\n *   ag1_2_acx7100-32c 150\n *   an1_acx7100-48l 100\n *   an3_acx7100-48l 100\n *   an4_acx7024 100\n *   total 600\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. et-1/0/1\n *   $UNIT      e.g. 3501\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LLQ;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150290,7 +150378,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "c3e690cf2932da3bb03efaab296637ad25af7bcf1f2b665a07ba460e27f673f5"
+      "recordSha256": "36d35f0582a3c890e60bcb0ab1229f657866b00730864215176664c94a452293"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-forwarding-class-low-ieee8021p-rewrite",
@@ -150331,11 +150419,16 @@
           "raw": "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/evo/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-LOW with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 50\n *   an3_acx7100-48l 50\n *   an4_acx7024 25\n *   total 125\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1451\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LOW;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-LOW with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 50\n *   an3_acx7100-48l 50\n *   an4_acx7024 25\n *   total 125\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1451\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LOW;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150357,7 +150450,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "dc43510bb36cbad325d9b2b96ee09a4e8d1caf73954b7a8850a4f9e309f80cac"
+      "recordSha256": "a1b0afc9d963acd49d3d2f159a0dfd03e2192daf89e7f5188b2ba369c8e4acba"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-forwarding-class-medium-ieee8021p-rewrite",
@@ -150398,11 +150491,16 @@
           "raw": "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/evo/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-MEDIUM with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 50\n *   an3_acx7100-48l 50\n *   an4_acx7024 25\n *   total 125\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1401\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-MEDIUM;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-MEDIUM with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   an1_acx7100-48l 50\n *   an3_acx7100-48l 50\n *   an4_acx7024 25\n *   total 125\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from an1_acx7100-48l):\n *   $COS_INTF  e.g. et-0/0/2\n *   $UNIT      e.g. 1401\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-MEDIUM;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150424,7 +150522,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "2f59fa7878726606c3cf7bfecfffe4b46655a8955289fdc51a9c2a91fabc5c9d"
+      "recordSha256": "542f3ea6f272b65ca15352c2c74a2713729f389206839b1ec7d0103afdc12259"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite",
@@ -150469,11 +150567,16 @@
           "raw": "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 200\n *   ag1_2_acx7100-32c 150\n *   an1_acx7100-48l 450\n *   an3_acx7100-48l 450\n *   an4_acx7024 500\n *   total 1750\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. ae26\n *   $UNIT      e.g. 1501\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    ieee-802.1 CL-8021P;\n                }\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024\n * Count:\n *   ag1_1_acx7509 200\n *   ag1_2_acx7100-32c 150\n *   an1_acx7100-48l 450\n *   an3_acx7100-48l 450\n *   an4_acx7024 500\n *   total 1750\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. ae26\n *   $UNIT      e.g. 1501\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    ieee-802.1 CL-8021P;\n                }\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150495,7 +150598,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "3c8388962404260fbef40327499c6865943c843198d0de57d1750594fe4a5665"
+      "recordSha256": "3031ea47fc1e7e2a389be16c9ae6c4adb1de75272613b40957e5603d27409266"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/ifl-unit-0-exp-classifier-rewrite",
@@ -150544,11 +150647,16 @@
           "raw": "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: MPLS EXP classifier and rewrite rule on unit 0 of a core interface\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024 cr1_ptx10001-36mr cr2_ptx10001-36mr\n * Count:\n *   ag1_1_acx7509 5\n *   ag1_2_acx7100-32c 6\n *   an1_acx7100-48l 2\n *   an3_acx7100-48l 2\n *   an4_acx7024 2\n *   cr1_ptx10001-36mr 4\n *   cr2_ptx10001-36mr 4\n *   total 25\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. ae19\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit 0 {\n                classifiers {\n                    exp CL-MPLS;\n                }\n                rewrite-rules {\n                    exp RR-MPLS;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: MPLS EXP classifier and rewrite rule on unit 0 of a core interface\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c an1_acx7100-48l an3_acx7100-48l an4_acx7024 cr1_ptx10001-36mr cr2_ptx10001-36mr\n * Count:\n *   ag1_1_acx7509 5\n *   ag1_2_acx7100-32c 6\n *   an1_acx7100-48l 2\n *   an3_acx7100-48l 2\n *   an4_acx7024 2\n *   cr1_ptx10001-36mr 4\n *   cr2_ptx10001-36mr 4\n *   total 25\n * Pair with:\n *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $COS_INTF  e.g. ae19\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit 0 {\n                classifiers {\n                    exp CL-MPLS;\n                }\n                rewrite-rules {\n                    exp RR-MPLS;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -150566,7 +150674,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "6f9d60e1e121d89b1c9b65a64c539b633dc44829ca6c6e313f4c8150947d3c33"
+      "recordSha256": "2cf35265989ecdfbed3d80c6200d89a60c05a2decf17f75c6d020f87f18d0435"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/interfaces/irb-forwarding-class-realtime-dscp-dscp-ipv6-rewrite",
@@ -150605,11 +150713,16 @@
           "raw": "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/evo/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-REALTIME with DSCP and DSCP IPv6 rewrite rules on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c\n * Count:\n *   ag1_1_acx7509 166\n *   ag1_2_acx7100-32c 166\n *   total 332\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $UNIT  e.g. 101\n */\nclass-of-service {\n    interfaces {\n        irb {\n            unit $UNIT {\n                forwarding-class FC-REALTIME;\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-REALTIME with DSCP and DSCP IPv6 rewrite rules on a logical unit\n * Seen on:\n *   Junos: (none)\n *   EVO: ag1_1_acx7509 ag1_2_acx7100-32c\n * Count:\n *   ag1_1_acx7509 166\n *   ag1_2_acx7100-32c 166\n *   total 332\n * Pair with:\n *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag1_1_acx7509):\n *   $UNIT  e.g. 101\n */\nclass-of-service {\n    interfaces {\n        irb {\n            unit $UNIT {\n                forwarding-class FC-REALTIME;\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$UNIT",
@@ -150627,7 +150740,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "5219e9f8fd2230bc845bef9bf48938f75dbc3b8d738fae6c19cc236c2c5c15ff"
+      "recordSha256": "2232f153c7d3b50c73a48b603fd6a5559e54c78662dccf182b14b1a2bdf9a338"
     },
     {
       "id": "low_latency_queueing/evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
@@ -159719,11 +159832,16 @@
           "raw": "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: DSCP and DSCP IPv6 classifiers and rewrite rules on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 266\n *   total 266\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. irb\n *   $UNIT      e.g. 184\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                    dscp-ipv6 CL-DSCP-IPV6;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: DSCP and DSCP IPv6 classifiers and rewrite rules on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 266\n *   total 266\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. irb\n *   $UNIT      e.g. 184\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    dscp CL-DSCP;\n                    dscp-ipv6 CL-DSCP-IPV6;\n                }\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -159745,7 +159863,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "49514b0b52fe40da10598a40b6c902d6520b602da2e18bb1f9c89c419831f1ca"
+      "recordSha256": "56a329c36a1a056de7e71585417fb5d8579d07e38a80f3f9d5eb60c14fa7233e"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/ifl-forwarding-class-high-ieee8021p-rewrite",
@@ -159782,11 +159900,16 @@
           "raw": "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/junos/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-HIGH with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 250\n *   total 250\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1001\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-HIGH;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-HIGH with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 250\n *   total 250\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1001\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-HIGH;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -159808,7 +159931,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "a2db2dc3698622a90055a2740a15f94dd9eaaebc1ea619c6bbee2b2db6ebab92"
+      "recordSha256": "a9046a8ea5e079482048f7c72ba0e4d1e7ecd4a40a511fab23a074ffdd5dbec7"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/ifl-forwarding-class-low-ieee8021p-rewrite",
@@ -159845,11 +159968,16 @@
           "raw": "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/junos/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-LOW with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 125\n *   total 125\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1151\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LOW;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-LOW with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 125\n *   total 125\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1151\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-LOW;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -159871,7 +159999,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "a9ddc3471e0ce1bd428cb50fc8658dafd04fd6a01c73c7e7517341ccdf47b349"
+      "recordSha256": "ad9527a5f04a661d133a7d85a2ef6f4ada7dacc16405cc34956725eee6542acf"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/ifl-forwarding-class-medium-ieee8021p-rewrite",
@@ -159908,11 +160036,16 @@
           "raw": "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/junos/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-MEDIUM with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 125\n *   total 125\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1101\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-MEDIUM;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-MEDIUM with an IEEE 802.1p rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 125\n *   total 125\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:2\n *   $UNIT      e.g. 1101\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                forwarding-class FC-MEDIUM;\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -159934,7 +160067,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "5bacf7d028d413d97d041cbd646abe22c4d961ad060a8f42722f82258083c515"
+      "recordSha256": "f695c3984bbe525ab2291eecc2d0e88a79a102586ee8213a82b00a498886c8a4"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite",
@@ -159971,11 +160104,16 @@
           "raw": "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 1200\n *   total 1200\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:0\n *   $UNIT      e.g. 101\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    ieee-802.1 CL-8021P;\n                }\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 1200\n *   total 1200\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $COS_INTF  e.g. xe-0/1/3:0\n *   $UNIT      e.g. 101\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit $UNIT {\n                classifiers {\n                    ieee-802.1 CL-8021P;\n                }\n                rewrite-rules {\n                    ieee-802.1 RR-8021P;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -159997,7 +160135,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "2e74d38b26b4a0727ba595e3b12af89d332f018ef252df6800458a024621fd61"
+      "recordSha256": "06e7a347d4d21771696d30bae052c954a09d683779057cfa5aec704cc1cf7b21"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/ifl-unit-0-exp-classifier-rewrite",
@@ -160042,11 +160180,16 @@
           "raw": "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
           "id": "low_latency_queueing/junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: MPLS EXP classifier and rewrite rule on unit 0 of a core interface\n * Seen on:\n *   Junos: ag2_1_mx204 ag2_2_mx204 ag3_1_mx480 ag3_2_mx480 sag_mx304\n *   EVO: (none)\n * Count:\n *   ag2_1_mx204 3\n *   ag2_2_mx204 3\n *   ag3_1_mx480 6\n *   ag3_2_mx480 3\n *   sag_mx304 2\n *   total 17\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag2_1_mx204):\n *   $COS_INTF  e.g. ae5\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit 0 {\n                classifiers {\n                    exp CL-MPLS;\n                }\n                rewrite-rules {\n                    exp RR-MPLS;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: MPLS EXP classifier and rewrite rule on unit 0 of a core interface\n * Seen on:\n *   Junos: ag2_1_mx204 ag2_2_mx204 ag3_1_mx480 ag3_2_mx480 sag_mx304\n *   EVO: (none)\n * Count:\n *   ag2_1_mx204 3\n *   ag2_2_mx204 3\n *   ag3_1_mx480 6\n *   ag3_2_mx480 3\n *   sag_mx304 2\n *   total 17\n * Pair with:\n *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from ag2_1_mx204):\n *   $COS_INTF  e.g. ae5\n */\nclass-of-service {\n    interfaces {\n        $COS_INTF {\n            unit 0 {\n                classifiers {\n                    exp CL-MPLS;\n                }\n                rewrite-rules {\n                    exp RR-MPLS;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$COS_INTF",
@@ -160064,7 +160207,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "cf5111199720be36e1508d2d21f127fa9feba05df5dd3bd34355dbb3240987be"
+      "recordSha256": "517bf136de9de42701796b126b94c451efc6b80bbf45574bebdb35c39d72a76d"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/interfaces/irb-forwarding-class-realtime-dscp-dscp-ipv6-rewrite",
@@ -160101,11 +160244,16 @@
           "raw": "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
           "id": "low_latency_queueing/junos/class-of-service/forwarding-classes/fc-8class-model",
           "note": null
+        },
+        {
+          "raw": "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf",
+          "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
+          "note": null
         }
       ],
       "dependencyContractVersion": 3,
       "occurrenceRequires": [],
-      "sourceText": "/*\n * Topic: Fixed classification to FC-REALTIME with DSCP and DSCP IPv6 rewrite rules on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 166\n *   total 166\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $UNIT  e.g. 101\n */\nclass-of-service {\n    interfaces {\n        irb {\n            unit $UNIT {\n                forwarding-class FC-REALTIME;\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
+      "sourceText": "/*\n * Topic: Fixed classification to FC-REALTIME with DSCP and DSCP IPv6 rewrite rules on a logical unit\n * Seen on:\n *   Junos: sag_mx304\n *   EVO: (none)\n * Count:\n *   sag_mx304 166\n *   total 166\n * Pair with:\n *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf\n *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf\n *\n * Peers with: n/a\n * Variables (example values from sag_mx304):\n *   $UNIT  e.g. 101\n */\nclass-of-service {\n    interfaces {\n        irb {\n            unit $UNIT {\n                forwarding-class FC-REALTIME;\n                rewrite-rules {\n                    dscp RR-DSCP;\n                    dscp-ipv6 RR-DSCP-IPV6;\n                }\n            }\n        }\n    }\n}\n",
       "variables": [
         {
           "name": "$UNIT",
@@ -160123,7 +160271,7 @@
         "Mobile Backhaul",
         "Mobile Fronthaul"
       ],
-      "recordSha256": "4365358c7d86389b62f2b6218d0d8890f94c131d10c9fcfa1865aa252685690d"
+      "recordSha256": "beb6ab3dcf204179f3c2cc8a311018d215f2bed9648e547a51b5f63686324c9b"
     },
     {
       "id": "low_latency_queueing/junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p",
@@ -238101,5 +238249,5 @@
       ]
     }
   ],
-  "exportDigest": "5d4f2b90d07e95a91a06f5932a1c077d32287b53598479cd35f184c4148ef6ba"
+  "exportDigest": "8dd3bac333dbd89edb95f288cf24f4cfc5d555d17ff5283c06d4d510639262c8"
 }
