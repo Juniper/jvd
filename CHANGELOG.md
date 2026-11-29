@@ -4,6 +4,114 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-11-29
+
+Three snippet libraries now declare the class-of-service rewrite rules that their interfaces
+apply, so the dependency links, catalog and assistant bundles list them.
+
+### Fixes and maintenance
+
+- **Rewrite-rule dependencies in three libraries**: a class-of-service interface unit that
+  applies a configured rewrite rule (`rewrite-rules { dscp NAME; }`, and likewise `exp`,
+  `ieee-802.1` and the other rewrite protocols) now requires the snippet that defines the
+  rule. The snippets that gain the requirement:
+  - [5-Stage EVPN-VXLAN Data Center](data_center/adc/5stage_evpn_vxlan/configuration/snips): 4;
+  - [EWAN Advanced Core and Edge Services](enterprise_wan/ewan_adv_core_edge/configuration/snips): 4;
+  - [Low Latency QoS Design for 5G](service_provider/low_latency_queueing/configuration/snips): 16.
+
+  21 of them name the defining snippet in their `Pair with` header. Where more than one
+  snippet can define the rule (for example a leaf and a spine variant), the requirement is
+  recorded in the library's `_composition.json` with the rule written `protocol/name`, for
+  example `dscp/rw1`: each rewrite protocol has its own rule names, so the protocol is part
+  of the reference. The built-in rule `default` needs no snippet. The
+  [per-router dependency links](portal/public/snip-dependencies.json) gain 14 answers, all
+  resolved, and the three assistant bundles list the new Needs. No snippet body, binding or
+  peer changed, and no other library's dependencies changed.
+- The measurement records (`_bindings.json`, `_peers.json`) of the sixteen rebuilt snippet
+  libraries are refreshed: the measuring tools now handle very long lists of literal
+  statements in one pass and also recognize rewrite-rule and three-color policer references.
+  No other snippet, binding, peer or dependency result changed.
+
+### What this means for you
+
+- When you build from these three libraries, include the rewrite-rule snippet that an
+  interface needs, as listed in its `Pair with` header, in the Needs of the JVD AI Assistant
+  bundle, or in [`snip-dependencies.json`](portal/public/snip-dependencies.json) for your
+  router.
+- Pull the latest `main` for the regenerated catalog, dependency links, assistant bundles
+  and manifests.
+
+---
+
+### By the numbers
+
+Changes since the November 27 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 5-Stage EVPN-VXLAN Data Center | 0 | 0 | 0 | 7 | 0 |
+| Data Center / AI Data Center Frontend Fabric for Inference | 0 | 0 | 0 | 2 | 0 |
+| Data Center / AI/ML Multitenancy Backend | 0 | 0 | 0 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric | 0 | 0 | 0 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric with Access Switches | 0 | 0 | 0 | 2 | 0 |
+| Data Center / EVPN-VXLAN Data Center Interconnect | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Advanced Core and Edge Services | 0 | 0 | 0 | 8 | 0 |
+| Enterprise WAN / Core and Edge | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Data Center Edge | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Finance | 0 | 0 | 0 | 2 | 0 |
+| Optical / DCI over IPoDWDM | 0 | 0 | 0 | 2 | 0 |
+| Security / Scale-Out IPsec | 0 | 0 | 0 | 2 | 0 |
+| Security / Scale-Out Stateful Firewall and NAT | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Broadband Edge | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Low Latency QoS Design for 5G | 0 | 0 | 0 | 21 | 0 |
+| Service Provider / Metro Ethernet Business Services | 0 | 0 | 0 | 2 | 0 |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 5-Stage EVPN-VXLAN Data Center | 70 | 6 | +64 |
+| Data Center / AI Data Center Frontend Fabric for Inference | 2 | 2 | 0 |
+| Data Center / AI/ML Multitenancy Backend | 2 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric | 2 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric with Access Switches | 2 | 2 | 0 |
+| Data Center / EVPN-VXLAN Data Center Interconnect | 2 | 2 | 0 |
+| Enterprise WAN / Advanced Core and Edge Services | 50 | 10 | +40 |
+| Enterprise WAN / Core and Edge | 2 | 2 | 0 |
+| Enterprise WAN / Data Center Edge | 2 | 2 | 0 |
+| Enterprise WAN / Finance | 2 | 2 | 0 |
+| Optical / DCI over IPoDWDM | 2 | 2 | 0 |
+| Security / Scale-Out IPsec | 2 | 2 | 0 |
+| Security / Scale-Out Stateful Firewall and NAT | 2 | 2 | 0 |
+| Service Provider / Broadband Edge | 2 | 2 | 0 |
+| Service Provider / Low Latency QoS Design for 5G | 84 | 36 | +48 |
+| Service Provider / Metro Ethernet Business Services | 3 | 3 | 0 |
+| Portal | 665 | 141 | +524 |
+| **Total** | **896** | **220** | **+676** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Snippet libraries (`configuration/snips/`, excluding assistant bundles) | 56 | 100 |
+| JVD AI Assistant bundle (with portal copy) | 12 | 262 |
+| Snippet catalog (`snips.json`, two copies) | 2 | 391 |
+| Per-router dependency links (`portal/public/snip-dependencies.json`) | 1 | 143 |
+| **Total** | **71** | **896** |
+
+</details>
+
+---
+
 ## 2026-11-27
 
 The **Scale-Out IPsec** snippet library is rebuilt with measured dependencies from the six
