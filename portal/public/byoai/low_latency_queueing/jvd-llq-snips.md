@@ -294,6 +294,7 @@ class-of-service {
  *   total 3
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -333,6 +334,7 @@ class-of-service {
  *   total 832
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -372,6 +374,7 @@ class-of-service {
  *   total 250
  * Pair with:
  *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from an1_acx7100-48l):
@@ -409,6 +412,7 @@ class-of-service {
  *   total 600
  * Pair with:
  *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -444,6 +448,7 @@ class-of-service {
  *   total 125
  * Pair with:
  *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from an1_acx7100-48l):
@@ -479,6 +484,7 @@ class-of-service {
  *   total 125
  * Pair with:
  *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from an1_acx7100-48l):
@@ -516,6 +522,7 @@ class-of-service {
  *   total 1750
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -557,6 +564,7 @@ class-of-service {
  *   total 25
  * Pair with:
  *  - evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -592,6 +600,7 @@ class-of-service {
  *   total 332
  * Pair with:
  *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag1_1_acx7509):
@@ -6327,6 +6336,7 @@ class-of-service {
  *   total 266
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):
@@ -6364,6 +6374,7 @@ class-of-service {
  *   total 250
  * Pair with:
  *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):
@@ -6397,6 +6408,7 @@ class-of-service {
  *   total 125
  * Pair with:
  *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):
@@ -6430,6 +6442,7 @@ class-of-service {
  *   total 125
  * Pair with:
  *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):
@@ -6463,6 +6476,7 @@ class-of-service {
  *   total 1200
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):
@@ -6502,6 +6516,7 @@ class-of-service {
  *   total 17
  * Pair with:
  *  - junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from ag2_1_mx204):
@@ -6536,6 +6551,7 @@ class-of-service {
  *   total 166
  * Pair with:
  *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf
  *
  * Peers with: n/a
  * Variables (example values from sag_mx304):

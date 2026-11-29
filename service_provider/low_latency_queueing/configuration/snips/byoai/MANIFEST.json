@@ -4,7 +4,7 @@
     "dependencies": 3,
     "relationships": 2
   },
-  "dependency_declaration_sha256": "c0a47d2c67f713f4e4c47e2967cf0aba45029de1d1460f3396682732074a2d76",
+  "dependency_declaration_sha256": "512dd471ff625ce29151189ebdc0057037ab28b13766560f74c180f0d0257391",
   "description": "Fetch required native snippets and contract records. occurrence_requires projects the approved dependency declaration; candidate provider domains are selections, not unconditional unions. Unsupported versions or selection semantics fail closed.",
   "raw_url_base": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips",
   "snip_count": 215,
@@ -133,11 +133,12 @@
         "ag1_2_acx7100-32c",
         "an4_acx7024"
       ],
-      "size_bytes": 738,
+      "size_bytes": 816,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-dscp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -155,11 +156,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 929,
+      "size_bytes": 1007,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-dscp-dscp-ipv6-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -175,11 +177,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 737,
+      "size_bytes": 815,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-forwarding-class-high-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -197,11 +200,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 816,
+      "size_bytes": 894,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-forwarding-class-llq-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -217,11 +221,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 733,
+      "size_bytes": 811,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-forwarding-class-low-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -237,11 +242,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 739,
+      "size_bytes": 817,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-forwarding-class-medium-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -259,11 +265,12 @@
         "an3_acx7100-48l",
         "an4_acx7024"
       ],
-      "size_bytes": 846,
+      "size_bytes": 924,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -283,11 +290,12 @@
         "cr1_ptx10001-36mr",
         "cr2_ptx10001-36mr"
       ],
-      "size_bytes": 883,
+      "size_bytes": 961,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/ifl-unit-0-exp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "evo/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -302,11 +310,12 @@
         "ag1_1_acx7509",
         "ag1_2_acx7100-32c"
       ],
-      "size_bytes": 712,
+      "size_bytes": 790,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/evo/class-of-service/interfaces/irb-forwarding-class-realtime-dscp-dscp-ipv6-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "evo/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "evo/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3387,11 +3396,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 756,
+      "size_bytes": 836,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-dscp-dscp-ipv6-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3405,11 +3415,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 650,
+      "size_bytes": 730,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-forwarding-class-high-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3423,11 +3434,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 648,
+      "size_bytes": 728,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-forwarding-class-low-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3441,11 +3453,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 654,
+      "size_bytes": 734,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-forwarding-class-medium-ieee8021p-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3459,11 +3472,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 682,
+      "size_bytes": 762,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3481,11 +3495,12 @@
         "ag3_2_mx480",
         "sag_mx304"
       ],
-      "size_bytes": 760,
+      "size_bytes": 840,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/ifl-unit-0-exp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf"
+        "junos/class-of-service/classifiers/cl-dscp-dscp-ipv6-exp-ieee8021p.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
@@ -3499,11 +3514,12 @@
       "seen_on": [
         "sag_mx304"
       ],
-      "size_bytes": 657,
+      "size_bytes": 737,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/junos/class-of-service/interfaces/irb-forwarding-class-realtime-dscp-dscp-ipv6-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
-        "junos/class-of-service/forwarding-classes/fc-8class-model.conf"
+        "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
+        "junos/class-of-service/rewrite-rules/rr-dscp-dscp-ipv6-exp-ieee8021p.conf"
       ],
       "variant_requires": [],
       "occurrence_requires": []
