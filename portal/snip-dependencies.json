@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "libraryDigest": "5d4f2b90d07e95a91a06f5932a1c077d32287b53598479cd35f184c4148ef6ba",
+  "libraryDigest": "8dd3bac333dbd89edb95f288cf24f4cfc5d555d17ff5283c06d4d510639262c8",
   "dependencyContractVersion": 3,
-  "generatedAt": "2026-11-27T21:06:19.506Z",
+  "generatedAt": "2026-11-29T16:39:57.837Z",
   "resolutions": [
     {
       "jvd": "5stage_evpn_vxlan",
@@ -12,6 +12,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/junos/class-of-service/classifiers/cl-dscp-classifier-leaf"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "compute-leaf1_qfx5120-48ym",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf"
       ]
     },
     {
@@ -291,6 +301,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "compute-leaf2_qfx5120-48ym",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "compute-leaf2_qfx5120-48ym",
       "snip": "5stage_evpn_vxlan/junos/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -554,6 +574,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "compute-spine1_qfx5210-64c",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "compute-spine1_qfx5210-64c",
       "snip": "5stage_evpn_vxlan/junos/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -632,6 +662,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/junos/class-of-service/classifiers/cl-dscp-classifier-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "compute-spine2_qfx5210-64c",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
       ]
     },
     {
@@ -1452,6 +1492,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "services-spine1_qfx5210-64c",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "services-spine1_qfx5210-64c",
       "snip": "5stage_evpn_vxlan/junos/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -1535,6 +1585,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "services-spine2_qfx5210-64c",
+      "snip": "5stage_evpn_vxlan/junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "services-spine2_qfx5210-64c",
       "snip": "5stage_evpn_vxlan/junos/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -1613,6 +1673,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/evo/class-of-service/classifiers/cl-dscp-classifier-leaf"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "storage-leaf1_qfx5130-32cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf"
       ]
     },
     {
@@ -1901,6 +1971,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "storage-leaf2_qfx5130-32cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "storage-leaf2_qfx5130-32cd",
       "snip": "5stage_evpn_vxlan/evo/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -2173,6 +2253,16 @@
     {
       "jvd": "5stage_evpn_vxlan",
       "device": "storage-spine1_qfx5220-32cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "storage-spine1_qfx5220-32cd",
       "snip": "5stage_evpn_vxlan/evo/class-of-service/scheduler-maps/sm1",
       "requirement": "ref-scheduler",
       "status": "resolved",
@@ -2259,6 +2349,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/evo/class-of-service/classifiers/cl-dscp-classifier-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "storage-spine2_qfx5220-32cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
       ]
     },
     {
@@ -2350,6 +2450,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/evo/class-of-service/classifiers/cl-dscp-classifier-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "superspine1_qfx5230-64cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
       ]
     },
     {
@@ -2439,6 +2549,16 @@
       "status": "resolved",
       "providers": [
         "5stage_evpn_vxlan/evo/class-of-service/classifiers/cl-dscp-classifier-spine"
+      ]
+    },
+    {
+      "jvd": "5stage_evpn_vxlan",
+      "device": "superspine2_qfx5230-64cd",
+      "snip": "5stage_evpn_vxlan/evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "5stage_evpn_vxlan/evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine"
       ]
     },
     {
@@ -14380,6 +14500,16 @@
     {
       "jvd": "ewan_adv_core_edge",
       "device": "wanedge3_acx7509",
+      "snip": "ewan_adv_core_edge/evo/class-of-service/interfaces/ifl-exp-classifier-rewrite-ieee8021p-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "ewan_adv_core_edge/evo/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class"
+      ]
+    },
+    {
+      "jvd": "ewan_adv_core_edge",
+      "device": "wanedge3_acx7509",
       "snip": "ewan_adv_core_edge/evo/class-of-service/interfaces/ifl-ieee8021p-classifier",
       "requirement": "ref-classifier",
       "status": "resolved",
@@ -14625,6 +14755,16 @@
       "status": "resolved",
       "providers": [
         "ewan_adv_core_edge/evo/class-of-service/classifiers/cl-dscp-exp-ieee8021p-8class"
+      ]
+    },
+    {
+      "jvd": "ewan_adv_core_edge",
+      "device": "wanedge4_acx7100-48l",
+      "snip": "ewan_adv_core_edge/evo/class-of-service/interfaces/ifl-exp-classifier-rewrite-ieee8021p-rewrite",
+      "requirement": "ref-rewrite-rule",
+      "status": "resolved",
+      "providers": [
+        "ewan_adv_core_edge/evo/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class"
       ]
     },
     {
@@ -40813,6 +40953,6 @@
       ]
     }
   ],
-  "exportDigest": "0bf24d54e5b44755207ebd100f7b03e0330ab8178aaa865ff7a5b30cec1df41d",
-  "publishedCommit": "2b3301aefeb6bdf1b02666fee85a3401052230d0"
+  "exportDigest": "6369ef6ed114af76c4ca154a8472807414b1962747641cf9978a793abc56a7e2",
+  "publishedCommit": "df8ed22faa5e8371a00c10ff86daeb99ce333795"
 }
