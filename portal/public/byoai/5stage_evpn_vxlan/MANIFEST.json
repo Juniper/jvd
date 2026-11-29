@@ -4,7 +4,7 @@
     "dependencies": 3,
     "relationships": 2
   },
-  "dependency_declaration_sha256": "ed36088f4831b393133fed05dd04ce0c7af4f96dadac73d68259e2bcc311457c",
+  "dependency_declaration_sha256": "3c859d892334e9f04432f2e0652435d556ce7a756e98cd482daf9ef527107dfe",
   "description": "Fetch required native snippets and contract records. occurrence_requires projects the approved dependency declaration; candidate provider domains are selections, not unconditional unions. Unsupported versions or selection semantics fail closed.",
   "raw_url_base": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/5stage_evpn_vxlan/configuration/snips",
   "snip_count": 218,
@@ -170,11 +170,12 @@
       "seen_on": [
         "storage-leaf1_qfx5130-32cd"
       ],
-      "size_bytes": 874,
+      "size_bytes": 937,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/5stage_evpn_vxlan/configuration/snips/evo/class-of-service/interfaces/ifd-cnp-scheduler-map-unit-0-dscp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
         "evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
+        "evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
         "evo/class-of-service/scheduler-maps/sm1.conf"
       ],
       "variant_requires": [],
@@ -214,6 +215,20 @@
           "providers": [
             "evo/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
             "evo/class-of-service/classifiers/cl-dscp-classifier-spine.conf"
+          ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "dscp/rw1"
+          ],
+          "providers": [
+            "evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+            "evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
           ]
         }
       ]
@@ -3623,6 +3638,20 @@
             "junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
             "junos/class-of-service/classifiers/cl-dscp-classifier-spine.conf"
           ]
+        },
+        {
+          "id": "ref-rewrite-rule",
+          "kind": "rewrite-rule",
+          "scope": "whole",
+          "selection": "each-reference",
+          "presence": "required",
+          "slots": [
+            "dscp/rw1"
+          ],
+          "providers": [
+            "junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+            "junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
+          ]
         }
       ]
     },
@@ -3635,11 +3664,12 @@
       "seen_on": [
         "compute-leaf1_qfx5120-48ym"
       ],
-      "size_bytes": 790,
+      "size_bytes": 855,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/5stage_evpn_vxlan/configuration/snips/junos/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite.conf",
       "dependency_contract_version": 3,
       "pair_with": [
         "junos/class-of-service/classifiers/cl-dscp-classifier-leaf.conf",
+        "junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
         "junos/class-of-service/scheduler-maps/sm1.conf"
       ],
       "variant_requires": [],

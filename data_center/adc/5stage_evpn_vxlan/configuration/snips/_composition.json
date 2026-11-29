@@ -457,7 +457,7 @@
   "dependencyContract": {
     "schemaVersion": 3,
     "authority": "approved-declaration",
-    "sha256": "ed36088f4831b393133fed05dd04ce0c7af4f96dadac73d68259e2bcc311457c"
+    "sha256": "3c859d892334e9f04432f2e0652435d556ce7a756e98cd482daf9ef527107dfe"
   },
   "occurrenceBindings": [
     {
@@ -470,6 +470,20 @@
       ],
       "slots": [
         "dscp-classifier"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/class-of-service/interfaces/ifd-scheduler-map-unit-0-dscp-classifier-rewrite.conf",
+      "kind": "rewrite-rule",
+      "scope": "whole",
+      "providers": [
+        "evo/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+        "evo/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
+      ],
+      "slots": [
+        "dscp/rw1"
       ],
       "presence": "required",
       "unbound": "required"
@@ -1567,6 +1581,20 @@
       ],
       "slots": [
         "dscp-classifier"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/class-of-service/interfaces/ifd-scheduler-map-dscp-classifier-rewrite.conf",
+      "kind": "rewrite-rule",
+      "scope": "whole",
+      "providers": [
+        "junos/class-of-service/rewrite-rules/rw-dscp-rw1-leaf.conf",
+        "junos/class-of-service/rewrite-rules/rw-dscp-rw1-spine.conf"
+      ],
+      "slots": [
+        "dscp/rw1"
       ],
       "presence": "required",
       "unbound": "required"
