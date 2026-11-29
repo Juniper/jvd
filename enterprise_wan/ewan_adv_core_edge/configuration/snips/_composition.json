@@ -264,7 +264,7 @@
   "dependencyContract": {
     "schemaVersion": 3,
     "authority": "approved-declaration",
-    "sha256": "4b7b638102bb4a523c396280628de6a811449cf45338058c963cd0f0792c6709"
+    "sha256": "6eeaf168576a087ad7b6c8b7481e60f2eea28662178250fb8370dc6dd0c7267a"
   },
   "occurrenceBindings": [
     {
@@ -291,6 +291,21 @@
       ],
       "slots": [
         "EXP"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/class-of-service/interfaces/ifl-exp-classifier-rewrite-ieee8021p-rewrite.conf",
+      "kind": "rewrite-rule",
+      "scope": "whole",
+      "providers": [
+        "evo/class-of-service/rewrite-rules/rr-dscp-exp-ieee8021p-8class.conf",
+        "evo/class-of-service/rewrite-rules/rr-exp-ieee8021p-7class.conf"
+      ],
+      "slots": [
+        "exp/EXP-REWRITE",
+        "ieee-802.1/8021P-REWRITE"
       ],
       "presence": "required",
       "unbound": "required"
