@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "seenOnValidation": "partial",
+  "countValidation": "partial",
+  "peersValidation": "partial",
+  "osScopedMirrors": [
+    {
+      "junos": "junos/class-of-service/forwarding-classes/fc-8class-model.conf",
+      "evo": "evo/class-of-service/forwarding-classes/fc-8class-model.conf"
+    },
+    {
+      "junos": "junos/class-of-service/interfaces/ifd-scheduler-map.conf",
+      "evo": "evo/class-of-service/interfaces/ifd-scheduler-map.conf"
+    },
+    {
+      "junos": "junos/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf",
+      "evo": "evo/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf"
+    },
+    {
+      "junos": "junos/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf",
+      "evo": "evo/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf"
+    },
+    {
+      "junos": "junos/class-of-service/scheduler-maps/sm-5g-scheduler.conf",
+      "evo": "evo/class-of-service/scheduler-maps/sm-5g-scheduler.conf"
+    },
+    {
+      "junos": "junos/cos/classifiers.conf",
+      "evo": "evo/cos/classifiers.conf"
+    },
+    {
+      "junos": "junos/cos/rewrite-rules.conf",
+      "evo": "evo/cos/rewrite-rules.conf"
+    },
+    {
+      "junos": "junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf",
+      "evo": "evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf"
+    },
+    {
+      "junos": "junos/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf",
+      "evo": "evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf"
+    },
+    {
+      "junos": "junos/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf",
+      "evo": "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf"
+    },
+    {
+      "junos": "junos/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf",
+      "evo": "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf"
+    },
+    {
+      "junos": "junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf",
+      "evo": "evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf"
+    },
+    {
+      "junos": "junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf",
+      "evo": "evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf"
+    },
+    {
+      "junos": "junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf",
+      "evo": "evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-ethernet-bridge-mtu-9192.conf",
+      "evo": "evo/interfaces/ifd-ethernet-bridge-mtu-9192.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-ethernet-ccc.conf",
+      "evo": "evo/interfaces/ifd-ethernet-ccc.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-flexible-ethernet.conf",
+      "evo": "evo/interfaces/ifd-flexible-ethernet.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf",
+      "evo": "evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf",
+      "evo": "evo/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-unit-0-family-ccc-filter.conf",
+      "evo": "evo/interfaces/ifl-unit-0-family-ccc-filter.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+      "evo": "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+      "evo": "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf"
+    },
+    {
+      "junos": "junos/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf",
+      "evo": "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-l3vpn.conf",
+      "evo": "evo/policy-options/community/cm-l3vpn.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-service-rt.conf",
+      "evo": "evo/policy-options/community/cm-service-rt.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-export-l2-color.conf",
+      "evo": "evo/policy-options/policy-statement/ps-export-l2-color.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-import-l3vpn.conf",
+      "evo": "evo/policy-options/policy-statement/ps-import-l3vpn.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf",
+      "evo": "evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf"
+    },
+    {
+      "junos": "junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+      "evo": "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf"
+    },
+    {
+      "junos": "junos/services/evpn-vpws-port-based.conf",
+      "evo": "evo/services/evpn-vpws-port-based.conf"
+    },
+    {
+      "junos": "junos/services/l2circuit-floating-pw.conf",
+      "evo": "evo/services/l2circuit-floating-pw.conf"
+    },
+    {
+      "junos": "junos/services/l2vpn-kompella-port-based.conf",
+      "evo": "evo/services/l2vpn-kompella-port-based.conf"
+    },
+    {
+      "junos": "junos/services/l2vpn-kompella-vlan-based.conf",
+      "evo": "evo/services/l2vpn-kompella-vlan-based.conf"
+    }
+  ],
+  "dependencyContractVersion": 3
+}

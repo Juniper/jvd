@@ -1,69 +1,50 @@
-# BYOAI menu — what the Metro-as-a-Service JVD assistant can do
+# Metro as a Service BYOAI — Full Query Menu
 
-This is the catalog of services the assistant can build. The assistant
-walks you through a short funnel — **Service Profile → Deployment →
-Attributes → Values** — and only offers choices valid for your earlier
-picks. You can also state a full intent in one line (e.g. "multihomed
-color-aware EVPL over EVPN-VPWS") and it will skip ahead.
+The always-current catalog of generation asks for the Metro as a Service JVD. Replace `N` with any count (e.g. `Generate 3 …`). Every service renders on the routers it is validated on, in the `minimum` form.
 
-The MEF service model (mirrors the "Metro as a Service Customization"
-taxonomy):
+## Services — point-to-point (E-Line)
 
-```
-Service Profile        Deployment                     Attributes
-──────────────         ──────────                     ──────────
-E-Line   EPL/EVPL      EVPN-VPWS, L2VPN, L2Circuit,    Homing (single / A-A ESI)
-E-LAN    EP/EVP-LAN    BGP-VPLS, EVPN-FXC, Floating PW Color (aware / blind)
-E-Tree   EP/EVP-Tree   EVPN E-Tree                     Class of Service (on / off)
-E-Access (hand-off)    EVPN-VPWS-LSW, L2Circuit-LSW,   VLAN manip (none/map/QinQ)
-                       Bridge-domain-LSW
-```
+- `Generate N EVPN-VPWS E-Line (EPL or EVPL) on an1 and an2` — validated on an1, an2, an3, an4, ma1-1 and ma1-2
+- `Generate N EVPN-VPWS E-Line with a per-instance export policy on an3 and meg1` — validated on an3, meg1 and meg2
+- `Generate N EVPN-VPWS flexible cross-connect, VLAN-unaware on an3 and mse1` — validated on an3 and mse1
+- `Generate N EVPN-VPWS flexible cross-connect, VLAN-aware on ma1-1 and ma1-2` — validated on ma1-1, ma1-2, meg1 and meg2
+- `Generate N BGP L2VPN (Kompella) E-Line, port-based on an3 and ma5` — validated on an3 and ma5
+- `Generate N BGP L2VPN (Kompella) E-Line, VLAN-based on an3 and ma5` — validated on an3 and ma5
+- `Generate N BGP-VPLS point-to-point E-Line on ma1-2 and ma5` — validated on ma1-2 and ma5
+- `Generate N L2 circuit static floating pseudowire on ma1-2 and mse1` — validated on ma1-2, mse1 and mse2
+- `Generate N EVPN instance on a floating pseudowire headend on mse1 and mse2` — validated on mse1 and mse2
+- `Generate N L2 circuit hot-standby E-Line on an3 and meg1` — validated on an3, meg1 and meg2
 
-## E-Line (point-to-point)
+## Services — multipoint (E-LAN)
 
-- `EVPL EVPN-VPWS` — VLAN-based EVPN-signalled point-to-point (modern default)
-- `EPL EVPN-VPWS` — full-port EVPN-VPWS (EVO)
-- `EVPL Kompella L2VPN` — BGP-signalled pseudowire, RFC 4761
-- `EPL Kompella L2VPN` — full-port Kompella L2VPN
-- `EVPL BGP-VPLS point-to-point` — P2P delivered over BGP-VPLS
-- `EVPL L2Circuit floating pseudowire` — static PW on a `ps` anchor (Junos head + EVO tail)
-- `EVPL L2Circuit hot-standby` — primary + backup PW (EVO)
-- `EVPL EVPN-FXC vlan-unaware` — many UNIs bundled under one EVPN-VPWS
-- `EVPL EVPN-FXC vlan-aware` — FXC with per-VLAN awareness (EVO)
-- `EVPL EVPN floating pseudowire` — EVPN-ELAN landing on a floating PW (Junos)
+- `Generate N EVPN E-LAN, VLAN-based on an1 and an2` — validated on an1, an2, an3, ma1-1, ma1-2, meg1 and meg2
+- `Generate N EVPN E-LAN, VLAN-bundle on an3 and meg1` — validated on an3, meg1 and meg2
+- `Generate N EVPN E-LAN, port-based (EP-LAN) on an3 and ma1-2` — validated on an3, ma1-2 and ma5
+- `Generate N BGP-VPLS E-LAN on an3 and ma1-2` — validated on an3, ma1-2 and meg2
 
-## E-LAN (multipoint)
+## Services — IRB and IP VRF
 
-- `EVP-LAN EVPN-ELAN` — VLAN-based EVPN MAC-VRF / virtual-switch
-- `EP-LAN EVPN-ELAN` — full-port EVPN-ELAN
-- `EVP-LAN EVPN-ELAN with IRB (Type-5 / L3)` — adds anycast IRB + EVPN Type-5
-- `EVP-LAN EVPN-ELAN vlan-bundle` — bundle several VLANs into one EVI (EVO)
-- `EVP-LAN BGP-VPLS` — multipoint VPLS over BGP (EVO)
+- `Generate N EVPN E-LAN with an IRB gateway on an3 and meg1` — validated on an3, meg1, meg2 and mse1
+- `Generate N IP VRF with EVPN Type-5 routes on an3 and meg1` — validated on an3, meg1, meg2 and mse1
 
-## E-Tree (rooted-multipoint)
+## Services — rooted multipoint (E-Tree)
 
-- `EVP-Tree EVPN E-Tree` — root/leaf AC-role segregation (Junos)
+- `Generate N EVPN E-Tree on ma4 and ma5` — validated on ma4, ma5, mse1 and mse2
 
-## Access E-Line (E-Access hand-off)
+## Services — operator hand-off (Access E-Line)
 
-- `EVPN-VPWS local-switch` — QinQ access hand-off via EVPN-VPWS (EVO)
-- `L2Circuit local-switch` — QinQ access cross-connect (EVO)
-- `Bridge-domain local-switch` — QinQ bridge-domain hand-off (Junos)
+- `Generate N L2 circuit local switching (E-Access) on ma3` — validated on ma3
+- `Generate N EVPN-VPWS local switching (E-Access) on ma3` — validated on ma3
+- `Generate N bridge-domain local switching (E-Access) on ma5` — validated on ma5
 
-## Service attributes (offered per service)
+## Audit / explain
 
-- `single-homed` / `multihomed` (all-active ESI across two PEs)
-- `color-aware` (Junos UNIs) / `color-blind`
-- `with CoS` (classifiers + scheduler-map) / service-only
-- VLAN manipulation: `none` / `vlan-map` (translation) / `qinq` (S-VLAN push)
+- `Which snippets are validated on mse1?`
+- `What does an EVPN-VPWS service need on an3?`
+- `Explain the eight-class CoS model and the UNI color-blind policers`
+- `Compare the E-Line options: EVPN-VPWS, BGP L2VPN, BGP-VPLS and L2 circuit`
+- `What does this library not cover?`
 
-## Add / audit / explain
+---
 
-- `Add CoS to <device>` — attach the CoS binding + scheduler-map
-- `Add a UNI firewall filter to <device>` — color-aware or color-blind policer
-- `Which interface snips are ESI-multihomed vs single-homed?`
-- `Diff the EVO and Junos schedulers`
-- `Compare EVPN-VPWS vs Kompella L2VPN for E-Line`
-
-Don't see what you need? Describe it and the assistant will tell you
-whether the Metro-as-a-Service JVD covers it.
+Don't see what you need? Describe it and the assistant will tell you whether the Metro as a Service JVD covers it.

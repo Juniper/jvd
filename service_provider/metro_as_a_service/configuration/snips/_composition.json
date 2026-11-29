@@ -1,0 +1,2259 @@
+{
+  "schemaVersion": 1,
+  "jvd": "metro_as_a_service",
+  "description": "Canonical machine-readable composition matrix. Authored service forms, non-service asks and the device role vocabulary; this JVD declares no role bindings or capability selectors. The dependency-contract projection is written by the build tooling.",
+  "forms": [
+    {
+      "id": "evpn-vpws",
+      "family": "e-line",
+      "form": "evpn-vpws",
+      "aliases": [
+        "EVPN-VPWS E-Line (EPL or EVPL)"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/evpn-vpws-port-based.conf"
+        ],
+        "evo": [
+          "evo/services/evpn-vpws-port-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One attachment-circuit logical unit: unit 0 of a CCC port (EPL) or a VLAN CCC unit (EVPL), single-homed or on an all-active ESI.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-epl-or-evpl",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-export",
+      "family": "e-line",
+      "form": "evpn-vpws-export",
+      "aliases": [
+        "EVPN-VPWS E-Line with a per-instance export policy"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/services/evpn-vpws-vlan-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN CCC unit; the instance exports through a policy-statement of the same name.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-with-a-per-instance-export-policy",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-fxc-vlan-unaware",
+      "family": "e-line",
+      "form": "evpn-fxc-vlan-unaware",
+      "aliases": [
+        "EVPN-VPWS flexible cross-connect, VLAN-unaware"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Two VLAN CCC units bundled in one FXC group with one local/remote service-id pair.",
+      "userInputs": [
+        "$AC_IFL_1",
+        "$AC_IFL_2",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$SVC_ID_LOCAL",
+        "$SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-flexible-cross-connect-vlan-unaware",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-fxc-vlan-aware",
+      "family": "e-line",
+      "form": "evpn-fxc-vlan-aware",
+      "aliases": [
+        "EVPN-VPWS flexible cross-connect, VLAN-aware"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Two VLAN CCC units on an all-active ESI, each with its own vpws-service-id pair.",
+      "userInputs": [
+        "$AC_IFL_A",
+        "$AC_IFL_B",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$SVC_ID_LOCAL_A",
+        "$SVC_ID_LOCAL_B",
+        "$SVC_ID_REMOTE_A",
+        "$SVC_ID_REMOTE_B"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-flexible-cross-connect-vlan-aware",
+      "status": "supported"
+    },
+    {
+      "id": "l2vpn-kompella-port-based",
+      "family": "e-line",
+      "form": "l2vpn-kompella-port-based",
+      "aliases": [
+        "BGP L2VPN (Kompella) E-Line, port-based"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/l2vpn-kompella-port-based.conf"
+        ],
+        "evo": [
+          "evo/services/l2vpn-kompella-port-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Unit 0 of a CCC port.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$L2VPN_LOCAL_SITE_ID",
+        "$L2VPN_REMOTE_SITE_ID",
+        "$L2VPN_SITE",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#bgp-l2vpn-kompella-e-line-port-based",
+      "status": "supported"
+    },
+    {
+      "id": "l2vpn-kompella-vlan-based",
+      "family": "e-line",
+      "form": "l2vpn-kompella-vlan-based",
+      "aliases": [
+        "BGP L2VPN (Kompella) E-Line, VLAN-based"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/l2vpn-kompella-vlan-based.conf"
+        ],
+        "evo": [
+          "evo/services/l2vpn-kompella-vlan-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN CCC unit.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$L2VPN_LOCAL_SITE_ID",
+        "$L2VPN_REMOTE_SITE_ID",
+        "$L2VPN_SITE",
+        "$RD",
+        "$RT"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#bgp-l2vpn-kompella-e-line-vlan-based",
+      "status": "supported"
+    },
+    {
+      "id": "bgp-vpls-p2p",
+      "family": "e-line",
+      "form": "bgp-vpls-p2p",
+      "aliases": [
+        "BGP-VPLS point-to-point E-Line"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/bgp-vpls-p2p.conf"
+        ],
+        "evo": [
+          "evo/services/bgp-vpls-p2p.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN bridge unit in a virtual-switch bridge domain or VLAN.",
+      "userInputs": [
+        "$AC_IFL",
+        "$BD_NAME",
+        "$INSTANCE_NAME",
+        "$LABEL_BLOCK_SIZE",
+        "$RD",
+        "$RT_AS",
+        "$RT_ID",
+        "$SITE_RANGE",
+        "$VLAN",
+        "$VPLS_SITE",
+        "$VPLS_SITE_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#bgp-vpls-point-to-point-e-line",
+      "status": "supported"
+    },
+    {
+      "id": "l2circuit-floating-pw",
+      "family": "e-line",
+      "form": "l2circuit-floating-pw",
+      "aliases": [
+        "L2circuit static floating pseudowire"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/l2circuit-floating-pw.conf"
+        ],
+        "evo": [
+          "evo/services/l2circuit-floating-pw.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Access side: a VLAN CCC unit. Headend: unit 0 of the pseudowire-subscriber transport interface.",
+      "userInputs": [
+        "$AC_IFL",
+        "$LABEL_IN",
+        "$LABEL_OUT",
+        "$REMOTE_PE_V4",
+        "$VC_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l2circuit-static-floating-pseudowire",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-floating-pw-headend",
+      "family": "e-line",
+      "form": "evpn-floating-pw-headend",
+      "aliases": [
+        "EVPN instance on a floating pseudowire headend"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/services/evpn-elan-vlan-based-floating-pw.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "A pseudowire-subscriber service unit on the headend.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$PS_INTF",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$VLAN"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-instance-on-a-floating-pseudowire-headend",
+      "status": "supported"
+    },
+    {
+      "id": "l2circuit-hot-standby",
+      "family": "e-line",
+      "form": "l2circuit-hot-standby",
+      "aliases": [
+        "L2circuit hot-standby E-Line"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/services/l2circuit-hsb-hub.conf",
+          "evo/services/l2circuit-hsb-pe.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Hub: one VLAN CCC unit with a primary and a hot-standby backup neighbor. PE: one VLAN CCC unit with hot-standby-vc-on.",
+      "userInputs": [
+        "$AC_IFL",
+        "$BACKUP_LOOPBACK",
+        "$REMOTE_PE_V4",
+        "$VC_ID",
+        "$VC_ID_BACKUP",
+        "$AC_INTF",
+        "$HUB_LOOPBACK",
+        "$UNIT"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l2circuit-hot-standby-e-line",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-elan-vlan-based",
+      "family": "e-lan",
+      "form": "evpn-elan-vlan-based",
+      "aliases": [
+        "EVPN E-LAN, VLAN-based"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/evpn-elan-vlan-based.conf"
+        ],
+        "evo": [
+          "evo/services/evpn-elan-vlan-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN unit per PE, single-homed or on an all-active ESI.",
+      "userInputs": [
+        "$AC_INTF",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$VLAN_UNIT",
+        "$AC_IFL",
+        "$BD_NAME"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-e-lan-vlan-based",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-elan-vlan-bundle",
+      "family": "e-lan",
+      "form": "evpn-elan-vlan-bundle",
+      "aliases": [
+        "EVPN E-LAN, VLAN-bundle"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/services/evpn-elan-vlan-bundle.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One unit carrying a VLAN list.",
+      "userInputs": [
+        "$AC_IFL",
+        "$BD_NAME",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-e-lan-vlan-bundle",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-elan-port-based",
+      "family": "e-lan",
+      "form": "evpn-elan-port-based",
+      "aliases": [
+        "EVPN E-LAN, port-based (EP-LAN)"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/services/evpn-elan-port-based.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/evpn-elan/ri-evpn-port-based.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Unit 0 of a port.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$BD_NAME"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-e-lan-port-based-ep-lan",
+      "status": "supported"
+    },
+    {
+      "id": "bgp-vpls",
+      "family": "e-lan",
+      "form": "bgp-vpls",
+      "aliases": [
+        "BGP-VPLS E-LAN"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/services/bgp-vpls.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN bridge unit in a virtual-switch VLAN.",
+      "userInputs": [
+        "$AC_IFL",
+        "$BD_NAME",
+        "$INSTANCE_NAME",
+        "$L2VPN_SITE",
+        "$RD",
+        "$RT_AS",
+        "$RT_ID",
+        "$SITE_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#bgp-vpls-e-lan",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-elan-irb",
+      "family": "irb",
+      "form": "evpn-elan-irb",
+      "aliases": [
+        "EVPN E-LAN with an IRB gateway"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN unit per PE and the IRB unit that routes the VLAN.",
+      "userInputs": [
+        "$AC_IFL",
+        "$BD_NAME",
+        "$INSTANCE_NAME",
+        "$IRB_UNIT",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$VLAN_BD"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-e-lan-with-an-irb-gateway",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-evpn-type5",
+      "family": "l3vpn",
+      "form": "l3vpn-evpn-type5",
+      "aliases": [
+        "IP VRF with EVPN Type-5 routes"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+          "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit of the EVPN E-LAN with an IRB gateway form.",
+      "userInputs": [
+        "$EXPORT_POL",
+        "$IMPORT_POL",
+        "$INSTANCE_NAME",
+        "$IRB_UNIT",
+        "$RD_SUB_ASSIGNED",
+        "$ROUTER_ID",
+        "$RD",
+        "$RT_AS",
+        "$RT_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#ip-vrf-with-evpn-type-5-routes",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-etree",
+      "family": "e-tree",
+      "form": "evpn-etree",
+      "aliases": [
+        "EVPN E-Tree"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/services/evpn-etree-vlan-based.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "One VLAN bridge unit per PE, marked root or leaf.",
+      "userInputs": [
+        "$AC_INTF",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$UNIT",
+        "$VLAN"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-e-tree",
+      "status": "supported"
+    },
+    {
+      "id": "l2circuit-local-switching",
+      "family": "e-access",
+      "form": "l2circuit-local-switching",
+      "aliases": [
+        "L2circuit local switching (E-Access)"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/protocols/l2circuit-lsw.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Two VLAN CCC units on the same PE.",
+      "userInputs": [
+        "$AC_INTF_1",
+        "$AC_INTF_2",
+        "$UNIT_1",
+        "$UNIT_2"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l2circuit-local-switching-e-access",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-local-switching",
+      "family": "e-access",
+      "form": "evpn-vpws-local-switching",
+      "aliases": [
+        "EVPN-VPWS local switching (E-Access)"
+      ],
+      "osMode": "EVO",
+      "entry": {
+        "junos": [],
+        "evo": [
+          "evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "Two VLAN CCC units on the same PE, each with a vpws-service-id pair.",
+      "userInputs": [
+        "$AC_IFL_A",
+        "$AC_IFL_B",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_V4",
+        "$RD_SUB_ASSIGNED",
+        "$RT_AS",
+        "$RT_ID",
+        "$SVC_ID_LOCAL_A",
+        "$SVC_ID_LOCAL_B",
+        "$SVC_ID_REMOTE_A",
+        "$SVC_ID_REMOTE_B"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-local-switching-e-access",
+      "status": "supported"
+    },
+    {
+      "id": "bridge-domain-local-switching",
+      "family": "e-access",
+      "form": "bridge-domain-local-switching",
+      "aliases": [
+        "Bridge-domain local switching (E-Access)"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/bridge-domains/bridge-domain-local-switch.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "Two VLAN bridge units in one bridge domain.",
+      "userInputs": [
+        "$AC_IFL_A",
+        "$AC_IFL_B",
+        "$BD_NAME"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#bridge-domain-local-switching-e-access",
+      "status": "supported"
+    }
+  ],
+  "nonServiceAsks": [
+    {
+      "id": "device-baseline",
+      "aliases": [
+        "Build the validated baseline for <device>"
+      ],
+      "status": "incomplete",
+      "reason": "Device baseline is the as-deployed tier, which has no resolvable service/device tuple in TIERS."
+    }
+  ],
+  "roles": {
+    "an": "Access Node (AN)",
+    "ma": "Metro Access (MA)",
+    "meg": "Metro Edge Gateway (MEG)",
+    "mse": "Multi-Services Edge (MSE)"
+  },
+  "dependencyContract": {
+    "schemaVersion": 3,
+    "authority": "approved-declaration",
+    "sha256": "af0593dfad9dbb1c6b7995d8ad90da12b3f88d204c01aeec4cae1439fffc8582"
+  },
+  "occurrenceBindings": [
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-ccc-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-ethernet-ccc.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-ccc-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-eswitch-filter-description.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-ethernet-bridge.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-eswitch-filter-description.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-eswitch-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-ethernet-bridge-mtu-9192.conf",
+        "evo/interfaces/ifd-ethernet-bridge.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-family-eswitch-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet.conf",
+        "evo/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high.conf",
+        "evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high.conf",
+        "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-outer-tag-tpid.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-low.conf",
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf",
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf",
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/vlan-bridge-esi-bundle.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/vlan-bridge-esi.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high.conf",
+        "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/vlan-ccc-esi.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf",
+        "evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low.conf",
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf",
+        "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/policy-options/policy-statement/ps-export-l2-color.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "${INSTANCE_NAME}_RT",
+        "$COLOR_COMMUNITY"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/policy-options/policy-statement/ps-import-l3vpn.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf"
+      ],
+      "slots": [
+        "CM-L3VPN-PUB",
+        "METRO_L3VPN_$L3VPN_ID"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/protocols/l2circuit-lsw.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-outer-tag-tpid.conf",
+        "evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf"
+      ],
+      "slots": [
+        "$AC_INTF_1.$UNIT_1",
+        "$AC_INTF_2.$UNIT_2"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet-mac.conf",
+        "evo/interfaces/ifl-irb-virtual-gateway.conf",
+        "evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf",
+        "evo/interfaces/vlan-bridge-esi.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-elan/ri-evpn-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-unit-0-family-eswitch-filter-description.conf",
+        "evo/interfaces/ifl-unit-0-family-eswitch-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-unit-0-family-eswitch-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf"
+      ],
+      "slots": [
+        "$AC_IFL_A",
+        "$AC_IFL_B"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-export-l2-color.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-outer-tag-tpid.conf",
+        "evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL_A",
+        "$AC_IFL_B"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf",
+        "evo/routing-instances/evpn-elan/ri-evpn-port-based.conf",
+        "evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf",
+        "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+        "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+        "evo/services/bgp-vpls-p2p.conf",
+        "evo/services/bgp-vpls.conf",
+        "evo/services/evpn-elan-vlan-based.conf",
+        "evo/services/evpn-elan-vlan-bundle.conf",
+        "evo/services/evpn-vpws-port-based.conf",
+        "evo/services/evpn-vpws-vlan-based.conf",
+        "evo/services/l2vpn-kompella-port-based.conf",
+        "evo/services/l2vpn-kompella-vlan-based.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-virtual-gateway.conf"
+      ],
+      "slots": [
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-import-l3vpn.conf",
+        "evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf"
+      ],
+      "slots": [
+        "$IMPORT_POL",
+        "$EXPORT_POL"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf",
+        "evo/routing-instances/evpn-elan/ri-evpn-port-based.conf",
+        "evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+        "evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf",
+        "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf",
+        "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+        "evo/services/bgp-vpls-p2p.conf",
+        "evo/services/bgp-vpls.conf",
+        "evo/services/evpn-elan-vlan-based.conf",
+        "evo/services/evpn-elan-vlan-bundle.conf",
+        "evo/services/evpn-vpws-port-based.conf",
+        "evo/services/evpn-vpws-vlan-based.conf",
+        "evo/services/l2vpn-kompella-port-based.conf",
+        "evo/services/l2vpn-kompella-vlan-based.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet-mac.conf"
+      ],
+      "slots": [
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-import-l3vpn.conf",
+        "evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf"
+      ],
+      "slots": [
+        "$IMPORT_POL",
+        "$EXPORT_POL"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/bgp-vpls-p2p.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/bgp-vpls.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/bgp-vpls.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/bgp-vpls.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-export-l2-color.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/evpn-elan-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/vlan-bridge-esi.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/evpn-elan-vlan-bundle.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/evpn-elan-vlan-bundle.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter.conf",
+        "evo/interfaces/vlan-bridge-esi-bundle.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/evpn-elan-vlan-bundle.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-export-l2-color.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/evpn-vpws-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-unit-0-family-ccc-filter.conf",
+        "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+        "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/evpn-vpws-vlan-based.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "evo/policy-options/community/cm-l3vpn.conf",
+        "evo/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/evpn-vpws-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+        "evo/interfaces/vlan-ccc-esi.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/evpn-vpws-vlan-based.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/ps-export-l2-color.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/services/l2circuit-floating-pw.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/l2circuit-hsb-hub.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/l2circuit-hsb-pe.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf"
+      ],
+      "slots": [
+        "$AC_INTF.$UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/l2vpn-kompella-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-unit-0-family-ccc-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/services/l2vpn-kompella-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/bridge-domains/bridge-domain-local-switch.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter.conf",
+        "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid.conf"
+      ],
+      "slots": [
+        "$AC_IFL_A",
+        "$AC_IFL_B"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/class-of-service/scheduler-maps/sm-5g-scheduler.conf",
+      "kind": "scheduler",
+      "scope": "whole",
+      "providers": [
+        "junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710.conf",
+        "junos/class-of-service/schedulers/schedulers-8class-an1-mx204.conf",
+        "junos/class-of-service/schedulers/schedulers-8class-mx.conf"
+      ],
+      "slots": [
+        "SC-SIGNALING",
+        "SC-LLQ",
+        "SC-REALTIME",
+        "SC-HIGH",
+        "SC-CONTROL",
+        "SC-MEDIUM",
+        "SC-LOW",
+        "SC-BEST-EFFORT"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf",
+      "kind": "three-color-policer",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf",
+        "junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf",
+        "junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf",
+        "junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf",
+        "junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf",
+        "junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf"
+      ],
+      "slots": [
+        "high_policer",
+        "medium_policer",
+        "low_policer"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf",
+      "kind": "three-color-policer",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125.conf",
+        "junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf",
+        "junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k.conf",
+        "junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf",
+        "junos/firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k.conf",
+        "junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf"
+      ],
+      "slots": [
+        "high_policer",
+        "medium_policer",
+        "low_policer"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-unit-0-family-bridge-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-ethernet-bridge-mtu-9192.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-unit-0-family-bridge-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-port-based-fam-bridge-l2cp-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-unit-0-family-ccc-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-ethernet-ccc.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-unit-0-family-ccc-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-esi.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-ps-transport.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-esi.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifd-ps-transport.conf"
+      ],
+      "slots": [
+        "@source:logical-interface"
+      ],
+      "presence": "conditional",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet.conf",
+        "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high.conf",
+        "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-1-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high.conf",
+        "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf",
+        "junos/firewall/filter-ccc-f-vlan-based-fam-ccc-color-blind-default-low.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/vlan-bridge-esi-etree-root.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf",
+      "kind": "filter",
+      "scope": "whole",
+      "providers": [
+        "junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf"
+      ],
+      "slots": [
+        "$INPUT_FILTER"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/policy-options/policy-statement/ps-export-l2-color.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "${INSTANCE_NAME}_RT",
+        "$COLOR_COMMUNITY"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/policy-options/policy-statement/ps-import-l3vpn.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/community/cm-l3vpn.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/community/cm-l3vpn.conf"
+      ],
+      "slots": [
+        "CM-L3VPN-PUB",
+        "METRO_L3VPN_$L3VPN_ID"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf",
+        "junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf",
+        "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf",
+        "junos/services/bgp-vpls-p2p.conf",
+        "junos/services/evpn-elan-port-based.conf",
+        "junos/services/evpn-elan-vlan-based-floating-pw.conf",
+        "junos/services/evpn-elan-vlan-based.conf",
+        "junos/services/evpn-etree-vlan-based.conf",
+        "junos/services/evpn-vpws-port-based.conf",
+        "junos/services/l2vpn-kompella-port-based.conf",
+        "junos/services/l2vpn-kompella-vlan-based.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "junos/policy-options/community/cm-l3vpn.conf",
+        "junos/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf"
+      ],
+      "slots": [
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/policy-statement/ps-import-l3vpn.conf",
+        "junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf"
+      ],
+      "slots": [
+        "$IMPORT_POL",
+        "$EXPORT_POL"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/services/bgp-vpls-p2p.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/evpn-elan-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-unit-0-family-bridge-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/evpn-elan-vlan-based-floating-pw.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge-esi.conf",
+        "junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$PS_INTF"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/evpn-elan-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge-esi.conf",
+        "junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter.conf"
+      ],
+      "slots": [
+        "$AC_INTF.$VLAN_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/evpn-etree-vlan-based.conf",
+      "kind": "policy-community",
+      "scope": "object",
+      "providers": [
+        "junos/policy-options/community/cm-l3vpn.conf",
+        "junos/policy-options/community/cm-service-rt.conf"
+      ],
+      "slots": [
+        "@source:policy-community"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/services/evpn-etree-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf.conf",
+        "junos/interfaces/vlan-bridge-esi-etree-root.conf"
+      ],
+      "slots": [
+        "$AC_INTF.$UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/evpn-etree-vlan-based.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/policy-statement/ps-export-l2-color.conf"
+      ],
+      "slots": [
+        "$INSTANCE_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/services/evpn-vpws-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf",
+        "junos/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/l2circuit-floating-pw.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifd-ps-transport.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/l2vpn-kompella-port-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-unit-0-family-ccc-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/services/l2vpn-kompella-vlan-based.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    }
+  ],
+  "sourceRequirements": [],
+  "occurrenceEntrySets": {}
+}
