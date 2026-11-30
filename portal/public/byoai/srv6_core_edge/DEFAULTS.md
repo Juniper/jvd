@@ -1,108 +1,185 @@
-# Auto-Fill Defaults
+# DEFAULTS — SP Core and Edge SRv6
 
-This file is part of the [BYOAI](README.md) corpus. It gives the deterministic JVD lab-default values the AI uses in `auto` mode (or when the user short-circuits with `all defaults` / `use defaults` / `skip`). It is bundled into [`jvd-srv6-snips.md`](jvd-srv6-snips.md) by `regenerate-bundle.sh`.
+Lab auto-fill values for the SP Core and Edge SRv6 JVD. Every value is measured from the published device configurations under [`configuration/conf/`](../../conf/). Use them when the user picks a device and service and asks for lab values; otherwise ask for the deployment values. Credentials (passwords, key-chain secrets) are never auto-filled: ask the user, or emit the placeholder shown.
 
-Use these values EXACTLY. Do not invent alternative defaults. Every value the AI auto-fills MUST be listed in the output's `Inputs used:` block so the user can rerun with edits.
+## Device inventory
 
-Addressing uses the JVD lab's documentation-style prefixes (`2001:db8:bad:cafe::/64` overlay, `5f00::/16` SRv6 µSID space).
+| Role | Device | Platform | OS | IPv6 loopback (ipv6-router-id) | Router ID | AS |
+|------|--------|----------|----|--------------------------------|-----------|----|
+| Border Router (BR) | br1_ptx10002-36qdd | PTX10002-36QDD | Junos OS Evolved | 2001:db8:bad:cafe::1000:36 | 100.0.0.36 | 65001 |
+| Border Router (BR) | br2_mx304 | MX304 | Junos OS | 2001:db8:bad:cafe::1000:18 | 100.0.0.18 | 65001 |
+| Core Router (CR) | cr1_mx10004 | MX10004 | Junos OS | 2001:db8:bad:cafe::1000:56 | 100.0.0.56 | 65001 |
+| Core Router (CR) | cr2_mx2010 | MX2010 | Junos OS | 2001:db8:bad:cafe::1000:31 | 100.0.0.31 | 65001 |
+| Edge (PE) | edge1_mx480 | MX480 | Junos OS | 2001:db8:bad:cafe::1006:48 | 100.0.6.48 | 65001 |
+| Edge (PE) | edge2_mx480 | MX480 | Junos OS | 2001:db8:bad:cafe::1006:98 | 100.0.6.98 | 65001 |
+| Edge (PE) | edge3_mx480 | MX480 | Junos OS | 2001:db8:bad:cafe::1006:42 | 100.0.6.42 | 65001 |
+| Multi-Service Edge (MSE) | mse1_mx480 | MX480 | Junos OS | 2001:db8:bad:cafe::60 | 200.0.0.60 | 65000 |
+| Multi-Service Edge (MSE) | mse2_mx304 | MX304 | Junos OS | 2001:db8:bad:cafe::96 | 200.0.0.96 | 65000 |
+| CPE (helper) | cpe1_mx240 | MX240 | Junos OS | — | — | — |
+| CPE (helper) | cpe2_mx240 | MX240 | Junos OS | — | — | — |
+| CPE (helper) | cpe3_mx240 | MX240 | Junos OS | — | — | — |
+| CPE (helper) | cpe4_mx240 | MX240 | Junos OS | — | — | — |
 
----
+The SRv6 locators and blocks are literal per router (`routing-options/srv6-locators-<router>.conf`). The border routers (AS 65001) and the MSE routers (AS 65000) peer over inter-AS Option C on the inter-AS links (br1 with mse1, br2 with mse2).
 
-## Device inventory (the JVD topology)
+## First validated instance per service and device
 
-| Device | OS family | Role | Region |
-|--------|-----------|------|--------|
-| `edge1_mx480` | Junos | PE (edge) | 0 |
-| `edge2_mx480` | Junos | PE (edge) | 0 |
-| `edge3_mx480` | Junos | PE (edge) | 0 |
-| `mse1_mx480` | Junos | Metro PE (MSE) | 0 |
-| `mse2_mx304` | Junos | Metro PE (MSE) | 0 |
-| `cr1_mx10004` | Junos | Core Router / Route Reflector | 0 |
-| `cr2_mx2010` | Junos | Core Router / backup RR | 0 |
-| `br2_mx304` | Junos | Border Router | 1 |
-| `cpe2_mx240` | Junos | CPE (multi-homed) | — |
-| `cpe4_mx240` | Junos | CPE (MSE-homed) | — |
-| `br1_ptx10002-36qdd` | EVO | Border Router | 0 |
+| Service form | Device | Snippet | Example values |
+|--------------|--------|---------|----------------|
+| l3vpn-fa000-dynamic-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-0/0/3:0.501, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 13.1.7.2, `$LOOPBACK_IFL` lo0.501 … |
+| l3vpn-fa000-dynamic-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` et-0/0/14.501, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 13.1.1.2, `$LOOPBACK_IFL` lo0.501 … |
+| l3vpn-fa000-dynamic-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-2/0/2.501, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 13.1.8.2, `$LOOPBACK_IFL` lo0.501 … |
+| l3vpn-fa000-dynamic-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-0/0/1:1.501, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 13.1.9.2, `$LOOPBACK_IFL` lo0.501 … |
+| l3vpn-fa000-dynamic-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf` | `$AC_IFL` xe-1/0/2.501, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 13.1.2.2, `$LOOPBACK_IFL` lo0.501, `$PE_LOCAL_V4` 13.1.2.1 … |
+| l3vpn-fa000-dynamic-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf` | `$AC_IFL` xe-2/0/0:3.501, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 13.1.3.2, `$LOOPBACK_IFL` lo0.501, `$PE_LOCAL_V4` 13.1.3.1 … |
+| l3vpn-fa000-dynamic-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` et-0/0/12:2.501, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 13.1.6.2, `$LOOPBACK_IFL` lo0.501 … |
+| l3vpn-fa000-dynamic-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 10.104.7.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 10.104.1.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.104.2.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.104.3.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.104.8.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.104.9.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-dynamic-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 10.104.6.2, `$IRB_IFL` irb.601, `$LOOPBACK_IFL` lo0.601 … |
+| l3vpn-fa000-static-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-0/0/3:0.1, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 10.1.7.2, `$LOOPBACK_IFL` lo0.1 … |
+| l3vpn-fa000-static-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-1/0/2.1, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.1.2.2, `$LOOPBACK_IFL` lo0.1 … |
+| l3vpn-fa000-static-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-2/0/2.1, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.1.8.2, `$LOOPBACK_IFL` lo0.1 … |
+| l3vpn-fa000-static-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` xe-0/0/1:1.1, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.1.9.2, `$LOOPBACK_IFL` lo0.1 … |
+| l3vpn-fa000-static-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf` | `$AC_IFL` et-0/0/14.1, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 10.1.1.2, `$LOOPBACK_IFL` lo0.1, `$PE_LOCAL_V4` 10.1.1.1 … |
+| l3vpn-fa000-static-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf` | `$AC_IFL` xe-2/0/0:3.1, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 10.1.3.2, `$LOOPBACK_IFL` lo0.1, `$PE_LOCAL_V4` 10.1.3.1 … |
+| l3vpn-fa000-static-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf` | `$AC_IFL` et-0/0/12:2.1, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 10.1.6.2, `$LOOPBACK_IFL` lo0.1 … |
+| l3vpn-fa000-static-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 10.101.7.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 10.101.1.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.101.2.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.101.3.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.101.8.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 10.101.9.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa000-static-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 10.101.6.2, `$IRB_IFL` irb.101, `$LOOPBACK_IFL` lo0.101 … |
+| l3vpn-fa128-dynamic-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/3:0.701, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 14.1.7.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/14.701, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 14.1.1.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-1/0/2.701, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 14.1.2.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/0:3.701, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 14.1.3.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/2.701, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 14.1.8.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/1:1.701, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 14.1.9.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/12:2.701, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 14.1.6.2, `$LOOPBACK_IFL` lo0.701 … |
+| l3vpn-fa128-dynamic-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 10.105.7.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 10.105.1.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.105.2.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.105.3.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 10.105.8.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 10.105.9.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-dynamic-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 10.105.6.2, `$IRB_IFL` irb.776, `$LOOPBACK_IFL` lo0.776 … |
+| l3vpn-fa128-static-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/3:0.201, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 11.1.7.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/14.201, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 11.1.1.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-1/0/2.201, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 11.1.2.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/0:3.201, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 11.1.3.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/2.201, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 11.1.8.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/1:1.201, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 11.1.9.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/12:2.201, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 11.1.6.2, `$LOOPBACK_IFL` lo0.201 … |
+| l3vpn-fa128-static-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 11.76.7.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 11.76.1.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 11.76.2.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 11.76.3.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 11.76.8.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 11.76.9.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa128-static-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 11.76.6.2, `$IRB_IFL` irb.276, `$LOOPBACK_IFL` lo0.276 … |
+| l3vpn-fa129-dynamic-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/3:0.851, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 15.1.7.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/14.851, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 15.1.1.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-1/0/2.851, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 15.1.2.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/0:3.851, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 15.1.3.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/2.851, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 15.1.8.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/1:1.851, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 15.1.9.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/12:2.851, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 15.1.6.2, `$LOOPBACK_IFL` lo0.851 … |
+| l3vpn-fa129-dynamic-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 10.106.7.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 10.106.1.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.106.2.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 10.106.3.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 10.106.8.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE5, `$CE_PEER_V4` 10.106.9.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-dynamic-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 10.106.6.2, `$IRB_IFL` irb.926, `$LOOPBACK_IFL` lo0.926 … |
+| l3vpn-fa129-static-sid | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/3:0.351, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 12.1.7.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/14.351, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 12.1.1.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-1/0/2.351, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 12.1.2.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/0:3.351, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 12.1.3.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-2/0/2.351, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 12.1.8.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` xe-0/0/1:1.351, `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 12.1.9.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf` | `$AC_IFL` et-0/0/12:2.351, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 12.1.6.2, `$LOOPBACK_IFL` lo0.351 … |
+| l3vpn-fa129-static-sid-irb | br2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT9, `$CE_PEER_V4` 12.76.7.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT1, `$CE_PEER_V4` 12.76.1.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 12.76.2.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-CPE2, `$CE_PEER_V4` 12.76.3.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | mse1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 12.76.8.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | mse2_mx304 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65000, `$ASN_CUSTOMER` 65003, `$BGP_GROUP` TO-CPE4, `$CE_PEER_V4` 12.76.9.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-fa129-static-sid-irb | br1_ptx10002-36qdd | `evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf` | `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$BGP_GROUP` TO-RT8, `$CE_PEER_V4` 12.76.6.2, `$IRB_IFL` irb.427, `$LOOPBACK_IFL` lo0.427 … |
+| l3vpn-evpn-type-5 | edge1_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf` | `$AC_IFL` et-0/0/14.1001, `$INSTANCE_NAME` L3VPN-EVPN-T5-SH-DYN-FA000-1, `$LOOPBACK_IFL` lo0.1001, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 1001, `$RT_ID` 1001 |
+| l3vpn-evpn-type-5 | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf` | `$AC_IFL` et-5/0/7.1617, `$INSTANCE_NAME` L3VPN-EVPN-T5-SH-DYN-FA000-617, `$LOOPBACK_IFL` lo0.1617, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 1617, `$RT_ID` 1617 |
+| l3vpn-evpn-type-5-ebgp-ce | edge2_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf` | `$AC_IFL_1` et-0/0/6.1001, `$AC_IFL_2` et-5/0/7.1001, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 12.48.1.2, `$INSTANCE_NAME` L3VPN-EVPN-T5-SH-DYN-FA000-1 … |
+| l3vpn-evpn-type-5-ebgp-ce | edge3_mx480 | `junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf` | `$AC_IFL` xe-2/0/0:3.1001, `$ASN` 65001, `$ASN_CUSTOMER` 65002, `$CE_PEER_V4` 12.48.1.2, `$INSTANCE_NAME` L3VPN-EVPN-T5-SH-DYN-FA000-1, `$LOOPBACK_IFL` lo0.1001 … |
+| evpn-vpws-fa000-dynamic-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1001, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA000-1, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 3001, `$RT_ID` 3001, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa000-dynamic-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1001, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA000-1, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 3001, `$RT_ID` 3001, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa000-dynamic-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1001, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA000-1, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 3001, `$RT_ID` 3001, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa000-dynamic-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1001, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA000-1, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 3001, `$RT_ID` 3001, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa000-dynamic-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1001, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA000-1, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 3001, `$RT_ID` 3001, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa000-static-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA000-1, `$MICRO_DX2_SID` 63901, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 2001, `$RT_ID` 2001 … |
+| evpn-vpws-fa000-static-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA000-1, `$MICRO_DX2_SID` 63901, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 2001, `$RT_ID` 2001 … |
+| evpn-vpws-fa000-static-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA000-1, `$MICRO_DX2_SID` 63901, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 2001, `$RT_ID` 2001 … |
+| evpn-vpws-fa000-static-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA000-1, `$MICRO_DX2_SID` 63901, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 2001, `$RT_ID` 2001 … |
+| evpn-vpws-fa000-static-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA000-1, `$MICRO_DX2_SID` 63901, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 2001, `$RT_ID` 2001 … |
+| evpn-vpws-fa128-dynamic-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1301, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA128-1, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 3301, `$RT_ID` 3301, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa128-dynamic-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1301, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA128-1, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 3301, `$RT_ID` 3301, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa128-dynamic-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1301, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA128-1, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 3301, `$RT_ID` 3301, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa128-dynamic-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1301, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA128-1, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 3301, `$RT_ID` 3301, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa128-dynamic-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1301, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA128-1, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 3301, `$RT_ID` 3301, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa128-static-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.301, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA128-1, `$MICRO_DX2_SID` 63851, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 2301, `$RT_ID` 2301 … |
+| evpn-vpws-fa128-static-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.301, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA128-1, `$MICRO_DX2_SID` 63851, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 2301, `$RT_ID` 2301 … |
+| evpn-vpws-fa128-static-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.301, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA128-1, `$MICRO_DX2_SID` 63851, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 2301, `$RT_ID` 2301 … |
+| evpn-vpws-fa128-static-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.301, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA128-1, `$MICRO_DX2_SID` 63851, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 2301, `$RT_ID` 2301 … |
+| evpn-vpws-fa128-static-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.301, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA128-1, `$MICRO_DX2_SID` 63851, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 2301, `$RT_ID` 2301 … |
+| evpn-vpws-fa129-dynamic-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1651, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA129-1, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 3651, `$RT_ID` 3651, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa129-dynamic-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1651, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA129-1, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 3651, `$RT_ID` 3651, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa129-dynamic-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1651, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA129-1, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 3651, `$RT_ID` 3651, `$VPWS_SVC_ID_LOCAL` 1 … |
+| evpn-vpws-fa129-dynamic-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1651, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA129-1, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 3651, `$RT_ID` 3651, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa129-dynamic-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf` | `$AC_IFL` ae2.1651, `$INSTANCE_NAME` EVPN-VPWS-AA-DYN-FA129-1, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 3651, `$RT_ID` 3651, `$VPWS_SVC_ID_LOCAL` 2 … |
+| evpn-vpws-fa129-static-sid | edge1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1000, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA129-350, `$MICRO_DX2_SID` 64200, `$RD_SUB_ADMIN` 100.0.6.48, `$RD_SUB_ASSIGNED` 3000, `$RT_ID` 3000 … |
+| evpn-vpws-fa129-static-sid | edge2_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1000, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA129-350, `$MICRO_DX2_SID` 64200, `$RD_SUB_ADMIN` 100.0.6.98, `$RD_SUB_ASSIGNED` 3000, `$RT_ID` 3000 … |
+| evpn-vpws-fa129-static-sid | edge3_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1000, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA129-350, `$MICRO_DX2_SID` 64200, `$RD_SUB_ADMIN` 100.0.6.42, `$RD_SUB_ASSIGNED` 3000, `$RT_ID` 3000 … |
+| evpn-vpws-fa129-static-sid | mse1_mx480 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1000, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA129-350, `$MICRO_DX2_SID` 64200, `$RD_SUB_ADMIN` 200.0.0.60, `$RD_SUB_ASSIGNED` 3000, `$RT_ID` 3000 … |
+| evpn-vpws-fa129-static-sid | mse2_mx304 | `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf` | `$AC_IFL` ae2.1000, `$INSTANCE_NAME` EVPN-VPWS-AA-STATIC-FA129-350, `$MICRO_DX2_SID` 64200, `$RD_SUB_ADMIN` 200.0.0.96, `$RD_SUB_ASSIGNED` 3000, `$RT_ID` 3000 … |
+| cpe-vr-ebgp | cpe2_mx240 | `junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf` | `$AC_IFL_1` xe-1/1/0:2.1, `$AC_IFL_2` xe-1/1/0:3.1, `$AC_IFL_3` xe-2/0/4:2.1, `$ASN` 65002, `$ASN_CUSTOMER` 65001, `$BGP_GROUP_1` TO-AN2 … |
+| cpe-vr-ebgp | cpe4_mx240 | `junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf` | `$AC_IFL_1` xe-1/0/8.1, `$AC_IFL_2` xe-1/0/10.1, `$AC_IFL_3` xe-1/1/0.1, `$ASN` 65003, `$ASN_CUSTOMER` 65000, `$BGP_GROUP_1` TO-MSE1 … |
+| cpe-vr-ebgp-irb | cpe2_mx240 | `junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf` | `$AC_IFL_1` xe-1/1/0:2.101, `$AC_IFL_2` xe-1/1/0:3.101, `$AC_IFL_3` xe-2/0/4:2.101, `$ASN` 65002, `$ASN_CUSTOMER` 65001, `$BGP_GROUP_1` TO-AN2 … |
+| cpe-vr-ebgp-irb | cpe4_mx240 | `junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf` | `$AC_IFL_1` xe-1/0/8.101, `$AC_IFL_2` xe-1/0/10.101, `$AC_IFL_3` xe-1/1/0.101, `$ASN` 65003, `$ASN_CUSTOMER` 65000, `$BGP_GROUP_1` TO-MSE1 … |
+| cpe-vr-ebgp-evpn-type-5 | cpe2_mx240 | `junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf` | `$AC_IFL_1` xe-1/1/0:3.1001, `$AC_IFL_2` xe-2/0/4:2.1001, `$ASN` 65002, `$ASN_CUSTOMER` 65001, `$CE_PEER_V4` 12.48.1.1, `$INSTANCE_NAME` VR-L3VPN-EVPN-T5-SH-DYN-FA000-1 … |
+| srv6-locators | br2_mx304 | `junos/routing-options/srv6-locators-br2.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | cr1_mx10004 | `junos/routing-options/srv6-locators-cr1.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | cr2_mx2010 | `junos/routing-options/srv6-locators-cr2.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | edge1_mx480 | `junos/routing-options/srv6-locators-edge1.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | edge2_mx480 | `junos/routing-options/srv6-locators-edge2.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | edge3_mx480 | `junos/routing-options/srv6-locators-edge3.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | mse1_mx480 | `junos/routing-options/srv6-locators-mse1.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | mse2_mx304 | `junos/routing-options/srv6-locators-mse2.conf` | (no variables: the snip is rendered as written) |
+| srv6-locators | br1_ptx10002-36qdd | `evo/routing-options/srv6-locators-br1.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | edge1_mx480 | `junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | edge2_mx480 | `junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | edge3_mx480 | `junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | br2_mx304 | `junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | cr1_mx10004 | `junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | cr2_mx2010 | `junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | mse1_mx480 | `junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | mse2_mx304 | `junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| isis-srv6 | br1_ptx10002-36qdd | `evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf` | (no variables: the snip is rendered as written) |
+| srv6-dynamic-tunnels | br2_mx304 | `junos/routing-options/dynamic-tunnels-srv6-br2.conf` | `$LOOPBACK_V6` 2001:db8:bad:cafe::1000:18 |
+| srv6-dynamic-tunnels | mse1_mx480 | `junos/routing-options/dynamic-tunnels-srv6-mse1-mse2.conf` | `$LOOPBACK_V6` 2001:db8:bad:cafe::60 |
+| srv6-dynamic-tunnels | mse2_mx304 | `junos/routing-options/dynamic-tunnels-srv6-mse1-mse2.conf` | `$LOOPBACK_V6` 2001:db8:bad:cafe::96 |
+| bgp-route-reflector | cr1_mx10004 | `junos/protocols/bgp-group-gr-ibgp-rr-clients-srv6.conf` | `$CLUSTER_ID` 100.0.0.56, `$DESCRIPTION_1` AG1, `$DESCRIPTION_2` AG2, `$DESCRIPTION_3` AN3, `$DESCRIPTION_4` AN1, `$DESCRIPTION_5` AN2 … |
+| bgp-route-reflector | cr2_mx2010 | `junos/protocols/bgp-group-gr-ibgp-rr-clients-srv6.conf` | `$CLUSTER_ID` 100.0.0.31, `$DESCRIPTION_1` AG1, `$DESCRIPTION_2` AG2, `$DESCRIPTION_3` AN3, `$DESCRIPTION_4` AN1, `$DESCRIPTION_5` AN2 … |
+| bgp-rr-client | br2_mx304 | `junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf` | `$DESCRIPTION_1` CR1, `$DESCRIPTION_2` CR2, `$IBGP_PEER_V6_1` 2001:db8:bad:cafe::1000:56, `$IBGP_PEER_V6_2` 2001:db8:bad:cafe::1000:31, `$LOOPBACK_V6` 2001:db8:bad:cafe::1000:18 |
+| bgp-rr-client | edge1_mx480 | `junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-edge1-edge2-edge3.conf` | `$DESCRIPTION_1` CR2, `$DESCRIPTION_2` CR1, `$IBGP_PEER_V6_1` 2001:db8:bad:cafe::1000:31, `$IBGP_PEER_V6_2` 2001:db8:bad:cafe::1000:56, `$LOOPBACK_V6` 2001:db8:bad:cafe::1006:48 |
+| bgp-rr-client | edge2_mx480 | `junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-edge1-edge2-edge3.conf` | `$DESCRIPTION_1` CR2, `$DESCRIPTION_2` CR1, `$IBGP_PEER_V6_1` 2001:db8:bad:cafe::1000:31, `$IBGP_PEER_V6_2` 2001:db8:bad:cafe::1000:56, `$LOOPBACK_V6` 2001:db8:bad:cafe::1006:98 |
+| bgp-rr-client | edge3_mx480 | `junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-edge1-edge2-edge3.conf` | `$DESCRIPTION_1` CR2, `$DESCRIPTION_2` CR1, `$IBGP_PEER_V6_1` 2001:db8:bad:cafe::1000:31, `$IBGP_PEER_V6_2` 2001:db8:bad:cafe::1000:56, `$LOOPBACK_V6` 2001:db8:bad:cafe::1006:42 |
+| bgp-rr-client | br1_ptx10002-36qdd | `evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf` | `$DESCRIPTION_1` CR1, `$DESCRIPTION_2` CR2, `$IBGP_PEER_V6_1` 2001:db8:bad:cafe::1000:56, `$IBGP_PEER_V6_2` 2001:db8:bad:cafe::1000:31, `$LOOPBACK_V6` 2001:db8:bad:cafe::1000:36 |
+| bgp-inter-as-option-c | br2_mx304 | `junos/protocols/bgp-group-gr-ebgp-as65000-srv6.conf` | `$ASN_INTER_AS` 65000, `$DESCRIPTION` MSE2, `$INTER_AS_LOCAL_V6` 2001:db8:beef::1896:18, `$INTER_AS_PEER_V6` 2001:db8:beef::1896:96 |
+| bgp-inter-as-option-c | mse1_mx480 | `junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse1.conf` | `$ASN_INTER_AS` 65001, `$DESCRIPTION` BR1, `$INTER_AS_LOCAL_V6` 2001:db8:beef::3660:60, `$INTER_AS_PEER_V6` 2001:db8:beef::3660:36 |
+| bgp-inter-as-option-c | mse2_mx304 | `junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse2.conf` | `$ASN_INTER_AS` 65001, `$DESCRIPTION` BR2, `$INTER_AS_LOCAL_V6` 2001:db8:beef::1896:96, `$INTER_AS_PEER_V6` 2001:db8:beef::1896:18 |
+| bgp-inter-as-option-c | br1_ptx10002-36qdd | `evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf` | `$ASN_INTER_AS` 65000, `$DESCRIPTION` MSE1, `$INTER_AS_LOCAL_V6` 2001:db8:beef::3660:36, `$INTER_AS_PEER_V6` 2001:db8:beef::3660:60 |
 
-**Device-choice shortcuts:**
-- `JUNOS` → `edge1_mx480` + `edge2_mx480`
-- `EVO` → `br1_ptx10002-36qdd` (the only EVO device — **L3VPN only**; EVPN-VPWS / EVPN-T5 / CPE-VR are Junos-only)
-- `MIXED` → `edge1_mx480` (Junos) + `br1_ptx10002-36qdd` (EVO)
-
-RRs (`cr1_mx10004`, `cr2_mx2010`) reflect service routes — services are not instantiated on them.
-
----
-
-## Transport / underlay defaults
-
-| Variable | Default | Notes |
-|----------|---------|-------|
-| `$LOCAL_AS` | `65001` | primary domain AS |
-| `$REMOTE_AS` | `65000` | far domain (multi-domain / inter-AS) |
-| `$RR1_V6` | `2001:db8:bad:cafe::1000:31` | route reflector 1 loopback |
-| `$RR2_V6` | `2001:db8:bad:cafe::1000:56` | route reflector 2 loopback |
-| `$RR_CLUSTER_ID` | RR's v4 loopback | e.g. `100.0.0.56` |
-| `$PE_LOCAL_V6` | per device | PE iBGP source (device v6 loopback) |
-| `$ISIS_NET` | `49.<region>.0000.0000.<node>.00` | per-node NET (e.g. `49.1000.0000.0000.0056.00`) |
-| `$JUMBO_L2_MTU` | `9192` | core L2 MTU |
-| `$JUMBO_L3_MTU` | `9106` | L3 MTU (9192 − 86 B µSID overhead) |
-| `$BFD_MIN_INT` / `$BFD_MULT` | `50` ms / `3` | ~150 ms detect |
-| `$REF_BANDWIDTH` | `1000g` | IS-IS reference bandwidth |
-| `$EBGP_MULTIHOP_TTL` | `5` | inter-AS BR-to-BR (multi-domain) |
-
----
-
-## SRv6 locators (per Flex-Algo)
-
-| Flex-Algo | Locator | Per-node prefix (`:56` example) | µSID block | Metric |
-|-----------|---------|----------------------------------|------------|--------|
-| FA-0 (default IGP) | `SL-FA-000` | `5f00:1:56::/48` | `5f00:1::/32` | IGP |
-| FA-128 (delay) | `SL-FA-128` | `5f00:a1:56::/48` | `5f00:a1::/32` | delay (ASLA, dynamic probe) |
-| FA-129 (TE) | `SL-FA-129` | `5f00:b1:56::/48` | `5f00:b1::/32` | TE metric |
-
-`$FA_LIST`: PE = `[128 129]`; RR / BR = `[128 129 131 132 133]` (131-133 reserved for future service classes).
-
-`$LOC` / `$DEFAULT_SVC_LOC` per service: default `SL-FA-000`; set to `SL-FA-128` (delay) or `SL-FA-129` (TE) for color-based service steering.
-
-**Multi-domain summary prefixes** (advertised at the BR): FA-0 `5f00:1::/24`, FA-128 `5f00:a1::/24`, FA-129 `5f00:b1::/24`.
-
-**Transport classes:** one per Flex-Algo — `TC-128`, `TC-129`, `TC-131`, `TC-132`, `TC-133`; colors `128 / 129 / 131 / 132 / 133` (auto-create, `use-transport-class { inet3-install; }`).
-
----
-
-## Service instance-name / ID conventions
-
-| Service | Instance name | VPN_ID seed | Locator | Notes |
-|---------|---------------|-------------|---------|-------|
-| L3VPN-SRv6 | `$VRF_NAME` | `501` / `1001` (increment) | `SL-FA-000` | RD `<PE-v4-loopback>:<VPN_ID>`; µDT46 dual-stack |
-| EVPN-VPWS-SRv6 | `$VPWS_NAME` | VPN_ID + `3000` offset | `SL-FA-000` | ESI-based; single- or all-active |
-| L3VPN-EVPN-T5 | `$VRF_NAME` | `1001` | `SL-FA-000` | silent-host; PE originates T5 |
-| CPE virtual-router | per-group | — | — | no RD/RT; BGP groups toward PE/MSE |
-
-`$RD_SEED` = the originating PE's v4 loopback (e.g. `100.0.0.56`, `200.0.0.60`). Route-targets follow `target:$LOCAL_AS:<VPN_ID>`. **Cross-PE rule:** RTs, VPWS service-ids, and ESI values MUST match on both PE halves; per-PE identifiers (loopback, RD, attachment IFL) differ.
-
----
-
-## Interface / attachment defaults
-
-| Variable | Default | Notes |
-|----------|---------|-------|
-| `$PHYS_IFL` | `ae2` (CPE) / `xe-2/0/2` (PE-CE) | attachment interface |
-| `$AE_NUMBER` | `0` | core AE bundle |
-| `$VRF_UNIT` / `$VLAN` | = VPN_ID | per-VRF sub-IFL |
-| `$PE_CE_V4_LOCAL` / `$PE_CE_V6_LOCAL` | `13.1.8.1/30` / `2013:1:8::1/126` | PE-CE adjacency |
-| `$LOOPBACK_V4` / `$LOOPBACK_V6` | `195.168.8.1/32` / `2195:168:8::1/128` | per-VRF loopback / router-id |
-| `$IRB_V4` / `$IRB_V6` | `10.104.8.1/30` / `2010:104:8::1/126` | IRB gateway (pe-ce-irb) |
-
----
-
-## ESI (EVPN-VPWS multihoming) defaults
-
-- 10-byte ESI: `00:11:11:11:11:11:11:11:<PE-ID>:<svc-ID>` — byte 9 = PE-ID, byte 10 = service-ID.
-- `$ESI_MODE`: `all-active` (default) or `single-active`. MUST match on both PEs of the multi-homed pair.
-
----
-
-## Apply-group constants (never parameterize)
-
-`gr-bgp` (TCP-AO key-chain `KC-BGP`), `gr-srv6` (µSID PSP/USP/USD), `gr-l3vpn` (`instance-type vrf` + `vpn-unequal-cost` + `vrf-table-label`), `gr-core-intf-ipv6` (MTU 9192/9106, IPv6-only), `gr-isis-ipv6` (per-FA adjacency SIDs) — these are JVD-wide design constants. Reference the groups; do not expand them inline unless the user asks.
+Across devices, an L3VPN or EVPN-VPWS service keeps its route target, Flex-Algo locator and (for EVPN-VPWS) the local and remote service identifiers swapped between the two ends; the route distinguisher and the attachment units are per router.

@@ -1,0 +1,3413 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "inputsSha256": "98a9ef4b6dce570bd80dfe9425a66fa77c7107fff823553b53af21c2a9eb94c1",
+    "registryVersion": 4,
+    "registrySha256": "dcc6fa4b68fca507d18b024768ef6c60be97468942923266daba2ebcaeaf5e43",
+    "toolsSha256": "a5b32fecfca72054b5bf5778f43496340f1a858446ad4217b28dfb27ad1969d7",
+    "devices": 13,
+    "snips": 284,
+    "peerToolsSha256": "9d01f39d3b2e12077fc65d140665420dd77d6c7006ed71ccdd86c5e57e611561"
+  },
+  "snips": {
+    "evo/chassis/aggregated-devices-ethernet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/chassis/dump-on-panic.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/chassis/network-services-enhanced-ip.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ipv6-count-srv6-sid.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/groups/apply-global-one.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/groups/global-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/groups/gr-bgp-br-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 174
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 174
+          }
+        }
+      ]
+    },
+    "evo/groups/gr-core-intf-ipv6-br1-mse1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/groups/gr-isis-ipv6-br-cr-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 145
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 145
+          }
+        }
+      ]
+    },
+    "evo/groups/gr-l3vpn-br-edge.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/groups/gr-srv6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-breakout-4x10g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-core-gr-core-intf-ipv6-description-unit-0.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-core-gr-core-intf-ipv6-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-flexible-ethernet-services.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-speed-100g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-core-unit-0-gr-core-intf-ipv6-inet6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-core-vlan-iso-inet6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-irb-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-lo0-unit-0-inet6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-loopback-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-unit-0-inet-inet6-filter-input.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-bridge.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-loopback-65000.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-loopback-65001.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-no-advertise.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-test1-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-test2-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/rt-srv6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/per-packet-load-balance-no-term.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-ebgp-imp-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-ebgp-nhs.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-ebgp-srv6-exp-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-ibgp-srv6-imp.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-isis-export-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-local-loopback.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-region-0-locators-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-remote-loopbacks.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-vpn-srv6-br1-cr1-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/protocols/bgp-global-srv6-br1-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 67050
+          }
+        }
+      ]
+    },
+    "evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 67033
+          }
+        }
+      ]
+    },
+    "evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 67003
+          }
+        }
+      ]
+    },
+    "evo/protocols/isis-interface-hello-padding-disable-point-to-point.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "physical-topology-not-in-configuration",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 67057
+          }
+        }
+      ]
+    },
+    "evo/protocols/isis-interface.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "physical-topology-not-in-configuration",
+          "instances": 3,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 67060
+          }
+        }
+      ]
+    },
+    "evo/protocols/isis-level-2-ti-lfa-srv6-br1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 70114
+          }
+        }
+      ]
+    },
+    "evo/protocols/isis-loopback-passive.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 70071
+          }
+        }
+      ]
+    },
+    "evo/protocols/lldp-interface-management-disable.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:lldp"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:lldp",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 70119
+          }
+        }
+      ]
+    },
+    "evo/protocols/lldp-port-id-interface-name-interface-all.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:lldp"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:lldp",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 70117
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 6567
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42641
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42786
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42713
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42592
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42665
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42811
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42737
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42617
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42689
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42836
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 42761
+          }
+        }
+      ]
+    },
+    "evo/routing-options/autonomous-system.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/flex-algorithm-128-delay-metric.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/flex-algorithm-129-te-metric.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/flex-algorithm-132.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/flex-algorithm-133.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/forwarding-table-srv6-chain-merge-export-chained-composite-l3vpn-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/interface-routes-loopback.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/ipv6-router-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/resolution-preserve-nexthop-hierarchy.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/rib-group-remote-loopbacks-mse.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/rib-groups-local-remote-loopbacks-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/rib-inet3-protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/rib-inet6-3-protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/route-distinguisher-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/router-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/srv6-locators-br1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-options/transport-class-auto-create-128-129-131-132-133.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 235
+          }
+        }
+      ]
+    },
+    "evo/services/monitoring-twamp-server-light-inline-timestamp.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 207
+          }
+        }
+      ]
+    },
+    "evo/system/ports-console-log-out.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 195
+          }
+        }
+      ]
+    },
+    "evo/system/services-extension-service-grpc-clear-text.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 193
+          }
+        }
+      ]
+    },
+    "evo/vlans/vlan-interface-l3-interface.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 6,
+          "devices": [
+            "br1_ptx10002-36qdd"
+          ],
+          "witness": {
+            "device": "br1_ptx10002-36qdd",
+            "sourceId": 70136
+          }
+        }
+      ]
+    },
+    "junos/bridge-domains/bd-vlan-3-interfaces.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/bridge-domains/bridge-domain-irb.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/bridge-domains/bridge-domain-vlan-2-interfaces.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/aggregated-devices-ethernet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/dump-on-panic.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-breakout-4x10g-br2-cr1-edge3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-breakout-4x10g-cpe2-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-breakout-4x10g-cpe3-2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-breakout-4x10g-cpe3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-breakout-4x10g-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-pic-mode-100g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-tunnel-services-10g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-tunnel-services-port-speeds-cpe1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/fpc-tunnel-services-port-speeds-edge1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/ignore-fru-deprecation-checks.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/maximum-ecmp.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/chassis/network-services-enhanced-ip.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/apply-global-three.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/apply-global-two.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/global-br-cpe-cr-edge-mse.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/global-cpe2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/global-cpe4-mse1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/global-edge1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/gr-bgp-br-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 3,
+          "devices": [
+            "br2_mx304",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 177
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 3,
+          "devices": [
+            "br2_mx304",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 177
+          }
+        }
+      ]
+    },
+    "junos/groups/gr-bgp-cr-edge.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 5,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 166
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 5,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 166
+          }
+        }
+      ]
+    },
+    "junos/groups/gr-core-intf-ipv6-br-cr-edge-mse.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/gr-core-intf-ipv6-br1-mse1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/gr-isis-ipv6-br-cr-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 7,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 147
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 7,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 147
+          }
+        }
+      ]
+    },
+    "junos/groups/gr-isis-ipv6-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 158
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 158
+          }
+        }
+      ]
+    },
+    "junos/groups/gr-l3vpn-br-edge.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/gr-l3vpn-mse1-mse2.conf": {
+      "status": "unresolved",
+      "features": [
+        "group-definition",
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 2,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 190
+          }
+        },
+        {
+          "reason": "rule-coverage:group-definition",
+          "instances": 2,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 190
+          }
+        }
+      ]
+    },
+    "junos/groups/gr-srv6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/re0.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/groups/re1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-ae-core-micro-bfd.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-ae-description-flexible-lacp-fast-system-id.conf": {
+      "status": "unresolved",
+      "features": [
+        "lacp"
+      ],
+      "reasons": [
+        {
+          "reason": "lacp-remote-actor-not-configured",
+          "instances": 5,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 22377
+          }
+        }
+      ]
+    },
+    "junos/interfaces/ifd-ae-flexible-lacp-fast.conf": {
+      "status": "unresolved",
+      "features": [
+        "lacp"
+      ],
+      "reasons": [
+        {
+          "reason": "lacp-remote-actor-not-configured",
+          "instances": 2,
+          "devices": [
+            "cpe1_mx240",
+            "cpe3_mx240"
+          ],
+          "witness": {
+            "device": "cpe1_mx240",
+            "sourceId": 6114
+          }
+        }
+      ]
+    },
+    "junos/interfaces/ifd-core-gr-core-intf-ipv6-description-enable.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-core-gr-core-intf-ipv6-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-core-gr-core-intf-ipv6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-ethernet-services-description-speed-10g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-ethernet-services-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-ethernet-services-speed-10g.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-ethernet-services.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-vlan-tagging.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-lag-member-gigether.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-vlan-tagging.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-core-vlan-iso-inet6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-irb-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-lo0-unit-0-inet6-iso.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-lo0-unit-0-inet6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-loopback-inet-two-addresses.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-loopback-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "edge1_mx480"
+            ],
+            "right": [
+              "edge2_mx480"
+            ]
+          },
+          {
+            "left": [
+              "edge1_mx480"
+            ],
+            "right": [
+              "edge3_mx480"
+            ]
+          },
+          {
+            "left": [
+              "edge2_mx480"
+            ],
+            "right": [
+              "edge3_mx480"
+            ]
+          },
+          {
+            "left": [
+              "mse1_mx480"
+            ],
+            "right": [
+              "mse2_mx304"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "ethernet-segment-counterpart-not-found",
+          "instances": 700,
+          "devices": [
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge3_mx480",
+            "sourceId": 9326
+          }
+        },
+        {
+          "reason": "unresolved-ethernet-segment-service",
+          "instances": 2000,
+          "devices": [
+            "edge2_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 20278
+          }
+        }
+      ]
+    },
+    "junos/interfaces/ifl-vlan-inet-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-inet-two-addresses.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-loopback-65000.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-loopback-65001.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-no-advertise.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-test1-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-test1-mse1-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-test2-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-test2-mse1-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/rt-srv6-jvd-evpn-t5.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/rt-srv6.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/export-to-ebgp-t5.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/export-to-ebgp.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/per-packet-load-balance-no-term.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ebgp-imp-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ebgp-imp-mse1-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ebgp-nhs.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ebgp-srv6-exp-br1-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ebgp-srv6-exp-mse1-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ibgp-srv6-exp.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-ibgp-srv6-imp.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-isis-export-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-isis-export-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-isis-export-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-isis-import-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-isis-import-cr2-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-local-loopback.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-nhs-edge1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-nhs-edge3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-region-0-locators-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-region-1-locators.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-remote-loopbacks.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-vpn-srv6-br1-cr1-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-vpn-srv6-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/test.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/protocols/bgp-global-srv6-br1-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43042
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-global-srv6-cr1-cr2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 2,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 467
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-global-srv6-edge1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 1,
+          "devices": [
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 126059
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-global-srv6-edge2-edge3.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 2,
+          "devices": [
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 158284
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-global-srv6-mse1-mse2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:bgp",
+          "instances": 2,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 84903
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ebgp-as65000-srv6.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43025
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "mse1_mx480"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 84890
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 84984
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-asbr-srv6.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 2,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 448
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-rr-clients-srv6.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 2,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 400
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-rrs-srv6-cr1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "cr1_mx10004"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 361
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-rrs-srv6-cr2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "cr2_mx2010",
+            "sourceId": 461
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-srv6-mse1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "mse1_mx480"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 84864
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-srv6-mse2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 84953
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42995
+          }
+        }
+      ]
+    },
+    "junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-edge1-edge2-edge3.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "inherited-peer-context",
+          "instances": 3,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 126039
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-interface-point-to-point.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "physical-topology-not-in-configuration",
+          "instances": 2,
+          "devices": [
+            "edge1_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 126068
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-interface.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "physical-topology-not-in-configuration",
+          "instances": 24,
+          "devices": [
+            "br2_mx304",
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43049
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-br2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43106
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-cr1-cr2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 2,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 523
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-edge1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 129115
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-edge2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "edge2_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 161334
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-edge3.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge3_mx480",
+            "sourceId": 155844
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-mse1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "mse1_mx480"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 84962
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-level-2-ti-lfa-srv6-mse2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 85060
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-loopback-passive.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 2,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 84919
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 3,
+          "devices": [
+            "br2_mx304",
+            "cr1_mx10004",
+            "cr2_mx2010"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43061
+          }
+        }
+      ]
+    },
+    "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:isis"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:isis",
+          "instances": 3,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 129078
+          }
+        }
+      ]
+    },
+    "junos/protocols/lldp-interface-all.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:lldp"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:lldp",
+          "instances": 1,
+          "devices": [
+            "cpe2_mx240"
+          ],
+          "witness": {
+            "device": "cpe2_mx240",
+            "sourceId": 36560
+          }
+        }
+      ]
+    },
+    "junos/protocols/lldp-interface-management-disable.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:lldp"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:lldp",
+          "instances": 11,
+          "devices": [
+            "br2_mx304",
+            "cpe1_mx240",
+            "cpe3_mx240",
+            "cpe4_mx240",
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43111
+          }
+        }
+      ]
+    },
+    "junos/protocols/lldp-port-id-interface-name-interface-all.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:lldp"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:lldp",
+          "instances": 11,
+          "devices": [
+            "br2_mx304",
+            "cpe1_mx240",
+            "cpe3_mx240",
+            "cpe4_mx240",
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 43109
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 600,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 56441
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 900,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 67453
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 600,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 70441
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 900,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 71653
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 700,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 60641
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 700,
+          "devices": [
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 82399
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 700,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 74641
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 1050,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 75853
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 700,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 65541
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 700,
+          "devices": [
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 87299
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 700,
+          "devices": [
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse1_mx480",
+            "sourceId": 79541
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 1050,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 80753
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 6559
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "cpe2_mx240"
+            ],
+            "right": [
+              "edge2_mx480"
+            ]
+          },
+          {
+            "left": [
+              "cpe2_mx240"
+            ],
+            "right": [
+              "edge3_mx480"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42633
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp",
+        "protocol:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "ambiguous-bgp-address-ownership",
+          "instances": 974,
+          "devices": [
+            "edge2_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 106282
+          }
+        },
+        {
+          "reason": "rule-coverage:protocol:evpn",
+          "instances": 974,
+          "devices": [
+            "edge2_mx480"
+          ],
+          "witness": {
+            "device": "edge2_mx480",
+            "sourceId": 106296
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp",
+        "protocol:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "ambiguous-bgp-address-scope",
+          "instances": 974,
+          "devices": [
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge3_mx480",
+            "sourceId": 100468
+          }
+        },
+        {
+          "reason": "rule-coverage:protocol:evpn",
+          "instances": 1000,
+          "devices": [
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "edge3_mx480",
+            "sourceId": 100481
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:protocol:evpn",
+          "instances": 1026,
+          "devices": [
+            "edge1_mx480",
+            "edge2_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 85739
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "br2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42778
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "edge1_mx480",
+            "sourceId": 101885
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "cpe2_mx240"
+            ],
+            "right": [
+              "edge3_mx480"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42705
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42584
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42657
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42803
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42729
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42609
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42681
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42828
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 2,
+          "devices": [
+            "br2_mx304",
+            "edge1_mx480"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 42753
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp",
+        "vpn:virtual-router"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:evpn-l2-membership|bgp-vpls-membership|ldp-vpls",
+          "instances": 8,
+          "devices": [
+            "cpe2_mx240",
+            "cpe4_mx240"
+          ],
+          "witness": {
+            "device": "cpe2_mx240",
+            "sourceId": 36507
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp",
+        "vpn:virtual-router"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:evpn-l2-membership|bgp-vpls-membership|ldp-vpls",
+          "instances": 1000,
+          "devices": [
+            "cpe2_mx240"
+          ],
+          "witness": {
+            "device": "cpe2_mx240",
+            "sourceId": 20346
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 974,
+          "devices": [
+            "cpe2_mx240"
+          ],
+          "witness": {
+            "device": "cpe2_mx240",
+            "sourceId": 20344
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:bgp",
+        "vpn:virtual-router"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:evpn-l2-membership|bgp-vpls-membership|ldp-vpls",
+          "instances": 16,
+          "devices": [
+            "cpe2_mx240",
+            "cpe4_mx240"
+          ],
+          "witness": {
+            "device": "cpe2_mx240",
+            "sourceId": 36430
+          }
+        }
+      ]
+    },
+    "junos/routing-options/autonomous-system.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/dynamic-tunnels-srv6-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/dynamic-tunnels-srv6-mse1-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-128-delay-metric-spf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-128-delay-metric.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-129-te-metric-spf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-129-te-metric.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-131-igp-metric-spf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-131.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-132-delay-metric-spf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-132.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-133-te-metric-spf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/flex-algorithm-133.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/forwarding-table-srv6-chain-merge-export-chained-composite-l3vpn-mse1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/forwarding-table-srv6-chain-merge-export.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/ipv6-router-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/resolution-preserve-nexthop-hierarchy.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-group-remote-loopbacks-mse.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-groups-local-remote-loopbacks-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-inet3-protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-inet6-0-aggregates-locator-blocks.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-inet6-3-protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/rib-inet6-protect-core.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/route-distinguisher-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/router-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-br2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-cr1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-cr2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-edge1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-edge2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-edge3.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-mse1.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/srv6-locators-mse2.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/transport-class-auto-create-128-129-131-132-133.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-options/transport-class-auto-create-128-129.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 3,
+          "devices": [
+            "br2_mx304",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 238
+          }
+        }
+      ]
+    },
+    "junos/security/authentication-key-chains-kc-bgp-kc-isis.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 5,
+          "devices": [
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480"
+          ],
+          "witness": {
+            "device": "cr1_mx10004",
+            "sourceId": 208
+          }
+        }
+      ]
+    },
+    "junos/services/rpm-twamp-server-light.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 8,
+          "devices": [
+            "br2_mx304",
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 210
+          }
+        }
+      ]
+    },
+    "junos/system/commit-synchronize.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 192
+          }
+        }
+      ]
+    },
+    "junos/system/ports-console-log-out.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 12,
+          "devices": [
+            "br2_mx304",
+            "cpe1_mx240",
+            "cpe2_mx240",
+            "cpe3_mx240",
+            "cpe4_mx240",
+            "cr1_mx10004",
+            "cr2_mx2010",
+            "edge1_mx480",
+            "edge2_mx480",
+            "edge3_mx480",
+            "mse1_mx480",
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 189
+          }
+        }
+      ]
+    },
+    "junos/system/services-ssh-max-sessions-64.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 195
+          }
+        }
+      ]
+    },
+    "junos/system/syslog-default-log-messages.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 1,
+          "devices": [
+            "mse2_mx304"
+          ],
+          "witness": {
+            "device": "mse2_mx304",
+            "sourceId": 204
+          }
+        }
+      ]
+    },
+    "junos/system/syslog-file-messages-pfe-any.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 3,
+          "devices": [
+            "br2_mx304",
+            "cpe1_mx240",
+            "cpe2_mx240"
+          ],
+          "witness": {
+            "device": "br2_mx304",
+            "sourceId": 192
+          }
+        }
+      ]
+    }
+  }
+}
