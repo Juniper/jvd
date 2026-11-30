@@ -300,8 +300,8 @@ export function buildTree(snips: SnipRecord[], mode: TreeMode): GroupNode[] {
 
   if (mode === "role") {
     // Beta: Area → JVD → device Role → Category → snip, for JVDs with role
-    // metadata. A snip appears under every role it is seen on, so role counts may
-    // sum to more than the JVD's snip total.
+    // metadata. A snip appears under every role it is seen on; JVD and area
+    // counts count each snip once.
     const scoped = snips.filter((s) => ROLE_JVDS.has(s.jvd));
     const byArea = new Map<string, Map<string, Map<string, Map<string, SnipRecord[]>>>>();
     const roleByKey = new Map<string, JvdRole>();
@@ -323,8 +323,12 @@ export function buildTree(snips: SnipRecord[], mode: TreeMode): GroupNode[] {
     }
     const countCats = (catMap: Map<string, SnipRecord[]>) =>
       [...catMap.values()].reduce((n, arr) => n + arr.length, 0);
-    const countRoles = (roleMap: Map<string, Map<string, SnipRecord[]>>) =>
-      [...roleMap.values()].reduce((n, catMap) => n + countCats(catMap), 0);
+    const countRoles = (roleMap: Map<string, Map<string, SnipRecord[]>>) => {
+      const ids = new Set<string>();
+      for (const catMap of roleMap.values())
+        for (const arr of catMap.values()) for (const s of arr) ids.add(s.id);
+      return ids.size;
+    };
     return [...byArea.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([area, jvdMap]) => ({

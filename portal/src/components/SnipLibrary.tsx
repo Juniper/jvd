@@ -269,8 +269,7 @@ function TreeNode({
       child: c,
       visibleCount: visibleCountOf(c, visibleIds),
     })) ?? [];
-  const visibleCount =
-    visibleSnipIds.length + visibleChildren.reduce((n, c) => n + c.visibleCount, 0);
+  const visibleCount = visibleCountOf(node, visibleIds);
   if (visibleCount === 0) return null;
 
   const isOpen = forceOpen || expanded.has(node.id);
@@ -404,11 +403,12 @@ function TreeNode({
   );
 }
 
-function visibleCountOf(node: GroupNode, visible: Set<string>): number {
-  let n = 0;
-  if (node.snipIds) for (const id of node.snipIds) if (visible.has(id)) n++;
-  if (node.children) for (const c of node.children) n += visibleCountOf(c, visible);
-  return n;
+// Counts distinct snips: in the Roles view a snip is listed under every role it is seen on,
+// so JVD and area totals must not add up their role counts.
+function visibleCountOf(node: GroupNode, visible: Set<string>, ids = new Set<string>()): number {
+  if (node.snipIds) for (const id of node.snipIds) if (visible.has(id)) ids.add(id);
+  if (node.children) for (const c of node.children) visibleCountOf(c, visible, ids);
+  return ids.size;
 }
 
 function collectGroupIds(nodes: GroupNode[], out: string[] = []): string[] {
