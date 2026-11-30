@@ -6,6 +6,132 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-11-29
 
+The **Metro as a Service** snippet library is rebuilt with measured dependencies from the
+validated service captures, now published as one configuration file per router per service,
+and the Config Explorer Roles view now includes it.
+
+### New content
+
+- **[Metro as a Service snippet library](service_provider/metro_as_a_service/configuration/snips)**:
+  145 snippets (71 Junos OS, 74 Junos OS Evolved) measured from the 58 per-router service
+  captures of the 13 routers replace the earlier 131 topic snippets. They cover the
+  attachment units and their ports, the UNI filters with their three-color policers, the
+  class-of-service classifiers, rewrite rules, scheduler maps and interface bindings, the
+  communities and routing policies, and the service instances: EVPN-VPWS (including
+  flexible cross-connect), BGP L2VPN, BGP-VPLS, L2 circuits (hot-standby and floating
+  pseudowire), EVPN E-LAN (VLAN-based, VLAN-bundle, port-based, with an IRB gateway and
+  with Type 5 routes), EVPN E-Tree and E-Access local switching. Every active statement in
+  the captures is reproduced by a snippet; each snippet lists the captures it was validated
+  on, its source instance count and, where verified, its peer. Variable names come from the
+  shared glossary; no new names are added.
+- **Metro as a Service dependencies**: 32 snippets list 77 measured `Pair with`
+  prerequisites (for example, a UNI filter needs its three-color policers, and a
+  class-of-service interface binding needs its classifier, rewrite rule or scheduler map). The [per-router dependency links](portal/public/snip-dependencies.json) gain
+  293 answers for this JVD: 255 resolved, 7 not needed, and 31 references that the published
+  captures do not define. The assistant bundle was regenerated: it lists each snippet's
+  Needs and offers the `minimum` form of 20 services, from EVPN-VPWS and BGP L2VPN E-Lines
+  to EVPN E-LAN, E-Tree and E-Access local switching.
+- **Device roles in the Config Explorer**: the Roles view of the
+  [Config Explorer](https://juniper.github.io/jvd/portal/) now includes Metro as a Service,
+  with the four roles of the Device roles table of the
+  [JVD datasheet](service_provider/metro_as_a_service/documentation/datasheet.md#device-roles):
+  Access Node, Metro Access, Metro Edge Gateway and Multi-Services Edge (13 routers).
+
+### Fixes and maintenance
+
+- **Metro as a Service configurations**: each of the 19
+  [service captures](service_provider/metro_as_a_service/configuration/conf) held several
+  routers with their CLI prompts. Each service is now a folder with one file per router
+  (58 files); every configuration line is unchanged, and the `apply-groups` lines of the
+  captures are not part of the files. Eight captures that ended one closing brace short are
+  closed. The [JVD README](service_provider/metro_as_a_service/README.md) links the new
+  folders.
+- **Metro as a Service datasheet**: the combined Access Node / Metro Access row of the
+  Device roles table is split into its two roles, and the rows for roles that have no
+  configuration in this JVD move to a note below the table, with their text unchanged.
+- **Service Generator**: the [portal](https://juniper.github.io/jvd/portal/) Service
+  Generator for Metro as a Service renders every service, OS and color exactly as before.
+  The snippet bodies it uses, which the rebuilt library no longer carries, are kept in
+  [`metro_as_a_service.templates.json`](portal/src/data/generator/metro_as_a_service.templates.json)
+  with their provenance, and the generator references them as `template:<id>`. The library
+  [README](service_provider/metro_as_a_service/configuration/snips/README.md#service-generator-portal)
+  describes how references resolve.
+
+### Known limitations
+
+- The captures hold the service, test and class-of-service groups of each service test.
+  Transport, system and chassis configuration is not captured, so the library has no
+  transport or device-baseline snippets.
+- 31 references are not defined in the capture that uses them (21 communities, 2 filters,
+  and the pseudowire-service device capacity and tunnel PIC on the two Multi-Services Edge
+  routers). The snippets reproduce them as configured, and the dependency links and the
+  assistant bundle list them as not defined. The two filters are defined in another
+  service capture of the same router. See the library
+  [README](service_provider/metro_as_a_service/configuration/snips/README.md#known-limitations-of-the-published-configurations).
+- One Metro Access router holds the E-LAN port-based service twice; both captures are
+  reproduced. The attachment circuits face the test equipment, not validated customer
+  devices.
+
+### What this means for you
+
+- Build Metro as a Service configurations from snippets that match the published captures
+  exactly, with `$VAR` placeholders for deployment values. See the library
+  [README](service_provider/metro_as_a_service/configuration/snips/README.md) and
+  [variable glossary](service_provider/metro_as_a_service/configuration/snips/_variables.md).
+- When building from these snippets, include every `Pair with` entry. For needs that depend
+  on your router's configuration, use the Needs list in the JVD AI Assistant bundle, or look
+  up your router in [`snip-dependencies.json`](portal/public/snip-dependencies.json).
+- Links or bookmarks to the earlier snippet and configuration file names no longer resolve;
+  use the topic index of the library README and the service folders under
+  `configuration/conf/`.
+
+---
+
+### By the numbers
+
+Changes since the earlier November 29 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Service Provider / Metro as a Service | 170 | 10 | 112 | 45 | 3 |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Service Provider / Metro as a Service | 51407 | 45761 | +5646 |
+| Portal | 34875 | 21960 | +12915 |
+| **Total** | **86282** | **67721** | **+18561** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Snippet library (`configuration/snips/`, excluding assistant bundles) | 250 | 10644 |
+| Device configurations (one file per router per service; source correction) | 72 | 28636 |
+| JVD AI Assistant bundle (with portal copy) | 24 | 24285 |
+| Service Generator (`portal/src`) | 4 | 2518 |
+| Snippet catalog (`snips.json`, two copies) | 2 | 17203 |
+| Per-router dependency links (`portal/public/snip-dependencies.json`) | 1 | 2950 |
+| JVD README | 1 | 39 |
+| JVD datasheet | 1 | 7 |
+| **Total** | **355** | **86282** |
+
+</details>
+
+---
+
+## 2026-11-29
+
 Three snippet libraries now declare the class-of-service rewrite rules that their interfaces
 apply, so the dependency links, catalog and assistant bundles list them.
 
