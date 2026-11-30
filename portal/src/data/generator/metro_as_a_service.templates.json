@@ -1,0 +1,2327 @@
+{
+  "_resolution": "A Service Generator reference written template:<id> resolves only from the templates below; if <id> is not there the generator throws an error and renders nothing (it never falls back to the snippet library). A reference without the prefix resolves only from the snippet library (snips.json).",
+  "_documentation": "service_provider/metro_as_a_service/configuration/snips/README.md, section \"Service Generator (portal)\"",
+  "_provenance": {
+    "repository": "Juniper/jvd",
+    "commit": "6ea0bf881a077144eac4eac008791467eb667de1",
+    "library": "service_provider/metro_as_a_service/configuration/snips",
+    "generated": "For every snippet id the Service Generator references at this commit (catalog portal/src/data/generator/metro_as_a_service.json plus the ids written in portal/src/lib/generator.ts and portal/src/components/ConfigGenerator.tsx), the fields osKey, category, name, variables and body of its record in portal/src/data/snips.json at this commit, copied unchanged. These are the fields the generator reads when it renders. sources gives the snippet file each record was built from and its sha256 at this commit.",
+    "entries": 82,
+    "sources": {
+      "evo/cos/classifiers": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/cos/classifiers.conf",
+        "sha256": "ed6a9883d88532136fa59621128e680b190e7b2ef75b4ed3821ed2785dca95f6"
+      },
+      "evo/cos/cos-binding-ieee8021p": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/cos/cos-binding-ieee8021p.conf",
+        "sha256": "ec61b513e9f9a583ae40d90c668cad20b5693eb9273e83ec4ef0bab5ef63a801"
+      },
+      "evo/cos/rewrite-rules": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/cos/rewrite-rules.conf",
+        "sha256": "faf5542c63587cc8d8bf49b7d4732a323b01fa6074e259377b7226613e8aeec0"
+      },
+      "evo/firewall/filter-ccc-color-blind": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/firewall/filter-ccc-color-blind.conf",
+        "sha256": "46abbefd7189911bd59cdb84069998a3c160e4ef6b2a1a0c7352c6ba0004a5c1"
+      },
+      "evo/firewall/filter-ccc-color-blind-l2cp": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/firewall/filter-ccc-color-blind-l2cp.conf",
+        "sha256": "d0c0af1722e26eb15ec5d99a098f82b3d5e19f2c16c33ab648b0843ccac38fc0"
+      },
+      "evo/firewall/filter-eswitch-color-blind": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/firewall/filter-eswitch-color-blind.conf",
+        "sha256": "c475545df9e71f5be01c025b1fabf553f9e49f5ad1e2c67d2f37234f4cd59ac9"
+      },
+      "evo/firewall/filter-eswitch-color-blind-l2cp": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/firewall/filter-eswitch-color-blind-l2cp.conf",
+        "sha256": "7c0fa236752579acc9fe891e915a10aa0f52eb13e5968534188f24af8552f058"
+      },
+      "evo/interfaces/ethernet-bridge": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/ethernet-bridge.conf",
+        "sha256": "89d667db1ff287580d2df710b32e71550e435f0c1ec41eb1d1f776e6020f8446"
+      },
+      "evo/interfaces/ethernet-ccc": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/ethernet-ccc.conf",
+        "sha256": "e41e9869bf375a075747dfbc4ddab13fcbf585d14562f3e91341b9610ea53758"
+      },
+      "evo/interfaces/physical-mtu": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/physical-mtu.conf",
+        "sha256": "0d70cb68f4d6a09f45d0d2204931b47fb7d8ba5cf1d9050a54f75078cae899b4"
+      },
+      "evo/interfaces/vlan-bridge": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-bridge.conf",
+        "sha256": "52295c1259e7f0b49e8983a2d800e45c1213e191cb77e58c63a5e3bfa7f23ed8"
+      },
+      "evo/interfaces/vlan-bridge-bundle": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-bridge-bundle.conf",
+        "sha256": "48447bd238bcb9547a80077d7096d37935aed81c4154d4c611851fbf36489671"
+      },
+      "evo/interfaces/vlan-bridge-esi": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-bridge-esi.conf",
+        "sha256": "6782ed7ec937761ed1978b69c329dfb0b19994e9b0441acbd1c7b92e7705cf9a"
+      },
+      "evo/interfaces/vlan-bridge-esi-bundle": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-bridge-esi-bundle.conf",
+        "sha256": "940b6e44f26a4c82ec6f23dc875d5ab1149a65f641fb90ac56d8e6dbe02ba48b"
+      },
+      "evo/interfaces/vlan-bridge-vlan-map": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-bridge-vlan-map.conf",
+        "sha256": "6bfbd62bdad50ac23e472a6149b54c98fa0a9526b6c81af75e0dbaecc84533ad"
+      },
+      "evo/interfaces/vlan-ccc": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc.conf",
+        "sha256": "437b15ba468e60acbe270ce77b3571fa9646921a81925c49823c95ed49f3d399"
+      },
+      "evo/interfaces/vlan-ccc-1-unit": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-1-unit.conf",
+        "sha256": "dec01cc180d9b3bed8dd5aaddf00f58fc9ed87712bcd4228cc1670d0a6b02058"
+      },
+      "evo/interfaces/vlan-ccc-1-unit-list": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-1-unit-list.conf",
+        "sha256": "dbbbec76ca5519708b3cd83f2259b90c246312687b7a6a6604a6638eb45ec064"
+      },
+      "evo/interfaces/vlan-ccc-1-unit-list-push": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-1-unit-list-push.conf",
+        "sha256": "2cfb5c5c51534241571d8424d7ac774751941b689d776c46f1c4ad29b805111d"
+      },
+      "evo/interfaces/vlan-ccc-1-unit-qinq": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-1-unit-qinq.conf",
+        "sha256": "55bbcf8f58515f5aeb01e039f179b3c92bd3f030ddfe36a39ed4199873c89e0a"
+      },
+      "evo/interfaces/vlan-ccc-esi": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-esi.conf",
+        "sha256": "0d6b326be07d796aab534ca0e8ec466dabec0ebe5d19d858ba02d85bbd07c42a"
+      },
+      "evo/interfaces/vlan-ccc-esi-1-unit": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-esi-1-unit.conf",
+        "sha256": "18472b6a39a23f57f0285f134733ce7e677ec339e0bd69d869ce98ed9174236a"
+      },
+      "evo/interfaces/vlan-ccc-list": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-list.conf",
+        "sha256": "81f3a899bc32dbab6c5f9650be9a0b9866cd9259c0a978a5ebc686c3168b4a23"
+      },
+      "evo/interfaces/vlan-ccc-v2": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-v2.conf",
+        "sha256": "52af9534aeb74dbe7fea48e0c119eadba754fff4f4284cc7f3b5944bacd6d3c5"
+      },
+      "evo/interfaces/vlan-ccc-vlan-map": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-vlan-map.conf",
+        "sha256": "db374500973298a91ffe5a9994a6db64a772f533f86c5ea6700f60c3e916397d"
+      },
+      "evo/interfaces/vlan-ccc-vlan-map-esi": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-vlan-map-esi.conf",
+        "sha256": "f2d56f6e29d645dc00fb72a831c78b1bd908b56ada1fdfe963ad928be0de27e9"
+      },
+      "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf",
+        "sha256": "ad1417cd98e9fc0d88acd6e073e6a157636813df0eb5bf2b938855979f1a7c75"
+      },
+      "evo/policy/communities-tc-color": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/policy/communities-tc-color.conf",
+        "sha256": "2194c2944f9c71adb8e086717d35e1d35a59c5a110d1c90edfd3ae95e0ab9b7e"
+      },
+      "evo/policy/policy-vpn-rt-export-bronze": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/policy/policy-vpn-rt-export-bronze.conf",
+        "sha256": "2b9a14598b950b5b423cc275e41c8bc0be4e32ca944d785f42f2e5105798286e"
+      },
+      "evo/policy/policy-vpn-rt-export-gold": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/policy/policy-vpn-rt-export-gold.conf",
+        "sha256": "bb09a5428d056404b503c1e002c4f23386bfb749132fc2d939016b6639b56e8b"
+      },
+      "evo/services/bgp-vpls": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/bgp-vpls.conf",
+        "sha256": "33a50546abf22948ca149a97c4094c0742de9a41a4ba303ef3fe2d4f3fc49733"
+      },
+      "evo/services/bgp-vpls-p2p": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/bgp-vpls-p2p.conf",
+        "sha256": "3a849f6c135b47b79d4a0f65197a38a46728ccd5e57e4dd8cc55d03d47730f07"
+      },
+      "evo/services/evpn-elan-port-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-elan-port-based.conf",
+        "sha256": "7390bd80a30f718c489f064ec7b49de099ef0d32fe107a676dd53e7041e0aa48"
+      },
+      "evo/services/evpn-elan-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-elan-vlan-based.conf",
+        "sha256": "fa376e630a9dea5bd249f87ea29c3bd82b6b52147d4eea57f4524ba3fe232f57"
+      },
+      "evo/services/evpn-elan-vlan-bundle": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-elan-vlan-bundle.conf",
+        "sha256": "d09a8e5af2dbed270af235cc309d6f4caee17e6265c33e9b71ef2610b14ca776"
+      },
+      "evo/services/evpn-fxc-vlan-aware-1": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-fxc-vlan-aware-1.conf",
+        "sha256": "ccd097c3b445878d417c16ec2183c8d2553567eba191fcf2ca9cde965df05ad3"
+      },
+      "evo/services/evpn-fxc-vlan-unaware-1": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-fxc-vlan-unaware-1.conf",
+        "sha256": "8e8d66b6f600f3ead759d39af4209cd002559a8c2de70e3d093f2de66dcdbcbe"
+      },
+      "evo/services/evpn-vpws-port-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-vpws-port-based.conf",
+        "sha256": "ddc51666048227e26dd1b04404ef085f9af79ed65f150d102120b874158f78d9"
+      },
+      "evo/services/evpn-vpws-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/evpn-vpws-vlan-based.conf",
+        "sha256": "1e393c51188afce132007444db6b70f28a76b83c629102e2b02e8581694d1d45"
+      },
+      "evo/services/l2circuit-floating-pw": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/l2circuit-floating-pw.conf",
+        "sha256": "18d55d0c6c5cda48fedaccf6df5852dbfb33b6240572f0edb4cefb668989fea7"
+      },
+      "evo/services/l2circuit-hsb-hub": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/l2circuit-hsb-hub.conf",
+        "sha256": "1eaee20091cb4dec06fe0065acfa4f273bba4287f680bb8422fb810da825797e"
+      },
+      "evo/services/l2circuit-hsb-pe": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/l2circuit-hsb-pe.conf",
+        "sha256": "c57a01cc9a35447d7ece3ba9708633c859a96374cb3c6df6781c6659f1573895"
+      },
+      "evo/services/l2vpn-kompella-port-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/l2vpn-kompella-port-based.conf",
+        "sha256": "1a1861f88008c2aa2e5536028910a63262bf3bc53390f21de8f0d950d6e1d7b6"
+      },
+      "evo/services/l2vpn-kompella-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/evo/services/l2vpn-kompella-vlan-based.conf",
+        "sha256": "7ee0fe62c42880790ed2b4746e879c2a39500b45d7b41ea8f05fba9ba5477096"
+      },
+      "junos/cos/classifiers": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/cos/classifiers.conf",
+        "sha256": "6cb66dcc6bc16e0bed1815a11662ffe057ac40ab2446e990323e37726f3228fe"
+      },
+      "junos/cos/cos-binding-ieee8021p": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/cos/cos-binding-ieee8021p.conf",
+        "sha256": "c304d73ff4c7c38c19a2b3b2a3c6bf72dee3357cf13d31a0b3d0e24013d369b6"
+      },
+      "junos/cos/cos-binding-mpls": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/cos/cos-binding-mpls.conf",
+        "sha256": "a0f191a9ed2a7fc801d3f45823f4241c0b12cc3930b834c77abf6aa7efdbd0de"
+      },
+      "junos/cos/rewrite-rules": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/cos/rewrite-rules.conf",
+        "sha256": "8069c67b528951c3dc6273aef3802a0700feb84dff0e4b2fd4ce5f9b932fd0ab"
+      },
+      "junos/firewall/filter-bridge-color-aware": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-bridge-color-aware.conf",
+        "sha256": "01472e396b1a4e0464ad4916e932a228ab10d8f852f9587d8118feddf9c811de"
+      },
+      "junos/firewall/filter-bridge-color-aware-l2cp": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-bridge-color-aware-l2cp.conf",
+        "sha256": "2c9c892c2d9eb1add154886f99409a676441e8169e2ef3f75df575fbf8d9c6fa"
+      },
+      "junos/firewall/filter-bridge-color-blind": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-bridge-color-blind.conf",
+        "sha256": "804c8668cddca7ae2b804b663a8b60982e7d56bdfbc50b90712ac4aebd776337"
+      },
+      "junos/firewall/filter-ccc-color-aware": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-ccc-color-aware.conf",
+        "sha256": "2b22542675fa9e8d9b3bbb13205f043274694d88cf28ab93e11e27fb09920b6a"
+      },
+      "junos/firewall/filter-ccc-color-aware-l2cp": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-ccc-color-aware-l2cp.conf",
+        "sha256": "dcec19cc6ea73fd96cd99b0d8f13f2e4dd0559ff8a1c4496a099b647021d5844"
+      },
+      "junos/firewall/filter-ccc-color-blind": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/firewall/filter-ccc-color-blind.conf",
+        "sha256": "fe7c43757c03efa259bf5c0fcc1cf537954edc92d79b6366c2620b1c6e87dab9"
+      },
+      "junos/interfaces/ethernet-bridge": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/ethernet-bridge.conf",
+        "sha256": "ed997a1cf2078946103b8fe7b52edb4b55cba006db397e2cdd4bf03dbe7b1d0a"
+      },
+      "junos/interfaces/ethernet-ccc": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/ethernet-ccc.conf",
+        "sha256": "d13c409b68ae6508b09a5be1d112d56a8cbddc0beafa5de0bcf701b21157e3cb"
+      },
+      "junos/interfaces/pseudowire-subscriber": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/pseudowire-subscriber.conf",
+        "sha256": "ac1ad7b7fa885d3393f719869fce8c5b31f48678932789b033da5fba3a8718c2"
+      },
+      "junos/interfaces/vlan-bridge": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge.conf",
+        "sha256": "a92544ab67ede925950424b1a49610819db3b60f6de3404e7448bdfee39daf4f"
+      },
+      "junos/interfaces/vlan-bridge-esi": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge-esi.conf",
+        "sha256": "c94df11eea8cc1dcd6922d4575d2c0b1c7e3773e8def32b7485523db89a5549d"
+      },
+      "junos/interfaces/vlan-bridge-esi-etree-root": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge-esi-etree-root.conf",
+        "sha256": "9fb6e97182ebdb708e4b5a3ad90918e26bda4edd5a82a924bdcb5749394e9f97"
+      },
+      "junos/interfaces/vlan-bridge-esi-v3": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge-esi-v3.conf",
+        "sha256": "2336505b68b3d60e26436f9e88a34643af3ce6a7ca33727e2f1b36f8a13cfe30"
+      },
+      "junos/interfaces/vlan-bridge-etree-leaf": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge-etree-leaf.conf",
+        "sha256": "5d6539d80377776c09ccfe5156a467807bc0bc5bfdb86f71abd0dccea366d12e"
+      },
+      "junos/interfaces/vlan-bridge-etree-root": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-bridge-etree-root.conf",
+        "sha256": "4b706e66a9cdf56e9d7d9abe49211bd6c817f9a1c7d5ad8517bf142dd652622c"
+      },
+      "junos/interfaces/vlan-ccc": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc.conf",
+        "sha256": "d5bb2c2aae6142f0bdd3ff3252a638394c655a5081c3775052250805f0459b4f"
+      },
+      "junos/interfaces/vlan-ccc-1-unit": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-1-unit.conf",
+        "sha256": "77b6e069480332c6246f8e7b29a4a27dd749c6b3e7c699c3eddd64ccdf0d4a2d"
+      },
+      "junos/interfaces/vlan-ccc-1-unit-list": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-1-unit-list.conf",
+        "sha256": "0909ccadd39a37795e2632c2a86532fff6e046988c70611195b48e17b65bb6d6"
+      },
+      "junos/interfaces/vlan-ccc-1-unit-list-push": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-1-unit-list-push.conf",
+        "sha256": "71508a8f5abd5ba5db62f7fdf9c4adf9e900fa6539bf01edd9036208b3bd6a37"
+      },
+      "junos/interfaces/vlan-ccc-1-unit-qinq": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-1-unit-qinq.conf",
+        "sha256": "9b8f2cfd450792ded5c00dd5b0a0a067d62ae57c592bb6b9a3f0fb3016dcb1ed"
+      },
+      "junos/interfaces/vlan-ccc-vlan-map": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-vlan-map.conf",
+        "sha256": "4573b1ca5adf45bb4e40624579048c7cd031906af544457c547a7fe7cd1ca8c7"
+      },
+      "junos/interfaces/vlan-ccc-vlan-map-esi": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/interfaces/vlan-ccc-vlan-map-esi.conf",
+        "sha256": "6e4f026764e5d319528415a19374dffe392ad1e87c8f309d8d448daf2afee1c9"
+      },
+      "junos/policy/policy-vpn-rt-export-gold": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/policy/policy-vpn-rt-export-gold.conf",
+        "sha256": "cafc57a4ba0deda3f71c1848fb5390bade340d501e25c2ade564047c4f9334c4"
+      },
+      "junos/services/bgp-vpls": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/bgp-vpls.conf",
+        "sha256": "569da6ea66fc37d8e93b83e9844c4da1c97d5c3ca93dcc74740495c6fcd93fbf"
+      },
+      "junos/services/bgp-vpls-p2p": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/bgp-vpls-p2p.conf",
+        "sha256": "61930b0835a08cb4c2c9fcaa2a701762051da1744e585054c338aba7ba06a0cc"
+      },
+      "junos/services/evpn-elan-port-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-elan-port-based.conf",
+        "sha256": "d4090e598a6cf002225e594e0d9690be2b4f9354dc0a9066094d5c3385d55c6c"
+      },
+      "junos/services/evpn-elan-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-elan-vlan-based.conf",
+        "sha256": "4ac15ce0028784c56536d099b7f90d09dac59bb1ed21753bd680af0901499b21"
+      },
+      "junos/services/evpn-elan-vlan-based-floating-pw": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-elan-vlan-based-floating-pw.conf",
+        "sha256": "9b64bc2cd575a0c992ab41b3800fe5c9bc13efb1a19ac938776135ad3e27a6d5"
+      },
+      "junos/services/evpn-etree-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-etree-vlan-based.conf",
+        "sha256": "3805f5bd4d9cb2d46edafa126c85c8544c6308e0405ccf463aa5018a74bdf3b0"
+      },
+      "junos/services/evpn-fxc-vlan-unaware-1": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-fxc-vlan-unaware-1.conf",
+        "sha256": "05a9499f242f829d78c1d4f4f939d9528c21abc6b07535306ab7b23bfd827e48"
+      },
+      "junos/services/evpn-vpws-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/evpn-vpws-vlan-based.conf",
+        "sha256": "5d3e962412abef4c8a11b5ab62ca1fe194217307de26ce212c9f07f81dc460e1"
+      },
+      "junos/services/l2circuit-floating-pw": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/l2circuit-floating-pw.conf",
+        "sha256": "45c1b5842534877eed69767dad9c48997b230a152e05519b1a85d86c25047a8c"
+      },
+      "junos/services/l2vpn-kompella-port-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/l2vpn-kompella-port-based.conf",
+        "sha256": "bcebeb75307a0ec6532c740424abc0958a1c57df1d99e3fd58c00d087ebbe7d4"
+      },
+      "junos/services/l2vpn-kompella-vlan-based": {
+        "path": "service_provider/metro_as_a_service/configuration/snips/junos/services/l2vpn-kompella-vlan-based.conf",
+        "sha256": "90dca3f435c32321aa3d75130730ef75eb5eea2ec0da412a8d85b39d757ece0a"
+      }
+    }
+  },
+  "templates": {
+    "evo/cos/classifiers": {
+      "osKey": "evo",
+      "category": "cos",
+      "name": "classifiers",
+      "variables": [],
+      "body": "classifiers {\n    dscp CL-DSCP {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points cs6;\n            loss-priority high code-points cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points [ cs4 af41 ];\n            loss-priority medium-high code-points af42;\n            loss-priority high code-points af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ cs3 af31 ];\n            loss-priority medium-high code-points af32;\n            loss-priority high code-points af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ cs2 af21 ];\n            loss-priority medium-high code-points af22;\n            loss-priority high code-points af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ cs1 af11 ];\n            loss-priority medium-high code-points af12;\n            loss-priority high code-points af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority high code-points be;\n        }\n    }\n    dscp-ipv6 CL-DSCP-IPV6 {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points cs6;\n            loss-priority high code-points cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points [ cs4 af41 ];\n            loss-priority medium-high code-points af42;\n            loss-priority high code-points af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ cs3 af31 ];\n            loss-priority medium-high code-points af32;\n            loss-priority high code-points af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ cs2 af21 ];\n            loss-priority medium-high code-points af22;\n            loss-priority high code-points af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ cs1 af11 ];\n            loss-priority medium-high code-points af12;\n            loss-priority high code-points af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority high code-points be;\n        }\n    }\n    exp CL-MPLS {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points 110;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points 100;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points 101;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points 011;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points 111;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points 001;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-points 000;\n        }\n    }\n    ieee-802.1 CL-8021P {\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ 101 100 ];\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ 011 010 ];\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ 001 000 ];\n        }\n    }\n}"
+    },
+    "evo/cos/cos-binding-ieee8021p": {
+      "osKey": "evo",
+      "category": "cos",
+      "name": "cos-binding-ieee8021p",
+      "variables": [],
+      "body": "interfaces {\n    $AC_INTF {\n        scheduler-map SM-5G-SCHEDULER;\n        unit $UNIT {\n            classifiers {\n                ieee-802.1 CL-8021P;\n            }\n            rewrite-rules {\n                ieee-802.1 RR-8021P;\n            }\n        }\n    }\n}"
+    },
+    "evo/cos/rewrite-rules": {
+      "osKey": "evo",
+      "category": "cos",
+      "name": "rewrite-rules",
+      "variables": [],
+      "body": "rewrite-rules {\n    dscp RR-DSCP {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point cs6;\n            loss-priority high code-point cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point af41;\n            loss-priority medium-high code-point af42;\n            loss-priority high code-point af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point ef;\n            loss-priority high code-point ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point af31;\n            loss-priority medium-high code-point af32;\n            loss-priority high code-point af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point cs7;\n            loss-priority high code-point cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point af21;\n            loss-priority medium-high code-point af22;\n            loss-priority high code-point af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point af11;\n            loss-priority medium-high code-point af12;\n            loss-priority high code-point af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point be;\n            loss-priority high code-point be;\n        }\n    }\n    dscp-ipv6 RR-DSCP-IPV6 {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point cs6;\n            loss-priority high code-point cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point af41;\n            loss-priority medium-high code-point af42;\n            loss-priority high code-point af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point ef;\n            loss-priority high code-point ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point af31;\n            loss-priority medium-high code-point af32;\n            loss-priority high code-point af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point cs7;\n            loss-priority high code-point cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point af21;\n            loss-priority medium-high code-point af22;\n            loss-priority high code-point af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point af11;\n            loss-priority medium-high code-point af12;\n            loss-priority high code-point af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point be;\n            loss-priority high code-point be;\n        }\n    }\n    exp RR-MPLS {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point 110;\n            loss-priority high code-point 110;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point 100;\n            loss-priority medium-high code-point 100;\n            loss-priority high code-point 100;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point 101;\n            loss-priority high code-point 101;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point 011;\n            loss-priority medium-high code-point 011;\n            loss-priority high code-point 011;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point 111;\n            loss-priority high code-point 111;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point 010;\n            loss-priority medium-high code-point 010;\n            loss-priority high code-point 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point 001;\n            loss-priority medium-high code-point 001;\n            loss-priority high code-point 001;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point 000;\n            loss-priority high code-point 000;\n        }\n    }\n    ieee-802.1 RR-8021P {\n        forwarding-class FC-HIGH {\n            loss-priority low code-point 100;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point 000;\n        }\n    }\n}"
+    },
+    "evo/firewall/filter-ccc-color-blind": {
+      "osKey": "evo",
+      "category": "firewall",
+      "name": "filter-ccc-color-blind",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan-based_fam_ccc"
+        }
+      ],
+      "body": "firewall {\n    family ccc {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 125;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "evo/firewall/filter-ccc-color-blind-l2cp": {
+      "osKey": "evo",
+      "category": "firewall",
+      "name": "filter-ccc-color-blind-l2cp",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_port_based_fam_ccc"
+        }
+      ],
+      "body": "firewall {\n    family ccc {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard-l2cp {\n                from {\n                    destination-mac-address {\n                        01:80:c2:00:00:07/48;\n                        01:80:c2:00:00:0e/48;\n                        01:80:c2:00:00:20/48;\n                        01:80:c2:00:00:21/48;\n                        01:80:c2:00:00:22/48;\n                        01:80:c2:00:00:23/48;\n                        01:80:c2:00:00:2a/48;\n                        01:80:c2:00:00:2d/48;\n                        01:80:c2:00:00:2e/48;\n                        01:80:c2:00:00:2f/48;\n                        01:80:c2:00:00:2b/48;\n                        01:80:c2:00:00:24/48;\n                        01:80:c2:00:00:25/48;\n                        01:80:c2:00:00:26/48;\n                        01:80:c2:00:00:27/48;\n                        01:80:c2:00:00:28/48;\n                        01:80:c2:00:00:29/48;\n                        01:80:c2:00:00:2c/48;\n                    }\n                }\n                then {\n                    count l2cp_discard;\n                    discard;\n                }\n            }\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 125;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "evo/firewall/filter-eswitch-color-blind": {
+      "osKey": "evo",
+      "category": "firewall",
+      "name": "filter-eswitch-color-blind",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_elan-evpn"
+        }
+      ],
+      "body": "firewall {\n    family ethernet-switching {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    discard;\n                    count discard_pcp6_7;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    count high_class;\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    count class_medium;\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    count class_low;\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                }\n            }\n            term default {\n                then {\n                    count default;\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 125;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "evo/firewall/filter-eswitch-color-blind-l2cp": {
+      "osKey": "evo",
+      "category": "firewall",
+      "name": "filter-eswitch-color-blind-l2cp",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_epl_bridge"
+        }
+      ],
+      "body": "firewall {\n    family ethernet-switching {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard-l2cp {\n                from {\n                    destination-mac-address {\n                        01:80:c2:00:00:07/48;\n                        01:80:c2:00:00:0e/48;\n                        01:80:c2:00:00:20/48;\n                        01:80:c2:00:00:21/48;\n                        01:80:c2:00:00:22/48;\n                        01:80:c2:00:00:23/48;\n                        01:80:c2:00:00:2a/48;\n                        01:80:c2:00:00:2d/48;\n                        01:80:c2:00:00:2e/48;\n                        01:80:c2:00:00:2f/48;\n                        01:80:c2:00:00:2b/48;\n                        01:80:c2:00:00:24/48;\n                        01:80:c2:00:00:25/48;\n                        01:80:c2:00:00:26/48;\n                        01:80:c2:00:00:27/48;\n                        01:80:c2:00:00:28/48;\n                        01:80:c2:00:00:29/48;\n                        01:80:c2:00:00:2c/48;\n                    }\n                }\n                then {\n                    discard;\n                    count l2cp_discard;\n                }\n            }\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    discard;\n                    count discard_pcp6_7;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    count high_class;\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    count class_medium;\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    count class_low;\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                }\n            }\n            term default {\n                then {\n                    count default;\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 125;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "evo/interfaces/ethernet-bridge": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "ethernet-bridge",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        }
+      ],
+      "body": "$AC_INTF {\n    encapsulation ethernet-bridge;\n    unit $UNIT {\n        family ethernet-switching {\n            filter {\n                input f_epl_bridge;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/ethernet-ccc": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "ethernet-ccc",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        }
+      ],
+      "body": "$AC_INTF {\n    encapsulation ethernet-ccc;\n    unit $UNIT {\n        family ccc {\n            filter {\n                input f_port_based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/physical-mtu": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "physical-mtu",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$MTU",
+          "example": "9102"
+        }
+      ],
+      "body": "$AC_INTF {\n    mtu $MTU;\n}"
+    },
+    "evo/interfaces/vlan-bridge": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-bridge",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4075"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4075"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        family ethernet-switching {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-bridge-bundle": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-bridge-bundle",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4013"
+        },
+        {
+          "name": "$VLAN_LIST_END",
+          "example": "4014"
+        },
+        {
+          "name": "$VLAN_LIST_START",
+          "example": "4013"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;\n        family ethernet-switching {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-bridge-esi": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-bridge-esi",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:22:11:77:11:12:a1:00:00:01"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4075"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4075"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ethernet-switching {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-bridge-esi-bundle": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-bridge-esi-bundle",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:81:10:13:10:10:10:00:00:01"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4013"
+        },
+        {
+          "name": "$VLAN_LIST_END",
+          "example": "4014"
+        },
+        {
+          "name": "$VLAN_LIST_START",
+          "example": "4013"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ethernet-switching {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-bridge-vlan-map": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-bridge-vlan-map",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "3712"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4012"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4012"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        family ethernet-switching {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4000"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4000"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        family ccc {\n            filter {\n                input f_vlan-based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-1-unit": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4007"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4007"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-1-unit-list": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-list",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/0"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN_LIST",
+          "example": "800-809"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id-list $VLAN_LIST;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-1-unit-list-push": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-list-push",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/0"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$SVLAN",
+          "example": "4090"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN_LIST",
+          "example": "800-809"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id-list $VLAN_LIST;\n        input-vlan-map {\n            push;\n            vlan-id $SVLAN;\n        }\n        output-vlan-map pop;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-1-unit-qinq": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-qinq",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/0"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$SVLAN",
+          "example": "4090"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN",
+          "example": "800"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-tags outer $SVLAN inner $VLAN;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-esi": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-esi",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:40:11:11:21:22:01:00:00:01"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4000"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4000"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ccc {\n            filter {\n                input f_vlan-based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-esi-1-unit": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-esi-1-unit",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:10:44:11:50:12:02:00:00:00"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan-based_fam_ccc"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4002"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4002"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-list": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-list",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/14"
+        },
+        {
+          "name": "$UNIT",
+          "example": "300"
+        },
+        {
+          "name": "$VLAN_LIST_START",
+          "example": "300"
+        },
+        {
+          "name": "$VLAN_LIST_END",
+          "example": "309"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-v2": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-v2",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/12"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4004"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4004"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        family ccc {\n            filter {\n                input f_vlan-based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-vlan-map": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-vlan-map",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "4080"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4010"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4010"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        family ccc {\n            filter {\n                input f_vlan-based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-vlan-map-esi": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-vlan-map-esi",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:10:11:49:30:11:01:00:00:00"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "4094"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4009"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4009"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ccc {\n            filter {\n                input f_eline-evpn-vpws;\n            }\n        }\n    }\n}"
+    },
+    "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit": {
+      "osKey": "evo",
+      "category": "interfaces",
+      "name": "vlan-ccc-vlan-map-esi-1-unit",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:10:44:11:50:12:02:00:00:00"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan-based_fam_ccc"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "3400"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4002"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4002"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "evo/policy/communities-tc-color": {
+      "osKey": "evo",
+      "category": "policy",
+      "name": "communities-tc-color",
+      "variables": [],
+      "body": "policy-options {\n    community CM-TC-MAP2BRONZE members color:0:6000;\n    community CM-TC-MAP2GOLD members color:0:4000;\n}"
+    },
+    "evo/policy/policy-vpn-rt-export-bronze": {
+      "osKey": "evo",
+      "category": "policy",
+      "name": "policy-vpn-rt-export-bronze",
+      "variables": [
+        {
+          "name": "$COMM_RT",
+          "example": "63535:4013"
+        },
+        {
+          "name": "$POLICY_NAME",
+          "example": "evpn_group_80_4013"
+        },
+        {
+          "name": "$VPN_RT_COMM",
+          "example": "evpn_group_80_4013_RT"
+        }
+      ],
+      "body": "policy-options {\n    policy-statement $POLICY_NAME {\n        term a {\n            then {\n                community add $VPN_RT_COMM;\n                community add CM-TC-MAP2BRONZE;\n                accept;\n            }\n        }\n        term b {\n            then reject;\n        }\n    }\n    community $VPN_RT_COMM members target:$COMM_RT;\n    community CM-TC-MAP2BRONZE members color:0:6000;\n}"
+    },
+    "evo/policy/policy-vpn-rt-export-gold": {
+      "osKey": "evo",
+      "category": "policy",
+      "name": "policy-vpn-rt-export-gold",
+      "variables": [
+        {
+          "name": "$COMM_RT",
+          "example": "63535:33300"
+        },
+        {
+          "name": "$POLICY_NAME",
+          "example": "evpn_group_edge_4000"
+        },
+        {
+          "name": "$VPN_RT_COMM",
+          "example": "evpn_group_edge_4000_RT"
+        }
+      ],
+      "body": "policy-options {\n    policy-statement $POLICY_NAME {\n        term a {\n            then {\n                community add $VPN_RT_COMM;\n                community add CM-TC-MAP2GOLD;\n                accept;\n            }\n        }\n        term b {\n            then reject;\n        }\n    }\n    community $VPN_RT_COMM members target:$COMM_RT;\n    community CM-TC-MAP2GOLD members color:0:4000;\n}"
+    },
+    "evo/services/bgp-vpls": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "bgp-vpls",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$BD_NAME",
+          "example": "vlan4012"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "vpls_group_103_4012"
+        },
+        {
+          "name": "$LABEL_BLOCK_SIZE",
+          "example": "8"
+        },
+        {
+          "name": "$RD",
+          "example": "63535:1894012"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "1"
+        },
+        {
+          "name": "$SITE_NAME",
+          "example": "r2"
+        },
+        {
+          "name": "$SITE_RANGE",
+          "example": "10"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4012"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:1094012"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type virtual-switch;\n        protocols {\n            vpls {\n                site $SITE_NAME {\n                    site-identifier $SITE_ID;\n                }\n                service-type single;\n                site-range $SITE_RANGE;\n                label-block-size $LABEL_BLOCK_SIZE;\n                no-tunnel-services;\n            }\n        }\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n        vlans {\n            $BD_NAME {\n                interface $AC_INTF.$UNIT;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/bgp-vpls-p2p": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "bgp-vpls-p2p",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/12"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "vpls_group_4005"
+        },
+        {
+          "name": "$LABEL_BLOCK_SIZE",
+          "example": "2"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.18:44444"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "5"
+        },
+        {
+          "name": "$SITE_NAME",
+          "example": "r18"
+        },
+        {
+          "name": "$SITE_RANGE",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4005"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "64535:44444"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type virtual-switch;\n        protocols {\n            vpls {\n                site $SITE_NAME {\n                    site-identifier $SITE_ID;\n                }\n                service-type single;\n                site-range $SITE_RANGE;\n                label-block-size $LABEL_BLOCK_SIZE;\n                no-tunnel-services;\n            }\n        }\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n        vlans {\n            vlan4005 {\n                interface $AC_INTF.$UNIT;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/evpn-elan-port-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-elan-port-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$BD_NAME",
+          "example": "v-2"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "MEF_EVPN_ELAN_PORT_BASED"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.2:4014"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:4014"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type mac-vrf;\n        protocols {\n            evpn {\n                encapsulation mpls;\n                no-control-word;\n            }\n        }\n        service-type vlan-bundle;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n        vlans {\n            $BD_NAME {\n                interface $AC_INTF.$UNIT;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/evpn-elan-vlan-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-elan-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$BD_NAME",
+          "example": "BD_evpn_group_90_4011"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_90_4011"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.1:64011"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4011"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:64011"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type mac-vrf;\n        protocols {\n            evpn {\n                encapsulation mpls;\n                no-control-word;\n            }\n        }\n        service-type vlan-based;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n        vlans {\n            $BD_NAME {\n                vlan-id none;\n                interface $AC_INTF.$UNIT;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/evpn-elan-vlan-bundle": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-elan-vlan-bundle",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$BD_NAME",
+          "example": "BD_evpn_group_80_4013"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_80_4013"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.2:4013"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4013"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:4013"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type mac-vrf;\n        protocols {\n            evpn {\n                encapsulation mpls;\n            }\n        }\n        service-type vlan-bundle;\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n        vlans {\n            $BD_NAME {\n                interface $AC_INTF.$UNIT;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/evpn-fxc-vlan-aware-1": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-fxc-vlan-aware-1",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae67"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_vpws_fxc_aware"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "1"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.6:5501"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4001"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63536:55100"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                interface $AC_INTF.$UNIT {\n                    vpws-service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n                flexible-cross-connect-vlan-aware;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "evo/services/evpn-fxc-vlan-unaware-1": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-fxc-vlan-unaware-1",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_4007"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "1"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.2:40001"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4007"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:40001"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                flexible-cross-connect-vlan-unaware;\n                group fxc {\n                    interface $AC_INTF.$UNIT;\n                    service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n            }\n        }\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "evo/services/evpn-vpws-port-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-vpws-port-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "MEF_EVPN_VPWS_PORT_BASED"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "1"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.2:55555"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:55555"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                interface $AC_INTF.$UNIT {\n                    vpws-service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "evo/services/evpn-vpws-vlan-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "evpn-vpws-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_edge_4000"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "1"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.2:33300"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4000"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:33300"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                interface $AC_INTF.$UNIT {\n                    vpws-service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "evo/services/l2circuit-floating-pw": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "l2circuit-floating-pw",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/12"
+        },
+        {
+          "name": "$COLOR_COMM",
+          "example": "CM-TC-MAP2GOLD"
+        },
+        {
+          "name": "$PW_LABEL_IN",
+          "example": "1000022"
+        },
+        {
+          "name": "$PW_LABEL_OUT",
+          "example": "1000022"
+        },
+        {
+          "name": "$PW_NEIGHBOR",
+          "example": "1.1.10.10"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4004"
+        },
+        {
+          "name": "$VC_ID",
+          "example": "10120"
+        }
+      ],
+      "body": "protocols {\n    l2circuit {\n        neighbor $PW_NEIGHBOR {\n            interface $AC_INTF.$UNIT {\n                static {\n                    incoming-label $PW_LABEL_IN;\n                    outgoing-label $PW_LABEL_OUT;\n                }\n                virtual-circuit-id $VC_ID;\n                community $COLOR_COMM;\n                encapsulation-type ethernet-vlan;\n            }\n        }\n    }\n}"
+    },
+    "evo/services/l2circuit-hsb-hub": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "l2circuit-hsb-hub",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4006"
+        },
+        {
+          "name": "$PRIMARY_LOOPBACK",
+          "example": "10.0.0.6"
+        },
+        {
+          "name": "$BACKUP_LOOPBACK",
+          "example": "10.0.0.7"
+        },
+        {
+          "name": "$VC_ID_PRIMARY",
+          "example": "2006"
+        },
+        {
+          "name": "$VC_ID_BACKUP",
+          "example": "3333"
+        }
+      ],
+      "body": "protocols {\n    l2circuit {\n        neighbor $PRIMARY_LOOPBACK {\n            interface $AC_INTF.$UNIT {\n                virtual-circuit-id $VC_ID_PRIMARY;\n                control-word;\n                flow-label-transmit;\n                flow-label-receive;\n                encapsulation-type ethernet-vlan;\n                ignore-mtu-mismatch;\n                pseudowire-status-tlv;\n                backup-neighbor $BACKUP_LOOPBACK {\n                    virtual-circuit-id $VC_ID_BACKUP;\n                    hot-standby;\n                }\n            }\n        }\n    }\n}"
+    },
+    "evo/services/l2circuit-hsb-pe": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "l2circuit-hsb-pe",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/28:2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4006"
+        },
+        {
+          "name": "$HUB_LOOPBACK",
+          "example": "10.0.0.2"
+        },
+        {
+          "name": "$VC_ID",
+          "example": "2006"
+        }
+      ],
+      "body": "protocols {\n    l2circuit {\n        neighbor $HUB_LOOPBACK {\n            interface $AC_INTF.$UNIT {\n                virtual-circuit-id $VC_ID;\n                control-word;\n                flow-label-transmit;\n                flow-label-receive;\n                encapsulation-type ethernet-vlan;\n                ignore-encapsulation-mismatch;\n                ignore-mtu-mismatch;\n                pseudowire-status-tlv {\n                    hot-standby-vc-on;\n                }\n            }\n        }\n    }\n}"
+    },
+    "evo/services/l2vpn-kompella-port-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "l2vpn-kompella-port-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "MEF_L2VPN_PORT_BASED"
+        },
+        {
+          "name": "$RD",
+          "example": "63535:110000"
+        },
+        {
+          "name": "$REMOTE_SITE_ID",
+          "example": "1119"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "1102"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:100000"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type l2vpn;\n        protocols {\n            l2vpn {\n                site r19 {\n                    interface $AC_INTF.$UNIT {\n                        remote-site-id $REMOTE_SITE_ID;\n                    }\n                    site-identifier $SITE_ID;\n                }\n                encapsulation-type ethernet;\n                no-control-word;\n                flow-label-transmit;\n                flow-label-receive;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "evo/services/l2vpn-kompella-vlan-based": {
+      "osKey": "evo",
+      "category": "services",
+      "name": "l2vpn-kompella-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-0/0/13"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "l2vpn_group_200"
+        },
+        {
+          "name": "$RD",
+          "example": "63535:102000"
+        },
+        {
+          "name": "$REMOTE_SITE_ID",
+          "example": "1119"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "1102"
+        },
+        {
+          "name": "$UNIT",
+          "example": "200"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:102000"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type l2vpn;\n        protocols {\n            l2vpn {\n                site r2 {\n                    interface $AC_INTF.$UNIT {\n                        remote-site-id $REMOTE_SITE_ID;\n                    }\n                    site-identifier $SITE_ID;\n                }\n                encapsulation-type ethernet-vlan;\n                no-control-word;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/cos/classifiers": {
+      "osKey": "junos",
+      "category": "cos",
+      "name": "classifiers",
+      "variables": [],
+      "body": "classifiers {\n    dscp CL-DSCP {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points cs6;\n            loss-priority high code-points cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points [ cs4 af41 ];\n            loss-priority medium-high code-points af42;\n            loss-priority high code-points af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ cs3 af31 ];\n            loss-priority medium-high code-points af32;\n            loss-priority high code-points af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ cs2 af21 ];\n            loss-priority medium-high code-points af22;\n            loss-priority high code-points af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ cs1 af11 ];\n            loss-priority medium-high code-points af12;\n            loss-priority high code-points af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority high code-points be;\n        }\n    }\n    dscp-ipv6 CL-DSCP-IPV6 {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points cs6;\n            loss-priority high code-points cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points [ cs4 af41 ];\n            loss-priority medium-high code-points af42;\n            loss-priority high code-points af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ cs3 af31 ];\n            loss-priority medium-high code-points af32;\n            loss-priority high code-points af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ cs2 af21 ];\n            loss-priority medium-high code-points af22;\n            loss-priority high code-points af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ cs1 af11 ];\n            loss-priority medium-high code-points af12;\n            loss-priority high code-points af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority high code-points be;\n        }\n    }\n    exp CL-MPLS {\n        import default;\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-points 110;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-points 100;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-points 101;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-points 011;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-points 111;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points 001;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-points 000;\n        }\n    }\n    ieee-802.1 CL-8021P {\n        forwarding-class FC-HIGH {\n            loss-priority low code-points [ 101 100 ];\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-points [ 011 010 ];\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-points [ 001 000 ];\n        }\n    }\n}"
+    },
+    "junos/cos/cos-binding-ieee8021p": {
+      "osKey": "junos",
+      "category": "cos",
+      "name": "cos-binding-ieee8021p",
+      "variables": [],
+      "body": "interfaces {\n    $AC_INTF {\n        scheduler-map SM-5G-SCHEDULER;\n        unit $UNIT {\n            classifiers {\n                ieee-802.1 CL-8021P;\n            }\n            rewrite-rules {\n                ieee-802.1 RR-8021P;\n            }\n        }\n    }\n}"
+    },
+    "junos/cos/cos-binding-mpls": {
+      "osKey": "junos",
+      "category": "cos",
+      "name": "cos-binding-mpls",
+      "variables": [],
+      "body": "interfaces {\n    $AC_INTF {\n        scheduler-map SM-5G-SCHEDULER;\n        unit $UNIT {\n            classifiers {\n                exp CL-MPLS;\n            }\n            rewrite-rules {\n                exp RR-MPLS;\n            }\n        }\n    }\n}"
+    },
+    "junos/cos/rewrite-rules": {
+      "osKey": "junos",
+      "category": "cos",
+      "name": "rewrite-rules",
+      "variables": [],
+      "body": "rewrite-rules {\n    dscp RR-DSCP {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point cs6;\n            loss-priority high code-point cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point af41;\n            loss-priority medium-high code-point af42;\n            loss-priority high code-point af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point ef;\n            loss-priority high code-point ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point af31;\n            loss-priority medium-high code-point af32;\n            loss-priority high code-point af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point cs7;\n            loss-priority high code-point cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point af21;\n            loss-priority medium-high code-point af22;\n            loss-priority high code-point af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point af11;\n            loss-priority medium-high code-point af12;\n            loss-priority high code-point af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point be;\n            loss-priority high code-point be;\n        }\n    }\n    dscp-ipv6 RR-DSCP-IPV6 {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point cs6;\n            loss-priority high code-point cs5;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point af41;\n            loss-priority medium-high code-point af42;\n            loss-priority high code-point af43;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point ef;\n            loss-priority high code-point ef;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point af31;\n            loss-priority medium-high code-point af32;\n            loss-priority high code-point af33;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point cs7;\n            loss-priority high code-point cs7;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point af21;\n            loss-priority medium-high code-point af22;\n            loss-priority high code-point af23;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point af11;\n            loss-priority medium-high code-point af12;\n            loss-priority high code-point af13;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point be;\n            loss-priority high code-point be;\n        }\n    }\n    exp RR-MPLS {\n        forwarding-class FC-SIGNALING {\n            loss-priority low code-point 110;\n            loss-priority high code-point 110;\n        }\n        forwarding-class FC-LLQ {\n            loss-priority low code-point 100;\n            loss-priority medium-high code-point 100;\n            loss-priority high code-point 100;\n        }\n        forwarding-class FC-REALTIME {\n            loss-priority low code-point 101;\n            loss-priority high code-point 101;\n        }\n        forwarding-class FC-HIGH {\n            loss-priority low code-point 011;\n            loss-priority medium-high code-point 011;\n            loss-priority high code-point 011;\n        }\n        forwarding-class FC-CONTROL {\n            loss-priority low code-point 111;\n            loss-priority high code-point 111;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point 010;\n            loss-priority medium-high code-point 010;\n            loss-priority high code-point 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point 001;\n            loss-priority medium-high code-point 001;\n            loss-priority high code-point 001;\n        }\n        forwarding-class FC-BEST-EFFORT {\n            loss-priority low code-point 000;\n            loss-priority high code-point 000;\n        }\n    }\n    ieee-802.1 RR-8021P {\n        forwarding-class FC-HIGH {\n            loss-priority low code-point 100;\n        }\n        forwarding-class FC-MEDIUM {\n            loss-priority low code-point 010;\n        }\n        forwarding-class FC-LOW {\n            loss-priority low code-point 000;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-bridge-color-aware": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-bridge-color-aware",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge_1"
+        }
+      ],
+      "body": "firewall {\n    family bridge {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-bridge-color-aware-l2cp": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-bridge-color-aware-l2cp",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_port_based_fam_bridge"
+        }
+      ],
+      "body": "firewall {\n    family bridge {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard-l2cp {\n                from {\n                    destination-mac-address {\n                        01:80:c2:00:00:07/48;\n                        01:80:c2:00:00:0e/48;\n                        01:80:c2:00:00:20/48;\n                        01:80:c2:00:00:21/48;\n                        01:80:c2:00:00:22/48;\n                        01:80:c2:00:00:23/48;\n                        01:80:c2:00:00:2a/48;\n                        01:80:c2:00:00:2d/48;\n                        01:80:c2:00:00:2e/48;\n                        01:80:c2:00:00:2f/48;\n                        01:80:c2:00:00:2b/48;\n                        01:80:c2:00:00:24/48;\n                        01:80:c2:00:00:25/48;\n                        01:80:c2:00:00:26/48;\n                        01:80:c2:00:00:27/48;\n                        01:80:c2:00:00:28/48;\n                        01:80:c2:00:00:29/48;\n                        01:80:c2:00:00:2c/48;\n                    }\n                }\n                then {\n                    count l2cp_discard;\n                    discard;\n                }\n            }\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-bridge-color-blind": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-bridge-color-blind",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_elan-evpn"
+        }
+      ],
+      "body": "firewall {\n    family bridge {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-ccc-color-aware": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-ccc-color-aware",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan-based_fam_ccc"
+        }
+      ],
+      "body": "firewall {\n    family ccc {\n        filter $FILTER_NAME {\n            interface-specific;\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-ccc-color-aware-l2cp": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-ccc-color-aware-l2cp",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_port_based_fam_ccc"
+        }
+      ],
+      "body": "firewall {\n    family ccc {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard-l2cp {\n                from {\n                    destination-mac-address {\n                        01:80:c2:00:00:07/48;\n                        01:80:c2:00:00:0e/48;\n                        01:80:c2:00:00:20/48;\n                        01:80:c2:00:00:21/48;\n                        01:80:c2:00:00:22/48;\n                        01:80:c2:00:00:23/48;\n                        01:80:c2:00:00:2a/48;\n                        01:80:c2:00:00:2d/48;\n                        01:80:c2:00:00:2e/48;\n                        01:80:c2:00:00:2f/48;\n                        01:80:c2:00:00:2b/48;\n                        01:80:c2:00:00:24/48;\n                        01:80:c2:00:00:25/48;\n                        01:80:c2:00:00:26/48;\n                        01:80:c2:00:00:27/48;\n                        01:80:c2:00:00:28/48;\n                        01:80:c2:00:00:29/48;\n                        01:80:c2:00:00:2c/48;\n                    }\n                }\n                then {\n                    count l2cp_discard;\n                    discard;\n                }\n            }\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-aware;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/firewall/filter-ccc-color-blind": {
+      "osKey": "junos",
+      "category": "firewall",
+      "name": "filter-ccc-color-blind",
+      "variables": [
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        }
+      ],
+      "body": "firewall {\n    family ccc {\n        filter $FILTER_NAME {\n            interface-specific;\n            term discard_pcp {\n                from {\n                    learn-vlan-1p-priority [ 6 7 ];\n                }\n                then {\n                    count discard_pcp6_7;\n                    discard;\n                }\n            }\n            term high_class {\n                from {\n                    learn-vlan-1p-priority [ 5 4 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count high_class;\n                }\n            }\n            term medium_class {\n                from {\n                    learn-vlan-1p-priority [ 3 2 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate medium_policer;\n                    }\n                    count class_medium;\n                }\n            }\n            term low_class {\n                from {\n                    learn-vlan-1p-priority [ 0 1 ];\n                }\n                then {\n                    three-color-policer {\n                        two-rate low_policer;\n                    }\n                    count class_low;\n                }\n            }\n            term default {\n                then {\n                    three-color-policer {\n                        two-rate high_policer;\n                    }\n                    count default;\n                }\n            }\n        }\n    }\n    three-color-policer high_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 3500000000;\n            peak-burst-size 35125;\n        }\n    }\n    three-color-policer low_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 22k;\n            committed-burst-size 1500;\n            peak-information-rate 3500000000;\n            peak-burst-size 35k;\n        }\n    }\n    three-color-policer medium_policer {\n        action {\n            loss-priority high then discard;\n        }\n        two-rate {\n            color-blind;\n            committed-information-rate 3500000000;\n            committed-burst-size 35k;\n            peak-information-rate 7g;\n            peak-burst-size 70k;\n        }\n    }\n}"
+    },
+    "junos/interfaces/ethernet-bridge": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "ethernet-bridge",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$MTU",
+          "example": "9192"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        }
+      ],
+      "body": "$AC_INTF {\n    mtu $MTU;\n    encapsulation ethernet-bridge;\n    unit $UNIT {\n        family bridge {\n            filter {\n                input f_port_based_fam_bridge;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/ethernet-ccc": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "ethernet-ccc",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        }
+      ],
+      "body": "$AC_INTF {\n    encapsulation ethernet-ccc;\n    unit $UNIT {\n        family ccc {\n            filter {\n                input f_port_based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/pseudowire-subscriber": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "pseudowire-subscriber",
+      "variables": [
+        {
+          "name": "$PS_ANCHOR",
+          "example": "lt-0/0/0"
+        },
+        {
+          "name": "$PS_SERVICE",
+          "example": "4004"
+        },
+        {
+          "name": "$PS_TRANSPORT",
+          "example": "ps22"
+        },
+        {
+          "name": "$VESI_ID",
+          "example": "00:11:11:11:44:11:11:30:02:0a"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4004"
+        }
+      ],
+      "body": "$PS_TRANSPORT {\n    anchor-point {\n        $PS_ANCHOR;\n    }\n    vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit 0 {\n        encapsulation ethernet-ccc;\n    }\n    unit $PS_SERVICE {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        esi {\n            $VESI_ID;\n            all-active;\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4005"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4005"
+        }
+      ],
+      "body": "$AC_INTF {\n    vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        family bridge {\n            filter {\n                input f_vlan_based_fam_bridge_1;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge-esi": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge-esi",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:70:11:40:11:11:11:00:00:64"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4011"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4011"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family bridge {\n            filter {\n                input f_elan-evpn;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge-esi-etree-root": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge-esi-etree-root",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae10"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:10:11:11:40:80:01:62:00:01"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4080"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4080"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family bridge {\n            filter {\n                input f_vlan_based_fam_bridge;\n            }\n        }\n        etree-ac-role root;\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge-esi-v3": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge-esi-v3",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae10"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:11:11:11:11:44:11:30:01:0a"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4004"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4004"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family bridge {\n            filter {\n                input f_vlan_based_fam_bridge;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge-etree-leaf": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge-etree-leaf",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/5"
+        },
+        {
+          "name": "$MTU",
+          "example": "9102"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4080"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4080"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    mtu $MTU;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        family bridge {\n            filter {\n                input f_vlan_based_fam_bridge;\n            }\n        }\n        etree-ac-role leaf;\n    }\n}"
+    },
+    "junos/interfaces/vlan-bridge-etree-root": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-bridge-etree-root",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae10"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4080"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4080"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-bridge;\n        vlan-id $VLAN;\n        family bridge {\n            filter {\n                input f_vlan_based_fam_bridge;\n            }\n        }\n        etree-ac-role root;\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/0/13:2"
+        },
+        {
+          "name": "$UNIT_1",
+          "example": "4007"
+        },
+        {
+          "name": "$UNIT_2",
+          "example": "4008"
+        },
+        {
+          "name": "$VLAN_1",
+          "example": "4007"
+        },
+        {
+          "name": "$VLAN_2",
+          "example": "4008"
+        }
+      ],
+      "body": "interfaces {\n    $AC_INTF {\n        flexible-vlan-tagging;\n        encapsulation flexible-ethernet-services;\n        unit $UNIT_1 {\n            encapsulation vlan-ccc;\n            vlan-id $VLAN_1;\n            family ccc {\n                filter {\n                    input f_vlan_based_fam_bridge;\n                }\n            }\n        }\n        unit $UNIT_2 {\n            encapsulation vlan-ccc;\n            vlan-id $VLAN_2;\n            family ccc {\n                filter {\n                    input f_vlan_based_fam_bridge;\n                }\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-1-unit": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-1/0/3"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4007"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4007"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-1-unit-list": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-list",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-1/0/3"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN_LIST",
+          "example": "800-809"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id-list $VLAN_LIST;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-1-unit-list-push": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-list-push",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-1/0/3"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$SVLAN",
+          "example": "4090"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN_LIST",
+          "example": "800-809"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id-list $VLAN_LIST;\n        input-vlan-map {\n            push;\n            vlan-id $SVLAN;\n        }\n        output-vlan-map pop;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-1-unit-qinq": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-1-unit-qinq",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-1/0/3"
+        },
+        {
+          "name": "$FILTER_NAME",
+          "example": "f_vlan_based_fam_bridge"
+        },
+        {
+          "name": "$SVLAN",
+          "example": "4090"
+        },
+        {
+          "name": "$UNIT",
+          "example": "800"
+        },
+        {
+          "name": "$VLAN",
+          "example": "800"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-tags outer $SVLAN inner $VLAN;\n        family ccc {\n            filter {\n                input $FILTER_NAME;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-vlan-map": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-vlan-map",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/0/6"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "4080"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4010"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4010"
+        }
+      ],
+      "body": "$AC_INTF {\n    flexible-vlan-tagging;\n    encapsulation flexible-ethernet-services;\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        family ccc {\n            filter {\n                input f_vlan-based_fam_ccc;\n            }\n        }\n    }\n}"
+    },
+    "junos/interfaces/vlan-ccc-vlan-map-esi": {
+      "osKey": "junos",
+      "category": "interfaces",
+      "name": "vlan-ccc-vlan-map-esi",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$ESI_ID",
+          "example": "00:10:11:49:30:11:01:00:00:00"
+        },
+        {
+          "name": "$INPUT_VID",
+          "example": "4094"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4009"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4009"
+        }
+      ],
+      "body": "$AC_INTF {\n    unit $UNIT {\n        encapsulation vlan-ccc;\n        vlan-id $VLAN;\n        input-vlan-map {\n            push;\n            vlan-id $INPUT_VID;\n        }\n        output-vlan-map pop;\n        esi {\n            $ESI_ID;\n            all-active;\n        }\n        family ccc {\n            filter {\n                input f_eline-evpn-vpws;\n            }\n        }\n    }\n}"
+    },
+    "junos/policy/policy-vpn-rt-export-gold": {
+      "osKey": "junos",
+      "category": "policy",
+      "name": "policy-vpn-rt-export-gold",
+      "variables": [
+        {
+          "name": "$COMM_RT",
+          "example": "63536:4080"
+        },
+        {
+          "name": "$POLICY_NAME",
+          "example": "evpn_group_80_4080"
+        },
+        {
+          "name": "$VPN_RT_COMM",
+          "example": "evpn_group_80_4080_RT"
+        }
+      ],
+      "body": "policy-options {\n    policy-statement $POLICY_NAME {\n        term a {\n            then {\n                community add $VPN_RT_COMM;\n                community add CM-TC-MAP2GOLD;\n                accept;\n            }\n        }\n        term b {\n            then reject;\n        }\n    }\n    community $VPN_RT_COMM members target:$COMM_RT;\n    community CM-TC-MAP2GOLD members color:0:4000;\n}"
+    },
+    "junos/services/bgp-vpls": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "bgp-vpls",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$BD_NAME",
+          "example": "vlan4012"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "vpls_group_103_4012"
+        },
+        {
+          "name": "$LABEL_BLOCK_SIZE",
+          "example": "8"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.19:44012"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "4"
+        },
+        {
+          "name": "$SITE_NAME",
+          "example": "r19"
+        },
+        {
+          "name": "$SITE_RANGE",
+          "example": "10"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4012"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4012"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:1094012"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type virtual-switch;\n        protocols {\n            vpls {\n                site $SITE_NAME {\n                    site-identifier $SITE_ID;\n                }\n                site-range $SITE_RANGE;\n                label-block-size $LABEL_BLOCK_SIZE;\n                no-tunnel-services;\n            }\n        }\n        bridge-domains {\n            $BD_NAME {\n                vlan-id $VLAN;\n                interface $AC_INTF.$UNIT;\n                bridge-options {\n                    no-normalization;\n                }\n            }\n        }\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/bgp-vpls-p2p": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "bgp-vpls-p2p",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "vpls_group_4005"
+        },
+        {
+          "name": "$LABEL_BLOCK_SIZE",
+          "example": "2"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.19:44444"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "3"
+        },
+        {
+          "name": "$SITE_NAME",
+          "example": "r19"
+        },
+        {
+          "name": "$SITE_RANGE",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4005"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4005"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "64535:44444"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type virtual-switch;\n        protocols {\n            vpls {\n                site $SITE_NAME {\n                    site-identifier $SITE_ID;\n                }\n                site-range $SITE_RANGE;\n                label-block-size $LABEL_BLOCK_SIZE;\n                no-tunnel-services;\n            }\n        }\n        bridge-domains {\n            vlan4005 {\n                vlan-id $VLAN;\n                interface $AC_INTF.$UNIT;\n                bridge-options {\n                    no-normalization;\n                }\n            }\n        }\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-elan-port-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-elan-port-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "MEF_EVPN_ELAN_PORT_BASED"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.19:4014"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:4014"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn;\n        protocols {\n            evpn {\n                encapsulation mpls;\n                no-control-word;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-elan-vlan-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-elan-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_90_4011"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.0:64011"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4011"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:64011"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn;\n        protocols {\n            evpn {\n                encapsulation mpls;\n            }\n        }\n        vlan-id none;\n        no-normalization;\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-elan-vlan-based-floating-pw": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-elan-vlan-based-floating-pw",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae10"
+        },
+        {
+          "name": "$PS_SERVICE",
+          "example": "4004"
+        },
+        {
+          "name": "$PS_TRANSPORT",
+          "example": "ps22"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.10:40004"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4004"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4004"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "4004:4004"
+        }
+      ],
+      "body": "routing-instances {\n    $VLAN-evpn-floating-pw {\n        instance-type evpn;\n        protocols {\n            evpn;\n        }\n        vlan-id $VLAN;\n        interface $AC_INTF.$UNIT;\n        interface $PS_TRANSPORT.$PS_SERVICE;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-etree-vlan-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-etree-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae10"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_80_4080"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.10:4080"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4080"
+        },
+        {
+          "name": "$VLAN",
+          "example": "4080"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63536:4080"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn;\n        protocols {\n            evpn {\n                interface $AC_INTF.$UNIT;\n                evpn-etree;\n            }\n        }\n        vlan-id $VLAN;\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-fxc-vlan-unaware-1": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-fxc-vlan-unaware-1",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "et-1/0/3"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_4007"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "2"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.10:40001"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "1"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4007"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:40001"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                flexible-cross-connect-vlan-unaware;\n                group fxc {\n                    interface $AC_INTF.$UNIT;\n                    service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n            }\n        }\n        route-distinguisher $RD;\n        vrf-export $INSTANCE_NAME;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/evpn-vpws-vlan-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "evpn-vpws-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "ae11"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "evpn_group_30_4009"
+        },
+        {
+          "name": "$LOCAL_VID",
+          "example": "1"
+        },
+        {
+          "name": "$RD",
+          "example": "10.0.0.0:4999"
+        },
+        {
+          "name": "$REMOTE_VID",
+          "example": "2"
+        },
+        {
+          "name": "$UNIT",
+          "example": "4009"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:4999"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type evpn-vpws;\n        protocols {\n            evpn {\n                interface $AC_INTF.$UNIT {\n                    vpws-service-id {\n                        local $LOCAL_VID;\n                        remote $REMOTE_VID;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/l2circuit-floating-pw": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "l2circuit-floating-pw",
+      "variables": [
+        {
+          "name": "$PS_TRANSPORT",
+          "example": "ps22"
+        },
+        {
+          "name": "$PW_LABEL_IN",
+          "example": "1000022"
+        },
+        {
+          "name": "$PW_LABEL_OUT",
+          "example": "1000022"
+        },
+        {
+          "name": "$PW_NEIGHBOR",
+          "example": "10.0.0.18"
+        },
+        {
+          "name": "$VC_ID",
+          "example": "10120"
+        }
+      ],
+      "body": "protocols {\n    l2circuit {\n        neighbor $PW_NEIGHBOR {\n            interface $PS_TRANSPORT.0 {\n                static {\n                    incoming-label $PW_LABEL_IN;\n                    outgoing-label $PW_LABEL_OUT;\n                }\n                virtual-circuit-id $VC_ID;\n                encapsulation-type ethernet-vlan;\n            }\n        }\n    }\n}"
+    },
+    "junos/services/l2vpn-kompella-port-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "l2vpn-kompella-port-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "MEF_L2VPN_PORT_BASED"
+        },
+        {
+          "name": "$RD",
+          "example": "63535:100000"
+        },
+        {
+          "name": "$REMOTE_SITE_ID",
+          "example": "1102"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "1119"
+        },
+        {
+          "name": "$UNIT",
+          "example": "0"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:100000"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type l2vpn;\n        protocols {\n            l2vpn {\n                site r19 {\n                    interface $AC_INTF.$UNIT {\n                        remote-site-id $REMOTE_SITE_ID;\n                    }\n                    site-identifier $SITE_ID;\n                }\n                encapsulation-type ethernet;\n                no-control-word;\n                flow-label-transmit;\n                flow-label-receive;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    },
+    "junos/services/l2vpn-kompella-vlan-based": {
+      "osKey": "junos",
+      "category": "services",
+      "name": "l2vpn-kompella-vlan-based",
+      "variables": [
+        {
+          "name": "$AC_INTF",
+          "example": "xe-0/1/0"
+        },
+        {
+          "name": "$INSTANCE_NAME",
+          "example": "l2vpn_group_200"
+        },
+        {
+          "name": "$RD",
+          "example": "63535:112000"
+        },
+        {
+          "name": "$REMOTE_SITE_ID",
+          "example": "1102"
+        },
+        {
+          "name": "$SITE_ID",
+          "example": "1119"
+        },
+        {
+          "name": "$UNIT",
+          "example": "200"
+        },
+        {
+          "name": "$VRF_TARGET",
+          "example": "63535:102000"
+        }
+      ],
+      "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type l2vpn;\n        protocols {\n            l2vpn {\n                site r19 {\n                    interface $AC_INTF.$UNIT {\n                        remote-site-id $REMOTE_SITE_ID;\n                    }\n                    site-identifier $SITE_ID;\n                }\n                encapsulation-type ethernet-vlan;\n                no-control-word;\n            }\n        }\n        interface $AC_INTF.$UNIT;\n        route-distinguisher $RD;\n        vrf-target target:$VRF_TARGET;\n    }\n}"
+    }
+  }
+}

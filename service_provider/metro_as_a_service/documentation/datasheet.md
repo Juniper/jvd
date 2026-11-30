@@ -25,12 +25,15 @@ foundation.
 
 | Role | In the network |
 |---|---|
-| **Metro Access Node (AN / MA)** | Terminates customer UNIs at the edge — fabric access leaf (AN) and multi-ring access node (MA). |
-| **Lean Spine / Aggregation (AG)** | Spine of the two-stage metro fabric; aggregates access leaves. |
+| **Access Node (AN)** | Terminates customer UNIs at the edge — fabric access leaf. |
+| **Metro Access (MA)** | Terminates customer UNIs at the edge — multi-ring access node. |
 | **Metro Edge Gateway (MEG)** | Border-leaf; extends advanced L2/L3 services and cloud / edge-compute interconnect toward subscribers. |
 | **Multi-Services Edge (MSE)** | High-scale L2/L3 service termination — PWHT, hosted Internet VRF, and complex service interconnect. |
-| **Metro Distribution Router (MDR)** | Inter-ring distribution across the multi-ring access domain. |
-| **Core (CR)** | SR-MPLS core and peering between metro domains and the wider network. |
+
+> Note: The transport roles carry no MEF service configuration and have no configuration file in this JVD:
+> - Lean Spine / Aggregation (AG) — spine of the two-stage metro fabric; aggregates access leaves.
+> - Metro Distribution Router (MDR) — inter-ring distribution across the multi-ring access domain.
+> - Core (CR) — SR-MPLS core and peering between metro domains and the wider network.
 
 ## Featured platforms
 

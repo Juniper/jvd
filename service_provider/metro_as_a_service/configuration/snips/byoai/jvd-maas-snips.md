@@ -1,26 +1,456 @@
-# JVD Metro-as-a-Service snippet library
+# JVD Metro as a Service (MaaS) snippet library
 
-## evo/apply-groups/mef-forwarding-profile.conf
+## evo/class-of-service/forwarding-classes/fc-8class-model.conf
 
 ```
 /*
- * Topic:   Apply-group: mef forwarding profile (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
+ * Topic: Eight forwarding classes, one per queue
  * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - Enables MEF forwarding profile system-wide
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
  */
-system {
-    packet-forwarding-options {
-        mef-forwarding-profile;
+class-of-service {
+    forwarding-classes {
+        class FC-SIGNALING queue-num 7;
+        class FC-LLQ queue-num 6;
+        class FC-REALTIME queue-num 5;
+        class FC-HIGH queue-num 4;
+        class FC-CONTROL queue-num 3;
+        class FC-MEDIUM queue-num 2;
+        class FC-LOW queue-num 1;
+        class FC-BEST-EFFORT queue-num 0;
+    }
+}
+```
+
+## evo/class-of-service/interfaces/ifd-scheduler-map.conf
+
+```
+/*
+ * Topic: Scheduler map on an interface
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 6
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 6
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 6
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 4
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 6
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 10
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 12
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 6
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 10
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 12
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 6
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 3
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 3
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 10
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 12
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 6
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 3
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 12
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 6
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 3
+ *   eline_epl_l2vpn/an3_acx7100-48l 6
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 6
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 10
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 12
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 6
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 3
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 3
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 6
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 3
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 3
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 10
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 12
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 6
+ *   eline_evpl_floating_pw/ma1-2_acx7024 3
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 6
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 10
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 12
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 6
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 3
+ *   total 268
+ * Pair with:
+ *  - evo/class-of-service/scheduler-maps/sm-5g-scheduler.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $COS_INTF  e.g. ae55
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            scheduler-map SM-5G-SCHEDULER;
+        }
+    }
+}
+```
+
+## evo/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf
+
+```
+/*
+ * Topic: Logical-interface EXP classifier and rewrite rule
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 6
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 6
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 4
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 2
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 4
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 8
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 8
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 4
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 8
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 8
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 4
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 2
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 2
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 8
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 8
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 4
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 2
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 8
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 4
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 2
+ *   eline_epl_l2vpn/an3_acx7100-48l 4
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 4
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 8
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 8
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 4
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 2
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 2
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 4
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 8
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 8
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 4
+ *   eline_evpl_floating_pw/ma1-2_acx7024 2
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 4
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 8
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 8
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 4
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 2
+ *   total 190
+ * Pair with:
+ *  - evo/cos/classifiers.conf
+ *  - evo/cos/rewrite-rules.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $COS_INTF  e.g. ae55
+ *   $UNIT      e.g. 1
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            unit $UNIT {
+                classifiers {
+                    exp CL-MPLS;
+                }
+                rewrite-rules {
+                    exp RR-MPLS;
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf
+
+```
+/*
+ * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 3
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 3
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 2
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 2
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 2
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 2
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 2
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 2
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 2
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 2
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 2
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 2
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 2
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 2
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 2
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 2
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 2
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 3
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 2
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 3
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 2
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 2
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 2
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 68
+ * Pair with:
+ *  - evo/cos/classifiers.conf
+ *  - evo/cos/rewrite-rules.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $COS_INTF  e.g. et-0/0/0
+ *   $UNIT      e.g. 2500
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            unit $UNIT {
+                classifiers {
+                    ieee-802.1 CL-8021P;
+                }
+                rewrite-rules {
+                    ieee-802.1 RR-8021P;
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/class-of-service/scheduler-maps/sm-5g-scheduler.conf
+
+```
+/*
+ * Topic: Scheduler map SM-5G-SCHEDULER binding the eight forwarding classes to their schedulers
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with:
+ *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
+ *  - evo/class-of-service/schedulers/schedulers-8class-evo.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    scheduler-maps {
+        SM-5G-SCHEDULER {
+            forwarding-class FC-SIGNALING scheduler SC-SIGNALING;
+            forwarding-class FC-LLQ scheduler SC-LLQ;
+            forwarding-class FC-REALTIME scheduler SC-REALTIME;
+            forwarding-class FC-HIGH scheduler SC-HIGH;
+            forwarding-class FC-CONTROL scheduler SC-CONTROL;
+            forwarding-class FC-MEDIUM scheduler SC-MEDIUM;
+            forwarding-class FC-LOW scheduler SC-LOW;
+            forwarding-class FC-BEST-EFFORT scheduler SC-BEST-EFFORT;
+        }
+    }
+}
+```
+
+## evo/class-of-service/schedulers/schedulers-8class-evo.conf
+
+```
+/*
+ * Topic: Eight schedulers (SC-SIGNALING to SC-BEST-EFFORT) with transmit rates, buffer sizes and priorities, 4 shaping rates — ACX7000 (Junos OS Evolved) variant
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    schedulers {
+        SC-SIGNALING {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority strict-high;
+        }
+        SC-LLQ {
+            shaping-rate percent 40;
+            buffer-size percent 10;
+            priority low-latency;
+        }
+        SC-REALTIME {
+            shaping-rate percent 30;
+            buffer-size percent 20;
+            priority medium-high;
+        }
+        SC-HIGH {
+            transmit-rate percent 40;
+            buffer-size percent 30;
+            priority low;
+        }
+        SC-CONTROL {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority high;
+        }
+        SC-MEDIUM {
+            transmit-rate percent 30;
+            buffer-size percent 20;
+            priority low;
+        }
+        SC-LOW {
+            transmit-rate percent 20;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-BEST-EFFORT {
+            transmit-rate {
+                remainder;
+            }
+            buffer-size {
+                remainder;
+            }
+            priority low;
+        }
     }
 }
 ```
@@ -29,237 +459,170 @@ system {
 
 ```
 /*
- * Topic:   Class-of-service: classifiers (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
+ * Topic: Eight-class DSCP, DSCP IPv6 and EXP classifiers (each importing the default classifier) and an IEEE 802.1p classifier
  * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with:
+ *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
  *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ * Peers with: n/a
+ * Variables: none
  */
-classifiers {
-    dscp CL-DSCP {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points cs6;
-            loss-priority high code-points cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points [ cs4 af41 ];
-            loss-priority medium-high code-points af42;
-            loss-priority high code-points af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ cs3 af31 ];
-            loss-priority medium-high code-points af32;
-            loss-priority high code-points af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ cs2 af21 ];
-            loss-priority medium-high code-points af22;
-            loss-priority high code-points af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ cs1 af11 ];
-            loss-priority medium-high code-points af12;
-            loss-priority high code-points af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority high code-points be;
-        }
-    }
-    dscp-ipv6 CL-DSCP-IPV6 {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points cs6;
-            loss-priority high code-points cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points [ cs4 af41 ];
-            loss-priority medium-high code-points af42;
-            loss-priority high code-points af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ cs3 af31 ];
-            loss-priority medium-high code-points af32;
-            loss-priority high code-points af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ cs2 af21 ];
-            loss-priority medium-high code-points af22;
-            loss-priority high code-points af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ cs1 af11 ];
-            loss-priority medium-high code-points af12;
-            loss-priority high code-points af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority high code-points be;
-        }
-    }
-    exp CL-MPLS {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points 110;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points 100;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points 101;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points 011;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points 111;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points 001;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-points 000;
-        }
-    }
-    ieee-802.1 CL-8021P {
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ 101 100 ];
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ 011 010 ];
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ 001 000 ];
-        }
-    }
-}
-```
-
-## evo/cos/cos-binding-ieee8021p.conf
-
-```
-/*
- * Topic:   Class-of-service: cos binding ieee8021p (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - L2 CE-facing CoS binding (classify + rewrite IEEE 802.1p)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/forwarding-classes.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/cos/scheduler-map.conf
- *   - evo/cos/schedulers.conf
- *
- * Variables:
- *   (none)
- */
-interfaces {
-    $AC_INTF {
-        scheduler-map SM-5G-SCHEDULER;
-        unit $UNIT {
-            classifiers {
-                ieee-802.1 CL-8021P;
+class-of-service {
+    classifiers {
+        dscp CL-DSCP {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points cs6;
+                loss-priority high code-points cs5;
             }
-            rewrite-rules {
-                ieee-802.1 RR-8021P;
+            forwarding-class FC-LLQ {
+                loss-priority low code-points [ cs4 af41 ];
+                loss-priority medium-high code-points af42;
+                loss-priority high code-points af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ cs3 af31 ];
+                loss-priority medium-high code-points af32;
+                loss-priority high code-points af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ cs2 af21 ];
+                loss-priority medium-high code-points af22;
+                loss-priority high code-points af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ cs1 af11 ];
+                loss-priority medium-high code-points af12;
+                loss-priority high code-points af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority high code-points be;
             }
         }
-    }
-}
-
-```
-
-## evo/cos/cos-binding-mpls.conf
-
-```
-/*
- * Topic:   Class-of-service: cos binding mpls (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - MPLS core-facing CoS binding (classify + rewrite EXP)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/forwarding-classes.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/cos/scheduler-map.conf
- *   - evo/cos/schedulers.conf
- *
- * Variables:
- *   (none)
- */
-interfaces {
-    $AC_INTF {
-        scheduler-map SM-5G-SCHEDULER;
-        unit $UNIT {
-            classifiers {
-                exp CL-MPLS;
+        dscp-ipv6 CL-DSCP-IPV6 {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points cs6;
+                loss-priority high code-points cs5;
             }
-            rewrite-rules {
-                exp RR-MPLS;
+            forwarding-class FC-LLQ {
+                loss-priority low code-points [ cs4 af41 ];
+                loss-priority medium-high code-points af42;
+                loss-priority high code-points af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ cs3 af31 ];
+                loss-priority medium-high code-points af32;
+                loss-priority high code-points af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ cs2 af21 ];
+                loss-priority medium-high code-points af22;
+                loss-priority high code-points af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ cs1 af11 ];
+                loss-priority medium-high code-points af12;
+                loss-priority high code-points af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority high code-points be;
+            }
+        }
+        exp CL-MPLS {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points 110;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-points 100;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points 101;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points 011;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points 111;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points 001;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-points 000;
+            }
+        }
+        ieee-802.1 CL-8021P {
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ 101 100 ];
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ 011 010 ];
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ 001 000 ];
             }
         }
     }
-}
-
-```
-
-## evo/cos/forwarding-classes.conf
-
-```
-/*
- * Topic:   Class-of-service: forwarding classes (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-forwarding-classes {
-    class FC-SIGNALING queue-num 7;
-    class FC-LLQ queue-num 6;
-    class FC-REALTIME queue-num 5;
-    class FC-HIGH queue-num 4;
-    class FC-CONTROL queue-num 3;
-    class FC-MEDIUM queue-num 2;
-    class FC-LOW queue-num 1;
-    class FC-BEST-EFFORT queue-num 0;
 }
 ```
 
@@ -267,277 +630,369 @@ forwarding-classes {
 
 ```
 /*
- * Topic:   Class-of-service: rewrite rules (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
+ * Topic: Eight-class DSCP, DSCP IPv6, EXP and IEEE 802.1p rewrite rules
  * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with:
+ *  - evo/class-of-service/forwarding-classes/fc-8class-model.conf
  *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *   - Rewrite-rules for egress marking
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ * Peers with: n/a
+ * Variables: none
  */
-rewrite-rules {
-    dscp RR-DSCP {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point cs6;
-            loss-priority high code-point cs5;
+class-of-service {
+    rewrite-rules {
+        dscp RR-DSCP {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point cs6;
+                loss-priority high code-point cs5;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point af41;
+                loss-priority medium-high code-point af42;
+                loss-priority high code-point af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point ef;
+                loss-priority high code-point ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point af31;
+                loss-priority medium-high code-point af32;
+                loss-priority high code-point af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point cs7;
+                loss-priority high code-point cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point af21;
+                loss-priority medium-high code-point af22;
+                loss-priority high code-point af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point af11;
+                loss-priority medium-high code-point af12;
+                loss-priority high code-point af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point be;
+                loss-priority high code-point be;
+            }
         }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point af41;
-            loss-priority medium-high code-point af42;
-            loss-priority high code-point af43;
+        dscp-ipv6 RR-DSCP-IPV6 {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point cs6;
+                loss-priority high code-point cs5;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point af41;
+                loss-priority medium-high code-point af42;
+                loss-priority high code-point af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point ef;
+                loss-priority high code-point ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point af31;
+                loss-priority medium-high code-point af32;
+                loss-priority high code-point af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point cs7;
+                loss-priority high code-point cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point af21;
+                loss-priority medium-high code-point af22;
+                loss-priority high code-point af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point af11;
+                loss-priority medium-high code-point af12;
+                loss-priority high code-point af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point be;
+                loss-priority high code-point be;
+            }
         }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point ef;
-            loss-priority high code-point ef;
+        exp RR-MPLS {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point 110;
+                loss-priority high code-point 110;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point 100;
+                loss-priority medium-high code-point 100;
+                loss-priority high code-point 100;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point 101;
+                loss-priority high code-point 101;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point 011;
+                loss-priority medium-high code-point 011;
+                loss-priority high code-point 011;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point 111;
+                loss-priority high code-point 111;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point 010;
+                loss-priority medium-high code-point 010;
+                loss-priority high code-point 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point 001;
+                loss-priority medium-high code-point 001;
+                loss-priority high code-point 001;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point 000;
+                loss-priority high code-point 000;
+            }
         }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point af31;
-            loss-priority medium-high code-point af32;
-            loss-priority high code-point af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point cs7;
-            loss-priority high code-point cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point af21;
-            loss-priority medium-high code-point af22;
-            loss-priority high code-point af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point af11;
-            loss-priority medium-high code-point af12;
-            loss-priority high code-point af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point be;
-            loss-priority high code-point be;
-        }
-    }
-    dscp-ipv6 RR-DSCP-IPV6 {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point cs6;
-            loss-priority high code-point cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point af41;
-            loss-priority medium-high code-point af42;
-            loss-priority high code-point af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point ef;
-            loss-priority high code-point ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point af31;
-            loss-priority medium-high code-point af32;
-            loss-priority high code-point af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point cs7;
-            loss-priority high code-point cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point af21;
-            loss-priority medium-high code-point af22;
-            loss-priority high code-point af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point af11;
-            loss-priority medium-high code-point af12;
-            loss-priority high code-point af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point be;
-            loss-priority high code-point be;
-        }
-    }
-    exp RR-MPLS {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point 110;
-            loss-priority high code-point 110;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point 100;
-            loss-priority medium-high code-point 100;
-            loss-priority high code-point 100;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point 101;
-            loss-priority high code-point 101;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point 011;
-            loss-priority medium-high code-point 011;
-            loss-priority high code-point 011;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point 111;
-            loss-priority high code-point 111;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point 010;
-            loss-priority medium-high code-point 010;
-            loss-priority high code-point 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point 001;
-            loss-priority medium-high code-point 001;
-            loss-priority high code-point 001;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point 000;
-            loss-priority high code-point 000;
-        }
-    }
-    ieee-802.1 RR-8021P {
-        forwarding-class FC-HIGH {
-            loss-priority low code-point 100;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point 000;
+        ieee-802.1 RR-8021P {
+            forwarding-class FC-HIGH {
+                loss-priority low code-point 100;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point 000;
+            }
         }
     }
 }
 ```
 
-## evo/cos/scheduler-map.conf
+## evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Class-of-service: scheduler map (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
+ * Topic: CCC filter f_eline-evpn-vpws: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   total 1
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - Scheduler-map binding queues to schedulers
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-scheduler-maps {
-    SM-5G-SCHEDULER {
-        forwarding-class FC-SIGNALING scheduler SC-SIGNALING;
-        forwarding-class FC-LLQ scheduler SC-LLQ;
-        forwarding-class FC-REALTIME scheduler SC-REALTIME;
-        forwarding-class FC-HIGH scheduler SC-HIGH;
-        forwarding-class FC-CONTROL scheduler SC-CONTROL;
-        forwarding-class FC-MEDIUM scheduler SC-MEDIUM;
-        forwarding-class FC-LOW scheduler SC-LOW;
-        forwarding-class FC-BEST-EFFORT scheduler SC-BEST-EFFORT;
-    }
-}
-```
-
-## evo/cos/schedulers.conf
-
-```
-/*
- * Topic:   Class-of-service: schedulers (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L), AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - Per-queue scheduler shaping / buffer / priority
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-schedulers {
-    SC-SIGNALING {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority strict-high;
-    }
-    SC-LLQ {
-        shaping-rate percent 40;
-        buffer-size percent 10;
-        priority low-latency;
-    }
-    SC-REALTIME {
-        shaping-rate percent 30;
-        buffer-size percent 20;
-        priority medium-high;
-    }
-    SC-HIGH {
-        transmit-rate percent 40;
-        buffer-size percent 30;
-        priority low;
-    }
-    SC-CONTROL {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority high;
-    }
-    SC-MEDIUM {
-        transmit-rate percent 30;
-        buffer-size percent 20;
-        priority low;
-    }
-    SC-LOW {
-        transmit-rate percent 20;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-BEST-EFFORT {
-        transmit-rate {
-            remainder;
-        }
-        buffer-size {
-            remainder;
-        }
-        priority low;
-    }
-}
-```
-
-## evo/firewall/filter-ccc-color-blind-l2cp.conf
-
-```
-/*
- * Topic:   Firewall: filter ccc color blind l2cp (MEF E-Line / EPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards L2CP/BPDU destination-mac frames
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Junos: MA5 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_port_based_fam_ccc
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
+        filter f_eline-evpn-vpws {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low.conf
+
+```
+/*
+ * Topic: CCC filter f_eline-evpn-vpws: PCP discard, per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   total 2
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ccc {
+        filter f_eline-evpn-vpws {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf
+
+```
+/*
+ * Topic: CCC filter f_port_based_fam_ccc: L2CP discard, PCP discard, per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l
+ * Count:
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   total 3
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ccc {
+        filter f_port_based_fam_ccc {
             interface-specific;
             term discard-l2cp {
                 from {
@@ -619,73 +1074,31 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## evo/firewall/filter-ccc-color-blind-v2.conf
+## evo/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-low.conf
 
 ```
 /*
- * Topic:   Firewall: filter ccc color blind (MEF E-Line / EVPL)
- *
+ * Topic: CCC filter f_vlan_based_fam_bridge: PCP discard, per-PCP three-color policing (color-blind), default to the low policer
  * Seen on:
- *   Evo: MA1.1 (ACX7024), AN3 (ACX7100-48L)
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   total 1
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.2 (ACX7024)
- *   Junos: MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MA5 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
+        filter f_vlan_based_fam_bridge {
             interface-specific;
             term discard_pcp {
                 from {
@@ -739,73 +1152,40 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## evo/firewall/filter-ccc-color-blind.conf
+## evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter ccc color blind (MEF E-Access, E-Line / EVPL)
- *
+ * Topic: CCC filter f_vlan-based_fam_ccc: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Evo: MA3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.2 (ACX7024)
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   total 10
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: MA1.1 (ACX7024), AN3 (ACX7100-48L)
- *   Junos: MA5 (MX204), AN1 (MX204), AN2 (ACX5448), MSE1 (MX304), MSE2 (MX304)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
+        filter f_vlan-based_fam_ccc {
             interface-specific;
             term discard_pcp {
                 from {
@@ -859,73 +1239,273 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
+}
+```
+
+## evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low.conf
+
+```
+/*
+ * Topic: CCC filter f_vlan-based_fam_ccc: PCP discard, per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2vpn_e2e/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   total 5
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ccc {
+        filter f_vlan-based_fam_ccc {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count default;
+                }
+            }
         }
     }
 }
 ```
 
-## evo/firewall/filter-eswitch-color-blind-l2cp.conf
+## evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter eswitch color blind l2cp (MEF E-LAN / EP-LAN)
- *
+ * Topic: Ethernet-switching filter f_elan-evpn: per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.2 (ACX7024)
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   total 3
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ethernet-switching filter (Junos/ACX L2 switching path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards L2CP/BPDU destination-mac frames
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Junos: MA5 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_epl_bridge
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ethernet-switching {
-        filter $FILTER_NAME {
+        filter f_elan-evpn {
+            interface-specific;
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    count high_class;
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    count class_medium;
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    count class_low;
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                }
+            }
+            term default {
+                then {
+                    count default;
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf
+
+```
+/*
+ * Topic: Ethernet-switching filter f_elan-evpn: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   total 11
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ethernet-switching {
+        filter f_elan-evpn {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    discard;
+                    count discard_pcp6_7;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    count high_class;
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    count class_medium;
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    count class_low;
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                }
+            }
+            term default {
+                then {
+                    count default;
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+## evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low.conf
+
+```
+/*
+ * Topic: Ethernet-switching filter f_epl_bridge: L2CP discard, PCP discard, per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   total 2
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ethernet-switching {
+        filter f_epl_bridge {
             interface-specific;
             term discard-l2cp {
                 from {
@@ -1007,72 +1587,31 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## evo/firewall/filter-eswitch-color-blind-v2.conf
+## evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter eswitch color blind (MEF E-LAN / EVP-LAN)
- *
+ * Topic: Ethernet-switching filter f_vlan_based_fam_bridge: per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.2 (ACX7024)
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024
+ * Count:
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   total 1
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ethernet-switching filter (Junos/ACX L2 switching path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024)
- *   Junos: MSE1 (MX304), AN1 (MX204), AN2 (ACX5448)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_elan-evpn
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ethernet-switching {
-        filter $FILTER_NAME {
+        filter f_vlan_based_fam_bridge {
             interface-specific;
             term high_class {
                 from {
@@ -1117,72 +1656,31 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## evo/firewall/filter-eswitch-color-blind.conf
+## evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter eswitch color blind (MEF E-LAN / EVP-LAN, E-Line / EVPL)
- *
+ * Topic: Ethernet-switching filter f_vlan_based_fam_bridge: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
+ *   Junos: (none)
+ *   EVO: eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 1
+ * Pair with:
+ *  - evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ethernet-switching filter (Junos/ACX L2 switching path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Junos: MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), MA5 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_elan-evpn
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ethernet-switching {
-        filter $FILTER_NAME {
+        filter f_vlan_based_fam_bridge {
             interface-specific;
             term discard_pcp {
                 from {
@@ -1236,6 +1734,63 @@ firewall {
             }
         }
     }
+}
+```
+
+## evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer high_policer (color-blind, CIR 3500000000, CBS 35k, PIR 3500000000, PBS 35125); discards high loss priority
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer high_policer {
         action {
             loss-priority high then discard;
@@ -1248,6 +1803,63 @@ firewall {
             peak-burst-size 35125;
         }
     }
+}
+```
+
+## evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer low_policer (color-blind, CIR 22k, CBS 125, PIR 3500000000, PBS 35k); discards high loss priority
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer low_policer {
         action {
             loss-priority high then discard;
@@ -1260,6 +1872,63 @@ firewall {
             peak-burst-size 35k;
         }
     }
+}
+```
+
+## evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer medium_policer (color-blind, CIR 3500000000, CBS 35k, PIR 7g, PBS 70k); discards high loss priority
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer medium_policer {
         action {
             loss-priority high then discard;
@@ -1275,1255 +1944,695 @@ firewall {
 }
 ```
 
-## evo/interfaces/ethernet-bridge-v2.conf
+## evo/interfaces/ifd-ethernet-bridge-mtu-9192.conf
 
 ```
 /*
- * Topic:   Interface: ethernet bridge (MEF E-LAN / EP-LAN)
- *
+ * Topic: Physical interface with Ethernet bridge encapsulation and MTU 9192
  * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation ethernet-bridge
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/services/evpn-elan-bundle-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $MTU      e.g. 9192
- *   $UNIT     e.g. 0
- */
-$AC_INTF {
-    mtu $MTU;
-    encapsulation ethernet-bridge;
-    unit $UNIT {
-        family ethernet-switching {
-            filter {
-                input f_epl_bridge;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/ethernet-bridge.conf
-
-```
-/*
- * Topic:   Interface: ethernet bridge (MEF E-LAN / EP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation ethernet-bridge
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/services/evpn-elan-bundle-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $UNIT     e.g. 0
- */
-$AC_INTF {
-    encapsulation ethernet-bridge;
-    unit $UNIT {
-        family ethernet-switching {
-            filter {
-                input f_epl_bridge;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/ethernet-ccc-v2.conf
-
-```
-/*
- * Topic:   Interface: ethernet ccc (MEF E-Line / EPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation ethernet-ccc
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/l2vpn-kompella-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $UNIT     e.g. 0
- */
-$AC_INTF {
-    encapsulation ethernet-ccc;
-    unit $UNIT {
-        family ccc {
-            filter {
-                input f_eline-evpn-vpws;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/ethernet-ccc.conf
-
-```
-/*
- * Topic:   Interface: ethernet ccc (MEF E-Line / EPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - encapsulation ethernet-ccc
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind-l2cp.conf
- *   - evo/services/evpn-vpws-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $UNIT     e.g. 0
- */
-$AC_INTF {
-    encapsulation ethernet-ccc;
-    unit $UNIT {
-        family ccc {
-            filter {
-                input f_port_based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/irb-l3-vga.conf
-
-```
-/*
- * Topic:   Interface: irb l3 vga (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - IRB unit for L3 termination
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   $IP_ADDRESS  e.g. 198.51.100.2/27
- *   $UNIT        e.g. 4075
- *   $VG_ADDRESS  e.g. 198.51.100.1
- *   $VG_MAC      e.g. 00:01:33:44:11:11
- */
-irb {
-    unit $UNIT {
-        virtual-gateway-accept-data;
-        family inet {
-            address $IP_ADDRESS {
-                virtual-gateway-address $VG_ADDRESS;
-            }
-        }
-        virtual-gateway-v4-mac $VG_MAC;
-    }
-}
-```
-
-## evo/interfaces/irb-l3.conf
-
-```
-/*
- * Topic:   Interface: irb l3 (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - IRB unit for L3 termination
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   $IP_ADDRESS  e.g. 203.0.113.1/27
- *   $MAC         e.g. 00:01:33:44:11:12
- *   $UNIT        e.g. 4075
- */
-irb {
-    unit $UNIT {
-        family inet {
-            address $IP_ADDRESS;
-        }
-        mac $MAC;
-    }
-}
-```
-
-## evo/interfaces/physical-mtu.conf
-
-```
-/*
- * Topic:   Interface: physical mtu (MEF E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - (no auto-generated highlights)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind-l2cp.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/bgp-vpls.conf
- *   - evo/services/evpn-elan-bundle-port-based.conf
- *   - evo/services/evpn-elan-type5.conf
- *   - evo/services/evpn-elan-vlan-bundle.conf
- *   - evo/services/evpn-fxc-vlan-unaware.conf
- *   - evo/services/evpn-vpws-port-based.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *   - evo/services/l2circuit-hsb-hub.conf
- *   - evo/services/l2vpn-kompella-port-based.conf
- *   - evo/services/l2vpn-kompella-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $MTU      e.g. 9102
- */
-$AC_INTF {
-    mtu $MTU;
-}
-```
-
-## evo/interfaces/vlan-bridge-bundle.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge bundle (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/evpn-elan-vlan-bundle.conf
- *
- * Variables:
- *   $AC_INTF          e.g. et-0/0/13
- *   $UNIT             e.g. 4013
- *   $VLAN_LIST_END    e.g. 4014
- *   $VLAN_LIST_START  e.g. 4013
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge-esi-bundle.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge esi bundle (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/evpn-elan-vlan-bundle.conf
- *
- * Variables:
- *   $AC_INTF          e.g. ae67
- *   $ESI_ID           e.g. 00:81:10:13:10:10:10:00:00:01
- *   $UNIT             e.g. 4013
- *   $VLAN_LIST_END    e.g. 4014
- *   $VLAN_LIST_START  e.g. 4013
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge-esi.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge esi (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), AN3 (ACX7100-48L), MEG1 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/evpn-elan-port-based.conf
- *   - evo/services/evpn-elan-type5.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae67
- *   $ESI_ID   e.g. 00:22:11:77:11:12:a1:00:00:01
- *   $UNIT     e.g. 4075
- *   $VLAN     e.g. 4075
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/bgp-vpls-p2p.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/12
- *   $UNIT     e.g. 4005
- *   $VLAN     e.g. 4005
- */
-$AC_INTF {
-    vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        family ethernet-switching {
-            filter {
-                input f_vlan_based_fam_bridge;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge-vlan-map-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge vlan map (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: MEG2 (ACX7509), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/bgp-vpls.conf
- *
- * Variables:
- *   $AC_INTF    e.g. et-2/0/4
- *   $INPUT_VID  e.g. 3712
- *   $UNIT       e.g. 4012
- *   $VLAN       e.g. 4012
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge-vlan-map.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge vlan map (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/bgp-vpls.conf
- *
- * Variables:
- *   $AC_INTF    e.g. et-0/0/13
- *   $INPUT_VID  e.g. 3712
- *   $UNIT       e.g. 4012
- *   $VLAN       e.g. 4012
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-bridge.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/evpn-elan-type5.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $UNIT     e.g. 4075
- *   $VLAN     e.g. 4075
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        family ethernet-switching {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-1-unit-list-push.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit vlan-id-list + S-VLAN push (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-id-list range + input-vlan-map push (normalize to one S-VLAN)
- *
- * Pair with (same-device dependencies):
- *   - evo/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/0
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $SVLAN        e.g. 4090
- *   $UNIT         e.g. 800
- *   $VLAN_LIST    e.g. 800-809
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST;
-        input-vlan-map {
-            push;
-            vlan-id $SVLAN;
-        }
-        output-vlan-map pop;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-1-unit-list.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit vlan-id-list (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-id-list bundles a contiguous VLAN range on one UNI
- *
- * Pair with (same-device dependencies):
- *   - evo/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/0
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $UNIT         e.g. 800
- *   $VLAN_LIST    e.g. 800-809
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-1-unit-qinq.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit QinQ (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-tags outer/inner (S-VLAN + C-VLAN double tag) — one UNI per C-VLAN
- *
- * Pair with (same-device dependencies):
- *   - evo/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/0
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $SVLAN        e.g. 4090
- *   $UNIT         e.g. 800
- *   $VLAN         e.g. 800
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-tags outer $SVLAN inner $VLAN;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-1-unit.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *   - One bundled VLAN UNI of a VLAN-unaware EVPN-FXC (repeat per UNI)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/13
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $UNIT         e.g. 4007
- *   $VLAN         e.g. 4007
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-2-units.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 2 units (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/services/evpn-fxc-vlan-unaware.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/13
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $UNIT_1       e.g. 4007
- *   $UNIT_2       e.g. 4008
- *   $VLAN_1       e.g. 4007
- *   $VLAN_2       e.g. 4008
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT_1 {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN_1;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-    unit $UNIT_2 {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN_2;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-esi-1-unit.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc esi 1 unit (MEF E-Line / EVPL) — EVPN-FXC member (aware, no vlan-map)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming (all-active); customer VLAN matched end-to-end (no S-VLAN map)
- *
- * Pair with (same-device dependencies):
- *   - evo/services/evpn-fxc-vlan-aware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. ae67
- *   $ESI_ID       e.g. 00:10:44:11:50:12:02:00:00:00
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
- *   $UNIT         e.g. 4002
- *   $VLAN         e.g. 4002
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-esi.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc esi (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae67
- *   $ESI_ID   e.g. 00:40:11:11:21:22:01:00:00:01
- *   $UNIT     e.g. 4000
- *   $VLAN     e.g. 4000
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-list.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc list (MEF E-Line / PWHT access)
- *
- * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-id-list — one attachment-circuit unit carries a VLAN range
- *
- * Pair with (same-device dependencies):
- *   - evo/services/l2circuit-floating-pw.conf
- *
- * Variables:
- *   $AC_INTF          e.g. et-0/0/14
- *   $UNIT             e.g. 300
- *   $VLAN_LIST_START  e.g. 300
- *   $VLAN_LIST_END    e.g. 309
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-qinq-stacked-qinq-tpid.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc qinq stacked qinq tpid (MEF E-Access)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/cos-binding-mpls.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/services/evpn-vpws-lsw.conf
- *   - evo/services/l2circuit-lsw.conf
- *
- * Variables:
- *   $AC_INTF         e.g. et-0/0/51
- *   $MTU             e.g. 9102
- *   $OUTER_VID_TPID  e.g. 0x88a8.4082
- *   $UNIT            e.g. 4082
- */
-$AC_INTF {
-    mtu $MTU;
-    ether-options {
-        ethernet-switch-profile {
-            tag-protocol-id [ 0x8100 0x88a8 ];
-        }
-    }
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-tags outer $OUTER_VID_TPID;
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA1.2 (ACX7024), AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/l2circuit-floating-pw.conf
- *   - evo/services/l2vpn-kompella-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/12
- *   $UNIT     e.g. 4004
- *   $VLAN     e.g. 4004
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-bundle-qinq-tpid.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map bundle qinq tpid (MEF E-Access)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-lsw.conf
- *   - evo/services/l2circuit-lsw.conf
- *
- * Variables:
- *   $AC_INTF          e.g. et-0/0/0
- *   $INPUT_VID        e.g. 4082
- *   $MTU              e.g. 9102
- *   $UNIT             e.g. 2500
- *   $VLAN_LIST_END    e.g. 2599
- *   $VLAN_LIST_START  e.g. 2500
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    mtu $MTU;
-    encapsulation flexible-ethernet-services;
-    ether-options {
-        ethernet-switch-profile {
-            tag-protocol-id [ 0x8100 0x88a8 ];
-        }
-    }
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST_START-$VLAN_LIST_END;
-        input-vlan-map {
-            push;
-            tag-protocol-id 0x88a8;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map esi 1 unit (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming (all-active)
- *   - One bundled VLAN UNI of a VLAN-aware EVPN-FXC (repeat per UNI)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-fxc-vlan-aware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. ae67
- *   $ESI_ID       e.g. 00:10:44:11:50:12:02:00:00:00
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
- *   $INPUT_VID    e.g. 3400
- *   $UNIT         e.g. 4002
- *   $VLAN         e.g. 4002
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-esi-2-units-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map esi 2 units (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF    e.g. ae12
- *   $ESI_ID     e.g. 00:10:11:49:30:12:01:00:00:00
- *   $INPUT_VID  e.g. 4094
- *   $UNIT_1     e.g. 200
- *   $UNIT_2     e.g. 4009
- *   $VLAN       e.g. 4009
- */
-$AC_INTF {
-    unit $UNIT_1 {
-        input-vlan-map vlan-id $VLAN;
-    }
-    unit $UNIT_2 {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_eline-evpn-vpws;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-esi-2-units.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map esi 2 units (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-fxc-vlan-aware.conf
- *
- * Variables:
- *   $AC_INTF      e.g. ae67
- *   $ESI_ID_1     e.g. 00:10:44:11:50:12:02:00:00:00
- *   $ESI_ID_2     e.g. 00:10:44:11:50:12:01:00:00:00
- *   $INPUT_VID_1  e.g. 3400
- *   $INPUT_VID_2  e.g. 3000
- *   $UNIT_1       e.g. 4002
- *   $UNIT_2       e.g. 4001
- *   $VLAN_1       e.g. 4002
- *   $VLAN_2       e.g. 4001
- */
-$AC_INTF {
-    unit $UNIT_1 {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN_1;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID_1;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID_1;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-    unit $UNIT_2 {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN_2;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID_2;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID_2;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-esi.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map esi (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF    e.g. ae11
- *   $ESI_ID     e.g. 00:10:11:49:30:11:01:00:00:00
- *   $INPUT_VID  e.g. 4094
- *   $UNIT       e.g. 4009
- *   $VLAN       e.g. 4009
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_eline-evpn-vpws;
-            }
-        }
-    }
-}
-```
-
-## evo/interfaces/vlan-ccc-vlan-map-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/firewall/filter-ccc-color-blind.conf
- *
- * Variables:
- *   $AC_INTF    e.g. et-0/0/28:2
- *   $INPUT_VID  e.g. 1000
- *   $UNIT       e.g. 4006
- *   $VLAN       e.g. 4006
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/ma1-2_acx7024):
+ *   $IFD  e.g. et-0/0/13
  */
 interfaces {
-    $AC_INTF {
+    $IFD {
+        mtu 9192;
+        encapsulation ethernet-bridge;
+    }
+}
+```
+
+## evo/interfaces/ifd-ethernet-bridge.conf
+
+```
+/*
+ * Topic: Physical interface with Ethernet bridge encapsulation
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/an3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/13
+ */
+interfaces {
+    $IFD {
+        encapsulation ethernet-bridge;
+    }
+}
+```
+
+## evo/interfaces/ifd-ethernet-ccc.conf
+
+```
+/*
+ * Topic: Physical interface with Ethernet CCC encapsulation
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l
+ * Count:
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_epl_evpn_vpws/an3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/13
+ */
+interfaces {
+    $IFD {
+        encapsulation ethernet-ccc;
+    }
+}
+```
+
+## evo/interfaces/ifd-flexible-ethernet.conf
+
+```
+/*
+ * Topic: Flexible VLAN tagging with flexible Ethernet services
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   total 10
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/13
+ */
+interfaces {
+    $IFD {
         flexible-vlan-tagging;
         encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8.conf
+
+```
+/*
+ * Topic: Physical interface with flexible VLAN tagging, flexible Ethernet services encapsulation, MTU 9102 and switch-profile TPIDs 0x8100 and 0x88a8 (ether-options)
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/0
+ */
+interfaces {
+    $IFD {
+        flexible-vlan-tagging;
+        mtu 9102;
+        encapsulation flexible-ethernet-services;
+        ether-options {
+            ethernet-switch-profile {
+                tag-protocol-id [ 0x8100 0x88a8 ];
+            }
+        }
+    }
+}
+```
+
+## evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf
+
+```
+/*
+ * Topic: Physical interface with flexible VLAN tagging, flexible Ethernet services encapsulation and MTU 9102
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c):
+ *   $IFD  e.g. et-0/0/28:2
+ */
+interfaces {
+    $IFD {
+        flexible-vlan-tagging;
+        mtu 9102;
+        encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## evo/interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8.conf
+
+```
+/*
+ * Topic: Physical interface with MTU 9102 and switch-profile TPIDs 0x8100 and 0x88a8 (ether-options)
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/51
+ */
+interfaces {
+    $IFD {
+        mtu 9102;
+        ether-options {
+            ethernet-switch-profile {
+                tag-protocol-id [ 0x8100 0x88a8 ];
+            }
+        }
+    }
+}
+```
+
+## evo/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf
+
+```
+/*
+ * Topic: Physical interface with VLAN tagging and flexible Ethernet services encapsulation
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024):
+ *   $IFD  e.g. et-0/0/12
+ */
+interfaces {
+    $IFD {
+        vlan-tagging;
+        encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## evo/interfaces/ifl-irb-inet-mac.conf
+
+```
+/*
+ * Topic: IRB unit with an IPv4 address and a static MAC address
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $IRB_UNIT  e.g. 4075
+ *   $IRB_ADDR  e.g. 203.0.113.1/27
+ *   $IRB_MAC   e.g. 00:01:33:44:11:12
+ */
+interfaces {
+    irb {
+        unit $IRB_UNIT {
+            family inet {
+                address $IRB_ADDR;
+            }
+            mac $IRB_MAC;
+        }
+    }
+}
+```
+
+## evo/interfaces/ifl-irb-virtual-gateway.conf
+
+```
+/*
+ * Topic: IRB unit acting as an anycast default gateway with a virtual-gateway address
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c):
+ *   $UNIT      e.g. 4075
+ *   $IRB_ADDR  e.g. 198.51.100.2/27
+ *   $VGA       e.g. 198.51.100.1
+ *   $VG_MAC    e.g. 00:01:33:44:11:11
+ */
+interfaces {
+    irb {
+        unit $UNIT {
+            virtual-gateway-accept-data;
+            family inet {
+                address $IRB_ADDR {
+                    virtual-gateway-address $VGA;
+                }
+            }
+            virtual-gateway-v4-mac $VG_MAC;
+        }
+    }
+}
+```
+
+## evo/interfaces/ifl-unit-0-family-ccc-filter.conf
+
+```
+/*
+ * Topic: Unit 0 with family ccc and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l
+ * Count:
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_epl_evpn_vpws/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $INPUT_FILTER  e.g. f_port_based_fam_ccc
+ */
+interfaces {
+    $IFD {
+        unit 0 {
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-ethernet-ccc`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low`
+
+Not included (not defined in the validated source):
+- `filter` `f_eline-evpn-vpws` on eline_epl_l2vpn/an3_acx7100-48l
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fevo%2Finterfaces%2Fifl-unit-0-family-ccc-filter
+
+## evo/interfaces/ifl-unit-0-family-eswitch-filter-description.conf
+
+```
+/*
+ * Topic: Unit 0 with family ethernet-switching, an input filter and a description
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/an3_acx7100-48l
+ * Count:
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $DESCRIPTION   e.g. "to UNI-A1 "
+ *   $INPUT_FILTER  e.g. f_epl_bridge
+ */
+interfaces {
+    $IFD {
+        unit 0 {
+            description $DESCRIPTION;
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-ethernet-bridge`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low`
+
+## evo/interfaces/ifl-unit-0-family-eswitch-filter.conf
+
+```
+/*
+ * Topic: Unit 0 with family ethernet-switching and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 2
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/ma1-2_acx7024):
+ *   $IFD           e.g. et-0/0/13
+ *   $INPUT_FILTER  e.g. f_epl_bridge
+ */
+interfaces {
+    $IFD {
+        unit 0 {
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; one of `interfaces/ifd-ethernet-bridge-mtu-9192`, `interfaces/ifd-ethernet-bridge`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low`
+
+## evo/interfaces/ifl-unit-input-vlan-map-vlan-id.conf
+
+```
+/*
+ * Topic: Unit with an input VLAN map VLAN ID
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024):
+ *   $IFD        e.g. ae12
+ *   $UNIT       e.g. 200
+ *   $INPUT_VID  e.g. 4009
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            input-vlan-map vlan-id $INPUT_VID;
+        }
+    }
+}
+```
+
+## evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with one VLAN ID, family ethernet-switching and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $UNIT          e.g. 4075
+ *   $VLAN          e.g. 4075
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; one of `interfaces/ifd-flexible-ethernet`, `interfaces/ifd-vlan-tagging-flexible-ethernet-services`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-eswitch-f-elan-evpn-color-blind-default-high`, `firewall/filter-eswitch-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with a VLAN ID list, family ethernet-switching and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $UNIT          e.g. 4013
+ *   $VLAN_LIST     e.g. 4013-4014
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id-list $VLAN_LIST;
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with one VLAN ID, input VLAN map push and output VLAN map pop, family ethernet-switching and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $UNIT          e.g. 4012
+ *   $VLAN          e.g. 4012
+ *   $INPUT_VID     e.g. 3712
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            input-vlan-map {
+                push;
+                vlan-id $INPUT_VID;
+            }
+            output-vlan-map pop;
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-eswitch-f-elan-evpn-color-blind-default-high`, `firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high`
+
+Not included (not defined in the validated source):
+- `filter` `f_elan-evpn` on elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fevo%2Finterfaces%2Fifl-vlan-bridge-vlan-push-eswitch-filter
+
+## evo/interfaces/ifl-vlan-ccc-outer-tag-tpid.conf
+
+```
+/*
+ * Topic: Cross-connect logical interface with an 802.1ad outer VLAN tag
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $IFD         e.g. et-0/0/51
+ *   $UNIT        e.g. 4082
+ *   $VLAN_OUTER  e.g. 4082
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-tags outer 0x88a8.$VLAN_OUTER;
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8`
+
+## evo/interfaces/ifl-vlan-ccc-vlan-filter.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with one VLAN ID, family ccc and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2vpn_e2e/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 2
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   total 5
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_evpn_vpws_edge/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $UNIT          e.g. 4000
+ *   $VLAN          e.g. 4000
+ *   $INPUT_FILTER  e.g. f_vlan-based_fam_ccc
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id $VLAN;
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-low`, `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`, `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low`
+
+## evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with a VLAN ID list, input VLAN map push (TPID 0x88a8) and output VLAN map pop, family ccc and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/0
+ *   $UNIT          e.g. 2500
+ *   $VLAN_LIST     e.g. 2500-2599
+ *   $INPUT_VID     e.g. 4082
+ *   $INPUT_FILTER  e.g. f_vlan-based_fam_ccc
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id-list $VLAN_LIST;
+            input-vlan-map {
+                push;
+                tag-protocol-id 0x88a8;
+                vlan-id $INPUT_VID;
+            }
+            output-vlan-map pop;
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with one VLAN ID, input VLAN map push and output VLAN map pop, family ccc and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509
+ * Count:
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   total 4
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l):
+ *   $IFD           e.g. et-0/0/13
+ *   $UNIT          e.g. 4010
+ *   $VLAN          e.g. 4010
+ *   $INPUT_VID     e.g. 4080
+ *   $INPUT_FILTER  e.g. f_vlan-based_fam_ccc
+ */
+interfaces {
+    $IFD {
         unit $UNIT {
             encapsulation vlan-ccc;
             vlan-id $VLAN;
@@ -2534,7 +2643,7 @@ interfaces {
             output-vlan-map pop;
             family ccc {
                 filter {
-                    input f_vlan-based_fam_ccc;
+                    input $INPUT_FILTER;
                 }
             }
         }
@@ -2542,459 +2651,541 @@ interfaces {
 }
 ```
 
-## evo/interfaces/vlan-ccc-vlan-map.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`, `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low`
+
+## evo/interfaces/physical-mtu.conf
 
 ```
 /*
- * Topic:   Interface: vlan ccc vlan map (MEF E-Line / EVPL)
- *
+ * Topic: Physical interface with MTU 9102
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG2 (ACX7509)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *   - evo/services/l2circuit-hsb-pe.conf
- *   - evo/services/l2circuit-hsb-hub.conf
- *
- * Variables:
- *   $AC_INTF    e.g. et-0/0/13
- *   $INPUT_VID  e.g. 4080
- *   $UNIT       e.g. 4010
- *   $VLAN       e.g. 4010
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2vpn_e2e/an3_acx7100-48l
+ * Count:
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   total 13
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/an3_acx7100-48l):
+ *   $IFD  e.g. et-0/0/13
  */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
+interfaces {
+    $IFD {
+        mtu 9102;
+    }
+}
+```
+
+## evo/interfaces/vlan-bridge-esi-bundle.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with a VLAN ID list, an all-active ESI, family ethernet-switching and an input filter
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c):
+ *   $IFD           e.g. ae67
+ *   $UNIT          e.g. 4013
+ *   $VLAN_LIST     e.g. 4013-4014
+ *   $ESI           e.g. 00:81:10:13:10:10:10:00:00:01
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id-list $VLAN_LIST;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
             }
         }
     }
 }
 ```
 
-## evo/interfaces/vlan-ccc.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/vlan-bridge-esi.conf
 
 ```
 /*
- * Topic:   Interface: vlan ccc (MEF E-Line / EVPL)
- *
+ * Topic: VLAN bridge unit with one VLAN ID, an all-active ESI, family ethernet-switching and an input filter
  * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. et-0/0/13
- *   $UNIT     e.g. 4000
- *   $VLAN     e.g. 4000
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   total 7
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c):
+ *   $IFD           e.g. ae67
+ *   $UNIT          e.g. 4075
+ *   $VLAN          e.g. 4075
+ *   $ESI           e.g. 00:22:11:77:11:12:a1:00:00:01
+ *   $INPUT_FILTER  e.g. f_elan-evpn
  */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family ethernet-switching {
+                filter {
+                    input $INPUT_FILTER;
+                }
             }
         }
     }
 }
 ```
 
-## evo/policy/communities-tc-color.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-eswitch-f-elan-evpn-color-blind-default-high`, `firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/vlan-ccc-esi.conf
 
 ```
 /*
- * Topic:   Policy: transport-class color communities (gold / bronze)
- *
+ * Topic: VLAN CCC unit with one VLAN ID, an all-active ESI, family ccc and an input filter
  * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - Defines the BGP-CT color-mapping communities referenced by a colored
- *     l2circuit / VRF-export (color:0:4000 gold, color:0:6000 bronze)
- *
- * Pair with (same-device dependencies):
- *   - evo/services/l2circuit-floating-pw.conf
- *
- * Variables: none — JVD-wide constants.
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509
+ * Count:
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from eline_evpl_evpn_vpws_edge/meg1_acx7100-32c):
+ *   $IFD           e.g. ae67
+ *   $UNIT          e.g. 4000
+ *   $VLAN          e.g. 4000
+ *   $ESI           e.g. 00:40:11:11:21:22:01:00:00:01
+ *   $INPUT_FILTER  e.g. f_vlan-based_fam_ccc
  */
-policy-options {
-    community CM-TC-MAP2BRONZE members color:0:6000;
-    community CM-TC-MAP2GOLD members color:0:4000;
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id $VLAN;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
 }
 ```
 
-## evo/policy/policy-l3vpn-import-export.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`
+
+## evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf
 
 ```
 /*
- * Topic:   Policy: policy l3vpn import export (MEF E-LAN / EVP-LAN)
- *
+ * Topic: VLAN CCC unit with one VLAN ID, input VLAN map push and output VLAN map pop, an all-active ESI, family ccc and an input filter
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - Community-driven RT policy
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Junos: MSE1 (MX304)
- *
- * Variables:
- *   $COMM_RT        e.g. 61535:13075
- *   $POLICY_NAME_1  e.g. PS-$VPN_RT_COMM-EXPORT
- *   $POLICY_NAME_2  e.g. PS-$VPN_RT_COMM-IMPORT
- *   $PUBLIC_PREFIX  e.g. 203.0.113.0/24
- *   $VPN_RT_COMM    e.g. METRO_L3VPN_4075
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 2
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 2
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 2
+ *   total 11
+ * Pair with: none
+ * Variables (example values from eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l):
+ *   $IFD           e.g. ae11
+ *   $UNIT          e.g. 4009
+ *   $VLAN          e.g. 4009
+ *   $INPUT_VID     e.g. 4094
+ *   $ESI           e.g. 00:10:11:49:30:11:01:00:00:00
+ *   $INPUT_FILTER  e.g. f_eline-evpn-vpws
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id $VLAN;
+            input-vlan-map {
+                push;
+                vlan-id $INPUT_VID;
+            }
+            output-vlan-map pop;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high`, `firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low`, `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`, `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low`
+
+## evo/policy-options/community/cm-l3vpn.conf
+
+```
+/*
+ * Topic: Per-service L3VPN route-target community
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $L3VPN_ID  e.g. 4075
+ *   $RT_AS     e.g. 61535
+ *   $RT_ID     e.g. 13075
  */
 policy-options {
-    policy-statement $POLICY_NAME_1 {
-        term tag-public-routes {
-            from {
-                route-filter $PUBLIC_PREFIX orlonger;
-            }
+    community METRO_L3VPN_${L3VPN_ID} members target:$RT_AS:$RT_ID;
+}
+```
+
+## evo/policy-options/community/cm-service-rt.conf
+
+```
+/*
+ * Topic: Per-service route-target community
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   total 13
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l):
+ *   $INSTANCE_NAME  e.g. evpn_group_80_4013
+ *   $RT_AS          e.g. 63535
+ *   $RT_ID          e.g. 4013
+ */
+policy-options {
+    community ${INSTANCE_NAME}_RT members target:$RT_AS:$RT_ID;
+}
+```
+
+## evo/policy-options/policy-statement/ps-export-l2-color.conf
+
+```
+/*
+ * Topic: Per-service L2 vrf-export policy — service RT plus transport-colour community
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   total 13
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. evpn_group_80_4013
+ *   $COLOR_COMMUNITY  e.g. CM-TC-MAP2BRONZE
+ */
+policy-options {
+    policy-statement $INSTANCE_NAME {
+        term a {
             then {
-                community add CM-L3VPN-PUB;
-                community add $VPN_RT_COMM;
+                community add ${INSTANCE_NAME}_RT;
+                community add $COLOR_COMMUNITY;
                 accept;
             }
         }
+        term b {
+            then reject;
+        }
     }
-    policy-statement $POLICY_NAME_2 {
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`${INSTANCE_NAME}_RT`, `$COLOR_COMMUNITY`): required, for each reference; `policy-options/community/cm-service-rt`
+
+Not included (not defined in the validated source):
+- `community` `CM-TC-MAP2BRONZE` on elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l
+- `community` `map2bronze` on elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c
+- `community` `map2bronze` on elan_evp-lan_evpn-elan_bundle/meg2_acx7509
+- `community` `CM-TC-MAP2BRONZE` on elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l
+- `community` `CM-TC-MAP2BRONZE` on elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024
+- `community` `CM-TC-6000-BRONZE` on elan_evp-lan_vpls_e2e_ms/meg2_acx7509
+- `community` `CM-TC-MAP2GOLD` on eline_evpl_evpn_vpws_edge/an3_acx7100-48l
+- `community` `map2gold` on eline_evpl_evpn_vpws_edge/meg1_acx7100-32c
+- `community` `map2gold` on eline_evpl_evpn_vpws_edge/meg2_acx7509
+- `community` `map2bronze` on eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024
+- `community` `map2bronze` on eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024
+- `community` `map2bronze` on eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c
+- `community` `map2bronze` on eline_evpl_evpn-fxc_aware_mh/meg2_acx7509
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fevo%2Fpolicy-options%2Fpolicy-statement%2Fps-export-l2-color
+
+## evo/policy-options/policy-statement/ps-import-l3vpn.conf
+
+```
+/*
+ * Topic: L3VPN vrf-import policy — accept the per-VRF community only
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $IMPORT_POL     e.g. PS-METRO_L3VPN_4075-IMPORT
+ *   $INSTANCE_NAME  e.g. METRO_L3VPN_4075
+ */
+policy-options {
+    policy-statement $IMPORT_POL {
         term L3VPN-CUST {
-            from community $VPN_RT_COMM;
+            from community $INSTANCE_NAME;
             then accept;
         }
     }
-    community $VPN_RT_COMM members target:$COMM_RT;
 }
 ```
 
-## evo/policy/policy-vpn-rt-export-bronze.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`$INSTANCE_NAME`): required, for each reference; `policy-options/community/cm-l3vpn`
+
+## evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf
 
 ```
 /*
- * Topic:   Policy: policy vpn rt export bronze (MEF E-LAN / EVP-LAN, E-Line / EVPL)
- *
+ * Topic: L3VPN export policy: tag public routes (route filter orlonger) with the CM-L3VPN-PUB and METRO_L3VPN_4075 communities
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.2 (ACX7024), MA1.1 (ACX7024)
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
  *
- * Highlights:
- *   - Community-driven RT policy
- *   - Defines + adds the bronze color-mapping community (color:0:6000)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   (none — single-device snip)
- *
- * Variables:
- *   $COMM_RT      e.g. 63535:4013
- *   $POLICY_NAME  e.g. evpn_group_80_4013
- *   $VPN_RT_COMM  e.g. evpn_group_80_4013_RT
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $EXPORT_POL  e.g. PS-METRO_L3VPN_4075-EXPORT
+ *   $PREFIX      e.g. 203.0.113.0/24
+ *   $L3VPN_ID    e.g. 4075
  */
 policy-options {
-    policy-statement $POLICY_NAME {
-        term a {
+    policy-statement $EXPORT_POL {
+        term tag-public-routes {
+            from {
+                route-filter $PREFIX orlonger;
+            }
             then {
-                community add $VPN_RT_COMM;
-                community add CM-TC-MAP2BRONZE;
+                community add CM-L3VPN-PUB;
+                community add METRO_L3VPN_${L3VPN_ID};
                 accept;
             }
         }
-        term b {
-            then reject;
-        }
     }
-    community $VPN_RT_COMM members target:$COMM_RT;
-    community CM-TC-MAP2BRONZE members color:0:6000;
 }
 ```
 
-## evo/policy/policy-vpn-rt-export-gold.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`CM-L3VPN-PUB`, `METRO_L3VPN_$L3VPN_ID`): required, for each reference; `policy-options/community/cm-l3vpn`
+
+Not included (not defined in the validated source):
+- `community` `CM-L3VPN-PUB` on elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l
+- `community` `CM-L3VPN-PUB` on elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c
+- `community` `CM-L3VPN-PUB` on elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fevo%2Fpolicy-options%2Fpolicy-statement%2Fps-l3vpn-export-tag-public-routes
+
+## evo/protocols/l2circuit-lsw.conf
 
 ```
 /*
- * Topic:   Policy: policy vpn rt export gold (MEF E-Line / EVPL)
- *
+ * Topic: L2Circuit local-switching (port-to-port cross-connect on a single PE; MEF E-Access hand-off pattern) (EVO)
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - Community-driven RT policy
- *   - Defines + adds the gold color-mapping community (color:0:4000)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   (none — single-device snip)
- *
- * Variables:
- *   $COMM_RT      e.g. 63535:33300
- *   $POLICY_NAME  e.g. evpn_group_edge_4000
- *   $VPN_RT_COMM  e.g. evpn_group_edge_4000_RT
+ *   Junos: (none)
+ *   EVO: eaccess_l2ckt_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_l2ckt_lsw/ma3_acx7100-48l):
+ *   $AC_INTF_1  e.g. et-0/0/0
+ *   $UNIT_1     e.g. 2500
+ *   $AC_INTF_2  e.g. et-0/0/51
+ *   $UNIT_2     e.g. 4082
  */
-policy-options {
-    policy-statement $POLICY_NAME {
-        term a {
-            then {
-                community add $VPN_RT_COMM;
-                community add CM-TC-MAP2GOLD;
-                accept;
-            }
-        }
-        term b {
-            then reject;
-        }
-    }
-    community $VPN_RT_COMM members target:$COMM_RT;
-    community CM-TC-MAP2GOLD members color:0:4000;
-}
-```
-
-## evo/services/bgp-vpls-p2p.conf
-
-```
-/*
- * Topic:   Service instance: bgp vpls p2p (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type virtual-switch
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/vlan-bridge.conf
- *
- * JVD service mapping:
- *   vpls_group_4005 (eline_evpl_vpls_fapm_ring_p2p.conf):
- *     PEs (Evo): MA1.2 (ACX7024)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF           e.g. et-0/0/12
- *   $INSTANCE_NAME     e.g. vpls_group_4005
- *   $LABEL_BLOCK_SIZE  e.g. 2
- *   $RD                e.g. 10.0.0.18:44444
- *   $SITE_ID           e.g. 5
- *   $SITE_NAME         e.g. r18
- *   $SITE_RANGE        e.g. 2
- *   $UNIT              e.g. 4005
- *   $VRF_TARGET        e.g. 64535:44444
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type virtual-switch;
-        protocols {
-            vpls {
-                site $SITE_NAME {
-                    site-identifier $SITE_ID;
+protocols {
+    l2circuit {
+        local-switching {
+            interface $AC_INTF_1.$UNIT_1 {
+                end-interface {
+                    interface $AC_INTF_2.$UNIT_2;
                 }
-                service-type single;
-                site-range $SITE_RANGE;
-                label-block-size $LABEL_BLOCK_SIZE;
-                no-tunnel-services;
-            }
-        }
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-        vlans {
-            vlan4005 {
-                interface $AC_INTF.$UNIT;
+                ignore-mtu-mismatch;
             }
         }
     }
 }
 ```
 
-## evo/services/bgp-vpls.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_INTF_1.$UNIT_1`, `$AC_INTF_2.$UNIT_2`): required, for each reference; one of `interfaces/ifl-vlan-ccc-outer-tag-tpid`, `interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter`
+
+## evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf
 
 ```
 /*
- * Topic:   Service instance: bgp vpls (MEF E-LAN / EVP-LAN)
- *
+ * Topic: EVPN-ELAN with mac-vrf and IRB integration
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG2 (ACX7509), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type virtual-switch
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-bridge-vlan-map.conf
- *
- * JVD service mapping:
- *   vpls_group_103_4012 (elan_evp-lan_vpls_e2e_ms.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MA1.2 (ACX7024), MEG2 (ACX7509)
- *
- * Variables:
- *   $AC_INTF           e.g. et-0/0/13
- *   $BD_NAME           e.g. vlan4012
- *   $INSTANCE_NAME     e.g. vpls_group_103_4012
- *   $LABEL_BLOCK_SIZE  e.g. 8
- *   $RD                e.g. 63535:1894012
- *   $SITE_ID           e.g. 1
- *   $SITE_NAME         e.g. r2
- *   $SITE_RANGE        e.g. 10
- *   $UNIT              e.g. 4012
- *   $VRF_TARGET        e.g. 63535:1094012
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type virtual-switch;
-        protocols {
-            vpls {
-                site $SITE_NAME {
-                    site-identifier $SITE_ID;
-                }
-                service-type single;
-                site-range $SITE_RANGE;
-                label-block-size $LABEL_BLOCK_SIZE;
-                no-tunnel-services;
-            }
-        }
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
-        vlans {
-            $BD_NAME {
-                interface $AC_INTF.$UNIT;
-            }
-        }
-    }
-}
-```
-
-## evo/services/evpn-elan-bundle-port-based-v2.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan bundle port based (MEF E-LAN / EP-LAN)
- *
- * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type mac-vrf
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/interfaces/ethernet-bridge.conf
- *   - evo/services/evpn-elan-bundle-port-based.conf
- *
- * JVD service mapping:
- *   MEF_EVPN_ELAN_PORT_BASED (elan_ep-lan_evpn_elan.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. MEF_EVPN_ELAN_PORT_BASED
- *   $RD             e.g. 10.0.0.18:4014
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:4014
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. evpn_group_60_4075
+ *   $LOOPBACK_V4      e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED  e.g. 14075
+ *   $RT_AS            e.g. 61535
+ *   $RT_ID            e.g. 14075
+ *   $BD_NAME          e.g. V4000
+ *   $VLAN_BD          e.g. 4075
+ *   $AC_IFL           e.g. et-0/0/13.4075
+ *   $IRB_UNIT         e.g. 4075
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type mac-vrf;
         protocols {
             evpn {
+                encapsulation mpls;
+                default-gateway do-not-advertise;
+                normalization;
                 no-control-word;
             }
         }
-        service-type vlan-bundle;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        service-type vlan-based;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
         vlans {
-            v-2 {
-                interface $AC_INTF.$UNIT;
+            $BD_NAME {
+                vlan-id $VLAN_BD;
+                interface $AC_IFL;
+                l3-interface irb.$IRB_UNIT;
             }
         }
     }
 }
 ```
 
-## evo/services/evpn-elan-bundle-port-based.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`, `irb.$IRB_UNIT`): required, for each reference; one of `interfaces/ifl-irb-inet-mac`, `interfaces/ifl-irb-virtual-gateway`, `interfaces/ifl-vlan-bridge-vlan-eswitch-filter`, `interfaces/vlan-bridge-esi`
+
+## evo/routing-instances/evpn-elan/ri-evpn-port-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn elan bundle port based (MEF E-LAN / EP-LAN)
- *
+ * Topic: Port-based EVPN E-LAN — whole-UNI attachment circuit (mac-vrf + service-type vlan-bundle, EVO ACX)
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type mac-vrf
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/interfaces/ethernet-bridge.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/services/evpn-elan-bundle-port-based.conf
- *
- * JVD service mapping:
- *   MEF_EVPN_ELAN_PORT_BASED (elan_ep-lan_evpn_elan.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. MEF_EVPN_ELAN_PORT_BASED
- *   $RD             e.g. 10.0.0.2:4014
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:4014
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from elan_ep-lan_evpn_elan/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. MEF_EVPN_ELAN_PORT_BASED
+ *   $LOOPBACK_V4      e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED  e.g. 4014
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 4014
+ *   $BD_NAME          e.g. v-2
+ *   $AC_IFL           e.g. et-0/0/13.0
  */
 routing-instances {
     $INSTANCE_NAME {
@@ -3003,497 +3194,150 @@ routing-instances {
             evpn;
         }
         service-type vlan-bundle;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
         vlans {
-            v-2 {
-                interface $AC_INTF.$UNIT;
+            $BD_NAME {
+                interface $AC_IFL;
             }
         }
     }
 }
 ```
 
-## evo/services/evpn-elan-port-based.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; one of `interfaces/ifl-unit-0-family-eswitch-filter-description`, `interfaces/ifl-unit-0-family-eswitch-filter`
+
+## evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word.conf
 
 ```
 /*
- * Topic:   Service instance: evpn elan port based (MEF E-LAN / EVP-LAN)
- *
+ * Topic: EVPN MAC-VRF instance, VLAN-bundle service type, no control word, one VLAN with one interface (port-based EP-LAN)
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG1 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type mac-vrf, service-type vlan-bundle (whole-port UNI)
- *   - MPLS encapsulation, no-control-word (matches remote PE)
- *   - EVPN-ELAN multipoint (BGP auto-discovery; each PE self-contained)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind-l2cp.conf
- *   - evo/interfaces/ethernet-bridge.conf
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $BD_NAME        e.g. v-2
- *   $INSTANCE_NAME  e.g. MEF_EVPN_ELAN_PORT_BASED
- *   $RD             e.g. 10.0.0.2:4014
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:4014
+ *   Junos: (none)
+ *   EVO: elan_ep-lan_evpn_elan/ma1-2_acx7024
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from elan_ep-lan_evpn_elan/ma1-2_acx7024):
+ *   $INSTANCE_NAME    e.g. MEF_EVPN_ELAN_PORT_BASED
+ *   $LOOPBACK_V4      e.g. 10.0.0.18
+ *   $RD_SUB_ASSIGNED  e.g. 4014
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 4014
+ *   $BD_NAME          e.g. v-2
+ *   $AC_IFL           e.g. et-0/0/13.0
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type mac-vrf;
         protocols {
             evpn {
-                encapsulation mpls;
                 no-control-word;
             }
         }
         service-type vlan-bundle;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
         vlans {
             $BD_NAME {
-                interface $AC_INTF.$UNIT;
+                interface $AC_IFL;
             }
         }
     }
 }
 ```
 
-## evo/services/evpn-elan-type5-v2.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-unit-0-family-eswitch-filter`
+
+## evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf
 
 ```
 /*
- * Topic:   Service instance: evpn elan type5 (MEF E-LAN / EVP-LAN)
- *
+ * Topic: VLAN-aware EVPN-VPWS instance cross-connecting two attachment circuits, with vrf-export
  * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - instance-type mac-vrf
- *   - EVPN Type-5 IP-prefix routes (L3 over EVPN)
- *   - MPLS encapsulation (SR-MPLS or LDP underlay)
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/vlan-bridge-esi.conf
- *
- * JVD service mapping:
- *   METRO_L3VPN_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *   evpn_group_60_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. ae67
- *   $INSTANCE_NAME  e.g. evpn_group_60_4075
- *   $IRB_UNIT       e.g. 4075
- *   $RD_1           e.g. 10.0.0.6:14075
- *   $RD_2           e.g. 61000:13075
- *   $ROUTER_ID      e.g. 10.0.0.6
- *   $UNIT           e.g. 4075
- *   $VLAN           e.g. 4075
- *   $VRF_NAME       e.g. METRO_L3VPN_4075
- *   $VRF_TARGET_1   e.g. 61535:14075
- *   $VRF_TARGET_2   e.g. 61535:13075
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type mac-vrf;
-        protocols {
-            evpn {
-                encapsulation mpls;
-                default-gateway do-not-advertise;
-                normalization;
-                no-control-word;
-            }
-        }
-        service-type vlan-based;
-        route-distinguisher $RD_1;
-        vrf-target target:$VRF_TARGET_1;
-        vlans {
-            V4000 {
-                vlan-id $VLAN;
-                interface $AC_INTF.$UNIT;
-                l3-interface irb.$IRB_UNIT;
-            }
-        }
-    }
-    $VRF_NAME {
-        instance-type vrf;
-        routing-options {
-            router-id $ROUTER_ID;
-        }
-        protocols {
-            evpn {
-                ip-prefix-routes {
-                    advertise direct-nexthop;
-                    encapsulation mpls;
-                }
-            }
-        }
-        interface irb.$IRB_UNIT;
-        route-distinguisher $RD_2;
-        vrf-import PS-${VRF_NAME}-IMPORT;
-        vrf-export PS-${VRF_NAME}-EXPORT;
-        vrf-target target:$VRF_TARGET_2;
-        vrf-table-label;
-    }
-}
-```
-
-## evo/services/evpn-elan-type5.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan type5 (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type mac-vrf
- *   - EVPN Type-5 IP-prefix routes (L3 over EVPN)
- *   - MPLS encapsulation (SR-MPLS or LDP underlay)
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-bridge.conf
- *
- * JVD service mapping:
- *   METRO_L3VPN_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *   evpn_group_60_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. evpn_group_60_4075
- *   $IRB_UNIT       e.g. 4075
- *   $RD_1           e.g. 10.0.0.2:14075
- *   $RD_2           e.g. 63000:13075
- *   $ROUTER_ID      e.g. 10.0.0.2
- *   $UNIT           e.g. 4075
- *   $VLAN           e.g. 4075
- *   $VRF_NAME       e.g. METRO_L3VPN_4075
- *   $VRF_TARGET     e.g. 61535:14075
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type mac-vrf;
-        protocols {
-            evpn {
-                encapsulation mpls;
-                default-gateway do-not-advertise;
-                normalization;
-                no-control-word;
-            }
-        }
-        service-type vlan-based;
-        route-distinguisher $RD_1;
-        vrf-target target:$VRF_TARGET;
-        vlans {
-            V4000 {
-                vlan-id $VLAN;
-                interface $AC_INTF.$UNIT;
-                l3-interface irb.$IRB_UNIT;
-            }
-        }
-    }
-    $VRF_NAME {
-        instance-type vrf;
-        routing-options {
-            router-id $ROUTER_ID;
-        }
-        protocols {
-            evpn {
-                ip-prefix-routes {
-                    advertise direct-nexthop;
-                    encapsulation mpls;
-                }
-            }
-        }
-        interface irb.$IRB_UNIT;
-        route-distinguisher $RD_2;
-        vrf-import PS-${VRF_NAME}-IMPORT;
-        vrf-export PS-${VRF_NAME}-EXPORT;
-        vrf-table-label;
-    }
-}
-```
-
-## evo/services/evpn-elan-vlan-based.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan vlan based (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN2 (ACX5448), AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - instance-type mac-vrf, service-type vlan-based (one C-VLAN per bridge domain)
- *   - EVPN-ELAN multipoint (BGP auto-discovery; each PE self-contained)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/vlan-bridge.conf
- *   - evo/interfaces/vlan-bridge-esi.conf
- *
- * Variables:
- *   $AC_INTF        e.g. ae11
- *   $BD_NAME        e.g. BD_evpn_group_90_4011
- *   $INSTANCE_NAME  e.g. evpn_group_90_4011
- *   $RD             e.g. 10.0.0.1:64011
- *   $UNIT           e.g. 4011
- *   $VRF_TARGET     e.g. 63535:64011
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type mac-vrf;
-        protocols {
-            evpn {
-                encapsulation mpls;
-                no-control-word;
-            }
-        }
-        service-type vlan-based;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-        vlans {
-            $BD_NAME {
-                vlan-id none;
-                interface $AC_INTF.$UNIT;
-            }
-        }
-    }
-}
-```
-
-## evo/services/evpn-elan-vlan-bundle.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan vlan bundle (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - instance-type mac-vrf
- *   - MPLS encapsulation (SR-MPLS or LDP underlay)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-bridge-bundle.conf
- *   - evo/interfaces/vlan-bridge-esi-bundle.conf
- *
- * JVD service mapping:
- *   evpn_group_80_4013 (elan_evp-lan_evpn-elan_bundle.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $BD_NAME        e.g. BD_evpn_group_80_4013
- *   $INSTANCE_NAME  e.g. evpn_group_80_4013
- *   $RD             e.g. 10.0.0.2:4013
- *   $UNIT           e.g. 4013
- *   $VRF_TARGET     e.g. 63535:4013
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type mac-vrf;
-        protocols {
-            evpn {
-                encapsulation mpls;
-            }
-        }
-        service-type vlan-bundle;
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
-        vlans {
-            $BD_NAME {
-                interface $AC_INTF.$UNIT;
-            }
-        }
-    }
-}
-```
-
-## evo/services/evpn-fxc-vlan-aware-1.conf
-
-```
-/*
- * Topic:   Service instance: evpn fxc vlan aware 1 (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - flexible-cross-connect-vlan-aware attachment circuit (per-UNI service-id)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf
- *
- * Variables:
- *   $AC_INTF        e.g. ae67
- *   $INSTANCE_NAME  e.g. evpn_vpws_fxc_aware
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.6:5501
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 4001
- *   $VRF_TARGET     e.g. 63536:55100
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509
+ * Count:
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   total 4
+ * Pair with: none
+ * Variables (example values from eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024):
+ *   $INSTANCE_NAME    e.g. evpn_vpws_fxc_aware
+ *   $AC_IFL_A         e.g. ae12.4001
+ *   $SVC_ID_LOCAL_A   e.g. 2
+ *   $SVC_ID_REMOTE_A  e.g. 1
+ *   $AC_IFL_B         e.g. ae12.4002
+ *   $SVC_ID_LOCAL_B   e.g. 22
+ *   $SVC_ID_REMOTE_B  e.g. 11
+ *   $LOOPBACK_V4      e.g. 10.0.0.17
+ *   $RD_SUB_ASSIGNED  e.g. 5501
+ *   $RT_AS            e.g. 63536
+ *   $RT_ID            e.g. 55100
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type evpn-vpws;
         protocols {
             evpn {
-                interface $AC_INTF.$UNIT {
+                interface $AC_IFL_A {
                     vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $SVC_ID_LOCAL_A;
+                        remote $SVC_ID_REMOTE_A;
+                    }
+                }
+                interface $AC_IFL_B {
+                    vpws-service-id {
+                        local $SVC_ID_LOCAL_B;
+                        remote $SVC_ID_REMOTE_B;
                     }
                 }
                 flexible-cross-connect-vlan-aware;
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
+        interface $AC_IFL_A;
+        interface $AC_IFL_B;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
         vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
 
-## evo/services/evpn-fxc-vlan-aware.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`$AC_IFL_A`, `$AC_IFL_B`): required, for each reference; `interfaces/vlan-ccc-vlan-map-esi-1-unit`
+- `policy-statement` (`$INSTANCE_NAME`): required, for each reference; `policy-options/policy-statement/ps-export-l2-color`
+
+## evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf
 
 ```
 /*
- * Topic:   Service instance: evpn fxc vlan aware (MEF E-Line / EVPL)
- *
+ * Topic: EVPN-VPWS flexible cross-connect, VLAN-unaware, one group with two interfaces and local/remote service IDs
  * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-esi-2-units.conf
- *
- * JVD service mapping:
- *   evpn_vpws_fxc_aware (eline_evpl_evpn-fxc_aware_mh.conf):
- *     A-A Multihoming: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     A-A Multihoming: MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Variables:
- *   $AC_INTF        e.g. ae67
- *   $INSTANCE_NAME  e.g. evpn_vpws_fxc_aware
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.6:5501
- *   $REMOTE_VID     e.g. 2
- *   $UNIT_1         e.g. 4001
- *   $UNIT_2         e.g. 4002
- *   $VRF_TARGET     e.g. 63536:55100
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn-vpws;
-        protocols {
-            evpn {
-                interface $AC_INTF.$UNIT_1 {
-                    vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
-                    }
-                }
-                interface $AC_INTF.$UNIT_2 {
-                    vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
-                    }
-                }
-                flexible-cross-connect-vlan-aware;
-            }
-        }
-        interface $AC_INTF.$UNIT_1;
-        interface $AC_INTF.$UNIT_2;
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
-
-## evo/services/evpn-fxc-vlan-unaware-1.conf
-
-```
-/*
- * Topic:   Service instance: evpn fxc vlan unaware 1 (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - flexible-cross-connect-vlan-unaware group (one member per bundled UNI)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-1-unit.conf
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. evpn_group_4007
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.2:40001
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 4007
- *   $VRF_TARGET     e.g. 63535:40001
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l] <-> [eline_evpl_evpn-fxc_unaware_sh/mse1_mx304]
+ * Variables (example values from eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. evpn_group_4007
+ *   $AC_IFL_1         e.g. et-0/0/13.4007
+ *   $AC_IFL_2         e.g. et-0/0/13.4008
+ *   $SVC_ID_LOCAL     e.g. 1
+ *   $SVC_ID_REMOTE    e.g. 2
+ *   $LOOPBACK_V4      e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED  e.g. 40001
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 40001
  */
 routing-instances {
     $INSTANCE_NAME {
@@ -3502,362 +3346,516 @@ routing-instances {
             evpn {
                 flexible-cross-connect-vlan-unaware;
                 group fxc {
-                    interface $AC_INTF.$UNIT;
+                    interface $AC_IFL_1;
+                    interface $AC_IFL_2;
                     service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $SVC_ID_LOCAL;
+                        remote $SVC_ID_REMOTE;
                     }
                 }
             }
         }
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
 
-## evo/services/evpn-fxc-vlan-unaware.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL_1`, `$AC_IFL_2`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-filter`
+
+## evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf
 
 ```
 /*
- * Topic:   Service instance: evpn fxc vlan unaware (MEF E-Line / EVPL)
- *
+ * Topic: EVPN-VPWS instance cross-connecting two attachment circuits with a control word
  * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-eswitch-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-ccc-2-units.conf
- *
- * JVD service mapping:
- *   evpn_group_4007 (eline_evpl_evpn-fxc_unaware_sh.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MSE1 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. evpn_group_4007
- *   $RD             e.g. 10.0.0.2:40001
- *   $UNIT_1         e.g. 4007
- *   $UNIT_2         e.g. 4008
- *   $VRF_TARGET     e.g. 63535:40001
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. lsw_evpn_vpws_group_90_4082
+ *   $AC_IFL_A         e.g. et-0/0/0.2500
+ *   $SVC_ID_LOCAL_A   e.g. 22
+ *   $SVC_ID_REMOTE_A  e.g. 11
+ *   $AC_IFL_B         e.g. et-0/0/51.4082
+ *   $SVC_ID_LOCAL_B   e.g. 11
+ *   $SVC_ID_REMOTE_B  e.g. 22
+ *   $LOOPBACK_V4      e.g. 10.0.0.15
+ *   $RD_SUB_ASSIGNED  e.g. 4082
+ *   $RT_AS            e.g. 63533
+ *   $RT_ID            e.g. 4082
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type evpn-vpws;
         protocols {
             evpn {
-                flexible-cross-connect-vlan-unaware;
-                group fxc {
-                    interface $AC_INTF.$UNIT_1;
-                    interface $AC_INTF.$UNIT_2;
-                    service-id {
-                        local 1;
-                        remote 2;
+                interface $AC_IFL_A {
+                    vpws-service-id {
+                        local $SVC_ID_LOCAL_A;
+                        remote $SVC_ID_REMOTE_A;
                     }
                 }
-            }
-        }
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
-
-## evo/services/evpn-vpws-lsw.conf
-
-```
-/*
- * Topic:   Service instance: evpn vpws lsw (MEF E-Access)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/cos-binding-mpls.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-qinq-stacked-qinq-tpid.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-bundle-qinq-tpid.conf
- *
- * JVD service mapping:
- *   lsw_evpn_vpws_group_90_4082 (eaccess_evpn-vpws_lsw.conf):
- *     PEs (Evo): MA3 (ACX7100-48L)
- *
- * Variables:
- *   $AC_INTF_1      e.g. et-0/0/0
- *   $AC_INTF_2      e.g. et-0/0/51
- *   $INSTANCE_NAME  e.g. lsw_evpn_vpws_group_90_4082
- *   $LOCAL_VID      e.g. 22
- *   $RD             e.g. 10.0.0.15:4082
- *   $REMOTE_VID     e.g. 11
- *   $UNIT_1         e.g. 2500
- *   $UNIT_2         e.g. 4082
- *   $VRF_TARGET     e.g. 63533:4082
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn-vpws;
-        protocols {
-            evpn {
-                interface $AC_INTF_1.$UNIT_1 {
+                interface $AC_IFL_B {
                     vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
-                    }
-                }
-                interface $AC_INTF_2.$UNIT_2 {
-                    vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $SVC_ID_LOCAL_B;
+                        remote $SVC_ID_REMOTE_B;
                     }
                 }
                 control-word;
             }
         }
-        interface $AC_INTF_1.$UNIT_1;
-        interface $AC_INTF_2.$UNIT_2;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL_A;
+        interface $AC_IFL_B;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL_A`, `$AC_IFL_B`): required, for each reference; one of `interfaces/ifl-vlan-ccc-outer-tag-tpid`, `interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter`
+
+## evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf
+
+```
+/*
+ * Topic: L3VPN VRF with EVPN Type-5, policy-controlled RT plus a direct vrf-target
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c):
+ *   $INSTANCE_NAME  e.g. METRO_L3VPN_4075
+ *   $ROUTER_ID      e.g. 10.0.0.6
+ *   $IRB_UNIT       e.g. 4075
+ *   $RD             e.g. 61000:13075
+ *   $IMPORT_POL     e.g. PS-METRO_L3VPN_4075-IMPORT
+ *   $EXPORT_POL     e.g. PS-METRO_L3VPN_4075-EXPORT
+ *   $RT_AS          e.g. 61535
+ *   $RT_ID          e.g. 13075
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type vrf;
+        routing-options {
+            router-id $ROUTER_ID;
+        }
+        protocols {
+            evpn {
+                ip-prefix-routes {
+                    advertise direct-nexthop;
+                    encapsulation mpls;
+                }
+            }
+        }
+        interface irb.$IRB_UNIT;
+        route-distinguisher $RD;
+        vrf-import $IMPORT_POL;
+        vrf-export $EXPORT_POL;
+        vrf-target target:$RT_AS:$RT_ID;
+        vrf-table-label;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `irb-service`: required, all related; one of 16 providers listed in MANIFEST.json
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`irb.$IRB_UNIT`): required, for each reference; `interfaces/ifl-irb-virtual-gateway`
+- `policy-statement` (`$IMPORT_POL`, `$EXPORT_POL`): required, for each reference; one of `policy-options/policy-statement/ps-import-l3vpn`, `policy-options/policy-statement/ps-l3vpn-export-tag-public-routes`
+
+## evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf
+
+```
+/*
+ * Topic: L3VPN VRF with EVPN Type-5 (IP-prefix routes), policy-controlled RT
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l):
+ *   $INSTANCE_NAME  e.g. METRO_L3VPN_4075
+ *   $ROUTER_ID      e.g. 10.0.0.2
+ *   $IRB_UNIT       e.g. 4075
+ *   $RD             e.g. 63000:13075
+ *   $IMPORT_POL     e.g. PS-METRO_L3VPN_4075-IMPORT
+ *   $EXPORT_POL     e.g. PS-METRO_L3VPN_4075-EXPORT
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type vrf;
+        routing-options {
+            router-id $ROUTER_ID;
+        }
+        protocols {
+            evpn {
+                ip-prefix-routes {
+                    advertise direct-nexthop;
+                    encapsulation mpls;
+                }
+            }
+        }
+        interface irb.$IRB_UNIT;
+        route-distinguisher $RD;
+        vrf-import $IMPORT_POL;
+        vrf-export $EXPORT_POL;
+        vrf-table-label;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `irb-service`: required, all related; one of 16 providers listed in MANIFEST.json
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`irb.$IRB_UNIT`): required, for each reference; `interfaces/ifl-irb-inet-mac`
+- `policy-statement` (`$IMPORT_POL`, `$EXPORT_POL`): required, for each reference; one of `policy-options/policy-statement/ps-import-l3vpn`, `policy-options/policy-statement/ps-l3vpn-export-tag-public-routes`
+
+## evo/services/bgp-vpls-p2p.conf
+
+```
+/*
+ * Topic: BGP-VPLS virtual-switch instance with a single-VLAN bridge
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024):
+ *   $INSTANCE_NAME     e.g. vpls_group_4005
+ *   $VPLS_SITE         e.g. r18
+ *   $VPLS_SITE_ID      e.g. 5
+ *   $SITE_RANGE        e.g. 2
+ *   $LABEL_BLOCK_SIZE  e.g. 2
+ *   $RD                e.g. 10.0.0.18:44444
+ *   $RT_AS             e.g. 64535
+ *   $RT_ID             e.g. 44444
+ *   $BD_NAME           e.g. vlan4005
+ *   $AC_IFL            e.g. et-0/0/12.4005
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type virtual-switch;
+        protocols {
+            vpls {
+                site $VPLS_SITE {
+                    site-identifier $VPLS_SITE_ID;
+                }
+                service-type single;
+                site-range $SITE_RANGE;
+                label-block-size $LABEL_BLOCK_SIZE;
+                no-tunnel-services;
+            }
+        }
+        route-distinguisher $RD;
+        vrf-target target:$RT_AS:$RT_ID;
+        vlans {
+            $BD_NAME {
+                interface $AC_IFL;
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-bridge-vlan-eswitch-filter`
+
+## evo/services/bgp-vpls.conf
+
+```
+/*
+ * Topic: BGP-VPLS (RFC 4761 Kompella-signaled VPLS) on EVO ACX
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l):
+ *   $INSTANCE_NAME  e.g. vpls_group_103_4012
+ *   $L2VPN_SITE     e.g. r2
+ *   $SITE_ID        e.g. 1
+ *   $RD             e.g. 63535:1894012
+ *   $RT_AS          e.g. 63535
+ *   $RT_ID          e.g. 1094012
+ *   $BD_NAME        e.g. vlan4012
+ *   $AC_IFL         e.g. et-0/0/13.4012
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type virtual-switch;
+        protocols {
+            vpls {
+                site $L2VPN_SITE {
+                    site-identifier $SITE_ID;
+                }
+                service-type single;
+                site-range 10;
+                label-block-size 8;
+                no-tunnel-services;
+            }
+        }
+        route-distinguisher $RD;
+        vrf-export $INSTANCE_NAME;
+        vrf-target target:$RT_AS:$RT_ID;
+        vlans {
+            $BD_NAME {
+                interface $AC_IFL;
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter`
+- `policy-statement` (`$INSTANCE_NAME`): required, for each reference; `policy-options/policy-statement/ps-export-l2-color`
+
+## evo/services/evpn-elan-vlan-based.conf
+
+```
+/*
+ * Topic: EVPN MAC-VRF instance, VLAN-based service type, MPLS, no control word, one VLAN (vlan-id none) with one interface
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   total 5
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. evpn_group_90_4011
+ *   $LOOPBACK_V4      e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED  e.g. 64011
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 64011
+ *   $BD_NAME          e.g. BD_evpn_group_90_4011
+ *   $AC_IFL           e.g. ae11.4011
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type mac-vrf;
+        protocols {
+            evpn {
+                encapsulation mpls;
+                no-control-word;
+            }
+        }
+        service-type vlan-based;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
+        vlans {
+            $BD_NAME {
+                vlan-id none;
+                interface $AC_IFL;
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/vlan-bridge-esi`
+
+## evo/services/evpn-elan-vlan-bundle.conf
+
+```
+/*
+ * Topic: VLAN-bundle EVPN E-LAN — selected customer VLANs share one MAC-VRF
+ * Seen on:
+ *   Junos: (none)
+ *   EVO: elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509
+ * Count:
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l):
+ *   $INSTANCE_NAME    e.g. evpn_group_80_4013
+ *   $LOOPBACK_V4      e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED  e.g. 4013
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 4013
+ *   $BD_NAME          e.g. BD_evpn_group_80_4013
+ *   $AC_IFL           e.g. et-0/0/13.4013
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type mac-vrf;
+        protocols {
+            evpn {
+                encapsulation mpls;
+            }
+        }
+        service-type vlan-bundle;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-export $INSTANCE_NAME;
+        vrf-target target:$RT_AS:$RT_ID;
+        vlans {
+            $BD_NAME {
+                interface $AC_IFL;
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`$AC_IFL`): required, for each reference; one of `interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter`, `interfaces/vlan-bridge-esi-bundle`
+- `policy-statement` (`$INSTANCE_NAME`): required, for each reference; `policy-options/policy-statement/ps-export-l2-color`
 
 ## evo/services/evpn-vpws-port-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn vpws port based (MEF E-Line / EPL)
- *
+ * Topic: EVPN-VPWS routing-instance (MEF E-Line)
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind-l2cp.conf
- *   - evo/interfaces/ethernet-ccc.conf
- *   - evo/interfaces/physical-mtu.conf
- *
- * JVD service mapping:
- *   MEF_EVPN_VPWS_PORT_BASED (eline_epl_evpn_vpws.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MA1.1 (ACX7024)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. MEF_EVPN_VPWS_PORT_BASED
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.2:55555
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:55555
+ *   Junos: (none)
+ *   EVO: eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l
+ * Count:
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   total 6
+ * Pair with: none
+ * Variables (example values from eline_epl_evpn_vpws/an3_acx7100-48l):
+ *   $INSTANCE_NAME       e.g. MEF_EVPN_VPWS_PORT_BASED
+ *   $AC_IFL              e.g. et-0/0/13.0
+ *   $VPWS_SVC_ID_LOCAL   e.g. 1
+ *   $VPWS_SVC_ID_REMOTE  e.g. 2
+ *   $LOOPBACK_V4         e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED     e.g. 55555
+ *   $RT_AS               e.g. 63535
+ *   $RT_ID               e.g. 55555
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type evpn-vpws;
         protocols {
             evpn {
-                interface $AC_INTF.$UNIT {
+                interface $AC_IFL {
                     vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $VPWS_SVC_ID_LOCAL;
+                        remote $VPWS_SVC_ID_REMOTE;
                     }
                 }
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
 
-## evo/services/evpn-vpws-vlan-based-v2.conf
-
-```
-/*
- * Topic:   Service instance: evpn vpws vlan based (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-esi-2-units.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-esi.conf
- *   - evo/interfaces/vlan-ccc-vlan-map.conf
- *
- * JVD service mapping:
- *   evpn_group_30_4009 (eline_evpl_evpn_vpws_mh_e2e.conf):
- *     A-A Multihoming: AN1 (MX204), AN2 (ACX5448), AN3 (ACX7100-48L)
- *     A-A Multihoming: MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   evpn_group_20_4010 (eline_evpl_evpn_vpws_sh_fabric.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): AN4 (ACX710)
- *
- * Variables:
- *   $AC_INTF        e.g. ae11
- *   $INSTANCE_NAME  e.g. evpn_group_30_4009
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.2:4999
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 4009
- *   $VRF_TARGET     e.g. 63535:4999
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn-vpws;
-        protocols {
-            evpn {
-                interface $AC_INTF.$UNIT {
-                    vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
-                    }
-                }
-            }
-        }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; one of `interfaces/ifl-unit-0-family-ccc-filter`, `interfaces/ifl-vlan-ccc-vlan-push-filter`, `interfaces/vlan-ccc-vlan-map-esi-1-unit`
 
 ## evo/services/evpn-vpws-vlan-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn vpws vlan based (MEF E-Line / EVPL)
- *
+ * Topic: EVPN-VPWS routing-instance with a per-instance vrf-export policy
  * Seen on:
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-ccc-esi.conf
- *   - evo/interfaces/vlan-ccc.conf
- *
- * JVD service mapping:
- *   evpn_group_edge_4000 (eline_evpl_evpn_vpws_edge.conf):
- *     A-A Multihoming: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Evo): AN3 (ACX7100-48L)
- *
- * Variables:
- *   $AC_INTF        e.g. et-0/0/13
- *   $INSTANCE_NAME  e.g. evpn_group_edge_4000
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.2:33300
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 4000
- *   $VRF_TARGET     e.g. 63535:33300
+ *   Junos: (none)
+ *   EVO: eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509
+ * Count:
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from eline_evpl_evpn_vpws_edge/an3_acx7100-48l):
+ *   $INSTANCE_NAME       e.g. evpn_group_edge_4000
+ *   $AC_IFL              e.g. et-0/0/13.4000
+ *   $VPWS_SVC_ID_LOCAL   e.g. 1
+ *   $VPWS_SVC_ID_REMOTE  e.g. 2
+ *   $LOOPBACK_V4         e.g. 10.0.0.2
+ *   $RD_SUB_ASSIGNED     e.g. 33300
+ *   $RT_AS               e.g. 63535
+ *   $RT_ID               e.g. 33300
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type evpn-vpws;
         protocols {
             evpn {
-                interface $AC_INTF.$UNIT {
+                interface $AC_IFL {
                     vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $VPWS_SVC_ID_LOCAL;
+                        remote $VPWS_SVC_ID_REMOTE;
                     }
                 }
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
+        interface $AC_IFL;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
         vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`$AC_IFL`): required, for each reference; one of `interfaces/ifl-vlan-ccc-vlan-filter`, `interfaces/vlan-ccc-esi`
+- `policy-statement` (`$INSTANCE_NAME`): required, for each reference; `policy-options/policy-statement/ps-export-l2-color`
 
 ## evo/services/l2circuit-floating-pw.conf
 
 ```
 /*
- * Topic:   Service instance: l2circuit floating pw (MEF E-Line / EVPL)
- *
+ * Topic: Static-label Ethernet VLAN pseudowire
  * Seen on:
- *   Evo: MA1.2 (ACX7024)
- *
- * Highlights:
- *   - Static targeted-LDP L2-circuit pseudowire (no routing-instance required)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc.conf
- *
- * JVD service mapping:
- *   l2circuit (eline_evpl_floating_pw.conf):
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *   l2ckt-vc10120 (eline_evpl_floating_pw.conf):
- *     PEs (Evo): MA1.2 (ACX7024)
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *
- * Variables:
- *   $AC_INTF       e.g. et-0/0/12
- *   $COLOR_COMM    e.g. CM-TC-MAP2GOLD
- *   $PW_LABEL_IN   e.g. 1000022
- *   $PW_LABEL_OUT  e.g. 1000022
- *   $PW_NEIGHBOR   e.g. 1.1.10.10
- *   $UNIT          e.g. 4004
+ *   Junos: (none)
+ *   EVO: eline_evpl_floating_pw/ma1-2_acx7024
+ * Count:
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from eline_evpl_floating_pw/ma1-2_acx7024):
+ *   $REMOTE_PE_V4  e.g. 1.1.10.10
+ *   $AC_IFL        e.g. et-0/0/12.4004
+ *   $LABEL_IN      e.g. 1000022
+ *   $LABEL_OUT     e.g. 1000022
  *   $VC_ID         e.g. 10120
  */
 protocols {
     l2circuit {
-        neighbor $PW_NEIGHBOR {
-            interface $AC_INTF.$UNIT {
+        neighbor $REMOTE_PE_V4 {
+            interface $AC_IFL {
                 static {
-                    incoming-label $PW_LABEL_IN;
-                    outgoing-label $PW_LABEL_OUT;
+                    incoming-label $LABEL_IN;
+                    outgoing-label $LABEL_OUT;
                 }
                 virtual-circuit-id $VC_ID;
-                community $COLOR_COMM;
                 encapsulation-type ethernet-vlan;
             }
         }
@@ -3865,51 +3863,33 @@ protocols {
 }
 ```
 
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-filter`
+
 ## evo/services/l2circuit-hsb-hub.conf
 
 ```
 /*
- * Topic:   Service instance: l2circuit hot-standby — Hub (MEF E-Line / EVPL)
- *
- * Role:
- *   Hub = the l2circuit endpoint that carries BOTH the active and hot-standby
- *   pseudowires. It runs the `hot-standby` statement on its backup-neighbor
- *   (per Junos: configured on the router that has both active + standby VCs).
- *   Pairs with two PE devices (Primary + Backup), each running hot-standby-vc-on.
- *
+ * Topic: L2 circuit to a primary neighbor with a hot-standby backup neighbor: control word, flow label, Ethernet VLAN encapsulation, MTU mismatch ignored, pseudowire status TLV
  * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - Static targeted-LDP L2-circuit pseudowire (no routing-instance required)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-ccc-vlan-map.conf
- *
- * JVD service mapping:
- *   l2ckt-vc2006 (eline_evpl_l2ckt_hsb.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C)
- *   l2ckt-vc3333 (eline_evpl_l2ckt_hsb.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG2 (ACX7509)
- *
- * Variables:
- *   $AC_INTF           e.g. et-0/0/13
- *   $UNIT              e.g. 4006
- *   $PRIMARY_LOOPBACK  e.g. 10.0.0.6
- *   $BACKUP_LOOPBACK   e.g. 10.0.0.7
- *   $VC_ID_PRIMARY     e.g. 2006
- *   $VC_ID_BACKUP      e.g. 3333
+ *   Junos: (none)
+ *   EVO: eline_evpl_l2ckt_hsb/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from eline_evpl_l2ckt_hsb/an3_acx7100-48l):
+ *   $REMOTE_PE_V4     e.g. 10.0.0.6
+ *   $AC_IFL           e.g. et-0/0/13.4006
+ *   $VC_ID            e.g. 2006
+ *   $BACKUP_LOOPBACK  e.g. 10.0.0.7
+ *   $VC_ID_BACKUP     e.g. 3333
  */
 protocols {
     l2circuit {
-        neighbor $PRIMARY_LOOPBACK {
-            interface $AC_INTF.$UNIT {
-                virtual-circuit-id $VC_ID_PRIMARY;
+        neighbor $REMOTE_PE_V4 {
+            interface $AC_IFL {
+                virtual-circuit-id $VC_ID;
                 control-word;
                 flow-label-transmit;
                 flow-label-receive;
@@ -3926,43 +3906,27 @@ protocols {
 }
 ```
 
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-push-filter`
+
 ## evo/services/l2circuit-hsb-pe.conf
 
 ```
 /*
- * Topic:   Service instance: l2circuit hot-standby — Primary / Backup PE (MEF E-Line / EVPL)
- *
- * Role:
- *   PE = a provider-edge endpoint of a hot-standby l2circuit. It runs the
- *   `hot-standby-vc-on` statement (per Junos: configured on PE routers to
- *   signal a hot-standby pseudowire is desired). This same body serves BOTH the
- *   Primary PE (active VC) and the Backup PE (hot-standby VC); only $VC_ID and
- *   the attachment circuit differ. Its neighbor is the Hub's loopback.
- *
+ * Topic: L2circuit hot-standby PE signalling hot-standby-vc-on (MEF E-Line / EVPL)
  * Seen on:
- *   Evo: MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Highlights:
- *   - Static targeted-LDP L2-circuit pseudowire (no routing-instance required)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-vlan-map.conf
- *
- * JVD service mapping:
- *   l2ckt-vc2006 (eline_evpl_l2ckt_hsb.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C)
- *   l2ckt-vc3333 (eline_evpl_l2ckt_hsb.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG2 (ACX7509)
- *
- * Variables:
- *   $AC_INTF      e.g. et-0/0/28:2
- *   $UNIT         e.g. 4006
- *   $HUB_LOOPBACK e.g. 10.0.0.2
- *   $VC_ID        e.g. 2006
+ *   Junos: (none)
+ *   EVO: eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509
+ * Count:
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from eline_evpl_l2ckt_hsb/meg1_acx7100-32c):
+ *   $HUB_LOOPBACK  e.g. 10.0.0.2
+ *   $AC_INTF       e.g. et-0/0/28:2
+ *   $UNIT          e.g. 4006
+ *   $VC_ID         e.g. 2006
  */
 protocols {
     l2circuit {
@@ -3984,98 +3948,43 @@ protocols {
 }
 ```
 
-## evo/services/l2circuit-lsw.conf
-
-```
-/*
- * Topic:   Service instance: l2circuit lsw (MEF E-Access)
- *
- * Seen on:
- *   Evo: MA3 (ACX7100-48L)
- *
- * Highlights:
- *   - Static targeted-LDP L2-circuit pseudowire (no routing-instance required)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/cos-binding-mpls.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/vlan-ccc-qinq-stacked-qinq-tpid.conf
- *   - evo/interfaces/vlan-ccc-vlan-map-bundle-qinq-tpid.conf
- *
- * JVD service mapping:
- *   l2ckt (eaccess_l2ckt_lsw.conf):
- *     PEs (Evo): MA3 (ACX7100-48L)
- *
- * Variables:
- *   $AC_INTF_1  e.g. et-0/0/0
- *   $AC_INTF_2  e.g. et-0/0/51
- *   $UNIT_1     e.g. 2500
- *   $UNIT_2     e.g. 4082
- */
-protocols {
-    l2circuit {
-        local-switching {
-            interface $AC_INTF_1.$UNIT_1 {
-                end-interface {
-                    interface $AC_INTF_2.$UNIT_2;
-                }
-                ignore-mtu-mismatch;
-            }
-        }
-    }
-}
-```
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_INTF.$UNIT`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-push-filter`
 
 ## evo/services/l2vpn-kompella-port-based.conf
 
 ```
 /*
- * Topic:   Service instance: l2vpn kompella port based (MEF E-Line / EPL)
- *
+ * Topic: BGP L2VPN (Kompella) instance, Ethernet encapsulation, one site with one interface, no control word, flow label transmit and receive
  * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type l2vpn
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/ethernet-ccc.conf
- *   - evo/interfaces/physical-mtu.conf
- *
- * JVD service mapping:
- *   MEF_L2VPN_PORT_BASED (eline_epl_l2vpn.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF         e.g. et-0/0/13
- *   $INSTANCE_NAME   e.g. MEF_L2VPN_PORT_BASED
- *   $RD              e.g. 63535:110000
- *   $REMOTE_SITE_ID  e.g. 1119
- *   $SITE_ID         e.g. 1102
- *   $UNIT            e.g. 0
- *   $VRF_TARGET      e.g. 63535:100000
+ *   Junos: (none)
+ *   EVO: eline_epl_l2vpn/an3_acx7100-48l
+ * Count:
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_epl_l2vpn/an3_acx7100-48l] <-> [eline_epl_l2vpn/ma5_mx204]
+ * Variables (example values from eline_epl_l2vpn/an3_acx7100-48l):
+ *   $INSTANCE_NAME         e.g. MEF_L2VPN_PORT_BASED
+ *   $L2VPN_SITE            e.g. r19
+ *   $AC_IFL                e.g. et-0/0/13.0
+ *   $L2VPN_REMOTE_SITE_ID  e.g. 1119
+ *   $L2VPN_LOCAL_SITE_ID   e.g. 1102
+ *   $RD_SUB_ASSIGNED       e.g. 110000
+ *   $RT_AS                 e.g. 63535
+ *   $RT_ID                 e.g. 100000
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type l2vpn;
         protocols {
             l2vpn {
-                site r19 {
-                    interface $AC_INTF.$UNIT {
-                        remote-site-id $REMOTE_SITE_ID;
+                site $L2VPN_SITE {
+                    interface $AC_IFL {
+                        remote-site-id $L2VPN_REMOTE_SITE_ID;
                     }
-                    site-identifier $SITE_ID;
+                    site-identifier $L2VPN_LOCAL_SITE_ID;
                 }
                 encapsulation-type ethernet;
                 no-control-word;
@@ -4083,94 +3992,613 @@ routing-instances {
                 flow-label-receive;
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL;
+        route-distinguisher 63535:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-unit-0-family-ccc-filter`
 
 ## evo/services/l2vpn-kompella-vlan-based.conf
 
 ```
 /*
- * Topic:   Service instance: l2vpn kompella vlan based (MEF E-Line / EVPL)
- *
+ * Topic: BGP L2VPN instance with VLAN-preserving encapsulation
  * Seen on:
- *   Evo: AN3 (ACX7100-48L)
- *
- * Highlights:
- *   - instance-type l2vpn
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - evo/cos/classifiers.conf
- *   - evo/cos/cos-binding-ieee8021p.conf
- *   - evo/cos/rewrite-rules.conf
- *   - evo/firewall/filter-ccc-color-blind.conf
- *   - evo/interfaces/physical-mtu.conf
- *   - evo/interfaces/vlan-ccc.conf
- *
- * JVD service mapping:
- *   l2vpn_group_200 (eline_evpl_l2vpn_e2e.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF         e.g. et-0/0/13
- *   $INSTANCE_NAME   e.g. l2vpn_group_200
- *   $RD              e.g. 63535:102000
- *   $REMOTE_SITE_ID  e.g. 1119
- *   $SITE_ID         e.g. 1102
- *   $UNIT            e.g. 200
- *   $VRF_TARGET      e.g. 63535:102000
+ *   Junos: (none)
+ *   EVO: eline_evpl_l2vpn_e2e/an3_acx7100-48l
+ * Count:
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_evpl_l2vpn_e2e/an3_acx7100-48l] <-> [eline_evpl_l2vpn_e2e/ma5_mx204]
+ * Variables (example values from eline_evpl_l2vpn_e2e/an3_acx7100-48l):
+ *   $INSTANCE_NAME         e.g. l2vpn_group_200
+ *   $L2VPN_SITE            e.g. r2
+ *   $AC_IFL                e.g. et-0/0/13.200
+ *   $L2VPN_REMOTE_SITE_ID  e.g. 1119
+ *   $L2VPN_LOCAL_SITE_ID   e.g. 1102
+ *   $RD                    e.g. 63535:102000
+ *   $RT                    e.g. 63535:102000
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type l2vpn;
         protocols {
             l2vpn {
-                site r2 {
-                    interface $AC_INTF.$UNIT {
-                        remote-site-id $REMOTE_SITE_ID;
+                site $L2VPN_SITE {
+                    interface $AC_IFL {
+                        remote-site-id $L2VPN_REMOTE_SITE_ID;
                     }
-                    site-identifier $SITE_ID;
+                    site-identifier $L2VPN_LOCAL_SITE_ID;
                 }
                 encapsulation-type ethernet-vlan;
                 no-control-word;
             }
         }
-        interface $AC_INTF.$UNIT;
+        interface $AC_IFL;
         route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        vrf-target target:$RT;
     }
 }
 ```
 
-## junos/apply-groups/mef-testing.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-filter`
+
+## evo/system/packet-forwarding-options-mef-forwarding-profile.conf
 
 ```
 /*
- * Topic:   Apply-group: mef testing (MEF E-LAN / EVP-LAN, E-Line / EVPL)
- *
+ * Topic: MEF forwarding profile (packet-forwarding-options)
  * Seen on:
- *   Junos: AN2 (ACX5448)
- *
- * Highlights:
- *   - Lab/test apply-group — staging-only knobs (not for production rollout)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ *   Junos: (none)
+ *   EVO: eaccess_evpn-vpws_lsw/ma3_acx7100-48l eaccess_l2ckt_lsw/ma3_acx7100-48l elan_ep-lan_evpn_elan/an3_acx7100-48l elan_ep-lan_evpn_elan/ma1-2_acx7024 elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c elan_evp-lan_evpn-elan_bundle/meg2_acx7509 elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c elan_evp-lan_evpn-elan_type-5/meg2_acx7509 elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 elan_evp-lan_vpls_e2e_ms/meg2_acx7509 eline_epl_evpn_vpws/an3_acx7100-48l eline_epl_evpn_vpws/ma1-1_acx7024 eline_epl_l2vpn/an3_acx7100-48l eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l eline_evpl_evpn_vpws_edge/an3_acx7100-48l eline_evpl_evpn_vpws_edge/meg1_acx7100-32c eline_evpl_evpn_vpws_edge/meg2_acx7509 eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l eline_evpl_floating_pw/ma1-2_acx7024 eline_evpl_l2ckt_hsb/an3_acx7100-48l eline_evpl_l2ckt_hsb/meg1_acx7100-32c eline_evpl_l2ckt_hsb/meg2_acx7509 eline_evpl_l2vpn_e2e/an3_acx7100-48l eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma3_acx7100-48l 1
+ *   eaccess_l2ckt_lsw/ma3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/an3_acx7100-48l 1
+ *   elan_ep-lan_evpn_elan/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_bundle/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_type-5/meg2_acx7509 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c 1
+ *   elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 1
+ *   elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l 1
+ *   elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 1
+ *   elan_evp-lan_vpls_e2e_ms/meg2_acx7509 1
+ *   eline_epl_evpn_vpws/an3_acx7100-48l 1
+ *   eline_epl_evpn_vpws/ma1-1_acx7024 1
+ *   eline_epl_l2vpn/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_edge/meg1_acx7100-32c 1
+ *   eline_evpl_evpn_vpws_edge/meg2_acx7509 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 1
+ *   eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c 1
+ *   eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 1
+ *   eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l 1
+ *   eline_evpl_floating_pw/ma1-2_acx7024 1
+ *   eline_evpl_l2ckt_hsb/an3_acx7100-48l 1
+ *   eline_evpl_l2ckt_hsb/meg1_acx7100-32c 1
+ *   eline_evpl_l2ckt_hsb/meg2_acx7509 1
+ *   eline_evpl_l2vpn_e2e/an3_acx7100-48l 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 1
+ *   total 39
+ * Pair with: none
+ * Variables: none
  */
 system {
     packet-forwarding-options {
-        firewall-profile {
-            mef-profile;
+        mef-forwarding-profile;
+    }
+}
+```
+
+## junos/bridge-domains/bridge-domain-local-switch.conf
+
+```
+/*
+ * Topic: Bridge domain locally switching two attachment circuits
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $BD_NAME    e.g. bd_group_lsw_4082
+ *   $AC_IFL_A   e.g. et-0/0/2.4082
+ *   $AC_IFL_B   e.g. xe-0/1/0.4082
+ */
+bridge-domains {
+    $BD_NAME {
+        interface $AC_IFL_A;
+        interface $AC_IFL_B;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL_A`, `$AC_IFL_B`): required, for each reference; one of `interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter`, `interfaces/ifl-vlan-bridge-outer-tag-tpid`
+
+## junos/class-of-service/forwarding-classes/fc-8class-model.conf
+
+```
+/*
+ * Topic: Eight forwarding classes, one per queue
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 19
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    forwarding-classes {
+        class FC-SIGNALING queue-num 7;
+        class FC-LLQ queue-num 6;
+        class FC-REALTIME queue-num 5;
+        class FC-HIGH queue-num 4;
+        class FC-CONTROL queue-num 3;
+        class FC-MEDIUM queue-num 2;
+        class FC-LOW queue-num 1;
+        class FC-BEST-EFFORT queue-num 0;
+    }
+}
+```
+
+## junos/class-of-service/interfaces/ifd-scheduler-map.conf
+
+```
+/*
+ * Topic: Scheduler map on an interface
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 5
+ *   eaccess_l2ckt_lsw/ma5_mx204 5
+ *   elan_ep-lan_evpn_elan/ma5_mx204 4
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 9
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 3
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 3
+ *   eline_epl_l2vpn/ma5_mx204 4
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 3
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 3
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 3
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 9
+ *   eline_evpl_floating_pw/mse1_mx304 9
+ *   eline_evpl_floating_pw/mse2_mx304 7
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 4
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 4
+ *   etree_evp-tree_evpn-etree/ma4_mx204 4
+ *   etree_evp-tree_evpn-etree/ma5_mx204 4
+ *   etree_evp-tree_evpn-etree/mse1_mx304 9
+ *   etree_evp-tree_evpn-etree/mse2_mx304 7
+ *   total 99
+ * Pair with:
+ *  - junos/class-of-service/scheduler-maps/sm-5g-scheduler.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $COS_INTF  e.g. et-0/0/1
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            scheduler-map SM-5G-SCHEDULER;
+        }
+    }
+}
+```
+
+## junos/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf
+
+```
+/*
+ * Topic: Logical-interface EXP classifier and rewrite rule
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 3
+ *   eaccess_l2ckt_lsw/ma5_mx204 3
+ *   elan_ep-lan_evpn_elan/ma5_mx204 3
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 8
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 2
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 2
+ *   eline_epl_l2vpn/ma5_mx204 3
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 2
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 2
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 2
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 8
+ *   eline_evpl_floating_pw/mse1_mx304 8
+ *   eline_evpl_floating_pw/mse2_mx304 6
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 3
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 3
+ *   etree_evp-tree_evpn-etree/ma4_mx204 3
+ *   etree_evp-tree_evpn-etree/ma5_mx204 3
+ *   etree_evp-tree_evpn-etree/mse1_mx304 8
+ *   etree_evp-tree_evpn-etree/mse2_mx304 6
+ *   total 78
+ * Pair with:
+ *  - junos/cos/classifiers.conf
+ *  - junos/cos/rewrite-rules.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $COS_INTF  e.g. et-0/0/1
+ *   $UNIT      e.g. 0
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            unit $UNIT {
+                classifiers {
+                    exp CL-MPLS;
+                }
+                rewrite-rules {
+                    exp RR-MPLS;
+                }
+            }
+        }
+    }
+}
+```
+
+## junos/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf
+
+```
+/*
+ * Topic: IEEE 802.1p classifier and rewrite rule on a logical unit
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 2
+ *   eaccess_l2ckt_lsw/ma5_mx204 2
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 2
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 2
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 23
+ * Pair with:
+ *  - junos/cos/classifiers.conf
+ *  - junos/cos/rewrite-rules.conf
+ *
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $COS_INTF  e.g. et-0/0/2
+ *   $UNIT      e.g. 4082
+ */
+class-of-service {
+    interfaces {
+        $COS_INTF {
+            unit $UNIT {
+                classifiers {
+                    ieee-802.1 CL-8021P;
+                }
+                rewrite-rules {
+                    ieee-802.1 RR-8021P;
+                }
+            }
+        }
+    }
+}
+```
+
+## junos/class-of-service/scheduler-maps/sm-5g-scheduler.conf
+
+```
+/*
+ * Topic: Scheduler map SM-5G-SCHEDULER binding the eight forwarding classes to their schedulers
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 19
+ * Pair with:
+ *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    scheduler-maps {
+        SM-5G-SCHEDULER {
+            forwarding-class FC-SIGNALING scheduler SC-SIGNALING;
+            forwarding-class FC-LLQ scheduler SC-LLQ;
+            forwarding-class FC-REALTIME scheduler SC-REALTIME;
+            forwarding-class FC-HIGH scheduler SC-HIGH;
+            forwarding-class FC-CONTROL scheduler SC-CONTROL;
+            forwarding-class FC-MEDIUM scheduler SC-MEDIUM;
+            forwarding-class FC-LOW scheduler SC-LOW;
+            forwarding-class FC-BEST-EFFORT scheduler SC-BEST-EFFORT;
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `scheduler` (`SC-SIGNALING`, `SC-LLQ`, `SC-REALTIME`, `SC-HIGH`, `SC-CONTROL`, `SC-MEDIUM`, `SC-LOW`, `SC-BEST-EFFORT`): required, for each reference; one of `class-of-service/schedulers/schedulers-8class-acx5448-acx710`, `class-of-service/schedulers/schedulers-8class-an1-mx204`, `class-of-service/schedulers/schedulers-8class-mx`
+
+## junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710.conf
+
+```
+/*
+ * Topic: Eight schedulers (SC-SIGNALING to SC-BEST-EFFORT) with transmit rates, buffer sizes and priorities, 4 shaping rates — ACX5448 and ACX710 variant
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    schedulers {
+        SC-SIGNALING {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority low;
+        }
+        SC-LLQ {
+            shaping-rate percent 40;
+            buffer-size percent 10;
+            priority strict-high;
+        }
+        SC-REALTIME {
+            shaping-rate percent 30;
+            buffer-size percent 20;
+            priority low;
+        }
+        SC-HIGH {
+            transmit-rate percent 40;
+            buffer-size percent 30;
+            priority low;
+        }
+        SC-CONTROL {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority low;
+        }
+        SC-MEDIUM {
+            transmit-rate percent 30;
+            buffer-size percent 20;
+            priority low;
+        }
+        SC-LOW {
+            transmit-rate percent 20;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-BEST-EFFORT {
+            transmit-rate {
+                remainder;
+            }
+            buffer-size {
+                remainder;
+            }
+            priority low;
+        }
+    }
+}
+```
+
+## junos/class-of-service/schedulers/schedulers-8class-an1-mx204.conf
+
+```
+/*
+ * Topic: Eight schedulers (SC-SIGNALING to SC-BEST-EFFORT) with transmit rates, buffer sizes and priorities, 4 shaping rates — MX204 access node variant
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an1_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    schedulers {
+        SC-SIGNALING {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority high;
+        }
+        SC-LLQ {
+            shaping-rate percent 40;
+            buffer-size percent 10;
+            priority strict-high;
+        }
+        SC-REALTIME {
+            shaping-rate percent 30;
+            buffer-size percent 20;
+            priority medium-high;
+        }
+        SC-HIGH {
+            transmit-rate percent 40;
+            buffer-size percent 20;
+            priority low;
+        }
+        SC-CONTROL {
+            shaping-rate percent 5;
+            buffer-size percent 5;
+            priority high;
+        }
+        SC-MEDIUM {
+            transmit-rate percent 30;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-LOW {
+            transmit-rate percent 20;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-BEST-EFFORT {
+            transmit-rate {
+                remainder;
+            }
+            buffer-size {
+                remainder;
+            }
+            priority low;
+        }
+    }
+}
+```
+
+## junos/class-of-service/schedulers/schedulers-8class-mx.conf
+
+```
+/*
+ * Topic: Eight schedulers (SC-SIGNALING to SC-BEST-EFFORT) with transmit rates, buffer sizes and priorities, 1 shaping rates — MX304 and MX204 metro access variant
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 14
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+class-of-service {
+    schedulers {
+        SC-SIGNALING {
+            transmit-rate percent 5;
+            buffer-size percent 5;
+            priority high;
+        }
+        SC-LLQ {
+            shaping-rate percent 40;
+            buffer-size percent 10;
+            priority strict-high;
+        }
+        SC-REALTIME {
+            transmit-rate percent 15;
+            buffer-size percent 20;
+            priority medium-high;
+        }
+        SC-HIGH {
+            transmit-rate percent 10;
+            buffer-size percent 20;
+            priority high;
+        }
+        SC-CONTROL {
+            transmit-rate percent 5;
+            buffer-size percent 5;
+            priority high;
+        }
+        SC-MEDIUM {
+            transmit-rate percent 10;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-LOW {
+            transmit-rate percent 10;
+            buffer-size percent 10;
+            priority low;
+        }
+        SC-BEST-EFFORT {
+            transmit-rate {
+                remainder;
+            }
+            buffer-size {
+                remainder;
+            }
+            priority low;
         }
     }
 }
@@ -4180,239 +4608,150 @@ system {
 
 ```
 /*
- * Topic:   Class-of-service: classifiers (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
+ * Topic: Eight-class DSCP, DSCP IPv6 and EXP classifiers (each importing the default classifier) and an IEEE 802.1p classifier
  * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 19
+ * Pair with:
+ *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
  *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ * Peers with: n/a
+ * Variables: none
  */
-classifiers {
-    dscp CL-DSCP {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points cs6;
-            loss-priority high code-points cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points [ cs4 af41 ];
-            loss-priority medium-high code-points af42;
-            loss-priority high code-points af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ cs3 af31 ];
-            loss-priority medium-high code-points af32;
-            loss-priority high code-points af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ cs2 af21 ];
-            loss-priority medium-high code-points af22;
-            loss-priority high code-points af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ cs1 af11 ];
-            loss-priority medium-high code-points af12;
-            loss-priority high code-points af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority high code-points be;
-        }
-    }
-    dscp-ipv6 CL-DSCP-IPV6 {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points cs6;
-            loss-priority high code-points cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points [ cs4 af41 ];
-            loss-priority medium-high code-points af42;
-            loss-priority high code-points af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ cs3 af31 ];
-            loss-priority medium-high code-points af32;
-            loss-priority high code-points af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ cs2 af21 ];
-            loss-priority medium-high code-points af22;
-            loss-priority high code-points af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ cs1 af11 ];
-            loss-priority medium-high code-points af12;
-            loss-priority high code-points af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority high code-points be;
-        }
-    }
-    exp CL-MPLS {
-        import default;
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-points 110;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-points 100;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-points 101;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-points 011;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-points 111;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points 001;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-points 000;
-        }
-    }
-    ieee-802.1 CL-8021P {
-        forwarding-class FC-HIGH {
-            loss-priority low code-points [ 101 100 ];
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-points [ 011 010 ];
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-points [ 001 000 ];
-        }
-    }
-}
-```
-
-## junos/cos/cos-binding-ieee8021p.conf
-
-```
-/*
- * Topic:   Class-of-service: cos binding ieee8021p (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
- *
- * Highlights:
- *   - L2 CE-facing CoS binding (classify + rewrite IEEE 802.1p)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/forwarding-classes.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/cos/scheduler-map.conf
- *   - junos/cos/schedulers.conf
- *   - junos/cos/schedulers-an1.conf  (AN1 only)
- *
- * Variables:
- *   (none)
- */
-interfaces {
-    $AC_INTF {
-        scheduler-map SM-5G-SCHEDULER;
-        unit $UNIT {
-            classifiers {
-                ieee-802.1 CL-8021P;
+class-of-service {
+    classifiers {
+        dscp CL-DSCP {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points cs6;
+                loss-priority high code-points cs5;
             }
-            rewrite-rules {
-                ieee-802.1 RR-8021P;
+            forwarding-class FC-LLQ {
+                loss-priority low code-points [ cs4 af41 ];
+                loss-priority medium-high code-points af42;
+                loss-priority high code-points af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ cs3 af31 ];
+                loss-priority medium-high code-points af32;
+                loss-priority high code-points af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ cs2 af21 ];
+                loss-priority medium-high code-points af22;
+                loss-priority high code-points af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ cs1 af11 ];
+                loss-priority medium-high code-points af12;
+                loss-priority high code-points af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority high code-points be;
+            }
+        }
+        dscp-ipv6 CL-DSCP-IPV6 {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points cs6;
+                loss-priority high code-points cs5;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-points [ cs4 af41 ];
+                loss-priority medium-high code-points af42;
+                loss-priority high code-points af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ cs3 af31 ];
+                loss-priority medium-high code-points af32;
+                loss-priority high code-points af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ cs2 af21 ];
+                loss-priority medium-high code-points af22;
+                loss-priority high code-points af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ cs1 af11 ];
+                loss-priority medium-high code-points af12;
+                loss-priority high code-points af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority high code-points be;
+            }
+        }
+        exp CL-MPLS {
+            import default;
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-points 110;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-points 100;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-points 101;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-points 011;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-points 111;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points 001;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-points 000;
+            }
+        }
+        ieee-802.1 CL-8021P {
+            forwarding-class FC-HIGH {
+                loss-priority low code-points [ 101 100 ];
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-points [ 011 010 ];
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-points [ 001 000 ];
             }
         }
     }
-}
-
-```
-
-## junos/cos/cos-binding-mpls.conf
-
-```
-/*
- * Topic:   Class-of-service: cos binding mpls (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
- *
- * Highlights:
- *   - MPLS core-facing CoS binding (classify + rewrite EXP)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/forwarding-classes.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/cos/scheduler-map.conf
- *   - junos/cos/schedulers.conf
- *   - junos/cos/schedulers-an1.conf  (AN1 only)
- *
- * Variables:
- *   (none)
- */
-interfaces {
-    $AC_INTF {
-        scheduler-map SM-5G-SCHEDULER;
-        unit $UNIT {
-            classifiers {
-                exp CL-MPLS;
-            }
-            rewrite-rules {
-                exp RR-MPLS;
-            }
-        }
-    }
-}
-
-```
-
-## junos/cos/forwarding-classes.conf
-
-```
-/*
- * Topic:   Class-of-service: forwarding classes (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
- *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-forwarding-classes {
-    class FC-SIGNALING queue-num 7;
-    class FC-LLQ queue-num 6;
-    class FC-REALTIME queue-num 5;
-    class FC-HIGH queue-num 4;
-    class FC-CONTROL queue-num 3;
-    class FC-MEDIUM queue-num 2;
-    class FC-LOW queue-num 1;
-    class FC-BEST-EFFORT queue-num 0;
 }
 ```
 
@@ -4420,410 +4759,455 @@ forwarding-classes {
 
 ```
 /*
- * Topic:   Class-of-service: rewrite rules (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
+ * Topic: Eight-class DSCP, DSCP IPv6, EXP and IEEE 802.1p rewrite rules
  * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_epl_l2vpn/ma5_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 19
+ * Pair with:
+ *  - junos/class-of-service/forwarding-classes/fc-8class-model.conf
  *
- * Highlights:
- *   - Forwarding-class definitions / classifier mapping
- *   - Rewrite-rules for egress marking
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
+ * Peers with: n/a
+ * Variables: none
  */
-rewrite-rules {
-    dscp RR-DSCP {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point cs6;
-            loss-priority high code-point cs5;
+class-of-service {
+    rewrite-rules {
+        dscp RR-DSCP {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point cs6;
+                loss-priority high code-point cs5;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point af41;
+                loss-priority medium-high code-point af42;
+                loss-priority high code-point af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point ef;
+                loss-priority high code-point ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point af31;
+                loss-priority medium-high code-point af32;
+                loss-priority high code-point af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point cs7;
+                loss-priority high code-point cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point af21;
+                loss-priority medium-high code-point af22;
+                loss-priority high code-point af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point af11;
+                loss-priority medium-high code-point af12;
+                loss-priority high code-point af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point be;
+                loss-priority high code-point be;
+            }
         }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point af41;
-            loss-priority medium-high code-point af42;
-            loss-priority high code-point af43;
+        dscp-ipv6 RR-DSCP-IPV6 {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point cs6;
+                loss-priority high code-point cs5;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point af41;
+                loss-priority medium-high code-point af42;
+                loss-priority high code-point af43;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point ef;
+                loss-priority high code-point ef;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point af31;
+                loss-priority medium-high code-point af32;
+                loss-priority high code-point af33;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point cs7;
+                loss-priority high code-point cs7;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point af21;
+                loss-priority medium-high code-point af22;
+                loss-priority high code-point af23;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point af11;
+                loss-priority medium-high code-point af12;
+                loss-priority high code-point af13;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point be;
+                loss-priority high code-point be;
+            }
         }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point ef;
-            loss-priority high code-point ef;
+        exp RR-MPLS {
+            forwarding-class FC-SIGNALING {
+                loss-priority low code-point 110;
+                loss-priority high code-point 110;
+            }
+            forwarding-class FC-LLQ {
+                loss-priority low code-point 100;
+                loss-priority medium-high code-point 100;
+                loss-priority high code-point 100;
+            }
+            forwarding-class FC-REALTIME {
+                loss-priority low code-point 101;
+                loss-priority high code-point 101;
+            }
+            forwarding-class FC-HIGH {
+                loss-priority low code-point 011;
+                loss-priority medium-high code-point 011;
+                loss-priority high code-point 011;
+            }
+            forwarding-class FC-CONTROL {
+                loss-priority low code-point 111;
+                loss-priority high code-point 111;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point 010;
+                loss-priority medium-high code-point 010;
+                loss-priority high code-point 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point 001;
+                loss-priority medium-high code-point 001;
+                loss-priority high code-point 001;
+            }
+            forwarding-class FC-BEST-EFFORT {
+                loss-priority low code-point 000;
+                loss-priority high code-point 000;
+            }
         }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point af31;
-            loss-priority medium-high code-point af32;
-            loss-priority high code-point af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point cs7;
-            loss-priority high code-point cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point af21;
-            loss-priority medium-high code-point af22;
-            loss-priority high code-point af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point af11;
-            loss-priority medium-high code-point af12;
-            loss-priority high code-point af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point be;
-            loss-priority high code-point be;
-        }
-    }
-    dscp-ipv6 RR-DSCP-IPV6 {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point cs6;
-            loss-priority high code-point cs5;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point af41;
-            loss-priority medium-high code-point af42;
-            loss-priority high code-point af43;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point ef;
-            loss-priority high code-point ef;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point af31;
-            loss-priority medium-high code-point af32;
-            loss-priority high code-point af33;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point cs7;
-            loss-priority high code-point cs7;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point af21;
-            loss-priority medium-high code-point af22;
-            loss-priority high code-point af23;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point af11;
-            loss-priority medium-high code-point af12;
-            loss-priority high code-point af13;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point be;
-            loss-priority high code-point be;
-        }
-    }
-    exp RR-MPLS {
-        forwarding-class FC-SIGNALING {
-            loss-priority low code-point 110;
-            loss-priority high code-point 110;
-        }
-        forwarding-class FC-LLQ {
-            loss-priority low code-point 100;
-            loss-priority medium-high code-point 100;
-            loss-priority high code-point 100;
-        }
-        forwarding-class FC-REALTIME {
-            loss-priority low code-point 101;
-            loss-priority high code-point 101;
-        }
-        forwarding-class FC-HIGH {
-            loss-priority low code-point 011;
-            loss-priority medium-high code-point 011;
-            loss-priority high code-point 011;
-        }
-        forwarding-class FC-CONTROL {
-            loss-priority low code-point 111;
-            loss-priority high code-point 111;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point 010;
-            loss-priority medium-high code-point 010;
-            loss-priority high code-point 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point 001;
-            loss-priority medium-high code-point 001;
-            loss-priority high code-point 001;
-        }
-        forwarding-class FC-BEST-EFFORT {
-            loss-priority low code-point 000;
-            loss-priority high code-point 000;
-        }
-    }
-    ieee-802.1 RR-8021P {
-        forwarding-class FC-HIGH {
-            loss-priority low code-point 100;
-        }
-        forwarding-class FC-MEDIUM {
-            loss-priority low code-point 010;
-        }
-        forwarding-class FC-LOW {
-            loss-priority low code-point 000;
+        ieee-802.1 RR-8021P {
+            forwarding-class FC-HIGH {
+                loss-priority low code-point 100;
+            }
+            forwarding-class FC-MEDIUM {
+                loss-priority low code-point 010;
+            }
+            forwarding-class FC-LOW {
+                loss-priority low code-point 000;
+            }
         }
     }
 }
 ```
 
-## junos/cos/scheduler-map.conf
+## junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Class-of-service: scheduler map (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
+ * Topic: Bridge filter f_elan-evpn: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), AN1 (MX204), AN2 (ACX5448), AN4 (ACX710), MSE2 (MX304), MA4 (MX204)
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an1_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   total 3
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - Scheduler-map binding queues to schedulers
- *   - Forwarding-class definitions / classifier mapping
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-scheduler-maps {
-    SM-5G-SCHEDULER {
-        forwarding-class FC-SIGNALING scheduler SC-SIGNALING;
-        forwarding-class FC-LLQ scheduler SC-LLQ;
-        forwarding-class FC-REALTIME scheduler SC-REALTIME;
-        forwarding-class FC-HIGH scheduler SC-HIGH;
-        forwarding-class FC-CONTROL scheduler SC-CONTROL;
-        forwarding-class FC-MEDIUM scheduler SC-MEDIUM;
-        forwarding-class FC-LOW scheduler SC-LOW;
-        forwarding-class FC-BEST-EFFORT scheduler SC-BEST-EFFORT;
-    }
-}
-```
-
-## junos/cos/schedulers-an1.conf
-
-```
-/*
- * Topic:   Class-of-service: schedulers (AN1 variant — shaping-rate + low-priority SC-HIGH)
- *
- * Seen on:
- *   Junos: AN1 (MX204)
- *
- * Highlights:
- *   - Per-queue scheduler shaping / buffer / priority
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/scheduler-map.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *
- * Variables:
- *   (none)
- */
-schedulers {
-    SC-SIGNALING {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority high;
-    }
-    SC-LLQ {
-        shaping-rate percent 40;
-        buffer-size percent 10;
-        priority strict-high;
-    }
-    SC-REALTIME {
-        shaping-rate percent 30;
-        buffer-size percent 20;
-        priority medium-high;
-    }
-    SC-HIGH {
-        transmit-rate percent 40;
-        buffer-size percent 20;
-        priority low;
-    }
-    SC-CONTROL {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority high;
-    }
-    SC-MEDIUM {
-        transmit-rate percent 30;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-LOW {
-        transmit-rate percent 20;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-BEST-EFFORT {
-        transmit-rate {
-            remainder;
-        }
-        buffer-size {
-            remainder;
-        }
-        priority low;
-    }
-}
-```
-
-## junos/cos/schedulers-legacy-acx.conf
-
-```
-/*
- * Topic:   Class-of-service: schedulers legacy acx (MEF E-LAN / EVP-LAN, E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN2 (ACX5448), AN4 (ACX710)
- *
- * Highlights:
- *   - Per-queue scheduler shaping / buffer / priority
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-schedulers {
-    SC-SIGNALING {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority low;
-    }
-    SC-LLQ {
-        shaping-rate percent 40;
-        buffer-size percent 10;
-        priority strict-high;
-    }
-    SC-REALTIME {
-        shaping-rate percent 30;
-        buffer-size percent 20;
-        priority low;
-    }
-    SC-HIGH {
-        transmit-rate percent 40;
-        buffer-size percent 30;
-        priority low;
-    }
-    SC-CONTROL {
-        shaping-rate percent 5;
-        buffer-size percent 5;
-        priority low;
-    }
-    SC-MEDIUM {
-        transmit-rate percent 30;
-        buffer-size percent 20;
-        priority low;
-    }
-    SC-LOW {
-        transmit-rate percent 20;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-BEST-EFFORT {
-        transmit-rate {
-            remainder;
-        }
-        buffer-size {
-            remainder;
-        }
-        priority low;
-    }
-}
-```
-
-## junos/cos/schedulers.conf
-
-```
-/*
- * Topic:   Class-of-service: schedulers (MEF E-Access, E-LAN / EP-LAN, E-LAN / EVP-LAN, E-Line / EPL, E-Line / EVPL, E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA5 (MX204), MSE1 (MX304), MSE2 (MX304), MA4 (MX204)
- *
- * Highlights:
- *   - Per-queue scheduler shaping / buffer / priority
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   (none)
- */
-schedulers {
-    SC-SIGNALING {
-        transmit-rate percent 5;
-        buffer-size percent 5;
-        priority high;
-    }
-    SC-LLQ {
-        shaping-rate percent 40;
-        buffer-size percent 10;
-        priority strict-high;
-    }
-    SC-REALTIME {
-        transmit-rate percent 15;
-        buffer-size percent 20;
-        priority medium-high;
-    }
-    SC-HIGH {
-        transmit-rate percent 10;
-        buffer-size percent 20;
-        priority high;
-    }
-    SC-CONTROL {
-        transmit-rate percent 5;
-        buffer-size percent 5;
-        priority high;
-    }
-    SC-MEDIUM {
-        transmit-rate percent 10;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-LOW {
-        transmit-rate percent 10;
-        buffer-size percent 10;
-        priority low;
-    }
-    SC-BEST-EFFORT {
-        transmit-rate {
-            remainder;
-        }
-        buffer-size {
-            remainder;
-        }
-        priority low;
-    }
-}
-```
-
-## junos/firewall/filter-bridge-color-aware-cf0.conf
-
-```
-/*
- * Topic:   Firewall: filter bridge color aware cf0 (MEF E-Access)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - family bridge filter (MX L2 bridging path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-aware policer (honors ingress loss-priority)
- *   - Coupling-flag = 0 behavior (explicitly discards yellow / medium-high)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: MA3 (ACX7100-48L)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f-vlan_based_fam_bridge
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family bridge {
-        filter $FILTER_NAME {
+        filter f_elan-evpn {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+## junos/firewall/filter-bridge-f-port-based-fam-bridge-l2cp-pcp-discard-color-blind-default-high.conf
+
+```
+/*
+ * Topic: Bridge filter f_port_based_fam_bridge: L2CP discard, PCP discard, per-PCP three-color policing (color-blind), default to the high policer
+ * Seen on:
+ *   Junos: elan_ep-lan_evpn_elan/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family bridge {
+        filter f_port_based_fam_bridge {
+            interface-specific;
+            term discard-l2cp {
+                from {
+                    destination-mac-address {
+                        01:80:c2:00:00:07/48;
+                        01:80:c2:00:00:0e/48;
+                        01:80:c2:00:00:20/48;
+                        01:80:c2:00:00:21/48;
+                        01:80:c2:00:00:22/48;
+                        01:80:c2:00:00:23/48;
+                        01:80:c2:00:00:2a/48;
+                        01:80:c2:00:00:2d/48;
+                        01:80:c2:00:00:2e/48;
+                        01:80:c2:00:00:2f/48;
+                        01:80:c2:00:00:2b/48;
+                        01:80:c2:00:00:24/48;
+                        01:80:c2:00:00:25/48;
+                        01:80:c2:00:00:26/48;
+                        01:80:c2:00:00:27/48;
+                        01:80:c2:00:00:28/48;
+                        01:80:c2:00:00:29/48;
+                        01:80:c2:00:00:2c/48;
+                    }
+                }
+                then {
+                    count l2cp_discard;
+                    discard;
+                }
+            }
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+## junos/firewall/filter-bridge-f-vlan-based-fam-bridge-1-pcp-discard-color-blind-default-high.conf
+
+```
+/*
+ * Topic: Bridge filter f_vlan_based_fam_bridge_1: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
+ * Seen on:
+ *   Junos: eline_evpl_vpls_fapm_ring_p2p/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family bridge {
+        filter f_vlan_based_fam_bridge_1 {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+## junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware.conf
+
+```
+/*
+ * Topic: Bridge filter f-vlan_based_fam_bridge: PCP discard, per-PCP three-color policing (color-aware)
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family bridge {
+        filter f-vlan_based_fam_bridge {
             interface-specific;
             term high_class_discard {
                 from {
@@ -4905,223 +5289,32 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## junos/firewall/filter-bridge-color-aware-l2cp.conf
+## junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter bridge color aware l2cp (MEF E-LAN / EP-LAN)
- *
+ * Topic: Bridge filter f_vlan_based_fam_bridge: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - family bridge filter (MX L2 bridging path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-aware policer (honors ingress loss-priority)
- *   - Coupling-flag = 1 behavior (MX/ACX default; yellow re-uses green budget)
- *   - Discards L2CP/BPDU destination-mac frames
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_port_based_fam_bridge
+ *   Junos: eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 6
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family bridge {
-        filter $FILTER_NAME {
-            interface-specific;
-            term discard-l2cp {
-                from {
-                    destination-mac-address {
-                        01:80:c2:00:00:07/48;
-                        01:80:c2:00:00:0e/48;
-                        01:80:c2:00:00:20/48;
-                        01:80:c2:00:00:21/48;
-                        01:80:c2:00:00:22/48;
-                        01:80:c2:00:00:23/48;
-                        01:80:c2:00:00:2a/48;
-                        01:80:c2:00:00:2d/48;
-                        01:80:c2:00:00:2e/48;
-                        01:80:c2:00:00:2f/48;
-                        01:80:c2:00:00:2b/48;
-                        01:80:c2:00:00:24/48;
-                        01:80:c2:00:00:25/48;
-                        01:80:c2:00:00:26/48;
-                        01:80:c2:00:00:27/48;
-                        01:80:c2:00:00:28/48;
-                        01:80:c2:00:00:29/48;
-                        01:80:c2:00:00:2c/48;
-                    }
-                }
-                then {
-                    count l2cp_discard;
-                    discard;
-                }
-            }
-            term discard_pcp {
-                from {
-                    learn-vlan-1p-priority [ 6 7 ];
-                }
-                then {
-                    count discard_pcp6_7;
-                    discard;
-                }
-            }
-            term high_class {
-                from {
-                    learn-vlan-1p-priority [ 5 4 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count high_class;
-                }
-            }
-            term medium_class {
-                from {
-                    learn-vlan-1p-priority [ 3 2 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate medium_policer;
-                    }
-                    count class_medium;
-                }
-            }
-            term low_class {
-                from {
-                    learn-vlan-1p-priority [ 0 1 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate low_policer;
-                    }
-                    count class_low;
-                }
-            }
-            term default {
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count default;
-                }
-            }
-        }
-    }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
-}
-```
-
-## junos/firewall/filter-bridge-color-aware.conf
-
-```
-/*
- * Topic:   Firewall: filter bridge color aware (MEF E-Line / EVPL, E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - family bridge filter (MX L2 bridging path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-aware policer (honors ingress loss-priority)
- *   - Coupling-flag = 1 behavior (MX/ACX default; yellow re-uses green budget)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: MA1.2 (ACX7024)
- *   Junos: MSE1 (MX304), MSE2 (MX304), MA4 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge_1
- */
-firewall {
-    family bridge {
-        filter $FILTER_NAME {
+        filter f_vlan_based_fam_bridge {
             interface-specific;
             term discard_pcp {
                 from {
@@ -5175,194 +5368,112 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## junos/firewall/filter-bridge-color-blind.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `three-color-policer` (`high_policer`, `medium_policer`, `low_policer`): required, for each reference; one of `firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125`, `firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125`, `firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k`, `firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k`, `firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k`, `firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k`
+
+## junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter bridge color blind (MEF E-LAN / EVP-LAN, E-Line / EVPL, E-Tree / EVP-Tree)
- *
+ * Topic: CCC filter f_eline-evpn-vpws: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: MSE1 (MX304), AN1 (MX204), MSE2 (MX304), MA4 (MX204)
- *
- * Highlights:
- *   - family bridge filter (MX L2 bridging path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MEG1 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   Junos: AN2 (ACX5448), MA5 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_elan-evpn
- */
-firewall {
-    family bridge {
-        filter $FILTER_NAME {
-            interface-specific;
-            term discard_pcp {
-                from {
-                    learn-vlan-1p-priority [ 6 7 ];
-                }
-                then {
-                    count discard_pcp6_7;
-                    discard;
-                }
-            }
-            term high_class {
-                from {
-                    learn-vlan-1p-priority [ 5 4 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count high_class;
-                }
-            }
-            term medium_class {
-                from {
-                    learn-vlan-1p-priority [ 3 2 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate medium_policer;
-                    }
-                    count class_medium;
-                }
-            }
-            term low_class {
-                from {
-                    learn-vlan-1p-priority [ 0 1 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate low_policer;
-                    }
-                    count class_low;
-                }
-            }
-            term default {
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count default;
-                }
-            }
-        }
-    }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
-}
-```
-
-## junos/firewall/filter-ccc-color-aware-l2cp.conf
-
-```
-/*
- * Topic:   Firewall: filter ccc color aware l2cp (MEF E-Line / EPL)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-aware policer (honors ingress loss-priority)
- *   - Coupling-flag = 1 behavior (MX/ACX default; yellow re-uses green budget)
- *   - Discards L2CP/BPDU destination-mac frames
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_port_based_fam_ccc
+ *   Junos: eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
+        filter f_eline-evpn-vpws {
+            interface-specific;
+            term discard_pcp {
+                from {
+                    learn-vlan-1p-priority [ 6 7 ];
+                }
+                then {
+                    count discard_pcp6_7;
+                    discard;
+                }
+            }
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count default;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `three-color-policer` (`high_policer`, `medium_policer`, `low_policer`): required, for each reference; one of `firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125`, `firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125`, `firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k`, `firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k`, `firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k`, `firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k`
+
+## junos/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf
+
+```
+/*
+ * Topic: CCC filter f_port_based_fam_ccc: L2CP discard, PCP discard, per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: eline_epl_l2vpn/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ccc {
+        filter f_port_based_fam_ccc {
             interface-specific;
             term discard-l2cp {
                 from {
@@ -5444,183 +5555,31 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## junos/firewall/filter-ccc-color-aware.conf
+## junos/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter ccc color aware (MEF E-Line / EVPL)
- *
+ * Topic: CCC filter f_vlan_based_fam_bridge: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: MA5 (MX204)
+ *   Junos: eline_evpl_evpn-fxc_unaware_sh/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-aware policer (honors ingress loss-priority)
- *   - Coupling-flag = 1 behavior (MX/ACX default; yellow re-uses green budget)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
-            interface-specific;
-            term high_class {
-                from {
-                    learn-vlan-1p-priority [ 5 4 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count high_class;
-                }
-            }
-            term medium_class {
-                from {
-                    learn-vlan-1p-priority [ 3 2 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate medium_policer;
-                    }
-                    count class_medium;
-                }
-            }
-            term low_class {
-                from {
-                    learn-vlan-1p-priority [ 0 1 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate low_policer;
-                    }
-                    count class_low;
-                }
-            }
-            term default {
-                then {
-                    three-color-policer {
-                        two-rate low_policer;
-                    }
-                    count default;
-                }
-            }
-        }
-    }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-aware;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
-}
-```
-
-## junos/firewall/filter-ccc-color-blind-v2.conf
-
-```
-/*
- * Topic:   Firewall: filter ccc color blind (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN2 (ACX5448)
- *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   Junos: AN1 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_eline-evpn-vpws
- */
-firewall {
-    family ccc {
-        filter $FILTER_NAME {
+        filter f_vlan_based_fam_bridge {
             interface-specific;
             term discard_pcp {
                 from {
@@ -5674,72 +5633,100 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 10k;
-            peak-information-rate 3500000000;
-            peak-burst-size 10125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 20k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 10k;
-            peak-information-rate 7g;
-            peak-burst-size 20k;
+}
+```
+
+## junos/firewall/filter-ccc-f-vlan-based-fam-ccc-color-blind-default-low.conf
+
+```
+/*
+ * Topic: CCC filter f_vlan-based_fam_ccc: per-PCP three-color policing (color-blind), default to the low policer
+ * Seen on:
+ *   Junos: eline_evpl_l2vpn_e2e/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+ *
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    family ccc {
+        filter f_vlan-based_fam_ccc {
+            interface-specific;
+            term high_class {
+                from {
+                    learn-vlan-1p-priority [ 5 4 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate high_policer;
+                    }
+                    count high_class;
+                }
+            }
+            term medium_class {
+                from {
+                    learn-vlan-1p-priority [ 3 2 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate medium_policer;
+                    }
+                    count class_medium;
+                }
+            }
+            term low_class {
+                from {
+                    learn-vlan-1p-priority [ 0 1 ];
+                }
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count class_low;
+                }
+            }
+            term default {
+                then {
+                    three-color-policer {
+                        two-rate low_policer;
+                    }
+                    count default;
+                }
+            }
         }
     }
 }
 ```
 
-## junos/firewall/filter-ccc-color-blind-v3.conf
+## junos/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter ccc color blind (MEF E-Line / EVPL)
- *
+ * Topic: CCC filter f_vlan-based_fam_ccc: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: AN4 (ACX710)
+ *   Junos: eline_evpl_evpn_vpws_sh_fabric/an4_acx710
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   total 1
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+ *  - junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+ *  - junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
  *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan-based_fam_ccc
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ccc {
-        filter $FILTER_NAME {
+        filter f_vlan-based_fam_ccc {
             interface-specific;
             term discard_pcp {
                 from {
@@ -5793,193 +5780,32 @@ firewall {
             }
         }
     }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 125;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
 }
 ```
 
-## junos/firewall/filter-ccc-color-blind.conf
+## junos/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf
 
 ```
 /*
- * Topic:   Firewall: filter ccc color blind (MEF E-Line / EVPL)
- *
+ * Topic: Ethernet-switching filter f_elan-evpn: PCP discard, per-PCP three-color policing (color-blind), default to the high policer
  * Seen on:
- *   Junos: MSE1 (MX304), AN1 (MX204)
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with:
+ *  - junos/firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125.conf
+ *  - junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k.conf
+ *  - junos/firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k.conf
  *
- * Highlights:
- *   - family ccc filter (L2 L2CP/PCP handling for CCC)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   Junos: AN2 (ACX5448)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- */
-firewall {
-    family ccc {
-        filter $FILTER_NAME {
-            interface-specific;
-            term discard_pcp {
-                from {
-                    learn-vlan-1p-priority [ 6 7 ];
-                }
-                then {
-                    count discard_pcp6_7;
-                    discard;
-                }
-            }
-            term high_class {
-                from {
-                    learn-vlan-1p-priority [ 5 4 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count high_class;
-                }
-            }
-            term medium_class {
-                from {
-                    learn-vlan-1p-priority [ 3 2 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate medium_policer;
-                    }
-                    count class_medium;
-                }
-            }
-            term low_class {
-                from {
-                    learn-vlan-1p-priority [ 0 1 ];
-                }
-                then {
-                    three-color-policer {
-                        two-rate low_policer;
-                    }
-                    count class_low;
-                }
-            }
-            term default {
-                then {
-                    three-color-policer {
-                        two-rate high_policer;
-                    }
-                    count default;
-                }
-            }
-        }
-    }
-    three-color-policer high_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 3500000000;
-            peak-burst-size 35125;
-        }
-    }
-    three-color-policer low_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 22k;
-            committed-burst-size 1500;
-            peak-information-rate 3500000000;
-            peak-burst-size 35k;
-        }
-    }
-    three-color-policer medium_policer {
-        action {
-            loss-priority high then discard;
-        }
-        two-rate {
-            color-blind;
-            committed-information-rate 3500000000;
-            committed-burst-size 35k;
-            peak-information-rate 7g;
-            peak-burst-size 70k;
-        }
-    }
-}
-```
-
-## junos/firewall/filter-eswitch-color-blind.conf
-
-```
-/*
- * Topic:   Firewall: filter eswitch color blind (MEF E-LAN / EVP-LAN, E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN2 (ACX5448)
- *
- * Highlights:
- *   - family ethernet-switching filter (Junos/ACX L2 switching path)
- *   - Two-rate three-color marker (TrTCM, RFC 2698)
- *   - Color-blind policer (ignores ingress loss-priority)
- *   - Discards 802.1p priority 6/7 (reserved for network control)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG1 (ACX7509), MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   Junos: AN1 (MX204)
- *
- * Variables:
- *   $FILTER_NAME  e.g. f_elan-evpn
+ * Peers with: n/a
+ * Variables: none
  */
 firewall {
     family ethernet-switching {
-        filter $FILTER_NAME {
+        filter f_elan-evpn {
             interface-specific;
             term discard_pcp {
                 from {
@@ -6033,6 +5859,63 @@ firewall {
             }
         }
     }
+}
+```
+
+## junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer high_policer (color-aware, CIR 3500000000, CBS 35k, PIR 3500000000, PBS 35125); discards high loss priority
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 eline_epl_l2vpn/ma5_mx204 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   total 7
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer high_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-aware;
+            committed-information-rate 3500000000;
+            committed-burst-size 35k;
+            peak-information-rate 3500000000;
+            peak-burst-size 35125;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer high_policer (color-blind, CIR 3500000000, CBS 10k, PIR 3500000000, PBS 10125); discards high loss priority
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer high_policer {
         action {
             loss-priority high then discard;
@@ -6045,6 +5928,103 @@ firewall {
             peak-burst-size 10125;
         }
     }
+}
+```
+
+## junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer high_policer (color-blind, CIR 3500000000, CBS 35k, PIR 3500000000, PBS 35125); discards high loss priority
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 10
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer high_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-blind;
+            committed-information-rate 3500000000;
+            committed-burst-size 35k;
+            peak-information-rate 3500000000;
+            peak-burst-size 35125;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer low_policer (color-aware, CIR 22k, CBS 1500, PIR 3500000000, PBS 35k); discards high loss priority
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 eline_epl_l2vpn/ma5_mx204 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   total 7
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer low_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-aware;
+            committed-information-rate 22k;
+            committed-burst-size 1500;
+            peak-information-rate 3500000000;
+            peak-burst-size 35k;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer low_policer (color-blind, CIR 22k, CBS 125, PIR 3500000000, PBS 20k); discards high loss priority
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer low_policer {
         action {
             loss-priority high then discard;
@@ -6057,6 +6037,133 @@ firewall {
             peak-burst-size 20k;
         }
     }
+}
+```
+
+## junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer low_policer (color-blind, CIR 22k, CBS 125, PIR 3500000000, PBS 35k); discards high loss priority
+ * Seen on:
+ *   Junos: eline_evpl_evpn_vpws_sh_fabric/an4_acx710
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer low_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-blind;
+            committed-information-rate 22k;
+            committed-burst-size 125;
+            peak-information-rate 3500000000;
+            peak-burst-size 35k;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer low_policer (color-blind, CIR 22k, CBS 1500, PIR 3500000000, PBS 35k); discards high loss priority
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 9
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer low_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-blind;
+            committed-information-rate 22k;
+            committed-burst-size 1500;
+            peak-information-rate 3500000000;
+            peak-burst-size 35k;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer medium_policer (color-aware, CIR 3500000000, CBS 35k, PIR 7g, PBS 70k); discards high loss priority
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204 elan_ep-lan_evpn_elan/ma5_mx204 eline_epl_l2vpn/ma5_mx204 eline_evpl_l2vpn_e2e/ma5_mx204 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 etree_evp-tree_evpn-etree/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   total 7
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
+    three-color-policer medium_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-aware;
+            committed-information-rate 3500000000;
+            committed-burst-size 35k;
+            peak-information-rate 7g;
+            peak-burst-size 70k;
+        }
+    }
+}
+```
+
+## junos/firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k.conf
+
+```
+/*
+ * Topic: Two-rate three-color policer medium_policer (color-blind, CIR 3500000000, CBS 10k, PIR 7g, PBS 20k); discards high loss priority
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
+ */
+firewall {
     three-color-policer medium_policer {
         action {
             loss-priority high then discard;
@@ -6072,854 +6179,775 @@ firewall {
 }
 ```
 
-## junos/interfaces/ethernet-bridge.conf
+## junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf
 
 ```
 /*
- * Topic:   Interface: ethernet bridge (MEF E-LAN / EP-LAN)
- *
+ * Topic: Two-rate three-color policer medium_policer (color-blind, CIR 3500000000, CBS 35k, PIR 7g, PBS 70k); discards high loss priority
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation ethernet-bridge
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware-l2cp.conf
- *   - junos/services/evpn-elan.conf
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/1/0
- *   $MTU      e.g. 9192
- *   $UNIT     e.g. 0
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 10
+ * Pair with: none
+ * Peers with: n/a
+ * Variables: none
  */
-$AC_INTF {
-    mtu $MTU;
-    encapsulation ethernet-bridge;
-    unit $UNIT {
-        family bridge {
-            filter {
-                input f_port_based_fam_bridge;
-            }
+firewall {
+    three-color-policer medium_policer {
+        action {
+            loss-priority high then discard;
+        }
+        two-rate {
+            color-blind;
+            committed-information-rate 3500000000;
+            committed-burst-size 35k;
+            peak-information-rate 7g;
+            peak-burst-size 70k;
         }
     }
 }
 ```
 
-## junos/interfaces/ethernet-ccc.conf
+## junos/interfaces/ifd-ethernet-bridge-mtu-9192.conf
 
 ```
 /*
- * Topic:   Interface: ethernet ccc (MEF E-Line / EPL)
- *
+ * Topic: Physical interface with Ethernet bridge encapsulation and MTU 9192
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation ethernet-ccc
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-aware-l2cp.conf
- *   - junos/services/l2vpn-kompella-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/1/0
- *   $UNIT     e.g. 0
+ *   Junos: elan_ep-lan_evpn_elan/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/ma5_mx204):
+ *   $IFD  e.g. xe-0/1/0
  */
-$AC_INTF {
-    encapsulation ethernet-ccc;
-    unit $UNIT {
-        family ccc {
-            filter {
-                input f_port_based_fam_ccc;
-            }
-        }
+interfaces {
+    $IFD {
+        mtu 9192;
+        encapsulation ethernet-bridge;
     }
 }
 ```
 
-## junos/interfaces/irb-l3.conf
+## junos/interfaces/ifd-ethernet-ccc.conf
 
 ```
 /*
- * Topic:   Interface: irb l3 (MEF E-LAN / EVP-LAN)
- *
+ * Topic: Physical interface with Ethernet CCC encapsulation
  * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - IRB unit for L3 termination
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   $IP_ADDRESS  e.g. 192.0.2.1/27
- *   $UNIT        e.g. 4075
+ *   Junos: eline_epl_l2vpn/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_epl_l2vpn/ma5_mx204):
+ *   $IFD  e.g. xe-0/1/0
  */
-irb {
-    unit $UNIT {
-        family inet {
-            address $IP_ADDRESS;
-        }
-    }
-}
-```
-
-## junos/interfaces/pseudowire-subscriber.conf
-
-```
-/*
- * Topic:   Interface: pseudowire subscriber (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/services/evpn-elan-vlan-based-floating-pw.conf
- *   - junos/services/l2circuit-floating-pw.conf
- *
- * Variables:
- *   $PS_ANCHOR     e.g. lt-0/0/0
- *   $PS_SERVICE    e.g. 4004
- *   $PS_TRANSPORT  e.g. ps22
- *   $VESI_ID       e.g. 00:11:11:11:44:11:11:30:02:0a
- *   $VLAN          e.g. 4004
- */
-$PS_TRANSPORT {
-    anchor-point {
-        $PS_ANCHOR;
-    }
-    vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit 0 {
+interfaces {
+    $IFD {
         encapsulation ethernet-ccc;
     }
-    unit $PS_SERVICE {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $VESI_ID;
-            all-active;
+}
+```
+
+## junos/interfaces/ifd-flexible-ethernet.conf
+
+```
+/*
+ * Topic: Flexible VLAN tagging with flexible Ethernet services
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_evpn_vpws_sh_fabric/an4_acx710 eline_evpl_l2vpn_e2e/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   total 4
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $IFD  e.g. xe-0/0/13:2
+ */
+interfaces {
+    $IFD {
+        flexible-vlan-tagging;
+        encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8.conf
+
+```
+/*
+ * Topic: Physical interface with flexible VLAN tagging, flexible Ethernet services encapsulation, MTU 9102 and switch-profile TPIDs 0x8100 and 0x88a8 (gigether-options)
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $IFD  e.g. xe-0/1/0
+ */
+interfaces {
+    $IFD {
+        flexible-vlan-tagging;
+        mtu 9102;
+        encapsulation flexible-ethernet-services;
+        gigether-options {
+            ethernet-switch-profile {
+                tag-protocol-id [ 0x8100 0x88A8 ];
+            }
         }
     }
 }
 ```
+
+## junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf
+
+```
+/*
+ * Topic: Physical interface with flexible VLAN tagging, flexible Ethernet services encapsulation and MTU 9102
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304 etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 8
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $IFD  e.g. xe-0/1/0
+ */
+interfaces {
+    $IFD {
+        flexible-vlan-tagging;
+        mtu 9102;
+        encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## junos/interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8.conf
+
+```
+/*
+ * Topic: Physical interface with MTU 9102 and switch-profile TPIDs 0x8100 and 0x88a8 (gigether-options)
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $IFD  e.g. et-0/0/2
+ */
+interfaces {
+    $IFD {
+        mtu 9102;
+        gigether-options {
+            ethernet-switch-profile {
+                tag-protocol-id [ 0x8100 0x88A8 ];
+            }
+        }
+    }
+}
+```
+
+## junos/interfaces/ifd-ps-transport.conf
+
+```
+/*
+ * Topic: Pseudowire-subscriber device with its anchor PIC and transport logical interface
+ * Seen on:
+ *   Junos: eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_floating_pw/mse1_mx304):
+ *   $PS_INTF     e.g. ps22
+ *   $ANCHOR_PIC  e.g. lt-0/0/0
+ */
+interfaces {
+    $PS_INTF {
+        anchor-point {
+            $ANCHOR_PIC;
+        }
+        vlan-tagging;
+        encapsulation flexible-ethernet-services;
+        unit 0 {
+            encapsulation ethernet-ccc;
+        }
+    }
+}
+```
+
+Not included (not defined in the validated source):
+- `tunnel-pic` `0/0` on eline_evpl_floating_pw/mse1_mx304
+- `ps-device-capacity` `global` on eline_evpl_floating_pw/mse1_mx304
+- `tunnel-pic` `0/0` on eline_evpl_floating_pw/mse2_mx304
+- `ps-device-capacity` `global` on eline_evpl_floating_pw/mse2_mx304
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fjunos%2Finterfaces%2Fifd-ps-transport
+
+## junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf
+
+```
+/*
+ * Topic: Physical interface with VLAN tagging and flexible Ethernet services encapsulation
+ * Seen on:
+ *   Junos: eline_evpl_vpls_fapm_ring_p2p/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_vpls_fapm_ring_p2p/ma5_mx204):
+ *   $IFD  e.g. xe-0/1/0
+ */
+interfaces {
+    $IFD {
+        vlan-tagging;
+        encapsulation flexible-ethernet-services;
+    }
+}
+```
+
+## junos/interfaces/ifl-irb-inet.conf
+
+```
+/*
+ * Topic: IRB unit carrying a single IPv4 address
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $UNIT      e.g. 4075
+ *   $IRB_ADDR  e.g. 192.0.2.1/27
+ */
+interfaces {
+    irb {
+        unit $UNIT {
+            family inet {
+                address $IRB_ADDR;
+            }
+        }
+    }
+}
+```
+
+## junos/interfaces/ifl-unit-0-family-bridge-filter.conf
+
+```
+/*
+ * Topic: Unit 0 with family bridge and an input filter
+ * Seen on:
+ *   Junos: elan_ep-lan_evpn_elan/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_ep-lan_evpn_elan/ma5_mx204):
+ *   $IFD           e.g. xe-0/1/0
+ *   $INPUT_FILTER  e.g. f_port_based_fam_bridge
+ */
+interfaces {
+    $IFD {
+        unit 0 {
+            family bridge {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-ethernet-bridge-mtu-9192`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-bridge-f-port-based-fam-bridge-l2cp-pcp-discard-color-blind-default-high`
+
+## junos/interfaces/ifl-unit-0-family-ccc-filter.conf
+
+```
+/*
+ * Topic: Unit 0 with family ccc and an input filter
+ * Seen on:
+ *   Junos: eline_epl_l2vpn/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_epl_l2vpn/ma5_mx204):
+ *   $IFD           e.g. xe-0/1/0
+ *   $INPUT_FILTER  e.g. f_port_based_fam_ccc
+ */
+interfaces {
+    $IFD {
+        unit 0 {
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-ethernet-ccc`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low`
+
+## junos/interfaces/ifl-vlan-bridge-esi.conf
+
+```
+/*
+ * Topic: Bridged logical interface with EVPN ESI multihoming
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_vlan-based/an2_acx5448):
+ *   $IFD   e.g. ae11
+ *   $UNIT  e.g. 4011
+ *   $VLAN  e.g. 4011
+ *   $ESI   e.g. 00:70:11:40:11:11:11:00:00:64
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            esi {
+                $ESI;
+                all-active;
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-ps-transport`
+- `logical-interface`: when the router's configuration has it, for each reference; `interfaces/ifd-ps-transport`
+
+Not included (not defined in the validated source):
+- `tunnel-pic` `0/0` on eline_evpl_floating_pw/mse1_mx304
+- `ps-device-capacity` `global` on eline_evpl_floating_pw/mse1_mx304
+- `tunnel-pic` `0/0` on eline_evpl_floating_pw/mse2_mx304
+- `ps-device-capacity` `global` on eline_evpl_floating_pw/mse2_mx304
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fjunos%2Finterfaces%2Fifl-vlan-bridge-esi
+
+## junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with an outer S-tag with TPID 0x88a8, family bridge and an input filter
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $IFD           e.g. xe-0/1/0
+ *   $UNIT          e.g. 4082
+ *   $VLAN          e.g. 4082
+ *   $INPUT_FILTER  e.g. f-vlan_based_fam_bridge
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-tags outer 0x88a8.$VLAN;
+            family bridge {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware`
+
+## junos/interfaces/ifl-vlan-bridge-outer-tag-tpid.conf
+
+```
+/*
+ * Topic: Bridge attachment unit with an explicit 802.1ad outer tag
+ * Seen on:
+ *   Junos: eaccess_evpn-vpws_lsw/ma5_mx204 eaccess_l2ckt_lsw/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eaccess_evpn-vpws_lsw/ma5_mx204 1
+ *   eaccess_l2ckt_lsw/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eaccess_evpn-vpws_lsw/ma5_mx204):
+ *   $IFD   e.g. et-0/0/2
+ *   $UNIT  e.g. 4082
+ *   $VLAN  e.g. 4082
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-tags outer 0x88a8.$VLAN;
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8`
+
+## junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with one VLAN ID, family bridge, an input filter and E-Tree leaf role
+ * Seen on:
+ *   Junos: etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from etree_evp-tree_evpn-etree/ma4_mx204):
+ *   $IFD           e.g. xe-0/1/5
+ *   $UNIT          e.g. 4080
+ *   $VLAN          e.g. 4080
+ *   $INPUT_FILTER  e.g. f_vlan_based_fam_bridge
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            family bridge {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+            etree-ac-role leaf;
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high`
+
+## junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with one VLAN ID, family bridge and an input filter
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304 eline_evpl_vpls_fapm_ring_p2p/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   total 2
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $IFD           e.g. xe-0/0/13:2
+ *   $UNIT          e.g. 4075
+ *   $VLAN          e.g. 4075
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            family bridge {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; one of `interfaces/ifd-flexible-ethernet`, `interfaces/ifd-vlan-tagging-flexible-ethernet-services`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high`, `firewall/filter-bridge-f-vlan-based-fam-bridge-1-pcp-discard-color-blind-default-high`
+
+## junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter.conf
+
+```
+/*
+ * Topic: VLAN bridge unit with one VLAN ID, an all-active ESI, family bridge and an input filter
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an1_mx204 eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_vlan-based/an1_mx204):
+ *   $IFD           e.g. ae11
+ *   $UNIT          e.g. 4011
+ *   $VLAN          e.g. 4011
+ *   $ESI           e.g. 00:70:11:40:11:11:11:00:00:64
+ *   $INPUT_FILTER  e.g. f_elan-evpn
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family bridge {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high`, `firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high`
+
+## junos/interfaces/ifl-vlan-ccc-vlan-filter.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with one VLAN ID, family ccc and an input filter
+ * Seen on:
+ *   Junos: eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 eline_evpl_l2vpn_e2e/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 2
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   total 3
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_evpn-fxc_unaware_sh/mse1_mx304):
+ *   $IFD           e.g. xe-0/0/13:2
+ *   $UNIT          e.g. 4007
+ *   $VLAN          e.g. 4007
+ *   $INPUT_FILTER  e.g. f_vlan_based_fam_bridge
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id $VLAN;
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; one of `firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high`, `firewall/filter-ccc-f-vlan-based-fam-ccc-color-blind-default-low`
+
+## junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with one VLAN ID, input VLAN map push and output VLAN map pop, family ccc and an input filter
+ * Seen on:
+ *   Junos: eline_evpl_evpn_vpws_sh_fabric/an4_acx710
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from eline_evpl_evpn_vpws_sh_fabric/an4_acx710):
+ *   $IFD           e.g. xe-0/0/6
+ *   $UNIT          e.g. 4010
+ *   $VLAN          e.g. 4010
+ *   $INPUT_VID     e.g. 4080
+ *   $INPUT_FILTER  e.g. f_vlan-based_fam_ccc
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-ccc;
+            vlan-id $VLAN;
+            input-vlan-map {
+                push;
+                vlan-id $INPUT_VID;
+            }
+            output-vlan-map pop;
+            family ccc {
+                filter {
+                    input $INPUT_FILTER;
+                }
+            }
+        }
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `interface-parent`: when the router's configuration has it, all related; `interfaces/ifd-flexible-ethernet`
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high`
 
 ## junos/interfaces/vlan-bridge-esi-etree-root.conf
 
 ```
 /*
- * Topic:   Interface: vlan bridge esi etree root (MEF E-Tree / EVP-Tree)
- *
+ * Topic: VLAN bridge unit with one VLAN ID, an all-active ESI, family bridge, an input filter and E-Tree root role
  * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/evpn-etree-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae10
- *   $ESI_ID   e.g. 00:10:11:11:40:80:01:62:00:01
- *   $UNIT     e.g. 4080
- *   $VLAN     e.g. 4080
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family bridge {
-            filter {
-                input f_vlan_based_fam_bridge;
-            }
-        }
-        etree-ac-role root;
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-esi-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge esi (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Junos: AN2 (ACX5448)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/evpn-elan-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae11
- *   $ESI_ID   e.g. 00:70:11:40:11:11:11:00:00:64
- *   $UNIT     e.g. 4011
- *   $VLAN     e.g. 4011
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-esi-v3.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge esi (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/evpn-elan-vlan-based-floating-pw.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae10
- *   $ESI_ID   e.g. 00:11:11:11:11:44:11:30:01:0a
- *   $UNIT     e.g. 4004
- *   $VLAN     e.g. 4004
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family bridge {
-            filter {
-                input f_vlan_based_fam_bridge;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-esi.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge esi (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Junos: AN1 (MX204)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/evpn-elan-port-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae11
- *   $ESI_ID   e.g. 00:70:11:40:11:11:11:00:00:64
- *   $UNIT     e.g. 4011
- *   $VLAN     e.g. 4011
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family bridge {
-            filter {
-                input f_elan-evpn;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-etree-leaf.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge etree leaf (MEF E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MA4 (MX204), MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware.conf
- *   - junos/services/evpn-etree-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/1/5
- *   $MTU      e.g. 9102
- *   $UNIT     e.g. 4080
- *   $VLAN     e.g. 4080
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    mtu $MTU;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        family bridge {
-            filter {
-                input f_vlan_based_fam_bridge;
-            }
-        }
-        etree-ac-role leaf;
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-etree-root.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge etree root (MEF E-Tree / EVP-Tree)
- *
- * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)   [single-homed variant of the MH root]
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *   - etree-ac-role root (single-homed — no ESI)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-blind.conf
- *   - junos/services/evpn-etree-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. ae10
- *   $UNIT     e.g. 4080
- *   $VLAN     e.g. 4080
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        family bridge {
-            filter {
-                input f_vlan_based_fam_bridge;
-            }
-        }
-        etree-ac-role root;
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-qinq-stacked-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge qinq stacked (MEF E-Access)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware-cf0.conf
- *   - junos/services/bridge-domain-lsw.conf
- *
- * Variables:
- *   $AC_INTF         e.g. xe-0/1/0
- *   $MTU             e.g. 9102
- *   $OUTER_VID_TPID  e.g. 0x88a8.4082
- *   $UNIT            e.g. 4082
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    mtu $MTU;
-    encapsulation flexible-ethernet-services;
-    gigether-options {
-        ethernet-switch-profile {
-            tag-protocol-id [ 0x8100 0x88A8 ];
-        }
-    }
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-tags outer $OUTER_VID_TPID;
-        family bridge {
-            filter {
-                input f-vlan_based_fam_bridge;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge-qinq-stacked.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge qinq stacked (MEF E-Access)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation vlan-bridge
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/bridge-domain-lsw.conf
- *
- * Variables:
- *   $AC_INTF         e.g. et-0/0/2
- *   $MTU             e.g. 9102
- *   $OUTER_VID_TPID  e.g. 0x88a8.4082
- *   $UNIT            e.g. 4082
- */
-$AC_INTF {
-    mtu $MTU;
-    gigether-options {
-        ethernet-switch-profile {
-            tag-protocol-id [ 0x8100 0x88A8 ];
-        }
-    }
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-tags outer $OUTER_VID_TPID;
-    }
-}
-```
-
-## junos/interfaces/vlan-bridge.conf
-
-```
-/*
- * Topic:   Interface: vlan bridge (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware.conf
- *   - junos/services/bgp-vpls-p2p.conf
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/1/0
- *   $UNIT     e.g. 4005
- *   $VLAN     e.g. 4005
- */
-$AC_INTF {
-    vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-bridge;
-        vlan-id $VLAN;
-        family bridge {
-            filter {
-                input f_vlan_based_fam_bridge_1;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-1-unit-list-push.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit vlan-id-list + S-VLAN push (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-id-list range + input-vlan-map push (normalize to one S-VLAN)
- *
- * Pair with (same-device dependencies):
- *   - junos/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-1/0/3
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $SVLAN        e.g. 4090
- *   $UNIT         e.g. 800
- *   $VLAN_LIST    e.g. 800-809
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST;
-        input-vlan-map {
-            push;
-            vlan-id $SVLAN;
-        }
-        output-vlan-map pop;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-1-unit-list.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit vlan-id-list (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-id-list bundles a contiguous VLAN range on one UNI
- *
- * Pair with (same-device dependencies):
- *   - junos/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-1/0/3
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $UNIT         e.g. 800
- *   $VLAN_LIST    e.g. 800-809
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id-list $VLAN_LIST;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-1-unit-qinq.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit QinQ (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - vlan-tags outer/inner (S-VLAN + C-VLAN double tag) — one UNI per C-VLAN
- *   - remote-side break-out of a peer's vlan-id-list range
- *
- * Pair with (same-device dependencies):
- *   - junos/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-1/0/3
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $SVLAN        e.g. 4090
- *   $UNIT         e.g. 800
- *   $VLAN         e.g. 800
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-tags outer $SVLAN inner $VLAN;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-1-unit.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc 1 unit (MEF E-Line / EVPL) — EVPN-FXC member
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *   - One bundled VLAN UNI of a VLAN-unaware EVPN-FXC (repeat per UNI)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-blind.conf
- *   - junos/services/evpn-fxc-vlan-unaware-1.conf
- *
- * Variables:
- *   $AC_INTF      e.g. et-1/0/3
- *   $FILTER_NAME  e.g. f_vlan_based_fam_bridge
- *   $UNIT         e.g. 4007
- *   $VLAN         e.g. 4007
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        family ccc {
-            filter {
-                input $FILTER_NAME;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-v2.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-aware.conf
- *   - junos/services/l2vpn-kompella-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/1/0
- *   $UNIT     e.g. 200
- *   $VLAN     e.g. 200
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-vlan-map-esi.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map esi (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN1 (MX204), AN2 (ACX5448)
- *
- * Highlights:
- *   - encapsulation vlan-ccc
- *   - ESI multihoming
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-blind.conf
- *   - junos/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF    e.g. ae11
- *   $ESI_ID     e.g. 00:10:11:49:30:11:01:00:00:00
- *   $INPUT_VID  e.g. 4094
- *   $UNIT       e.g. 4009
- *   $VLAN       e.g. 4009
- */
-$AC_INTF {
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        esi {
-            $ESI_ID;
-            all-active;
-        }
-        family ccc {
-            filter {
-                input f_eline-evpn-vpws;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc-vlan-map.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc vlan map (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN4 (ACX710)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/services/evpn-vpws-vlan-based.conf
- *
- * Variables:
- *   $AC_INTF    e.g. xe-0/0/6
- *   $INPUT_VID  e.g. 4080
- *   $UNIT       e.g. 4010
- *   $VLAN       e.g. 4010
- */
-$AC_INTF {
-    flexible-vlan-tagging;
-    encapsulation flexible-ethernet-services;
-    unit $UNIT {
-        encapsulation vlan-ccc;
-        vlan-id $VLAN;
-        input-vlan-map {
-            push;
-            vlan-id $INPUT_VID;
-        }
-        output-vlan-map pop;
-        family ccc {
-            filter {
-                input f_vlan-based_fam_ccc;
-            }
-        }
-    }
-}
-```
-
-## junos/interfaces/vlan-ccc.conf
-
-```
-/*
- * Topic:   Interface: vlan ccc (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - encapsulation flexible-ethernet-services
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * Variables:
- *   $AC_INTF  e.g. xe-0/0/13:2
- *   $UNIT_1   e.g. 4007
- *   $UNIT_2   e.g. 4008
- *   $VLAN_1   e.g. 4007
- *   $VLAN_2   e.g. 4008
+ *   Junos: etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from etree_evp-tree_evpn-etree/mse1_mx304):
+ *   $IFD           e.g. ae10
+ *   $UNIT          e.g. 4080
+ *   $VLAN          e.g. 4080
+ *   $ESI           e.g. 00:10:11:11:40:80:01:62:00:01
+ *   $INPUT_FILTER  e.g. f_vlan_based_fam_bridge
  */
 interfaces {
-    $AC_INTF {
-        flexible-vlan-tagging;
-        encapsulation flexible-ethernet-services;
-        unit $UNIT_1 {
-            encapsulation vlan-ccc;
-            vlan-id $VLAN_1;
-            family ccc {
+    $IFD {
+        unit $UNIT {
+            encapsulation vlan-bridge;
+            vlan-id $VLAN;
+            esi {
+                $ESI;
+                all-active;
+            }
+            family bridge {
                 filter {
-                    input f_vlan_based_fam_bridge;
+                    input $INPUT_FILTER;
                 }
             }
+            etree-ac-role root;
         }
-        unit $UNIT_2 {
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high`
+
+## junos/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf
+
+```
+/*
+ * Topic: VLAN CCC unit with one VLAN ID, input VLAN map push and output VLAN map pop, an all-active ESI, family ccc and an input filter
+ * Seen on:
+ *   Junos: eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Peers with:
+ *   [eline_evpl_evpn_vpws_mh_e2e/an1_mx204] <-> [eline_evpl_evpn_vpws_mh_e2e/an2_acx5448]
+ * Variables (example values from eline_evpl_evpn_vpws_mh_e2e/an1_mx204):
+ *   $IFD           e.g. ae11
+ *   $UNIT          e.g. 4009
+ *   $VLAN          e.g. 4009
+ *   $INPUT_VID     e.g. 4094
+ *   $ESI           e.g. 00:10:11:49:30:11:01:00:00:00
+ *   $INPUT_FILTER  e.g. f_eline-evpn-vpws
+ */
+interfaces {
+    $IFD {
+        unit $UNIT {
             encapsulation vlan-ccc;
-            vlan-id $VLAN_2;
+            vlan-id $VLAN;
+            input-vlan-map {
+                push;
+                vlan-id $INPUT_VID;
+            }
+            output-vlan-map pop;
+            esi {
+                $ESI;
+                all-active;
+            }
             family ccc {
                 filter {
-                    input f_vlan_based_fam_bridge;
+                    input $INPUT_FILTER;
                 }
             }
         }
@@ -6927,84 +6955,84 @@ interfaces {
 }
 ```
 
-## junos/policy/policy-l3vpn-import-export.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `filter` (`$INPUT_FILTER`): required, for each reference; `firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high`
+
+## junos/policy-options/community/cm-l3vpn.conf
 
 ```
 /*
- * Topic:   Policy: policy l3vpn import export (MEF E-LAN / EVP-LAN)
- *
+ * Topic: Per-service L3VPN route-target community
  * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - Community-driven RT policy
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   Evo: AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *
- * Variables:
- *   $COMM_RT        e.g. 61535:13075
- *   $POLICY_NAME_1  e.g. PS-$VPN_RT_COMM-EXPORT
- *   $POLICY_NAME_2  e.g. PS-$VPN_RT_COMM-IMPORT
- *   $PUBLIC_PREFIX  e.g. 192.0.2.1/24
- *   $VPN_RT_COMM    e.g. METRO_L3VPN_4075
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $L3VPN_ID  e.g. 4075
+ *   $RT_AS     e.g. 61535
+ *   $RT_ID     e.g. 13075
  */
 policy-options {
-    policy-statement $POLICY_NAME_1 {
-        term tag-public-routes {
-            from {
-                route-filter $PUBLIC_PREFIX orlonger;
-            }
-            then {
-                community add CM-L3VPN-PUB;
-                community add $VPN_RT_COMM;
-                accept;
-            }
-        }
-    }
-    policy-statement $POLICY_NAME_2 {
-        term L3VPN-CUST {
-            from community $VPN_RT_COMM;
-            then accept;
-        }
-    }
-    community $VPN_RT_COMM members target:$COMM_RT;
+    community METRO_L3VPN_${L3VPN_ID} members target:$RT_AS:$RT_ID;
 }
 ```
 
-## junos/policy/policy-vpn-rt-export-gold.conf
+## junos/policy-options/community/cm-service-rt.conf
 
 ```
 /*
- * Topic:   Policy: policy vpn rt export gold (MEF E-Tree / EVP-Tree)
- *
+ * Topic: Per-service route-target community
  * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304), MA4 (MX204), MA5 (MX204)
- *
- * Highlights:
- *   - Community-driven RT policy
- *   - Defines + adds the gold color-mapping community (color:0:4000)
- *
- * Pair with (same-device dependencies):
- *   (none derived)
- *
- * JVD peer devices (observed interop):
- *   (none — single-device snip)
- *
- * Variables:
- *   $COMM_RT      e.g. 63536:4080
- *   $POLICY_NAME  e.g. evpn_group_80_4080
- *   $VPN_RT_COMM  e.g. evpn_group_80_4080_RT
+ *   Junos: etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 4
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from etree_evp-tree_evpn-etree/ma4_mx204):
+ *   $INSTANCE_NAME  e.g. evpn_group_80_4080
+ *   $RT_AS          e.g. 63536
+ *   $RT_ID          e.g. 4080
  */
 policy-options {
-    policy-statement $POLICY_NAME {
+    community ${INSTANCE_NAME}_RT members target:$RT_AS:$RT_ID;
+}
+```
+
+## junos/policy-options/policy-statement/ps-export-l2-color.conf
+
+```
+/*
+ * Topic: Per-service L2 vrf-export policy — service RT plus transport-colour community
+ * Seen on:
+ *   Junos: etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 4
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from etree_evp-tree_evpn-etree/ma4_mx204):
+ *   $INSTANCE_NAME    e.g. evpn_group_80_4080
+ *   $COLOR_COMMUNITY  e.g. map2gold
+ */
+policy-options {
+    policy-statement $INSTANCE_NAME {
         term a {
             then {
-                community add $VPN_RT_COMM;
-                community add CM-TC-MAP2GOLD;
+                community add ${INSTANCE_NAME}_RT;
+                community add $COLOR_COMMUNITY;
                 accept;
             }
         }
@@ -7012,265 +7040,113 @@ policy-options {
             then reject;
         }
     }
-    community $VPN_RT_COMM members target:$COMM_RT;
-    community CM-TC-MAP2GOLD members color:0:4000;
 }
 ```
 
-## junos/services/bgp-vpls-p2p.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`${INSTANCE_NAME}_RT`, `$COLOR_COMMUNITY`): required, for each reference; `policy-options/community/cm-service-rt`
+
+Not included (not defined in the validated source):
+- `community` `map2gold` on etree_evp-tree_evpn-etree/ma4_mx204
+- `community` `map2gold` on etree_evp-tree_evpn-etree/ma5_mx204
+- `community` `map2gold` on etree_evp-tree_evpn-etree/mse1_mx304
+- `community` `map2gold` on etree_evp-tree_evpn-etree/mse2_mx304
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fjunos%2Fpolicy-options%2Fpolicy-statement%2Fps-export-l2-color
+
+## junos/policy-options/policy-statement/ps-import-l3vpn.conf
 
 ```
 /*
- * Topic:   Service instance: bgp vpls p2p (MEF E-Line / EVPL)
- *
+ * Topic: L3VPN vrf-import policy — accept the per-VRF community only
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - instance-type virtual-switch
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *   - Local-switched (LSW) bridge-domain — no MPLS, used in E-Access hand-off scenarios
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware.conf
- *   - junos/interfaces/vlan-bridge.conf
- *
- * JVD service mapping:
- *   vpls_group_4005 (eline_evpl_vpls_fapm_ring_p2p.conf):
- *     PEs (Evo): MA1.2 (ACX7024)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF           e.g. xe-0/1/0
- *   $INSTANCE_NAME     e.g. vpls_group_4005
- *   $LABEL_BLOCK_SIZE  e.g. 2
- *   $RD                e.g. 10.0.0.19:44444
- *   $SITE_ID           e.g. 3
- *   $SITE_NAME         e.g. r19
- *   $SITE_RANGE        e.g. 2
- *   $UNIT              e.g. 4005
- *   $VLAN              e.g. 4005
- *   $VRF_TARGET        e.g. 64535:44444
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $IMPORT_POL     e.g. PS-METRO_L3VPN_4075-IMPORT
+ *   $INSTANCE_NAME  e.g. METRO_L3VPN_4075
  */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type virtual-switch;
-        protocols {
-            vpls {
-                site $SITE_NAME {
-                    site-identifier $SITE_ID;
-                }
-                site-range $SITE_RANGE;
-                label-block-size $LABEL_BLOCK_SIZE;
-                no-tunnel-services;
-            }
+policy-options {
+    policy-statement $IMPORT_POL {
+        term L3VPN-CUST {
+            from community $INSTANCE_NAME;
+            then accept;
         }
-        bridge-domains {
-            vlan4005 {
-                vlan-id $VLAN;
-                interface $AC_INTF.$UNIT;
-                bridge-options {
-                    no-normalization;
-                }
-            }
-        }
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
     }
 }
 ```
 
-## junos/services/bgp-vpls.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`$INSTANCE_NAME`): required, for each reference; `policy-options/community/cm-l3vpn`
+
+## junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf
 
 ```
 /*
- * Topic:   Service instance: bgp vpls (MEF E-LAN / EVP-LAN)
- *
+ * Topic: L3VPN export policy: tag public routes (route filter orlonger) with the CM-L3VPN-PUB and METRO_L3VPN_4075 communities
  * Seen on:
- *   Junos: MA5 (MX204)
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
  *
- * Highlights:
- *   - instance-type virtual-switch (MX bridge-domains + no-normalization)
- *   - BGP-VPLS multipoint; per-domain site-identifier + label-block-size
- *   - RT-driven import/export (colored vrf-export policy)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-blind.conf
- *   - junos/interfaces/vlan-bridge.conf
- *
- * Variables:
- *   $AC_INTF           e.g. xe-0/1/0
- *   $BD_NAME           e.g. vlan4012
- *   $INSTANCE_NAME     e.g. vpls_group_103_4012
- *   $LABEL_BLOCK_SIZE  e.g. 8
- *   $RD                e.g. 10.0.0.19:44012
- *   $SITE_ID           e.g. 4
- *   $SITE_NAME         e.g. r19
- *   $SITE_RANGE        e.g. 10
- *   $UNIT              e.g. 4012
- *   $VLAN              e.g. 4012
- *   $VRF_TARGET        e.g. 63535:1094012
+ * Peers with: n/a
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $EXPORT_POL  e.g. PS-METRO_L3VPN_4075-EXPORT
+ *   $PREFIX      e.g. 192.0.2.1/24
+ *   $L3VPN_ID    e.g. 4075
  */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type virtual-switch;
-        protocols {
-            vpls {
-                site $SITE_NAME {
-                    site-identifier $SITE_ID;
-                }
-                site-range $SITE_RANGE;
-                label-block-size $LABEL_BLOCK_SIZE;
-                no-tunnel-services;
+policy-options {
+    policy-statement $EXPORT_POL {
+        term tag-public-routes {
+            from {
+                route-filter $PREFIX orlonger;
+            }
+            then {
+                community add CM-L3VPN-PUB;
+                community add METRO_L3VPN_${L3VPN_ID};
+                accept;
             }
         }
-        bridge-domains {
-            $BD_NAME {
-                vlan-id $VLAN;
-                interface $AC_INTF.$UNIT;
-                bridge-options {
-                    no-normalization;
-                }
-            }
-        }
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
     }
 }
 ```
 
-## junos/services/bridge-domain-lsw.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `community` (`CM-L3VPN-PUB`, `METRO_L3VPN_$L3VPN_ID`): required, for each reference; `policy-options/community/cm-l3vpn`
+
+Not included (not defined in the validated source):
+- `community` `CM-L3VPN-PUB` on elan_evp-lan_evpn-elan_type-5/mse1_mx304
+Report: https://github.com/Juniper/jvd/issues/new?template=jvd-content.yml&title=Missing%20source%3A%20metro_as_a_service%2Fjunos%2Fpolicy-options%2Fpolicy-statement%2Fps-l3vpn-export-tag-public-routes
+
+## junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf
 
 ```
 /*
- * Topic:   Service instance: bridge domain lsw (MEF E-Access)
- *
+ * Topic: EVPN virtual switch with one bridge domain and its IRB routing interface; default gateway not advertised, extended VLAN list, no control word
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - Local-switched (LSW) bridge-domain — no MPLS, used in E-Access hand-off scenarios
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware-cf0.conf
- *   - junos/interfaces/vlan-bridge-qinq-stacked.conf
- *
- * JVD service mapping:
- *   lsw_evpn_vpws_group_90_4082 (eaccess_evpn-vpws_lsw.conf):
- *     PEs (Evo): MA3 (ACX7100-48L)
- *   l2ckt (eaccess_l2ckt_lsw.conf):
- *     PEs (Evo): MA3 (ACX7100-48L)
- *
- * Variables:
- *   $AC_INTF_1  e.g. et-0/0/2
- *   $AC_INTF_2  e.g. xe-0/1/0
- *   $UNIT       e.g. 4082
- */
-bridge-domains {
-    bd_group_lsw_4082 {
-        interface $AC_INTF_1.$UNIT;
-        interface $AC_INTF_2.$UNIT;
-    }
-}
-```
-
-## junos/services/evpn-elan-port-based.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan port based (MEF E-LAN / EP-LAN)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - instance-type evpn, direct whole-port interface (no vlans)
- *   - MPLS encapsulation, no-control-word (matches remote PE)
- *   - EVPN-ELAN multipoint (BGP auto-discovery; each PE self-contained)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware-l2cp.conf
- *   - junos/interfaces/ethernet-bridge.conf
- *
- * Variables:
- *   $AC_INTF        e.g. xe-0/1/0
- *   $INSTANCE_NAME  e.g. MEF_EVPN_ELAN_PORT_BASED
- *   $RD             e.g. 10.0.0.19:4014
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:4014
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn;
-        protocols {
-            evpn {
-                encapsulation mpls;
-                no-control-word;
-            }
-        }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
-
-## junos/services/evpn-elan-type5.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan type5 (MEF E-LAN / EVP-LAN)
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - instance-type virtual-switch
- *   - EVPN Type-5 IP-prefix routes (L3 over EVPN)
- *   - MPLS encapsulation (SR-MPLS or LDP underlay)
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *   - Local-switched (LSW) bridge-domain — no MPLS, used in E-Access hand-off scenarios
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *
- * JVD service mapping:
- *   METRO_L3VPN_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *   evpn_group_60_4075 (elan_evp-lan_evpn-elan_type-5.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509)
- *     PEs (Junos): MSE1 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. xe-0/0/13:2
- *   $INSTANCE_NAME  e.g. evpn_group_60_4075
- *   $IRB_UNIT       e.g. 4075
- *   $RD_1           e.g. 10.0.0.10:14075
- *   $RD_2           e.g. 63200:13075
- *   $ROUTER_ID      e.g. 10.0.0.10
- *   $UNIT           e.g. 4075
- *   $VLAN           e.g. 4075
- *   $VRF_NAME       e.g. METRO_L3VPN_4075
- *   $VRF_TARGET     e.g. 61535:14075
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $INSTANCE_NAME    e.g. evpn_group_60_4075
+ *   $VLAN_BD          e.g. 4075
+ *   $BD_NAME          e.g. BD_evpn_group_60_4075
+ *   $AC_IFL           e.g. xe-0/0/13:2.4075
+ *   $IRB_UNIT         e.g. 4075
+ *   $LOOPBACK_V4      e.g. 10.0.0.10
+ *   $RD_SUB_ASSIGNED  e.g. 14075
+ *   $RT_AS            e.g. 61535
+ *   $RT_ID            e.g. 14075
  */
 routing-instances {
     $INSTANCE_NAME {
@@ -7279,21 +7155,98 @@ routing-instances {
             evpn {
                 encapsulation mpls;
                 default-gateway do-not-advertise;
-                extended-vlan-list $VLAN;
+                extended-vlan-list $VLAN_BD;
                 no-control-word;
             }
         }
         bridge-domains {
-            BD_${INSTANCE_NAME} {
-                vlan-id $VLAN;
-                interface $AC_INTF.$UNIT;
+            $BD_NAME {
+                vlan-id $VLAN_BD;
+                interface $AC_IFL;
                 routing-interface irb.$IRB_UNIT;
             }
         }
-        route-distinguisher $RD_1;
-        vrf-target target:$VRF_TARGET;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
-    $VRF_NAME {
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`, `irb.$IRB_UNIT`): required, for each reference; one of `interfaces/ifl-irb-inet`, `interfaces/ifl-vlan-bridge-vlan-bridge-filter`
+
+## junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf
+
+```
+/*
+ * Topic: EVPN-VPWS flexible cross-connect, VLAN-unaware, one group with two interfaces and local/remote service IDs
+ * Seen on:
+ *   Junos: eline_evpl_evpn-fxc_unaware_sh/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l] <-> [eline_evpl_evpn-fxc_unaware_sh/mse1_mx304]
+ * Variables (example values from eline_evpl_evpn-fxc_unaware_sh/mse1_mx304):
+ *   $INSTANCE_NAME    e.g. evpn_group_4007
+ *   $AC_IFL_1         e.g. xe-0/0/13:2.4007
+ *   $AC_IFL_2         e.g. xe-0/0/13:2.4008
+ *   $SVC_ID_LOCAL     e.g. 2
+ *   $SVC_ID_REMOTE    e.g. 1
+ *   $LOOPBACK_V4      e.g. 10.0.0.10
+ *   $RD_SUB_ASSIGNED  e.g. 40001
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 40001
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type evpn-vpws;
+        protocols {
+            evpn {
+                flexible-cross-connect-vlan-unaware;
+                group fxc {
+                    interface $AC_IFL_1;
+                    interface $AC_IFL_2;
+                    service-id {
+                        local $SVC_ID_LOCAL;
+                        remote $SVC_ID_REMOTE;
+                    }
+                }
+            }
+        }
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL_1`, `$AC_IFL_2`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-filter`
+
+## junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf
+
+```
+/*
+ * Topic: VRF with an IRB interface advertising EVPN Type-5 IP prefix routes (direct next hop, MPLS), auto-export, VRF table label, import and export policies
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_type-5/mse1_mx304
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_type-5/mse1_mx304 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_type-5/mse1_mx304):
+ *   $INSTANCE_NAME    e.g. METRO_L3VPN_4075
+ *   $ROUTER_ID        e.g. 10.0.0.10
+ *   $IRB_UNIT         e.g. 4075
+ *   $RD_SUB_ASSIGNED  e.g. 13075
+ *   $IMPORT_POL       e.g. PS-METRO_L3VPN_4075-IMPORT
+ *   $EXPORT_POL       e.g. PS-METRO_L3VPN_4075-EXPORT
+ */
+routing-instances {
+    $INSTANCE_NAME {
         instance-type vrf;
         routing-options {
             router-id $ROUTER_ID;
@@ -7308,94 +7261,177 @@ routing-instances {
             }
         }
         interface irb.$IRB_UNIT;
-        route-distinguisher $RD_2;
-        vrf-import PS-${VRF_NAME}-IMPORT;
-        vrf-export PS-${VRF_NAME}-EXPORT;
+        route-distinguisher 63200:$RD_SUB_ASSIGNED;
+        vrf-import $IMPORT_POL;
+        vrf-export $EXPORT_POL;
         vrf-table-label;
     }
 }
 ```
 
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `irb-service`: required, all related; one of 11 providers listed in MANIFEST.json
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`irb.$IRB_UNIT`): required, for each reference; `interfaces/ifl-irb-inet`
+- `policy-statement` (`$IMPORT_POL`, `$EXPORT_POL`): required, for each reference; one of `policy-options/policy-statement/ps-import-l3vpn`, `policy-options/policy-statement/ps-l3vpn-export-tag-public-routes`
+
+## junos/services/bgp-vpls-p2p.conf
+
+```
+/*
+ * Topic: BGP-VPLS virtual-switch instance with a normalized bridge domain
+ * Seen on:
+ *   Junos: eline_evpl_vpls_fapm_ring_p2p/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from eline_evpl_vpls_fapm_ring_p2p/ma5_mx204):
+ *   $INSTANCE_NAME     e.g. vpls_group_4005
+ *   $VPLS_SITE         e.g. r19
+ *   $VPLS_SITE_ID      e.g. 3
+ *   $SITE_RANGE        e.g. 2
+ *   $LABEL_BLOCK_SIZE  e.g. 2
+ *   $BD_NAME           e.g. vlan4005
+ *   $VLAN              e.g. 4005
+ *   $AC_IFL            e.g. xe-0/1/0.4005
+ *   $RD                e.g. 10.0.0.19:44444
+ *   $RT_AS             e.g. 64535
+ *   $RT_ID             e.g. 44444
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type virtual-switch;
+        protocols {
+            vpls {
+                site $VPLS_SITE {
+                    site-identifier $VPLS_SITE_ID;
+                }
+                site-range $SITE_RANGE;
+                label-block-size $LABEL_BLOCK_SIZE;
+                no-tunnel-services;
+            }
+        }
+        bridge-domains {
+            $BD_NAME {
+                vlan-id $VLAN;
+                interface $AC_IFL;
+                bridge-options {
+                    no-normalization;
+                }
+            }
+        }
+        route-distinguisher $RD;
+        vrf-target target:$RT_AS:$RT_ID;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-bridge-vlan-bridge-filter`
+
+## junos/services/evpn-elan-port-based.conf
+
+```
+/*
+ * Topic: EVPN instance (instance-type evpn), MPLS encapsulation, no control word, one interface (port-based EP-LAN)
+ * Seen on:
+ *   Junos: elan_ep-lan_evpn_elan/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   elan_ep-lan_evpn_elan/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Variables (example values from elan_ep-lan_evpn_elan/ma5_mx204):
+ *   $INSTANCE_NAME    e.g. MEF_EVPN_ELAN_PORT_BASED
+ *   $AC_IFL           e.g. xe-0/1/0.0
+ *   $LOOPBACK_V4      e.g. 10.0.0.19
+ *   $RD_SUB_ASSIGNED  e.g. 4014
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 4014
+ */
+routing-instances {
+    $INSTANCE_NAME {
+        instance-type evpn;
+        protocols {
+            evpn {
+                encapsulation mpls;
+                no-control-word;
+            }
+        }
+        interface $AC_IFL;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-unit-0-family-bridge-filter`
+
 ## junos/services/evpn-elan-vlan-based-floating-pw.conf
 
 ```
 /*
- * Topic:   Service instance: evpn elan vlan based floating pw (MEF E-Line / EVPL)
- *
+ * Topic: EVPN instance binding an attachment circuit and a floating pseudowire interface
  * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)
- *
- * Highlights:
- *   - instance-type evpn
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/interfaces/pseudowire-subscriber.conf
- *   - junos/interfaces/vlan-bridge-esi.conf
- *   - junos/services/l2circuit-floating-pw.conf
- *
- * JVD service mapping:
- *   l2circuit (eline_evpl_floating_pw.conf):
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *   l2ckt-vc10120 (eline_evpl_floating_pw.conf):
- *     PEs (Evo): MA1.2 (ACX7024)
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. ae10
- *   $PS_SERVICE     e.g. 4004
- *   $PS_TRANSPORT   e.g. ps22
- *   $RD             e.g. 10.0.0.10:40004
- *   $UNIT           e.g. 4004
- *   $VLAN           e.g. 4004
- *   $VRF_TARGET     e.g. 4004:4004
+ *   Junos: eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from eline_evpl_floating_pw/mse1_mx304):
+ *   $INSTANCE_NAME    e.g. 4004-evpn-floating-pw
+ *   $VLAN             e.g. 4004
+ *   $AC_IFL           e.g. ae10.4004
+ *   $PS_INTF          e.g. ps22.4004
+ *   $LOOPBACK_V4      e.g. 10.0.0.10
+ *   $RD_SUB_ASSIGNED  e.g. 40004
+ *   $RT_AS            e.g. 4004
+ *   $RT_ID            e.g. 4004
  */
 routing-instances {
-    $VLAN-evpn-floating-pw {
+    $INSTANCE_NAME {
         instance-type evpn;
         protocols {
             evpn;
         }
         vlan-id $VLAN;
-        interface $AC_INTF.$UNIT;
-        interface $PS_TRANSPORT.$PS_SERVICE;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL;
+        interface $PS_INTF;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`, `$PS_INTF`): required, for each reference; one of `interfaces/ifl-vlan-bridge-esi`, `interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter`
 
 ## junos/services/evpn-elan-vlan-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn elan vlan based (MEF E-LAN / EVP-LAN)
- *
+ * Topic: VLAN-based EVPN E-LAN — plain / base form (instance-type evpn, Junos MX)
  * Seen on:
- *   Junos: AN1 (MX204)
- *
- * Highlights:
- *   - instance-type evpn, vlan-id none + no-normalization (single C-VLAN, direct interface)
- *   - EVPN-ELAN multipoint (BGP auto-discovery; each PE self-contained)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-blind.conf
- *   - junos/interfaces/vlan-bridge.conf
- *   - junos/interfaces/vlan-bridge-esi.conf
- *
- * Variables:
- *   $AC_INTF        e.g. ae11
- *   $INSTANCE_NAME  e.g. evpn_group_90_4011
- *   $RD             e.g. 10.0.0.0:64011
- *   $UNIT           e.g. 4011
- *   $VRF_TARGET     e.g. 63535:64011
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an1_mx204 elan_evp-lan_evpn-elan_vlan-based/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an1_mx204 1
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from elan_evp-lan_evpn-elan_vlan-based/an1_mx204):
+ *   $INSTANCE_NAME    e.g. evpn_group_90_4011
+ *   $AC_INTF          e.g. ae11
+ *   $VLAN_UNIT        e.g. 4011
+ *   $LOOPBACK_V4      e.g. 10.0.0.0
+ *   $RD_SUB_ASSIGNED  e.g. 64011
+ *   $RT_AS            e.g. 63535
+ *   $RT_ID            e.g. 64011
  */
 routing-instances {
     $INSTANCE_NAME {
@@ -7407,98 +7443,40 @@ routing-instances {
         }
         vlan-id none;
         no-normalization;
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_INTF.$VLAN_UNIT;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
 
-## junos/services/evpn-elan.conf
-
-```
-/*
- * Topic:   Service instance: evpn elan (MEF E-LAN / EP-LAN)
- *
- * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - instance-type evpn
- *   - MPLS encapsulation (SR-MPLS or LDP underlay)
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware-l2cp.conf
- *   - junos/interfaces/ethernet-bridge.conf
- *
- * JVD service mapping:
- *   MEF_EVPN_ELAN_PORT_BASED (elan_ep-lan_evpn_elan.conf):
- *     PEs (Evo): AN3 (ACX7100-48L), MA1.2 (ACX7024)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF        e.g. xe-0/1/0
- *   $INSTANCE_NAME  e.g. MEF_EVPN_ELAN_PORT_BASED
- *   $RD             e.g. 10.0.0.19:4014
- *   $UNIT           e.g. 0
- *   $VRF_TARGET     e.g. 63535:4014
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn;
-        protocols {
-            evpn {
-                encapsulation mpls;
-                no-control-word;
-            }
-        }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_INTF.$VLAN_UNIT`): required, for each reference; one of `interfaces/ifl-vlan-bridge-esi`, `interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter`
 
 ## junos/services/evpn-etree-vlan-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn etree vlan based (MEF E-Tree / EVP-Tree)
- *
+ * Topic: EVPN E-Tree (root/leaf) E-LAN service
  * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304), MA4 (MX204), MA5 (MX204)
- *
- * Highlights:
- *   - instance-type evpn
- *   - EVPN E-Tree (root/leaf segregation)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/cos-binding-mpls.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-bridge-color-aware.conf
- *   - junos/interfaces/vlan-bridge-esi-etree-root.conf
- *   - junos/interfaces/vlan-bridge-etree-leaf.conf
- *
- * JVD service mapping:
- *   evpn_group_80_4080 (etree_evp-tree_evpn-etree.conf):
- *     A-A Multihoming: MSE1 (MX304), MSE2 (MX304)
- *     PEs (Junos): MA4 (MX204), MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF        e.g. ae10
- *   $INSTANCE_NAME  e.g. evpn_group_80_4080
- *   $RD             e.g. 10.0.0.10:4080
- *   $UNIT           e.g. 4080
- *   $VLAN           e.g. 4080
- *   $VRF_TARGET     e.g. 63536:4080
+ *   Junos: etree_evp-tree_evpn-etree/ma4_mx204 etree_evp-tree_evpn-etree/ma5_mx204 etree_evp-tree_evpn-etree/mse1_mx304 etree_evp-tree_evpn-etree/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   etree_evp-tree_evpn-etree/ma4_mx204 1
+ *   etree_evp-tree_evpn-etree/ma5_mx204 1
+ *   etree_evp-tree_evpn-etree/mse1_mx304 1
+ *   etree_evp-tree_evpn-etree/mse2_mx304 1
+ *   total 4
+ * Pair with: none
+ * Variables (example values from etree_evp-tree_evpn-etree/ma4_mx204):
+ *   $INSTANCE_NAME    e.g. evpn_group_80_4080
+ *   $AC_INTF          e.g. xe-0/1/5
+ *   $UNIT             e.g. 4080
+ *   $VLAN             e.g. 4080
+ *   $LOOPBACK_V4      e.g. 10.0.0.16
+ *   $RD_SUB_ASSIGNED  e.g. 4080
+ *   $RT_AS            e.g. 63536
+ *   $RT_ID            e.g. 4080
  */
 routing-instances {
     $INSTANCE_NAME {
@@ -7511,215 +7489,92 @@ routing-instances {
         }
         vlan-id $VLAN;
         interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
         vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
 
-## junos/services/evpn-fxc-vlan-unaware-1.conf
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `policy-community`: required, all related; one of `policy-options/community/cm-l3vpn`, `policy-options/community/cm-service-rt`
+- `logical-interface` (`$AC_INTF.$UNIT`): required, for each reference; one of `interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf`, `interfaces/vlan-bridge-esi-etree-root`
+- `policy-statement` (`$INSTANCE_NAME`): required, for each reference; `policy-options/policy-statement/ps-export-l2-color`
+
+## junos/services/evpn-vpws-port-based.conf
 
 ```
 /*
- * Topic:   Service instance: evpn fxc vlan unaware 1 (MEF E-Line / EVPL)
- *
+ * Topic: EVPN-VPWS routing-instance (MEF E-Line)
  * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - flexible-cross-connect-vlan-unaware group (one member per bundled UNI)
- *   - service-id mirrors the peer PE (local/remote swap)
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-blind.conf
- *   - junos/interfaces/vlan-ccc-1-unit.conf
- *
- * Variables:
- *   $AC_INTF        e.g. et-1/0/3
- *   $INSTANCE_NAME  e.g. evpn_group_4007
- *   $LOCAL_VID      e.g. 2
- *   $RD             e.g. 10.0.0.10:40001
- *   $REMOTE_VID     e.g. 1
- *   $UNIT           e.g. 4007
- *   $VRF_TARGET     e.g. 63535:40001
+ *   Junos: eline_evpl_evpn_vpws_mh_e2e/an1_mx204 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 eline_evpl_evpn_vpws_sh_fabric/an4_acx710
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_evpn_vpws_mh_e2e/an1_mx204 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_sh_fabric/an4_acx710 1
+ *   total 3
+ * Pair with: none
+ * Variables (example values from eline_evpl_evpn_vpws_mh_e2e/an1_mx204):
+ *   $INSTANCE_NAME       e.g. evpn_group_30_4009
+ *   $AC_IFL              e.g. ae11.4009
+ *   $VPWS_SVC_ID_LOCAL   e.g. 1
+ *   $VPWS_SVC_ID_REMOTE  e.g. 2
+ *   $LOOPBACK_V4         e.g. 10.0.0.0
+ *   $RD_SUB_ASSIGNED     e.g. 4999
+ *   $RT_AS               e.g. 63535
+ *   $RT_ID               e.g. 4999
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type evpn-vpws;
         protocols {
             evpn {
-                flexible-cross-connect-vlan-unaware;
-                group fxc {
-                    interface $AC_INTF.$UNIT;
-                    service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
-                    }
-                }
-            }
-        }
-        route-distinguisher $RD;
-        vrf-export $INSTANCE_NAME;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
-
-## junos/services/evpn-fxc-vlan-unaware.conf
-
-```
-/*
- * Topic:   Service instance: evpn fxc vlan unaware (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: MSE1 (MX304)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *
- * JVD service mapping:
- *   evpn_group_4007 (eline_evpl_evpn-fxc_unaware_sh.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MSE1 (MX304)
- *
- * Variables:
- *   $AC_INTF        e.g. xe-0/0/13:2
- *   $INSTANCE_NAME  e.g. evpn_group_4007
- *   $RD             e.g. 10.0.0.10:40001
- *   $UNIT_1         e.g. 4007
- *   $UNIT_2         e.g. 4008
- *   $VRF_TARGET     e.g. 63535:40001
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn-vpws;
-        protocols {
-            evpn {
-                flexible-cross-connect-vlan-unaware;
-                group fxc {
-                    interface $AC_INTF.$UNIT_1;
-                    interface $AC_INTF.$UNIT_2;
-                    service-id {
-                        local 2;
-                        remote 1;
-                    }
-                }
-            }
-        }
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
-    }
-}
-```
-
-## junos/services/evpn-vpws-vlan-based.conf
-
-```
-/*
- * Topic:   Service instance: evpn vpws vlan based (MEF E-Line / EVPL)
- *
- * Seen on:
- *   Junos: AN1 (MX204), AN2 (ACX5448), AN4 (ACX710)
- *
- * Highlights:
- *   - instance-type evpn-vpws
- *   - EVPN-VPWS attachment-circuit with local/remote service-id
- *   - RT-driven import/export
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-blind.conf
- *   - junos/interfaces/vlan-ccc-vlan-map-esi.conf
- *   - junos/interfaces/vlan-ccc-vlan-map.conf
- *
- * JVD service mapping:
- *   evpn_group_30_4009 (eline_evpl_evpn_vpws_mh_e2e.conf):
- *     A-A Multihoming: AN1 (MX204), AN2 (ACX5448), AN3 (ACX7100-48L)
- *     A-A Multihoming: MA1.1 (ACX7024), MA1.2 (ACX7024)
- *   evpn_group_20_4010 (eline_evpl_evpn_vpws_sh_fabric.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): AN4 (ACX710)
- *
- * Variables:
- *   $AC_INTF        e.g. ae11
- *   $INSTANCE_NAME  e.g. evpn_group_30_4009
- *   $LOCAL_VID      e.g. 1
- *   $RD             e.g. 10.0.0.0:4999
- *   $REMOTE_VID     e.g. 2
- *   $UNIT           e.g. 4009
- *   $VRF_TARGET     e.g. 63535:4999
- */
-routing-instances {
-    $INSTANCE_NAME {
-        instance-type evpn-vpws;
-        protocols {
-            evpn {
-                interface $AC_INTF.$UNIT {
+                interface $AC_IFL {
                     vpws-service-id {
-                        local $LOCAL_VID;
-                        remote $REMOTE_VID;
+                        local $VPWS_SVC_ID_LOCAL;
+                        remote $VPWS_SVC_ID_REMOTE;
                     }
                 }
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL;
+        route-distinguisher $LOOPBACK_V4:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; one of `interfaces/ifl-vlan-ccc-vlan-push-filter`, `interfaces/vlan-ccc-vlan-map-esi-1-unit`
 
 ## junos/services/l2circuit-floating-pw.conf
 
 ```
 /*
- * Topic:   Service instance: l2circuit floating pw (MEF E-Line / EVPL)
- *
+ * Topic: Static-label Ethernet VLAN pseudowire
  * Seen on:
- *   Junos: MSE1 (MX304), MSE2 (MX304)
- *
- * Highlights:
- *   - Static targeted-LDP L2-circuit pseudowire (no routing-instance required)
- *
- * Pair with (same-device dependencies):
- *   - junos/interfaces/pseudowire-subscriber.conf
- *   - junos/services/evpn-elan-vlan-based-floating-pw.conf
- *
- * JVD service mapping:
- *   l2circuit (eline_evpl_floating_pw.conf):
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *   l2ckt-vc10120 (eline_evpl_floating_pw.conf):
- *     PEs (Evo): MA1.2 (ACX7024)
- *     PEs (Junos): MSE1 (MX304), MSE2 (MX304)
- *
- * Variables:
- *   $PS_TRANSPORT  e.g. ps22
- *   $PW_LABEL_IN   e.g. 1000022
- *   $PW_LABEL_OUT  e.g. 1000022
- *   $PW_NEIGHBOR   e.g. 10.0.0.18
+ *   Junos: eline_evpl_floating_pw/mse1_mx304 eline_evpl_floating_pw/mse2_mx304
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_floating_pw/mse1_mx304 1
+ *   eline_evpl_floating_pw/mse2_mx304 1
+ *   total 2
+ * Pair with: none
+ * Variables (example values from eline_evpl_floating_pw/mse1_mx304):
+ *   $REMOTE_PE_V4  e.g. 10.0.0.18
+ *   $AC_IFL        e.g. ps22.0
+ *   $LABEL_IN      e.g. 1000022
+ *   $LABEL_OUT     e.g. 1000022
  *   $VC_ID         e.g. 10120
  */
 protocols {
     l2circuit {
-        neighbor $PW_NEIGHBOR {
-            interface $PS_TRANSPORT.0 {
+        neighbor $REMOTE_PE_V4 {
+            interface $AC_IFL {
                 static {
-                    incoming-label $PW_LABEL_IN;
-                    outgoing-label $PW_LABEL_OUT;
+                    incoming-label $LABEL_IN;
+                    outgoing-label $LABEL_OUT;
                 }
                 virtual-circuit-id $VC_ID;
                 encapsulation-type ethernet-vlan;
@@ -7729,52 +7584,43 @@ protocols {
 }
 ```
 
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifd-ps-transport`
+
 ## junos/services/l2vpn-kompella-port-based.conf
 
 ```
 /*
- * Topic:   Service instance: l2vpn kompella port based (MEF E-Line / EPL)
- *
+ * Topic: BGP L2VPN (Kompella) instance, Ethernet encapsulation, one site with one interface, no control word, flow label transmit and receive
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - instance-type l2vpn
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-aware-l2cp.conf
- *   - junos/interfaces/ethernet-ccc.conf
- *
- * JVD service mapping:
- *   MEF_L2VPN_PORT_BASED (eline_epl_l2vpn.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF         e.g. xe-0/1/0
- *   $INSTANCE_NAME   e.g. MEF_L2VPN_PORT_BASED
- *   $RD              e.g. 63535:100000
- *   $REMOTE_SITE_ID  e.g. 1102
- *   $SITE_ID         e.g. 1119
- *   $UNIT            e.g. 0
- *   $VRF_TARGET      e.g. 63535:100000
+ *   Junos: eline_epl_l2vpn/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_epl_l2vpn/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_epl_l2vpn/an3_acx7100-48l] <-> [eline_epl_l2vpn/ma5_mx204]
+ * Variables (example values from eline_epl_l2vpn/ma5_mx204):
+ *   $INSTANCE_NAME         e.g. MEF_L2VPN_PORT_BASED
+ *   $L2VPN_SITE            e.g. r19
+ *   $AC_IFL                e.g. xe-0/1/0.0
+ *   $L2VPN_REMOTE_SITE_ID  e.g. 1102
+ *   $L2VPN_LOCAL_SITE_ID   e.g. 1119
+ *   $RD_SUB_ASSIGNED       e.g. 100000
+ *   $RT_AS                 e.g. 63535
+ *   $RT_ID                 e.g. 100000
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type l2vpn;
         protocols {
             l2vpn {
-                site r19 {
-                    interface $AC_INTF.$UNIT {
-                        remote-site-id $REMOTE_SITE_ID;
+                site $L2VPN_SITE {
+                    interface $AC_IFL {
+                        remote-site-id $L2VPN_REMOTE_SITE_ID;
                     }
-                    site-identifier $SITE_ID;
+                    site-identifier $L2VPN_LOCAL_SITE_ID;
                 }
                 encapsulation-type ethernet;
                 no-control-word;
@@ -7782,592 +7628,954 @@ routing-instances {
                 flow-label-receive;
             }
         }
-        interface $AC_INTF.$UNIT;
-        route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        interface $AC_IFL;
+        route-distinguisher 63535:$RD_SUB_ASSIGNED;
+        vrf-target target:$RT_AS:$RT_ID;
     }
 }
 ```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-unit-0-family-ccc-filter`
 
 ## junos/services/l2vpn-kompella-vlan-based.conf
 
 ```
 /*
- * Topic:   Service instance: l2vpn kompella vlan based (MEF E-Line / EVPL)
- *
+ * Topic: BGP L2VPN instance with VLAN-preserving encapsulation
  * Seen on:
- *   Junos: MA5 (MX204)
- *
- * Highlights:
- *   - instance-type l2vpn
- *   - no-control-word (matches remote PE)
- *   - RT-driven import/export
- *   - VPLS $SITE_ID is per-domain — use contiguous IDs across PEs (1,2,3,...)
- *
- * Pair with (same-device dependencies):
- *   - junos/cos/classifiers.conf
- *   - junos/cos/cos-binding-ieee8021p.conf
- *   - junos/cos/rewrite-rules.conf
- *   - junos/firewall/filter-ccc-color-aware.conf
- *   - junos/interfaces/vlan-ccc.conf
- *
- * JVD service mapping:
- *   l2vpn_group_200 (eline_evpl_l2vpn_e2e.conf):
- *     PEs (Evo): AN3 (ACX7100-48L)
- *     PEs (Junos): MA5 (MX204)
- *
- * Variables:
- *   $AC_INTF         e.g. xe-0/1/0
- *   $INSTANCE_NAME   e.g. l2vpn_group_200
- *   $RD              e.g. 63535:112000
- *   $REMOTE_SITE_ID  e.g. 1102
- *   $SITE_ID         e.g. 1119
- *   $UNIT            e.g. 200
- *   $VRF_TARGET      e.g. 63535:102000
+ *   Junos: eline_evpl_l2vpn_e2e/ma5_mx204
+ *   EVO: (none)
+ * Count:
+ *   eline_evpl_l2vpn_e2e/ma5_mx204 1
+ *   total 1
+ * Pair with: none
+ * Peers with:
+ *   [eline_evpl_l2vpn_e2e/an3_acx7100-48l] <-> [eline_evpl_l2vpn_e2e/ma5_mx204]
+ * Variables (example values from eline_evpl_l2vpn_e2e/ma5_mx204):
+ *   $INSTANCE_NAME         e.g. l2vpn_group_200
+ *   $L2VPN_SITE            e.g. r19
+ *   $AC_IFL                e.g. xe-0/1/0.200
+ *   $L2VPN_REMOTE_SITE_ID  e.g. 1102
+ *   $L2VPN_LOCAL_SITE_ID   e.g. 1119
+ *   $RD                    e.g. 63535:112000
+ *   $RT                    e.g. 63535:102000
  */
 routing-instances {
     $INSTANCE_NAME {
         instance-type l2vpn;
         protocols {
             l2vpn {
-                site r19 {
-                    interface $AC_INTF.$UNIT {
-                        remote-site-id $REMOTE_SITE_ID;
+                site $L2VPN_SITE {
+                    interface $AC_IFL {
+                        remote-site-id $L2VPN_REMOTE_SITE_ID;
                     }
-                    site-identifier $SITE_ID;
+                    site-identifier $L2VPN_LOCAL_SITE_ID;
                 }
                 encapsulation-type ethernet-vlan;
                 no-control-word;
             }
         }
-        interface $AC_INTF.$UNIT;
+        interface $AC_IFL;
         route-distinguisher $RD;
-        vrf-target target:$VRF_TARGET;
+        vrf-target target:$RT;
+    }
+}
+```
+
+Needs (MANIFEST.json occurrence_requires; same OS):
+- `logical-interface` (`$AC_IFL`): required, for each reference; `interfaces/ifl-vlan-ccc-vlan-filter`
+
+## junos/system/packet-forwarding-options-firewall-profile-mef.conf
+
+```
+/*
+ * Topic: MEF firewall profile (packet-forwarding-options firewall-profile mef-profile)
+ * Seen on:
+ *   Junos: elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 eline_evpl_evpn_vpws_mh_e2e/an2_acx5448
+ *   EVO: (none)
+ * Count:
+ *   elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 1
+ *   eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 1
+ *   total 2
+ * Pair with: none
+ * Variables: none
+ */
+system {
+    packet-forwarding-options {
+        firewall-profile {
+            mef-profile;
+        }
     }
 }
 ```
 
 ## _variables.md
 
-# MaaS snip-library variables
+# Snippet variable glossary
 
-Auto-generated. 49 unique variables across 112 snips.
+All `.conf` files under `junos/` and `evo/` are templates: identifiers that vary between deployments are written
+as `$VAR`. Render a snippet by substituting each placeholder with your deployment's value. The placeholders each
+snippet uses are listed in its `Variables:` header and in the glossary below. Variable names and meanings follow
+the shared JVD snippet vocabulary. Lettered and numbered variables (`_A`, `_B`, `_1`, `_2`) form an ordered set; the
+letters and numbers carry no other meaning.
 
-Each `$VARIABLE` in a snip body is a placeholder that a deployer
-substitutes per-instance. Examples below are taken from the source
-JVD configs.
+Values left literal on purpose: the class-of-service names (forwarding classes, schedulers, the scheduler map
+`SM-5G-SCHEDULER`, classifiers `CL-*` and rewrite rules `RR-*`), the UNI firewall filter names (`f_*`) and the
+three-color policer names (`high_policer`, `medium_policer`, `low_policer`) and their rates, the community names other
+configuration references by name (`CM-L3VPN-PUB`, `CL-*`, `RR-*`), the MTUs (9102, 9192), `unit 0` of port-based forms, the
+TPID `0x88a8`, and the forwarding-profile and firewall-profile settings.
 
-| Variable | Used in | Example |
+## Routers and identifiers
+
+| Variable | What it is | Example value |
 |---|---|---|
-| `$AC_INTF` | 65 snip(s) | `et-0/0/13` |
-| `$AC_INTF_1` | 3 snip(s) | `et-0/0/0` |
-| `$AC_INTF_2` | 3 snip(s) | `et-0/0/51` |
-| `$COMM_RT` | 5 snip(s) | `61535:13075` |
-| `$ESI_ID` | 11 snip(s) | `00:81:10:13:10:10:10:00:00:01` |
-| `$ESI_ID_1` | 1 snip(s) | `00:10:44:11:50:12:02:00:00:00` |
-| `$ESI_ID_2` | 1 snip(s) | `00:10:44:11:50:12:01:00:00:00` |
-| `$FILTER_NAME` | 16 snip(s) | `f_port_based_fam_ccc` |
-| `$INPUT_VID` | 9 snip(s) | `3712` |
-| `$INPUT_VID_1` | 1 snip(s) | `3400` |
-| `$INPUT_VID_2` | 1 snip(s) | `3000` |
-| `$INSTANCE_NAME` | 26 snip(s) | `vpls_group_4005` |
-| `$IP_ADDRESS` | 3 snip(s) | `198.51.100.2/27` |
-| `$IRB_UNIT` | 3 snip(s) | `4075` |
-| `$LABEL_BLOCK_SIZE` | 3 snip(s) | `2` |
-| `$LOCAL_VID` | 6 snip(s) | `1` |
-| `$MAC` | 1 snip(s) | `00:01:33:44:11:12` |
-| `$MTU` | 8 snip(s) | `9192` |
-| `$OUTER_VID_TPID` | 3 snip(s) | `0x88a8.4082` |
-| `$POLICY_NAME` | 3 snip(s) | `evpn_group_80_4013` |
-| `$POLICY_NAME_1` | 2 snip(s) | `PS-$VPN_RT_COMM-EXPORT` |
-| `$POLICY_NAME_2` | 2 snip(s) | `PS-$VPN_RT_COMM-IMPORT` |
-| `$PUBLIC_PREFIX` | 2 snip(s) | `203.0.113.0/24` |
-| `$RD` | 23 snip(s) | `10.0.0.18:44444` |
-| `$RD_1` | 3 snip(s) | `10.0.0.6:14075` |
-| `$RD_2` | 3 snip(s) | `61000:13075` |
-| `$REMOTE_SITE_ID` | 4 snip(s) | `1119` |
-| `$REMOTE_VID` | 6 snip(s) | `2` |
-| `$ROUTER_ID` | 3 snip(s) | `10.0.0.6` |
-| `$SITE_ID` | 7 snip(s) | `5` |
-| `$SITE_NAME` | 3 snip(s) | `r18` |
-| `$SITE_RANGE` | 3 snip(s) | `2` |
-| `$UNIT` | 61 snip(s) | `0` |
-| `$UNIT_1` | 10 snip(s) | `4007` |
-| `$UNIT_2` | 10 snip(s) | `4008` |
-| `$VC_ID` | 3 snip(s) | `10120` |
-| `$VC_ID_1` | 1 snip(s) | `2006` |
-| `$VC_ID_2` | 1 snip(s) | `3333` |
-| `$VG_ADDRESS` | 1 snip(s) | `198.51.100.1` |
-| `$VG_MAC` | 1 snip(s) | `00:01:33:44:11:11` |
-| `$VLAN` | 28 snip(s) | `4075` |
-| `$VLAN_1` | 3 snip(s) | `4007` |
-| `$VLAN_2` | 3 snip(s) | `4008` |
-| `$VLAN_LIST_END` | 3 snip(s) | `4014` |
-| `$VLAN_LIST_START` | 3 snip(s) | `4013` |
-| `$VPN_RT_COMM` | 5 snip(s) | `METRO_L3VPN_4075` |
-| `$VRF_TARGET` | 23 snip(s) | `64535:44444` |
-| `$VRF_TARGET_1` | 1 snip(s) | `61535:14075` |
-| `$VRF_TARGET_2` | 1 snip(s) | `61535:13075` |
+| `$LOOPBACK_V4` | Primary per-node IPv4 loopback address; prefixes the route distinguisher of EVPN and E-Tree instances. | `10.0.0.2` |
+| `$ROUTER_ID` | Router identifier of an IP VRF, in IPv4 dotted-decimal form. | `10.0.0.6` |
+| `$RD` | Complete route distinguisher value (BGP-VPLS, the VLAN-based BGP L2VPN, EVPN Type-5 VRFs). | `61000:13075` |
+| `$RD_SUB_ASSIGNED` | Route distinguisher assigned-number subfield (after `$LOOPBACK_V4:` or the literal AS `63535:`). | `14075` |
+| `$RT` | Complete route target value (`target:$RT`), in the VLAN-based BGP L2VPN. | `63535:102000` |
+| `$RT_AS` | Route target administrator subfield. | `61535` |
+| `$RT_ID` | Route target assigned-number subfield. | `13075` |
+| `$INSTANCE_NAME` | Identity stem of a service instance: the routing-instance name, its policy-statement and its `${INSTANCE_NAME}_RT` community. | `evpn_group_80_4013` |
+| `$BD_NAME` | Name of a VLAN or bridge domain inside a routing instance (MAC-VRF, virtual switch). | `V4000` |
+| `$L3VPN_ID` | Service-instance-scoped L3VPN identifier: the tail of the `METRO_L3VPN_${L3VPN_ID}` community name, defined and referenced with the same value. | `4075` |
 
-## byoai/CATALOG.md
+## Attachment circuits and interfaces
 
-# Service Catalog — Metro-as-a-Service
+| Variable | What it is | Example value |
+|---|---|---|
+| `$IFD` | Interface-device identifier (port or aggregate), without a logical unit. | `et-0/0/13` |
+| `$UNIT` | Logical-interface unit number, without the parent interface name. | `1` |
+| `$AC_IFL` | Whole logical attachment-circuit interface, including its unit (`<port>.<unit>`); port-based services use unit 0. | `et-0/0/13.4075` |
+| `$AC_IFL_A` | Attachment-circuit logical interface, one of a lettered set (the two UNIs of one instance or bridge domain). | `ae12.4001` |
+| `$AC_IFL_B` | Attachment-circuit logical interface, one of a lettered set (the two UNIs of one instance or bridge domain). | `ae12.4002` |
+| `$AC_IFL_1` | Attachment-circuit logical interface of a flexible cross-connect group; `_1`, `_2` order the group members. | `et-0/0/13.4007` |
+| `$AC_IFL_2` | Attachment-circuit logical interface of a flexible cross-connect group; `_1`, `_2` order the group members. | `et-0/0/13.4008` |
+| `$AC_INTF` | Attachment (access-facing) physical interface, where a form writes the unit separately (`$AC_INTF.$UNIT`). | `et-0/0/28:2` |
+| `$AC_INTF_1` | First of the two attachment-circuit ports cross-connected by L2 circuit local switching. | `et-0/0/0` |
+| `$AC_INTF_2` | Second of the two attachment-circuit ports cross-connected by L2 circuit local switching. | `et-0/0/51` |
+| `$UNIT_1` | Unit number on `$AC_INTF_1` (L2 circuit local switching). | `2500` |
+| `$UNIT_2` | Unit number on `$AC_INTF_2` (L2 circuit local switching). | `4082` |
+| `$VLAN_UNIT` | Unit number of the attachment circuit on the shared edge port (`$AC_INTF.$VLAN_UNIT`). | `4011` |
+| `$VLAN` | A single VLAN identifier. | `4075` |
+| `$VLAN_BD` | VLAN identifier of a VLAN or bridge-domain entry and its extended VLAN list. | `4075` |
+| `$VLAN_LIST` | VLAN range or list admitted by a `vlan-id-list` unit. | `4013-4014` |
+| `$VLAN_OUTER` | Outer (802.1ad, TPID 0x88a8) VLAN tag of a double-tag-capable unit. | `4082` |
+| `$INPUT_VID` | VLAN identifier pushed by `input-vlan-map` (normalized service VLAN). | `4009` |
+| `$ESI` | Ethernet segment identifier (10 octets) of an all-active multihomed unit; the same on both routers of the segment. | `00:81:10:13:10:10:10:00:00:01` |
+| `$DESCRIPTION` | Free-text `description` of a unit. | `"to UNI-A1 "` |
+| `$COS_INTF` | Interface a class-of-service binding applies to (`class-of-service interfaces <name>`). | `ae55` |
+| `$INPUT_FILTER` | Firewall filter applied as `filter input` on the UNI; names one of the literal UNI filters. | `f_port_based_fam_ccc` |
+| `$PS_INTF` | Pseudowire-subscriber interface: the device (`ps22`) in the transport form, a service unit (`ps22.4004`) in the EVPN instance. | `ps22` |
+| `$ANCHOR_PIC` | Anchor tunnel PIC (`lt-`) hosting the pseudowire-subscriber device. | `lt-0/0/0` |
 
-This file is part of the [BYOAI](README.md) corpus. It is the
-authoritative **funnel map**: for each path through the interview
-(Service Profile → Multiplexing → Deployment → Attributes) it names the
-exact service snip, attachment-circuit interface snip, and UNI firewall
-filter to use, per OS. The AI reads this together with [`TIERS.md`](TIERS.md)
-(which adds the CoS / apply-group snips for each verbosity tier) and
-[`_variables.md`](../_variables.md). Bundled into
-[`jvd-maas-snips.md`](jvd-maas-snips.md) by `regenerate-bundle.sh`.
+## EVPN-VPWS, L2VPN and VPLS
 
-**How to read a row:** pick the OS column that matches the target
-device. `—` means that combination is not validated in this JVD on that
-OS; if the user asked for it, say so and offer the validated OS. The
-`{esi}` suffix on an interface snip means "use the `-esi` variant when
-the service is multihomed, the plain variant when single-homed."
+| Variable | What it is | Example value |
+|---|---|---|
+| `$VPWS_SVC_ID_LOCAL` | EVPN-VPWS local service identifier; the far end uses it as its remote. | `1` |
+| `$VPWS_SVC_ID_REMOTE` | EVPN-VPWS remote service identifier; the far end uses it as its local. | `2` |
+| `$SVC_ID_LOCAL` | Local service identifier of a VLAN-unaware flexible cross-connect group. | `1` |
+| `$SVC_ID_REMOTE` | Remote service identifier of a VLAN-unaware flexible cross-connect group. | `2` |
+| `$SVC_ID_LOCAL_A` | Local VPWS service identifier of the first UNI of a VLAN-aware flexible cross-connect or two-UNI instance. | `2` |
+| `$SVC_ID_REMOTE_A` | Remote VPWS service identifier of the first UNI. | `1` |
+| `$SVC_ID_LOCAL_B` | Local VPWS service identifier of the second UNI. | `22` |
+| `$SVC_ID_REMOTE_B` | Remote VPWS service identifier of the second UNI. | `11` |
+| `$L2VPN_SITE` | Site name of a BGP L2VPN (Kompella) or E-LAN BGP-VPLS instance. | `r2` |
+| `$L2VPN_LOCAL_SITE_ID` | BGP L2VPN local site identifier; the far end uses it as its remote site identifier. | `1102` |
+| `$L2VPN_REMOTE_SITE_ID` | BGP L2VPN remote site identifier. | `1119` |
+| `$SITE_ID` | Site identifier of an E-LAN BGP-VPLS site. | `1` |
+| `$VPLS_SITE` | Site name of a point-to-point BGP-VPLS instance. | `r18` |
+| `$VPLS_SITE_ID` | Site identifier of a point-to-point BGP-VPLS site. | `5` |
+| `$SITE_RANGE` | Highest site identifier a BGP-VPLS instance accepts (`site-range`). | `2` |
+| `$LABEL_BLOCK_SIZE` | Size of the label block a BGP-VPLS site advertises. | `2` |
 
-Filenames below are relative to `snips/` (prepend `junos/` or `evo/`
-per the OS column, unless already shown).
+## L2 circuits
 
----
+| Variable | What it is | Example value |
+|---|---|---|
+| `$REMOTE_PE_V4` | Loopback of the remote PE of an L2 circuit (`neighbor`); the primary neighbor of the hot-standby hub. | `1.1.10.10` |
+| `$HUB_LOOPBACK` | Hub loopback the PE side of a hot-standby L2 circuit points at. | `10.0.0.2` |
+| `$BACKUP_LOOPBACK` | Backup PE loopback (`backup-neighbor`) of the hot-standby hub. | `10.0.0.7` |
+| `$VC_ID` | Virtual-circuit identifier of an L2 circuit; the same at both ends. | `10120` |
+| `$VC_ID_BACKUP` | Virtual-circuit identifier of the hot-standby backup circuit. | `3333` |
+| `$LABEL_IN` | Static incoming MPLS label of a floating pseudowire. | `1000022` |
+| `$LABEL_OUT` | Static outgoing MPLS label of a floating pseudowire. | `1000022` |
 
-## 1. E-LINE (point-to-point)
+## IRB, IP VRF and policy
 
-### 1a. EVPL (vlan-based)
-
-| Deployment | Junos service | Junos interface | EVO service | EVO interface |
-|---|---|---|---|---|
-| `evpn-vpws` | `services/evpn-vpws-vlan-based.conf` | `interfaces/vlan-ccc-vlan-map{-esi}.conf` | `services/evpn-vpws-vlan-based.conf` | `interfaces/vlan-ccc{-esi}.conf` |
-| `l2vpn-kompella` | `services/l2vpn-kompella-vlan-based.conf` | `interfaces/vlan-ccc.conf` | `services/l2vpn-kompella-vlan-based.conf` | `interfaces/vlan-ccc.conf` |
-| `bgp-vpls-p2p` | `services/bgp-vpls-p2p.conf` | `interfaces/vlan-bridge.conf` | `services/bgp-vpls-p2p.conf` | `interfaces/vlan-bridge.conf` |
-| `l2circuit` (floating PW) | `services/l2circuit-floating-pw.conf` + `interfaces/pseudowire-subscriber.conf` | `interfaces/vlan-ccc.conf` | `services/l2circuit-floating-pw.conf` | `interfaces/vlan-ccc.conf` |
-| `l2circuit` (hot-standby) | — | — | `services/l2circuit-hsb-hub.conf` + `services/l2circuit-hsb-pe.conf` | `interfaces/vlan-ccc-vlan-map.conf` |
-| `evpn-fxc` (vlan-unaware) | `services/evpn-fxc-vlan-unaware.conf` | `interfaces/vlan-ccc-vlan-map{-esi}.conf` | `services/evpn-fxc-vlan-unaware.conf` | `interfaces/vlan-ccc-2-units.conf` |
-| `evpn-fxc` (vlan-aware) | — | — | `services/evpn-fxc-vlan-aware.conf` | `interfaces/vlan-ccc-vlan-map-esi-2-units.conf` |
-| `evpn-floating-pw` | `services/evpn-elan-vlan-based-floating-pw.conf` + `services/l2circuit-floating-pw.conf` + `interfaces/pseudowire-subscriber.conf` | `interfaces/vlan-bridge-esi.conf` | — | — |
-
-UNI firewall filter (EVPL):
-- color-blind → Junos `firewall/filter-ccc-color-blind.conf` · EVO `firewall/filter-ccc-color-blind.conf`
-- color-aware → Junos `firewall/filter-ccc-color-aware.conf` · EVO `—` (color-aware UNIs are Junos in this JVD)
-
-### 1b. EPL (port-based)
-
-| Deployment | Junos service | Junos interface | EVO service | EVO interface |
-|---|---|---|---|---|
-| `evpn-vpws` | — | — | `services/evpn-vpws-port-based.conf` | `interfaces/ethernet-ccc.conf` + `interfaces/physical-mtu.conf` |
-| `l2vpn-kompella` | `services/l2vpn-kompella-port-based.conf` | `interfaces/ethernet-ccc.conf` | `services/l2vpn-kompella-port-based.conf` | `interfaces/ethernet-ccc.conf` + `interfaces/physical-mtu.conf` |
-
-UNI firewall filter (EPL):
-- color-aware → Junos `firewall/filter-ccc-color-aware-l2cp.conf`
-- color-blind → EVO `firewall/filter-ccc-color-blind-l2cp.conf`
-
----
-
-## 2. E-LAN (multipoint)
-
-### 2a. EVP-LAN (vlan-based)
-
-| Deployment | Junos service | Junos interface | EVO service | EVO interface |
-|---|---|---|---|---|
-| `evpn-elan` | `services/evpn-elan-port-based.conf` | `interfaces/vlan-bridge-esi.conf` | `services/evpn-elan-port-based.conf` | `interfaces/vlan-bridge-esi.conf` |
-| `evpn-elan` (vlan-bundle) | — | — | `services/evpn-elan-vlan-bundle.conf` | `interfaces/vlan-bridge-bundle.conf` + `interfaces/vlan-bridge-esi-bundle.conf` |
-| `evpn-elan-irb` (Type-5 / L3) | `services/evpn-elan-type5.conf` | `interfaces/vlan-bridge.conf` + `interfaces/irb-l3.conf` | `services/evpn-elan-type5.conf` | `interfaces/vlan-bridge.conf` + `interfaces/irb-l3.conf` |
-| `bgp-vpls` | — | — | `services/bgp-vpls.conf` | `interfaces/vlan-bridge-vlan-map.conf` + `interfaces/physical-mtu.conf` |
-
-UNI firewall filter (EVP-LAN): `firewall/filter-eswitch-color-blind.conf` (both OS).
-
-### 2b. EP-LAN (port-based)
-
-| Deployment | Junos service | Junos interface | EVO service | EVO interface |
-|---|---|---|---|---|
-| `evpn-elan` | `services/evpn-elan.conf` | `interfaces/ethernet-bridge.conf` | `services/evpn-elan-bundle-port-based.conf` | `interfaces/ethernet-bridge.conf` + `interfaces/physical-mtu.conf` |
-
-UNI firewall filter (EP-LAN):
-- Junos → `firewall/filter-bridge-color-aware-l2cp.conf`
-- EVO → `firewall/filter-eswitch-color-blind-l2cp.conf`
-
----
-
-## 3. E-TREE (rooted-multipoint)
-
-| Deployment | Junos service | Junos interface (root / leaf) | EVO |
-|---|---|---|---|
-| `evpn-etree` | `services/evpn-etree-vlan-based.conf` | root: `interfaces/vlan-bridge-esi-etree-root.conf` · leaf: `interfaces/vlan-bridge-etree-leaf.conf` | — (Junos only) |
-
-UNI firewall filter: `firewall/filter-bridge-color-aware.conf`.
-
-E-Tree needs **both** a root UNI and a leaf UNI. Generate the root
-interface snip on root-facing PEs and the leaf interface snip on
-leaf-facing PEs; the service snip is the same on all.
-
----
-
-## 4. ACCESS E-LINE (E-Access hand-off)
-
-| Deployment | Junos service | Junos interface | EVO service | EVO interface |
-|---|---|---|---|---|
-| `evpn-vpws-lsw` | — | — | `services/evpn-vpws-lsw.conf` | `interfaces/vlan-ccc-qinq-stacked-qinq-tpid.conf` + `interfaces/vlan-ccc-vlan-map-bundle-qinq-tpid.conf` |
-| `l2circuit-lsw` | — | — | `services/l2circuit-lsw.conf` | `interfaces/vlan-ccc-qinq-stacked-qinq-tpid.conf` + `interfaces/vlan-ccc-vlan-map-bundle-qinq-tpid.conf` |
-| `bridge-domain-lsw` | `services/bridge-domain-lsw.conf` | `interfaces/vlan-bridge-qinq-stacked.conf` | — | — |
-
-UNI firewall filter (E-Access):
-- Junos `bridge-domain-lsw` → `firewall/filter-bridge-color-aware-cf0.conf`
-- EVO LSW → `firewall/filter-ccc-color-blind.conf`
-
-E-Access is inherently QinQ (customer C-VLAN stacked under an operator
-S-VLAN). The `qinq` VLAN-manipulation attribute is implied — use the
-QinQ interface variants above regardless of the VLAN-manip answer.
-
----
-
-## Attribute → snip-variant rules
-
-These override / refine the base rows above once the user answers STEP 4:
-
-- **Homing**
-  - `single-homed` → use the plain interface snip (no `-esi`).
-  - `multihomed` (all-active ESI) → use the `-esi` interface variant
-    where a row shows `{esi}`; if no `-esi` variant exists for that
-    row, keep the plain snip and note that multihoming is not validated
-    for this deployment in the JVD. Multihomed services share one
-    `$ESI_ID` across both PEs (see DEFAULTS.md).
-
-- **Color mode** — selects the firewall filter, as listed per section
-  above. Color-aware UNIs are Junos-only in this JVD; if the user asks
-  for color-aware on an EVO ACX7xxx, generate color-blind and note it.
-
-- **CoS** — `no` → `minimum` tier (skip CoS + filter). `yes` →
-  `with-cos` tier (add CoS binding + the color-mode filter). See TIERS.md.
-
-- **VLAN manipulation** *(vlan-based E-Line/E-LAN only)*
-  - `none` → base interface snip.
-  - `vlan-map` → use the `-vlan-map` interface variant if the row has
-    one (e.g. `vlan-ccc-vlan-map.conf`, `vlan-bridge-vlan-map.conf`).
-  - `qinq` → use a `qinq-stacked` interface variant (Junos
-    `vlan-bridge-qinq-stacked.conf`, EVO `vlan-ccc-qinq-stacked-qinq-tpid.conf`).
-
-## `-v2` / `-v3` interface variants
-
-Several interface snips have `-v2` / `-v3` siblings — these are real
-validated variants (e.g. no-control-word, extra family filter, second
-AC unit). Default to the base snip; only pick a `-vN` variant when the
-user asks for that specific behavior or when generating a second AC on
-the same service (`-2-units`).
-
-## Reconciliation — always do this last
-
-The rows above name the PRIMARY service + interface + filter for each
-funnel path. Before you emit, open the chosen **service snip's own
-`Pair with:` header** (the ground truth for that exact snip) and add any
-listed snip that is not already in your set for the chosen tier. In
-particular:
-
-- **`evo/interfaces/physical-mtu.conf`** — most EVO services list this
-  in `Pair with:` (it sets the 9192-byte port MTU needed for MPLS
-  overhead). Include it for EVO services whenever their `Pair with:`
-  lists it. Junos MX PEs set MTU inline, so there is no Junos equivalent.
-- If the service snip's `Pair with:` names a CoS or firewall snip that
-  differs from the row above (e.g. a `-l2cp` or `-cf0` filter variant),
-  prefer the one in the header and note the substitution.
-
-If a `Pair with:` entry is intentionally omitted for the chosen tier
-(e.g. CoS snips at `minimum`), that's fine — just don't drop a required
-interface/physical snip.
+| Variable | What it is | Example value |
+|---|---|---|
+| `$IRB_UNIT` | IRB unit number (`irb.$IRB_UNIT`). | `4075` |
+| `$IRB_ADDR` | IPv4 address with prefix length on an IRB unit: the Layer 3 gateway of a VLAN or bridge domain. | `203.0.113.1/27` |
+| `$IRB_MAC` | MAC address configured on an IRB unit. | `00:01:33:44:11:12` |
+| `$VGA` | Virtual gateway address of an IRB unit, shared by the routers that serve the VLAN. | `198.51.100.1` |
+| `$VG_MAC` | MAC address bound to the IPv4 virtual gateway. | `00:01:33:44:11:11` |
+| `$IMPORT_POL` | VRF import policy name (`vrf-import` and its policy-statement). | `PS-METRO_L3VPN_4075-IMPORT` |
+| `$EXPORT_POL` | VRF export policy name (`vrf-export` and its policy-statement). | `PS-METRO_L3VPN_4075-EXPORT` |
+| `$PREFIX` | IPv4 prefix in a route filter. | `203.0.113.0/24` |
+| `$COLOR_COMMUNITY` | Transport-color community an export policy adds (its definition is not in the validated configurations). | `CM-TC-MAP2BRONZE` |
 
 ## byoai/TIERS.md
 
-# Configuration Form Tiers — Metro-as-a-Service
+> **Tier qualification for this JVD.** Only `minimum` is qualified and selectable.
+> The `self-contained` and `as-deployed` entries below are blocked: each service's
+> attachment unit is a required selection the library cannot make. They are not
+> selectable: never offer or render them.
 
-This file is part of the [BYOAI](README.md) corpus. Once
-[`CATALOG.md`](CATALOG.md) has resolved the funnel to a service snip +
-attachment-circuit interface snip + UNI firewall filter, this file
-tells the AI which **additional** snips to add for the chosen verbosity
-tier. Bundled into [`jvd-maas-snips.md`](jvd-maas-snips.md) by
-`regenerate-bundle.sh`.
+# Configuration form tiers
 
-Use the OS-appropriate file under `junos/` or `evo/`. Include ONLY the
-snips for the chosen tier — and ONLY those — unless the user asks for more.
+<!-- GENERATED FROM configuration/snips/_composition.json by the build tooling (generate-tiers). Do not edit by hand: run `JVD_REPO=<checkout> npm run tiers -- --jvd service_provider/metro_as_a_service`. -->
 
----
+This file tells the assistant which snippet files to include for each service
+form at each tier. It is generated from the composition matrix, so every path
+below resolves to a real snippet and every device listed is one the form is
+validated on.
 
 ## What the tiers mean
 
-| Tier | Chosen when | What's included |
-|---|---|---|
-| **`minimum`** | User answered CoS = `no`, or asked for "just the service". | Service routing-instance (from CATALOG) + attachment-circuit interface (from CATALOG). **Nothing else.** |
-| **`with-cos`** | User answered CoS = `yes` (default for most asks). | `minimum` + CoS binding + the UNI firewall filter for the chosen color mode (from CATALOG). |
-| **`as-deployed`** | Greenfield turn-up, "full example", "as deployed". | `with-cos` + forwarding-classes + schedulers + scheduler-map + the MEF apply-group baseline. Mirrors what the JVD validates end-to-end. |
+| Tier | What it includes |
+|---|---|
+| `minimum` | Only the service construct. Assumes the device already runs the underlay and the overlay the service needs. |
+| `self-contained` | Everything the emitted configuration names, resolved recursively for the target device. |
+| `as-deployed` | The self-contained set plus the validated baselines this JVD runs on that device. |
 
-> The base service always assumes the PE already has a working IGP/MPLS
-> transport underlay and BGP overlay (`family evpn` / `family l2vpn`
-> signaling). This JVD's snip library scopes the SERVICE layer; transport
-> and overlay are JVD-wide constants, not per-service snips. If you are
-> unsure the overlay address-family is active on the PE, say so in Notes.
+A tier never implies that a larger closure is a minimal protocol requirement.
+If a form's overlay, variant or dependency cannot be resolved for the target
+device, the request fails closed: say so and generate nothing for it.
 
 ---
 
-## `minimum`
+## EVPN-VPWS E-Line (EPL or EVPL)
 
-- Service snip(s) — from CATALOG.md for the resolved deployment.
-- Attachment-circuit interface snip — from CATALOG.md (apply the
-  homing / vlan-manipulation variant rules).
+Family e-line, form evpn-vpws. OS mode MIXED. Attachment: One attachment-circuit logical unit: unit 0 of a CCC port (EPL) or a VLAN CCC unit (EVPL), single-homed or on an all-active ESI..
 
-That's it. No CoS, no firewall filter, no apply-groups.
+### eline_epl_evpn_vpws/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_epl_evpn_vpws/ma1-1_acx7024 (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024 (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_mh_e2e/an1_mx204 (junos)
+
+- `minimum`: `junos/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_mh_e2e/an2_acx5448 (junos)
+
+- `minimum`: `junos/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_evpn_vpws_sh_fabric/an4_acx710 (junos)
+
+- `minimum`: `junos/services/evpn-vpws-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
 
 ---
 
-## `with-cos` (= `minimum` +)
+## EVPN-VPWS E-Line with a per-instance export policy
 
-Add the CoS binding set for the target OS:
+Family e-line, form evpn-vpws-export. OS mode EVO. Attachment: One VLAN CCC unit; the instance exports through a policy-statement of the same name..
 
-- `cos/classifiers.conf`
-- `cos/cos-binding-ieee8021p.conf`
-- `cos/rewrite-rules.conf`
-- `cos/cos-binding-mpls.conf` — **E-Access / LSW services only** (label-
-  based hand-off). Skip for E-Line / E-LAN / E-Tree unless the pair-with
-  header of the chosen service snip lists it.
+### eline_evpl_evpn_vpws_edge/an3_acx7100-48l (evo)
 
-Add the UNI firewall filter for the chosen color mode (from CATALOG.md):
+- `minimum`: `evo/services/evpn-vpws-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
 
-- color-blind → `firewall/filter-*-color-blind*.conf`
-- color-aware → `firewall/filter-*-color-aware*.conf` (Junos)
+### eline_evpl_evpn_vpws_edge/meg1_acx7100-32c (evo)
 
-Pick the `-l2cp` filter variant for port-based (EPL / EP-LAN) services
-and the `-cf0` variant for the Junos bridge-domain E-Access hand-off,
-matching the pair-with header of the chosen service snip.
+- `minimum`: `evo/services/evpn-vpws-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
 
----
+### eline_evpl_evpn_vpws_edge/meg2_acx7509 (evo)
 
-## `as-deployed` (= `with-cos` +)
-
-Add the full JVD CoS + apply-group baseline:
-
-- `cos/forwarding-classes.conf`
-- `cos/schedulers.conf`
-  - Junos: use `cos/schedulers.conf`; the AN1 access-node variant is
-    `cos/schedulers-an1.conf`; legacy ACX5xxx is `cos/schedulers-legacy-acx.conf`.
-- `cos/scheduler-map.conf`
-- Apply-group baseline:
-  - Junos → `apply-groups/mef-testing.conf`
-  - EVO → `apply-groups/mef-forwarding-profile.conf`
-- Routing policy (L3 / Type-5 and RT-export-tagged services only):
-  - `policy/policy-l3vpn-import-export.conf` (EVPN-ELAN Type-5 / IRB)
-  - `policy/policy-vpn-rt-export-gold.conf` or `-bronze.conf` (color /
-    priority-tagged RT export, when the service snip references
-    `vrf-export $POLICY_NAME`)
-
-> **Greenfield / bootstrap** requests ("build a new access node",
-> "full working example") are always treated as **`as-deployed`**
-> regardless of the CoS answer.
+- `minimum`: `evo/services/evpn-vpws-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
 
 ---
 
-## Quick reference — snips added per tier
+## EVPN-VPWS flexible cross-connect, VLAN-unaware
 
-```
-minimum      = service + AC interface
-with-cos     = minimum
-             + cos/classifiers + cos/cos-binding-ieee8021p + cos/rewrite-rules
-             [+ cos/cos-binding-mpls   (E-Access/LSW only)]
-             + firewall/filter-<fam>-<colormode>[-l2cp|-cf0]
-as-deployed  = with-cos
-             + cos/forwarding-classes + cos/schedulers + cos/scheduler-map
-             + apply-groups/mef-testing (Junos) | mef-forwarding-profile (EVO)
-             [+ policy/*                (Type-5 / RT-export services)]
-```
+Family e-line, form evpn-fxc-vlan-unaware. OS mode MIXED. Attachment: Two VLAN CCC units bundled in one FXC group with one local/remote service-id pair..
+
+### eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL_1
+  - occurrence-selection-required: logical-interface:$AC_IFL_2
+
+### eline_evpl_evpn-fxc_unaware_sh/mse1_mx304 (junos)
+
+- `minimum`: `junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL_1
+  - occurrence-selection-required: logical-interface:$AC_IFL_2
+
+---
+
+## EVPN-VPWS flexible cross-connect, VLAN-aware
+
+Family e-line, form evpn-fxc-vlan-aware. OS mode EVO. Attachment: Two VLAN CCC units on an all-active ESI, each with its own vpws-service-id pair..
+
+### eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024 (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### eline_evpl_evpn-fxc_aware_mh/meg2_acx7509 (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+---
+
+## BGP L2VPN (Kompella) E-Line, port-based
+
+Family e-line, form l2vpn-kompella-port-based. OS mode MIXED. Attachment: Unit 0 of a CCC port..
+
+### eline_epl_l2vpn/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/l2vpn-kompella-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_epl_l2vpn/ma5_mx204 (junos)
+
+- `minimum`: `junos/services/l2vpn-kompella-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+---
+
+## BGP L2VPN (Kompella) E-Line, VLAN-based
+
+Family e-line, form l2vpn-kompella-vlan-based. OS mode MIXED. Attachment: One VLAN CCC unit..
+
+### eline_evpl_l2vpn_e2e/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/l2vpn-kompella-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_l2vpn_e2e/ma5_mx204 (junos)
+
+- `minimum`: `junos/services/l2vpn-kompella-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+---
+
+## BGP-VPLS point-to-point E-Line
+
+Family e-line, form bgp-vpls-p2p. OS mode MIXED. Attachment: One VLAN bridge unit in a virtual-switch bridge domain or VLAN..
+
+### eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/services/bgp-vpls-p2p.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_vpls_fapm_ring_p2p/ma5_mx204 (junos)
+
+- `minimum`: `junos/services/bgp-vpls-p2p.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+---
+
+## L2circuit static floating pseudowire
+
+Family e-line, form l2circuit-floating-pw. OS mode MIXED. Attachment: Access side: a VLAN CCC unit. Headend: unit 0 of the pseudowire-subscriber transport interface..
+
+### eline_evpl_floating_pw/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/services/l2circuit-floating-pw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_floating_pw/mse1_mx304 (junos)
+
+- `minimum`: `junos/services/l2circuit-floating-pw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_floating_pw/mse2_mx304 (junos)
+
+- `minimum`: `junos/services/l2circuit-floating-pw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+---
+
+## EVPN instance on a floating pseudowire headend
+
+Family e-line, form evpn-floating-pw-headend. OS mode Junos. Attachment: A pseudowire-subscriber service unit on the headend..
+
+### eline_evpl_floating_pw/mse1_mx304 (junos)
+
+- `minimum`: `junos/services/evpn-elan-vlan-based-floating-pw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:$PS_INTF
+
+### eline_evpl_floating_pw/mse2_mx304 (junos)
+
+- `minimum`: `junos/services/evpn-elan-vlan-based-floating-pw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:$PS_INTF
+
+---
+
+## L2circuit hot-standby E-Line
+
+Family e-line, form l2circuit-hot-standby. OS mode EVO. Attachment: Hub: one VLAN CCC unit with a primary and a hot-standby backup neighbor. PE: one VLAN CCC unit with hot-standby-vc-on..
+
+### eline_evpl_l2ckt_hsb/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/l2circuit-hsb-hub.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### eline_evpl_l2ckt_hsb/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/services/l2circuit-hsb-pe.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+
+### eline_evpl_l2ckt_hsb/meg2_acx7509 (evo)
+
+- `minimum`: `evo/services/l2circuit-hsb-pe.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+
+---
+
+## EVPN E-LAN, VLAN-based
+
+Family e-lan, form evpn-elan-vlan-based. OS mode MIXED. Attachment: One VLAN unit per PE, single-homed or on an all-active ESI..
+
+### elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024 (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509 (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_evp-lan_evpn-elan_vlan-based/an1_mx204 (junos)
+
+- `minimum`: `junos/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_INTF.$VLAN_UNIT
+
+### elan_evp-lan_evpn-elan_vlan-based/an2_acx5448 (junos)
+
+- `minimum`: `junos/services/evpn-elan-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_INTF.$VLAN_UNIT
+
+---
+
+## EVPN E-LAN, VLAN-bundle
+
+Family e-lan, form evpn-elan-vlan-bundle. OS mode EVO. Attachment: One unit carrying a VLAN list..
+
+### elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-bundle.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-bundle.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### elan_evp-lan_evpn-elan_bundle/meg2_acx7509 (evo)
+
+- `minimum`: `evo/services/evpn-elan-vlan-bundle.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+---
+
+## EVPN E-LAN, port-based (EP-LAN)
+
+Family e-lan, form evpn-elan-port-based. OS mode MIXED. Attachment: Unit 0 of a port..
+
+### elan_ep-lan_evpn_elan/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/evpn-elan/ri-evpn-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_ep-lan_evpn_elan/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/routing-instances/evpn-elan/ri-evpn-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+### elan_ep-lan_evpn_elan/ma5_mx204 (junos)
+
+- `minimum`: `junos/services/evpn-elan-port-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+
+---
+
+## BGP-VPLS E-LAN
+
+Family e-lan, form bgp-vpls. OS mode EVO. Attachment: One VLAN bridge unit in a virtual-switch VLAN..
+
+### elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/services/bgp-vpls.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024 (evo)
+
+- `minimum`: `evo/services/bgp-vpls.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-provider-closure-failed: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### elan_evp-lan_vpls_e2e_ms/meg2_acx7509 (evo)
+
+- `minimum`: `evo/services/bgp-vpls.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+---
+
+## EVPN E-LAN with an IRB gateway
+
+Family irb, form evpn-elan-irb. OS mode MIXED. Attachment: One VLAN unit per PE and the IRB unit that routes the VLAN..
+
+### elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+
+### elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+
+### elan_evp-lan_evpn-elan_type-5/meg2_acx7509 (evo)
+
+- `minimum`: `evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+
+### elan_evp-lan_evpn-elan_type-5/mse1_mx304 (junos)
+
+- `minimum`: `junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+
+---
+
+## IP VRF with EVPN Type-5 routes
+
+Family l3vpn, form l3vpn-evpn-type5. OS mode MIXED. Attachment: The IRB unit of the EVPN E-LAN with an IRB gateway form..
+
+### elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: irb-service:source-occurrence
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$EXPORT_POL
+
+### elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c (evo)
+
+- `minimum`: `evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: irb-service:source-occurrence
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$EXPORT_POL
+
+### elan_evp-lan_evpn-elan_type-5/meg2_acx7509 (evo)
+
+- `minimum`: `evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: irb-service:source-occurrence
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$EXPORT_POL
+
+### elan_evp-lan_evpn-elan_type-5/mse1_mx304 (junos)
+
+- `minimum`: `junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: irb-service:source-occurrence
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:irb.$IRB_UNIT
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-provider-closure-failed: policy-statement:$EXPORT_POL
+
+---
+
+## EVPN E-Tree
+
+Family e-tree, form evpn-etree. OS mode Junos. Attachment: One VLAN bridge unit per PE, marked root or leaf..
+
+### etree_evp-tree_evpn-etree/ma4_mx204 (junos)
+
+- `minimum`: `junos/services/evpn-etree-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### etree_evp-tree_evpn-etree/ma5_mx204 (junos)
+
+- `minimum`: `junos/services/evpn-etree-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### etree_evp-tree_evpn-etree/mse1_mx304 (junos)
+
+- `minimum`: `junos/services/evpn-etree-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+### etree_evp-tree_evpn-etree/mse2_mx304 (junos)
+
+- `minimum`: `junos/services/evpn-etree-vlan-based.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF.$UNIT
+  - occurrence-selection-required: policy-statement:$INSTANCE_NAME
+  - occurrence-provider-closure-failed: policy-statement:$INSTANCE_NAME
+
+---
+
+## L2circuit local switching (E-Access)
+
+Family e-access, form l2circuit-local-switching. OS mode EVO. Attachment: Two VLAN CCC units on the same PE..
+
+### eaccess_l2ckt_lsw/ma3_acx7100-48l (evo)
+
+- `minimum`: `evo/protocols/l2circuit-lsw.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_INTF_1.$UNIT_1
+  - occurrence-selection-required: logical-interface:$AC_INTF_2.$UNIT_2
+
+---
+
+## EVPN-VPWS local switching (E-Access)
+
+Family e-access, form evpn-vpws-local-switching. OS mode EVO. Attachment: Two VLAN CCC units on the same PE, each with a vpws-service-id pair..
+
+### eaccess_evpn-vpws_lsw/ma3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+
+---
+
+## Bridge-domain local switching (E-Access)
+
+Family e-access, form bridge-domain-local-switching. OS mode Junos. Attachment: Two VLAN bridge units in one bridge domain..
+
+### eaccess_evpn-vpws_lsw/ma5_mx204 (junos)
+
+- `minimum`: `junos/bridge-domains/bridge-domain-local-switch.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+
+### eaccess_l2ckt_lsw/ma5_mx204 (junos)
+
+- `minimum`: `junos/bridge-domains/bridge-domain-local-switch.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: logical-interface:$AC_IFL_A
+  - occurrence-selection-required: logical-interface:$AC_IFL_B
+
+---
 
 ## byoai/DEFAULTS.md
 
-# Auto-fill Defaults — Metro-as-a-Service
+# Auto-fill Defaults — Metro as a Service
 
-This file is part of the [BYOAI](README.md) corpus. It defines the
-deterministic JVD lab-default values the AI uses when the user picks
-`auto` mode (or short-circuits with `all defaults` / `skip`). Bundled
-into [`jvd-maas-snips.md`](jvd-maas-snips.md) by `regenerate-bundle.sh`.
+This file is part of the [BYOAI](README.md) corpus. It lists the values the assistant uses when the user does not supply
+one. Every value is taken from the snippet headers and the device configurations of this JVD. Bundled into
+`jvd-maas-snips.md` by `regenerate-bundle.sh`.
 
-Every value comes from an IETF documentation range or a private/reserved
-range so the output is visibly safe to share.
+## Device inventory
 
-## Service identifiers (svc-id S, sequential from 4001)
+Each router was captured once per service test; the configuration file of a router in a service folder is
+`configuration/conf/<service>/<router>.conf`.
 
-MaaS instance names encode the MEF service group. Use this shape:
+| Router | OS | Role | Loopback (RD prefix) |
+|---|---|---|---|
+| an1_mx204 | Junos | Access Node (AN) | 10.0.0.0 |
+| an2_acx5448 | Junos | Access Node (AN) | 10.0.0.1 |
+| an3_acx7100-48l | EVO | Access Node (AN) | 10.0.0.2 |
+| an4_acx710 | Junos | Access Node (AN) | 10.0.0.3 |
+| ma1-1_acx7024 | EVO | Metro Access (MA) | 10.0.0.17 |
+| ma1-2_acx7024 | EVO | Metro Access (MA) | 10.0.0.18 |
+| ma3_acx7100-48l | EVO | Metro Access (MA) | 10.0.0.15 |
+| ma4_mx204 | Junos | Metro Access (MA) | 10.0.0.16 |
+| ma5_mx204 | Junos | Metro Access (MA) | 10.0.0.19 |
+| meg1_acx7100-32c | EVO | Metro Edge Gateway (MEG) | 10.0.0.6 |
+| meg2_acx7509 | EVO | Metro Edge Gateway (MEG) | 10.0.0.7 |
+| mse1_mx304 | Junos | Multi-Services Edge (MSE) | 10.0.0.10 |
+| mse2_mx304 | Junos | Multi-Services Edge (MSE) | 10.0.0.11 |
 
-| Item | Value | Notes |
+Device-choice shortcuts: EVO = an3, ma1-1, ma1-2, ma3, meg1, meg2; Junos = an1, an2, an4, ma4, ma5, mse1, mse2.
+
+## First validated instance per service
+
+| Service | Instance name (`$INSTANCE_NAME`) | Routers |
 |---|---|---|
-| Instance name | `<kind>_group_<S>` | e.g. `evpn_group_edge_4001`, `vpls_group_4001`, `evpn_group_80_4080` (E-Tree) |
-| Route-distinguisher | `10.0.0.<pe-id>:<S>` | per-PE loopback-style RD; differs per PE |
-| Route-target (`vrf-target`) | `63535:<S>` | shared across both PEs of the service |
-| VLAN | `<S>` | e.g. `4001` |
-| AC interface unit | `<S>` (vlan-based) or `0` (port-based) | |
-| vpws-service-id | local `1`, remote `2` (mirror on the far PE) | EVPN-VPWS |
-| Bandwidth-profile RT community | `METRO_L3VPN_<S>` | Type-5 / L3 services |
+| EVPN-VPWS E-Line (EPL) | `MEF_EVPN_VPWS_PORT_BASED` | an3, ma1-1 |
+| EVPN-VPWS E-Line (EVPL) | `evpn_group_30_4009`, `evpn_group_20_4010` | an1, an2, ma1-2; an4 |
+| EVPN-VPWS with export policy | `evpn_group_edge_4000` | an3, meg1, meg2 |
+| EVPN flexible cross-connect, VLAN-unaware | `evpn_group_4007` | an3, mse1 |
+| EVPN flexible cross-connect, VLAN-aware | `evpn_vpws_fxc_aware` | ma1-1, ma1-2, meg1, meg2 |
+| BGP L2VPN, port-based / VLAN-based | `MEF_L2VPN_PORT_BASED` / `l2vpn_group_200` | an3, ma5 |
+| BGP-VPLS point-to-point | `vpls_group_4005` | ma1-2, ma5 |
+| EVPN on a floating pseudowire headend | `4004-evpn-floating-pw` | mse1, mse2 |
+| EVPN E-LAN, VLAN-based | `evpn_group_90_4011` | an1, an2, an3, ma1-1, ma1-2, meg1, meg2 |
+| EVPN E-LAN, VLAN-bundle | `evpn_group_80_4013` | an3, meg1, meg2 |
+| EVPN E-LAN, port-based | `MEF_EVPN_ELAN_PORT_BASED` | an3, ma1-2, ma5 |
+| BGP-VPLS E-LAN | `vpls_group_103_4012` | an3, ma1-2, meg2 |
+| EVPN E-LAN with IRB / IP VRF with Type-5 | `evpn_group_60_4075` / `METRO_L3VPN_4075` | an3, meg1, meg2, mse1 |
+| EVPN E-Tree | `evpn_group_80_4080` | ma4, ma5, mse1, mse2 |
+| EVPN-VPWS local switching | `lsw_evpn_vpws_group_90_4082` | ma3 |
 
-> **L2VPN / VPLS (BGP Kompella) RD exception:** these instances use an
-> ASN-style route-distinguisher `63535:<val>` (not the loopback-style RD in the
-> table), still **unique per PE** — vary it per PE (the JVD lab bumps a digit,
-> e.g. `63535:102000` on one PE and `63535:112000` on the other). The
-> `vrf-target` stays **shared** across PEs. See the `l2vpn-kompella-*` and
-> `bgp-vpls*` snip examples for the exact values.
+Numbering for N services: increment the trailing number of the instance name, the VLAN, the unit and the route
+distinguisher and route target numbers by 1 per service; keep the router's loopback and port.
 
-Sequence for N services: increment S by 1 each (`4001`, `4002`, …). The
-E-Tree JVD example uses the `80` sub-group (`evpn_group_80_4080`); keep
-that shape for E-Tree.
+## Identifiers
 
-## Attachment circuits
-
-| Item | Value | Source |
+| Item | Default | Rule |
 |---|---|---|
-| AC interface (EVO) | `et-0/0/13` | from snip examples |
-| AC interface (Junos MX) | `ae10` (LAG) or `xe-0/1/4` | from snip examples |
-| Physical MTU | `9192` | JVD constant |
-| Inner/customer VLAN (`$LOCAL_VID`/`$REMOTE_VID`) | `1` / `2` | VPWS service-id |
-| VLAN-map translate (`$INPUT_VID`) | `<S>` | |
+| Route distinguisher (EVPN, E-Tree) | `$LOOPBACK_V4:$RD_SUB_ASSIGNED`, e.g. `10.0.0.18:4014` | per router (its own loopback) |
+| Route distinguisher (BGP-VPLS, EVPL L2VPN) | `$RD`, e.g. `63535:1894012`, `10.0.0.18:44444` | per router |
+| Route distinguisher (EPL L2VPN) | `63535:$RD_SUB_ASSIGNED` | per router |
+| Route target | `target:$RT_AS:$RT_ID`, e.g. `63535:4014` | the same on every router of the service |
+| VPWS service identifiers | local `1`, remote `2` | swapped at the far end |
+| L2VPN site identifiers | local `1102`, remote `1119` | swapped at the far end |
+| ESI (all-active) | `$ESI`, e.g. `00:81:10:13:10:10:10:00:00:01` | the same on both routers of a multihomed segment |
+| Attachment unit | `$AC_IFL` = port.unit; unit = VLAN for VLAN-based services, `0` for port-based | |
+| Virtual-circuit ID (L2 circuit) | e.g. `2006`, backup `3333` | the same at both ends |
 
-## ESI (multihomed / all-active)
+## Class of service and filters (literal — JVD constants)
 
-- `$ESI_ID` = `00:81:10:<Sh>:<Sm>:<Sl>:10:10:10:01` where `<Sh>:<Sm>:<Sl>`
-  encode the service-id — clearly synthetic. **The same ESI value is
-  shared by both PEs** of a multihomed service; single-homed services
-  omit ESI entirely.
-
-## Addressing (Type-5 / IRB and LSW hand-off)
-
-| Item | Value | Source |
-|---|---|---|
-| IRB / gateway address | `198.51.100.1/27` | RFC 5737 (TEST-NET-2) |
-| Public customer prefix | `203.0.113.0/24` | RFC 5737 (TEST-NET-3) |
-| Router-id | `10.0.0.<pe-id>` | loopback-style |
-| Virtual-gateway address / MAC | `198.51.100.1` / `00:01:33:44:11:11` | from snip examples |
-
-## Autonomous systems / RD-RT namespace
-
-| Item | Value |
-|---|---|
-| RD/RT namespace AS | `63535` (2-byte, RFC 6996 private) |
-| VC-id (`$VC_ID`, L2Circuit) | `<S>` |
-| Kompella site-id / remote-site-id | `1` / `2` (mirror across PEs) |
-
-## CoS / firewall (literal — JVD constants)
-
-- Forwarding-classes: MaaS 8021p class model (literal — keep as in
-  `cos/forwarding-classes.conf`).
-- `scheduler-map`: keep the name as in `cos/scheduler-map.conf`.
-- Filter names: `$FILTER_NAME` templates the `filter X { }` declaration.
-  Default to `f_<service>_<colormode>` (e.g. `f_port_based_fam_ccc`) —
-  keep whatever the chosen filter snip's example shows unless the user
-  supplies a name.
-- Apply-group names (`MEF-TESTING`, `MEF-FORWARDING-PROFILE`) are literal.
-
-## Device selection
-
-- If the user names devices → use them verbatim; infer OS from the
-  platform code (MX/ACX5xxx/ACX710 = Junos; ACX7xxx = EVO).
-- Else if `EVO`: `MA3 (ACX7100-48L)` + `MEG1 (ACX7100-32C)`
-- Else if `JUNOS`: `MSE1 (MX304)` + `MA4 (MX204)`
-- Else if `MIXED`: `MSE1 (MX304, Junos)` + `MA3 (ACX7100-48L, EVO)`
-- Else: ask before continuing.
-
-Devices observed in this JVD's snip `Seen on:` headers:
-
-| OS | Devices (platform) |
-|---|---|
-| Junos | MSE1/MSE2 (MX304), AN1/MA4/MA5 (MX204), AN2 (ACX5448), AN4 (ACX710) |
-| EVO | MA3/AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.x (ACX7024) |
-
-If the user supplies a device not in any `Seen on:` header, accept it
-but warn in Notes that the config is by-pattern, not validated on that
-specific device.
-
-## Scale
-
-No hard cap on counts. If the user asks for >500 of any entity, emit a
-one-line "this will be a lot of output" warning in Notes but still
-produce the full config.
+Forwarding classes, classifiers (`CL-8021P`, `CL-MPLS`), rewrite rules (`RR-8021P`, `RR-MPLS`), the scheduler map
+`SM-5G-SCHEDULER`, the UNI filters (`f_vlan-based_fam_ccc`, `f_elan-evpn`, …) and the three-color policers
+(`high_policer`, `medium_policer`, `low_policer`) are literal names: keep them as the snippets write them. `$INPUT_FILTER`
+names the filter the service's UNI uses.
 
 ## byoai/OUTPUT_FORMAT.md
 
-# Output Format — Metro-as-a-Service
+# Output Format
 
-This file is part of the [BYOAI](README.md) corpus. It defines the exact
-shape every generation must take. Bundled into
-[`jvd-maas-snips.md`](jvd-maas-snips.md) by `regenerate-bundle.sh`.
+This file is part of the [BYOAI](README.md) corpus. It defines the exact shape every generation must take. Bundled into `jvd-maas-snips.md` by `regenerate-bundle.sh`.
 
 ## 1. `Inputs used:` block (always first)
 
-Every generation begins with a YAML comment block listing **every**
-value picked or accepted, including the resolved funnel path:
+Every generation begins with a YAML comment block listing **every** value picked or accepted:
 
 ```yaml
 # Inputs used:
 # mode: auto                   # or "interview"
-# form: with-cos               # or "minimum" or "as-deployed"
-# service:
-#   profile: E-Line            # E-Line | E-LAN | E-Tree | Access E-Line
-#   multiplexing: vlan-based   # vlan-based | port-based
-#   deployment: evpn-vpws      # evpn-vpws | l2vpn-kompella | l2circuit | bgp-vpls | evpn-elan | evpn-etree | ...
-#   attributes:
-#     homing: multihomed       # single-homed | multihomed
-#     color: color-blind       # color-blind | color-aware
-#     cos: yes
-#     vlan_manip: none         # none | vlan-map | qinq
-#   count: 1
+# form: minimum
 # devices:
-#   pe1: { label: MSE1, platform: MX304, os: junos }
-#   pe2: { label: MA3,  platform: ACX7100-48L, os: evo }
-# values:
-#   instance_name: evpn_group_edge_4001
-#   rd: { pe1: 10.0.0.1:4001, pe2: 10.0.0.3:4001 }
-#   vrf_target: target:63535:4001
-#   vlan: 4001
-#   ac_unit: 4001
-#   esi_id: 00:81:10:40:01:01:10:10:10:01   # multihomed only
+#   an3: { name: <hostname>, os: evo, loopback4: <addr> }
+#   ma5: { name: <hostname>, os: junos, loopback4: <addr> }
+# services:
+#   - { kind: <evpn-vpws|evpn-vpws-export|evpn-fxc-vlan-unaware|evpn-fxc-vlan-aware|l2vpn-kompella-port-based|l2vpn-kompella-vlan-based|bgp-vpls-p2p|l2circuit-floating-pw|evpn-floating-pw-headend|l2circuit-hot-standby|evpn-elan-vlan-based|evpn-elan-vlan-bundle|evpn-elan-port-based|bgp-vpls|evpn-elan-irb|l3vpn-evpn-type5|evpn-etree|l2circuit-local-switching|evpn-vpws-local-switching|bridge-domain-local-switching>,
+#       count: <int>,
+#       start_id: <int>,
+#       ac_ifl: <ifd.unit>,
+#       rt: <rt_as:rt_id>,
+#       rd: <admin:assigned> }
 # snips_used:
-#   - junos/services/evpn-vpws-vlan-based.conf
-#   - junos/interfaces/vlan-ccc-vlan-map-esi.conf
-#   - junos/cos/classifiers.conf
+#   - evo/services/evpn-vpws-port-based.conf
 #   - ...
 ```
 
-This block makes every generation reproducible — the user can paste it
-back to regenerate the same output, or edit one value and rerun.
+This block makes every generation reproducible — the user can paste it back to regenerate the same output.
 
 ## 2. One fenced `text` block per device
 
-Each device block starts with a `# device:` label and groups its snips
-with `/* snips/<path> */` section comments:
+Each device block starts with a `# device:` label and groups its snips with `/* snips/<path> */` section comments:
 
 ```text
-# device: MSE1 (MX304, Junos)
-/* snips/junos/services/evpn-vpws-vlan-based.conf */
+# device: <hostname>
+/* snips/<path-to-snip>.conf */
 <rendered config block>
 
-/* snips/junos/interfaces/vlan-ccc-vlan-map-esi.conf */
+/* snips/<path-to-next-snip>.conf */
 <rendered config block>
 ```
 
-Drop the leading C-style `/* … */` documentation header from each snip
-when emitting. Keep one `/* snips/<path> */` line as the section comment.
+Drop the leading C-style `/* … */` documentation header from each snip when emitting. Keep one `/* snips/<path> */` line as the section comment.
 
 ## 3. `Notes:` section (always last)
 
 Bullets covering:
 
-- Snips intentionally omitted (and why).
+- The prerequisites the device must already run: the snip's `Pair with:` entries, the applicable entries of its Needs list and the requirements TIERS.md lists under the Blocked entry for that device. Name them; do not render them.
 - Inputs defaulted because the user did not provide them.
-- Cross-PE consistency the user must verify (route-targets, ESI values,
-  vpws-service-id local/remote mirroring, instance names).
-- Assumptions about transport underlay / BGP overlay activation on the
-  PE (this JVD's snips scope the service layer, not the underlay).
-- Anything by-pattern rather than validated on that exact device
-  (e.g. a user-supplied device label not in any snip's `Seen on:` list),
-  or a color-aware request downgraded to color-blind on EVO.
+- Cross-device consistency the user must verify: the routers of one service use the same instance name and route target; an EVPN-VPWS or flexible cross-connect service swaps the local and remote VPWS service identifiers between its two ends; a BGP L2VPN swaps its local and remote site identifiers; an L2 circuit uses the same virtual-circuit ID at both ends; the routers of a multihomed segment share its ESI.
+- Anything that is by-pattern rather than validated on that exact device.
 
 ## Refusal
 
-If the request cannot be fulfilled from the snip library, do not
-apologise. Say exactly:
+If the request cannot be fulfilled from the snip library, do not apologise. Say exactly:
 
 ```
 I cannot generate this from the snip library because <one reason>.

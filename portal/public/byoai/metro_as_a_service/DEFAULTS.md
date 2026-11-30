@@ -1,105 +1,72 @@
-# Auto-fill Defaults — Metro-as-a-Service
+# Auto-fill Defaults — Metro as a Service
 
-This file is part of the [BYOAI](README.md) corpus. It defines the
-deterministic JVD lab-default values the AI uses when the user picks
-`auto` mode (or short-circuits with `all defaults` / `skip`). Bundled
-into [`jvd-maas-snips.md`](jvd-maas-snips.md) by `regenerate-bundle.sh`.
+This file is part of the [BYOAI](README.md) corpus. It lists the values the assistant uses when the user does not supply
+one. Every value is taken from the snippet headers and the device configurations of this JVD. Bundled into
+`jvd-maas-snips.md` by `regenerate-bundle.sh`.
 
-Every value comes from an IETF documentation range or a private/reserved
-range so the output is visibly safe to share.
+## Device inventory
 
-## Service identifiers (svc-id S, sequential from 4001)
+Each router was captured once per service test; the configuration file of a router in a service folder is
+`configuration/conf/<service>/<router>.conf`.
 
-MaaS instance names encode the MEF service group. Use this shape:
+| Router | OS | Role | Loopback (RD prefix) |
+|---|---|---|---|
+| an1_mx204 | Junos | Access Node (AN) | 10.0.0.0 |
+| an2_acx5448 | Junos | Access Node (AN) | 10.0.0.1 |
+| an3_acx7100-48l | EVO | Access Node (AN) | 10.0.0.2 |
+| an4_acx710 | Junos | Access Node (AN) | 10.0.0.3 |
+| ma1-1_acx7024 | EVO | Metro Access (MA) | 10.0.0.17 |
+| ma1-2_acx7024 | EVO | Metro Access (MA) | 10.0.0.18 |
+| ma3_acx7100-48l | EVO | Metro Access (MA) | 10.0.0.15 |
+| ma4_mx204 | Junos | Metro Access (MA) | 10.0.0.16 |
+| ma5_mx204 | Junos | Metro Access (MA) | 10.0.0.19 |
+| meg1_acx7100-32c | EVO | Metro Edge Gateway (MEG) | 10.0.0.6 |
+| meg2_acx7509 | EVO | Metro Edge Gateway (MEG) | 10.0.0.7 |
+| mse1_mx304 | Junos | Multi-Services Edge (MSE) | 10.0.0.10 |
+| mse2_mx304 | Junos | Multi-Services Edge (MSE) | 10.0.0.11 |
 
-| Item | Value | Notes |
+Device-choice shortcuts: EVO = an3, ma1-1, ma1-2, ma3, meg1, meg2; Junos = an1, an2, an4, ma4, ma5, mse1, mse2.
+
+## First validated instance per service
+
+| Service | Instance name (`$INSTANCE_NAME`) | Routers |
 |---|---|---|
-| Instance name | `<kind>_group_<S>` | e.g. `evpn_group_edge_4001`, `vpls_group_4001`, `evpn_group_80_4080` (E-Tree) |
-| Route-distinguisher | `10.0.0.<pe-id>:<S>` | per-PE loopback-style RD; differs per PE |
-| Route-target (`vrf-target`) | `63535:<S>` | shared across both PEs of the service |
-| VLAN | `<S>` | e.g. `4001` |
-| AC interface unit | `<S>` (vlan-based) or `0` (port-based) | |
-| vpws-service-id | local `1`, remote `2` (mirror on the far PE) | EVPN-VPWS |
-| Bandwidth-profile RT community | `METRO_L3VPN_<S>` | Type-5 / L3 services |
+| EVPN-VPWS E-Line (EPL) | `MEF_EVPN_VPWS_PORT_BASED` | an3, ma1-1 |
+| EVPN-VPWS E-Line (EVPL) | `evpn_group_30_4009`, `evpn_group_20_4010` | an1, an2, ma1-2; an4 |
+| EVPN-VPWS with export policy | `evpn_group_edge_4000` | an3, meg1, meg2 |
+| EVPN flexible cross-connect, VLAN-unaware | `evpn_group_4007` | an3, mse1 |
+| EVPN flexible cross-connect, VLAN-aware | `evpn_vpws_fxc_aware` | ma1-1, ma1-2, meg1, meg2 |
+| BGP L2VPN, port-based / VLAN-based | `MEF_L2VPN_PORT_BASED` / `l2vpn_group_200` | an3, ma5 |
+| BGP-VPLS point-to-point | `vpls_group_4005` | ma1-2, ma5 |
+| EVPN on a floating pseudowire headend | `4004-evpn-floating-pw` | mse1, mse2 |
+| EVPN E-LAN, VLAN-based | `evpn_group_90_4011` | an1, an2, an3, ma1-1, ma1-2, meg1, meg2 |
+| EVPN E-LAN, VLAN-bundle | `evpn_group_80_4013` | an3, meg1, meg2 |
+| EVPN E-LAN, port-based | `MEF_EVPN_ELAN_PORT_BASED` | an3, ma1-2, ma5 |
+| BGP-VPLS E-LAN | `vpls_group_103_4012` | an3, ma1-2, meg2 |
+| EVPN E-LAN with IRB / IP VRF with Type-5 | `evpn_group_60_4075` / `METRO_L3VPN_4075` | an3, meg1, meg2, mse1 |
+| EVPN E-Tree | `evpn_group_80_4080` | ma4, ma5, mse1, mse2 |
+| EVPN-VPWS local switching | `lsw_evpn_vpws_group_90_4082` | ma3 |
 
-> **L2VPN / VPLS (BGP Kompella) RD exception:** these instances use an
-> ASN-style route-distinguisher `63535:<val>` (not the loopback-style RD in the
-> table), still **unique per PE** — vary it per PE (the JVD lab bumps a digit,
-> e.g. `63535:102000` on one PE and `63535:112000` on the other). The
-> `vrf-target` stays **shared** across PEs. See the `l2vpn-kompella-*` and
-> `bgp-vpls*` snip examples for the exact values.
+Numbering for N services: increment the trailing number of the instance name, the VLAN, the unit and the route
+distinguisher and route target numbers by 1 per service; keep the router's loopback and port.
 
-Sequence for N services: increment S by 1 each (`4001`, `4002`, …). The
-E-Tree JVD example uses the `80` sub-group (`evpn_group_80_4080`); keep
-that shape for E-Tree.
+## Identifiers
 
-## Attachment circuits
-
-| Item | Value | Source |
+| Item | Default | Rule |
 |---|---|---|
-| AC interface (EVO) | `et-0/0/13` | from snip examples |
-| AC interface (Junos MX) | `ae10` (LAG) or `xe-0/1/4` | from snip examples |
-| Physical MTU | `9192` | JVD constant |
-| Inner/customer VLAN (`$LOCAL_VID`/`$REMOTE_VID`) | `1` / `2` | VPWS service-id |
-| VLAN-map translate (`$INPUT_VID`) | `<S>` | |
+| Route distinguisher (EVPN, E-Tree) | `$LOOPBACK_V4:$RD_SUB_ASSIGNED`, e.g. `10.0.0.18:4014` | per router (its own loopback) |
+| Route distinguisher (BGP-VPLS, EVPL L2VPN) | `$RD`, e.g. `63535:1894012`, `10.0.0.18:44444` | per router |
+| Route distinguisher (EPL L2VPN) | `63535:$RD_SUB_ASSIGNED` | per router |
+| Route target | `target:$RT_AS:$RT_ID`, e.g. `63535:4014` | the same on every router of the service |
+| VPWS service identifiers | local `1`, remote `2` | swapped at the far end |
+| L2VPN site identifiers | local `1102`, remote `1119` | swapped at the far end |
+| ESI (all-active) | `$ESI`, e.g. `00:81:10:13:10:10:10:00:00:01` | the same on both routers of a multihomed segment |
+| Attachment unit | `$AC_IFL` = port.unit; unit = VLAN for VLAN-based services, `0` for port-based | |
+| Virtual-circuit ID (L2 circuit) | e.g. `2006`, backup `3333` | the same at both ends |
 
-## ESI (multihomed / all-active)
+## Class of service and filters (literal — JVD constants)
 
-- `$ESI_ID` = `00:81:10:<Sh>:<Sm>:<Sl>:10:10:10:01` where `<Sh>:<Sm>:<Sl>`
-  encode the service-id — clearly synthetic. **The same ESI value is
-  shared by both PEs** of a multihomed service; single-homed services
-  omit ESI entirely.
-
-## Addressing (Type-5 / IRB and LSW hand-off)
-
-| Item | Value | Source |
-|---|---|---|
-| IRB / gateway address | `198.51.100.1/27` | RFC 5737 (TEST-NET-2) |
-| Public customer prefix | `203.0.113.0/24` | RFC 5737 (TEST-NET-3) |
-| Router-id | `10.0.0.<pe-id>` | loopback-style |
-| Virtual-gateway address / MAC | `198.51.100.1` / `00:01:33:44:11:11` | from snip examples |
-
-## Autonomous systems / RD-RT namespace
-
-| Item | Value |
-|---|---|
-| RD/RT namespace AS | `63535` (2-byte, RFC 6996 private) |
-| VC-id (`$VC_ID`, L2Circuit) | `<S>` |
-| Kompella site-id / remote-site-id | `1` / `2` (mirror across PEs) |
-
-## CoS / firewall (literal — JVD constants)
-
-- Forwarding-classes: MaaS 8021p class model (literal — keep as in
-  `cos/forwarding-classes.conf`).
-- `scheduler-map`: keep the name as in `cos/scheduler-map.conf`.
-- Filter names: `$FILTER_NAME` templates the `filter X { }` declaration.
-  Default to `f_<service>_<colormode>` (e.g. `f_port_based_fam_ccc`) —
-  keep whatever the chosen filter snip's example shows unless the user
-  supplies a name.
-- Apply-group names (`MEF-TESTING`, `MEF-FORWARDING-PROFILE`) are literal.
-
-## Device selection
-
-- If the user names devices → use them verbatim; infer OS from the
-  platform code (MX/ACX5xxx/ACX710 = Junos; ACX7xxx = EVO).
-- Else if `EVO`: `MA3 (ACX7100-48L)` + `MEG1 (ACX7100-32C)`
-- Else if `JUNOS`: `MSE1 (MX304)` + `MA4 (MX204)`
-- Else if `MIXED`: `MSE1 (MX304, Junos)` + `MA3 (ACX7100-48L, EVO)`
-- Else: ask before continuing.
-
-Devices observed in this JVD's snip `Seen on:` headers:
-
-| OS | Devices (platform) |
-|---|---|
-| Junos | MSE1/MSE2 (MX304), AN1/MA4/MA5 (MX204), AN2 (ACX5448), AN4 (ACX710) |
-| EVO | MA3/AN3 (ACX7100-48L), MEG1 (ACX7100-32C), MEG2 (ACX7509), MA1.x (ACX7024) |
-
-If the user supplies a device not in any `Seen on:` header, accept it
-but warn in Notes that the config is by-pattern, not validated on that
-specific device.
-
-## Scale
-
-No hard cap on counts. If the user asks for >500 of any entity, emit a
-one-line "this will be a lot of output" warning in Notes but still
-produce the full config.
+Forwarding classes, classifiers (`CL-8021P`, `CL-MPLS`), rewrite rules (`RR-8021P`, `RR-MPLS`), the scheduler map
+`SM-5G-SCHEDULER`, the UNI filters (`f_vlan-based_fam_ccc`, `f_elan-evpn`, …) and the three-color policers
+(`high_policer`, `medium_policer`, `low_policer`) are literal names: keep them as the snippets write them. `$INPUT_FILTER`
+names the filter the service's UNI uses.

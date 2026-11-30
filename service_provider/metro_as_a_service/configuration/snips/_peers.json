@@ -1,0 +1,1532 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "inputsSha256": "12fffc097d8bb5fa1830e3de4f1adf7385b7d83a8900187ec83dfb808294f2c0",
+    "registryVersion": 4,
+    "registrySha256": "dcc6fa4b68fca507d18b024768ef6c60be97468942923266daba2ebcaeaf5e43",
+    "toolsSha256": "f5f07809a5fd772eb03b76c6e500f422db3863524de9167cd89044ed8a4e63ee",
+    "devices": 58,
+    "snips": 145,
+    "peerToolsSha256": "9d01f39d3b2e12077fc65d140665420dd77d6c7006ed71ccdd86c5e57e611561"
+  },
+  "snips": {
+    "evo/class-of-service/forwarding-classes/fc-8class-model.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/class-of-service/interfaces/ifd-scheduler-map.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/class-of-service/scheduler-maps/sm-5g-scheduler.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/class-of-service/schedulers/schedulers-8class-evo.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/cos/classifiers.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/cos/rewrite-rules.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-ethernet-bridge-mtu-9192.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-ethernet-bridge.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-ethernet-ccc.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-flexible-ethernet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-irb-inet-mac.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-irb-virtual-gateway.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-unit-0-family-ccc-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-unit-0-family-eswitch-filter-description.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-unit-0-family-eswitch-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-unit-input-vlan-map-vlan-id.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-ccc-outer-tag-tpid.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-ccc-vlan-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/ifl-vlan-ccc-vlan-push-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/physical-mtu.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/interfaces/vlan-bridge-esi-bundle.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+            "sourceId": 10
+          }
+        },
+        {
+          "reason": "unresolved-ethernet-segment-service",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_bundle/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+            "sourceId": 5
+          }
+        }
+      ]
+    },
+    "evo/interfaces/vlan-bridge-esi.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+            "sourceId": 10
+          }
+        }
+      ]
+    },
+    "evo/interfaces/vlan-ccc-esi.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-ethernet-segment-service",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+            "eline_evpl_evpn_vpws_edge/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+            "sourceId": 5
+          }
+        }
+      ]
+    },
+    "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l",
+            "sourceId": 14
+          }
+        },
+        {
+          "reason": "unresolved-ethernet-segment-service",
+          "instances": 8,
+          "devices": [
+            "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+            "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+            "sourceId": 22
+          }
+        }
+      ]
+    },
+    "evo/policy-options/community/cm-l3vpn.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/community/cm-service-rt.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-export-l2-color.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-import-l3vpn.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/protocols/l2circuit-lsw.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "evo/routing-instances/evpn-elan/ri-evpn-elan-irb.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:mac-vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 3,
+          "devices": [
+            "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_type-5/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+            "sourceId": 39
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/evpn-elan/ri-evpn-port-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:mac-vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:evpn-l2-membership|bgp-vpls-membership|ldp-vpls",
+          "instances": 1,
+          "devices": [
+            "elan_ep-lan_evpn_elan/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+            "sourceId": 55
+          }
+        },
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 1,
+          "devices": [
+            "elan_ep-lan_evpn_elan/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "elan_ep-lan_evpn_elan/an3_acx7100-48l",
+            "sourceId": 18
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:mac-vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:evpn-l2-membership|bgp-vpls-membership|ldp-vpls",
+          "instances": 1,
+          "devices": [
+            "elan_ep-lan_evpn_elan/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+            "sourceId": 28
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 4,
+          "devices": [
+            "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+            "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+            "sourceId": 58
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304"
+            ]
+          }
+        ]
+      }
+    },
+    "evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "counterpart-not-found",
+          "instances": 1,
+          "devices": [
+            "eaccess_evpn-vpws_lsw/ma3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+            "sourceId": 54
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 2,
+          "devices": [
+            "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_type-5/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+            "sourceId": 58
+          }
+        }
+      ]
+    },
+    "evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+            "sourceId": 55
+          }
+        }
+      ]
+    },
+    "evo/services/bgp-vpls-p2p.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:vpls",
+        "vpn:virtual-switch"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024",
+            "sourceId": 20
+          }
+        }
+      ]
+    },
+    "evo/services/bgp-vpls.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:vpls",
+        "vpn:virtual-switch"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 3,
+          "devices": [
+            "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+            "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+            "elan_evp-lan_vpls_e2e_ms/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+            "sourceId": 34
+          }
+        }
+      ]
+    },
+    "evo/services/evpn-elan-vlan-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:mac-vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 5,
+          "devices": [
+            "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024",
+            "elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024",
+            "elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+            "sourceId": 21
+          }
+        }
+      ]
+    },
+    "evo/services/evpn-elan-vlan-bundle.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:mac-vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 3,
+          "devices": [
+            "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_bundle/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+            "sourceId": 30
+          }
+        }
+      ]
+    },
+    "evo/services/evpn-vpws-port-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "multiple-endpoints-require-multihoming-proof",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024",
+            "eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024",
+            "sourceId": 32
+          }
+        },
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l",
+            "sourceId": 30
+          }
+        }
+      ]
+    },
+    "evo/services/evpn-vpws-vlan-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 3,
+          "devices": [
+            "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+            "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+            "eline_evpl_evpn_vpws_edge/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+            "sourceId": 33
+          }
+        }
+      ]
+    },
+    "evo/services/l2circuit-floating-pw.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:l2circuit"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-ldp-transport",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_floating_pw/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "eline_evpl_floating_pw/ma1-2_acx7024",
+            "sourceId": 22
+          }
+        }
+      ]
+    },
+    "evo/services/l2circuit-hsb-hub.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:l2circuit"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-ldp-transport",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_l2ckt_hsb/an3_acx7100-48l"
+          ],
+          "witness": {
+            "device": "eline_evpl_l2ckt_hsb/an3_acx7100-48l",
+            "sourceId": 26
+          }
+        }
+      ]
+    },
+    "evo/services/l2circuit-hsb-pe.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:l2circuit"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-ldp-transport",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+            "eline_evpl_l2ckt_hsb/meg2_acx7509"
+          ],
+          "witness": {
+            "device": "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+            "sourceId": 26
+          }
+        }
+      ]
+    },
+    "evo/services/l2vpn-kompella-port-based.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_epl_l2vpn/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_epl_l2vpn/ma5_mx204"
+            ]
+          }
+        ]
+      }
+    },
+    "evo/services/l2vpn-kompella-vlan-based.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_evpl_l2vpn_e2e/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_evpl_l2vpn_e2e/ma5_mx204"
+            ]
+          }
+        ]
+      }
+    },
+    "evo/system/packet-forwarding-options-mef-forwarding-profile.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 39,
+          "devices": [
+            "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+            "eaccess_l2ckt_lsw/ma3_acx7100-48l",
+            "elan_ep-lan_evpn_elan/an3_acx7100-48l",
+            "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+            "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+            "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+            "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+            "elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024",
+            "elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024",
+            "elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c",
+            "elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509",
+            "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+            "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+            "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+            "eline_epl_evpn_vpws/an3_acx7100-48l",
+            "eline_epl_evpn_vpws/ma1-1_acx7024",
+            "eline_epl_l2vpn/an3_acx7100-48l",
+            "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+            "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+            "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+            "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l",
+            "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+            "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+            "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+            "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l",
+            "eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024",
+            "eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024",
+            "eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l",
+            "eline_evpl_floating_pw/ma1-2_acx7024",
+            "eline_evpl_l2ckt_hsb/an3_acx7100-48l",
+            "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+            "eline_evpl_l2ckt_hsb/meg2_acx7509",
+            "eline_evpl_l2vpn_e2e/an3_acx7100-48l",
+            "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024"
+          ],
+          "witness": {
+            "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+            "sourceId": 68
+          }
+        }
+      ]
+    },
+    "junos/bridge-domains/bridge-domain-local-switch.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/forwarding-classes/fc-8class-model.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/interfaces/ifd-scheduler-map.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/interfaces/ifl-exp-classifier-rewrite.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/interfaces/ifl-ieee8021p-classifier-rewrite.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/scheduler-maps/sm-5g-scheduler.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/schedulers/schedulers-8class-an1-mx204.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/class-of-service/schedulers/schedulers-8class-mx.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/cos/classifiers.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/cos/rewrite-rules.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-bridge-f-port-based-fam-bridge-l2cp-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-1-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-ccc-f-vlan-based-fam-ccc-color-blind-default-low.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-35k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-ethernet-bridge-mtu-9192.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-ethernet-ccc.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-ethernet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-ps-transport.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-irb-inet.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-unit-0-family-bridge-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-unit-0-family-ccc-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge-esi.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_floating_pw/mse1_mx304",
+            "eline_evpl_floating_pw/mse2_mx304"
+          ],
+          "witness": {
+            "device": "eline_evpl_floating_pw/mse1_mx304",
+            "sourceId": 13
+          }
+        }
+      ]
+    },
+    "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge-outer-tag-tpid.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_floating_pw/mse1_mx304",
+            "eline_evpl_floating_pw/mse2_mx304"
+          ],
+          "witness": {
+            "device": "eline_evpl_floating_pw/mse1_mx304",
+            "sourceId": 23
+          }
+        }
+      ]
+    },
+    "junos/interfaces/ifl-vlan-ccc-vlan-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/ifl-vlan-ccc-vlan-push-filter.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/interfaces/vlan-bridge-esi-etree-root.conf": {
+      "status": "unresolved",
+      "features": [
+        "esi"
+      ],
+      "reasons": [
+        {
+          "reason": "endpoint-not-resolved:ethernet-segment",
+          "instances": 2,
+          "devices": [
+            "etree_evp-tree_evpn-etree/mse1_mx304",
+            "etree_evp-tree_evpn-etree/mse2_mx304"
+          ],
+          "witness": {
+            "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+            "sourceId": 11
+          }
+        }
+      ]
+    },
+    "junos/interfaces/vlan-ccc-vlan-map-esi-1-unit.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_evpl_evpn_vpws_mh_e2e/an1_mx204"
+            ],
+            "right": [
+              "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/policy-options/community/cm-l3vpn.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/community/cm-service-rt.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-export-l2-color.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-import-l3vpn.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "not-applicable"
+      }
+    },
+    "junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:virtual-switch"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_type-5/mse1_mx304"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+            "sourceId": 38
+          }
+        }
+      ]
+    },
+    "junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:vrf"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 1,
+          "devices": [
+            "elan_evp-lan_evpn-elan_type-5/mse1_mx304"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+            "sourceId": 53
+          }
+        }
+      ]
+    },
+    "junos/services/bgp-vpls-p2p.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:vpls",
+        "vpn:virtual-switch"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 1,
+          "devices": [
+            "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204"
+          ],
+          "witness": {
+            "device": "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204",
+            "sourceId": 20
+          }
+        }
+      ]
+    },
+    "junos/services/evpn-elan-port-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 1,
+          "devices": [
+            "elan_ep-lan_evpn_elan/ma5_mx204"
+          ],
+          "witness": {
+            "device": "elan_ep-lan_evpn_elan/ma5_mx204",
+            "sourceId": 18
+          }
+        }
+      ]
+    },
+    "junos/services/evpn-elan-vlan-based-floating-pw.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_floating_pw/mse1_mx304",
+            "eline_evpl_floating_pw/mse2_mx304"
+          ],
+          "witness": {
+            "device": "eline_evpl_floating_pw/mse1_mx304",
+            "sourceId": 34
+          }
+        }
+      ]
+    },
+    "junos/services/evpn-elan-vlan-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-potential-peer",
+          "instances": 2,
+          "devices": [
+            "elan_evp-lan_evpn-elan_vlan-based/an1_mx204",
+            "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_vlan-based/an1_mx204",
+            "sourceId": 21
+          }
+        }
+      ]
+    },
+    "junos/services/evpn-etree-vlan-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn"
+      ],
+      "reasons": [
+        {
+          "reason": "export-policy-semantics",
+          "instances": 4,
+          "devices": [
+            "etree_evp-tree_evpn-etree/ma4_mx204",
+            "etree_evp-tree_evpn-etree/ma5_mx204",
+            "etree_evp-tree_evpn-etree/mse1_mx304",
+            "etree_evp-tree_evpn-etree/mse2_mx304"
+          ],
+          "witness": {
+            "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+            "sourceId": 32
+          }
+        }
+      ]
+    },
+    "junos/services/evpn-vpws-port-based.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:evpn",
+        "vpn:evpn-vpws"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-peer-counterpart",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+            "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448"
+          ],
+          "witness": {
+            "device": "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+            "sourceId": 30
+          }
+        }
+      ]
+    },
+    "junos/services/l2circuit-floating-pw.conf": {
+      "status": "unresolved",
+      "features": [
+        "protocol:l2circuit"
+      ],
+      "reasons": [
+        {
+          "reason": "unresolved-ldp-transport",
+          "instances": 2,
+          "devices": [
+            "eline_evpl_floating_pw/mse1_mx304",
+            "eline_evpl_floating_pw/mse2_mx304"
+          ],
+          "witness": {
+            "device": "eline_evpl_floating_pw/mse1_mx304",
+            "sourceId": 46
+          }
+        }
+      ]
+    },
+    "junos/services/l2vpn-kompella-port-based.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_epl_l2vpn/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_epl_l2vpn/ma5_mx204"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/services/l2vpn-kompella-vlan-based.conf": {
+      "status": "verified",
+      "peersWith": {
+        "state": "groups",
+        "groups": [
+          {
+            "left": [
+              "eline_evpl_l2vpn_e2e/an3_acx7100-48l"
+            ],
+            "right": [
+              "eline_evpl_l2vpn_e2e/ma5_mx204"
+            ]
+          }
+        ]
+      }
+    },
+    "junos/system/packet-forwarding-options-firewall-profile-mef.conf": {
+      "status": "unresolved",
+      "features": [
+        "unclassified-construct"
+      ],
+      "reasons": [
+        {
+          "reason": "rule-coverage:unclassified-construct",
+          "instances": 2,
+          "devices": [
+            "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+            "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448"
+          ],
+          "witness": {
+            "device": "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+            "sourceId": 31
+          }
+        }
+      ]
+    }
+  }
+}

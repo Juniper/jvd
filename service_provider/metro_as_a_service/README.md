@@ -48,49 +48,57 @@ out in the topology diagram above.
 
 ## Configurations
 
-Each file below captures the configuration groups that implement one
-MEF service across every device that participates in it. Filenames
-follow the pattern `<mef-layer>_<mef-service>_<technology>.conf`,
-where the MEF layer is one of `eline`, `elan`, `etree`, or `eaccess`.
+Each folder below holds one MEF service: one configuration file per
+participating device, named `<role><n>_<platform>.conf` after the role
+labels in the Hardware table (for example `ma1-1_acx7024.conf` for
+MA1.1). Folder names follow the pattern
+`<mef-layer>_<mef-service>_<technology>`, where the MEF layer is one of
+`eline`, `elan`, `etree`, or `eaccess`.
+
+Each file holds the configuration groups captured on that device during
+the service test (the service group, the `MEF_TESTING` group and the
+class-of-service group), with each group's statements at the top level.
+Other configuration on the devices, such as the system and management
+groups, is not part of the captures.
 
 ### E-Line (point-to-point) services
 
-| File | MEF service | Technology |
-|---|---|---|
-| [`eline_epl_evpn_vpws.conf`](configuration/conf/eline_epl_evpn_vpws.conf) | EPL | EVPN-VPWS, port-based |
-| [`eline_epl_l2vpn.conf`](configuration/conf/eline_epl_l2vpn.conf) | EPL | BGP L2VPN (Kompella), port-based |
-| [`eline_evpl_evpn_vpws_edge.conf`](configuration/conf/eline_evpl_evpn_vpws_edge.conf) | EVPL | EVPN-VPWS, edge-terminated |
-| [`eline_evpl_evpn_vpws_sh_fabric.conf`](configuration/conf/eline_evpl_evpn_vpws_sh_fabric.conf) | EVPL | EVPN-VPWS, single-homed across fabric |
-| [`eline_evpl_evpn_vpws_mh_e2e.conf`](configuration/conf/eline_evpl_evpn_vpws_mh_e2e.conf) | EVPL | EVPN-VPWS, multihomed end-to-end |
-| [`eline_evpl_evpn-fxc_aware_mh.conf`](configuration/conf/eline_evpl_evpn-fxc_aware_mh.conf) | EVPL | EVPN-FXC, VLAN-aware multihomed |
-| [`eline_evpl_evpn-fxc_unaware_sh.conf`](configuration/conf/eline_evpl_evpn-fxc_unaware_sh.conf) | EVPL | EVPN-FXC, VLAN-unaware single-homed |
-| [`eline_evpl_floating_pw.conf`](configuration/conf/eline_evpl_floating_pw.conf) | EVPL | Floating pseudowire with vESI / Anycast-SID |
-| [`eline_evpl_l2ckt_hsb.conf`](configuration/conf/eline_evpl_l2ckt_hsb.conf) | EVPL | L2Circuit hot-standby |
-| [`eline_evpl_l2vpn_e2e.conf`](configuration/conf/eline_evpl_l2vpn_e2e.conf) | EVPL | BGP L2VPN (Kompella), end-to-end |
-| [`eline_evpl_vpls_fapm_ring_p2p.conf`](configuration/conf/eline_evpl_vpls_fapm_ring_p2p.conf) | EVPL | BGP-VPLS with FAPM, ring point-to-point |
+| Service folder | MEF service | Technology | Devices |
+|---|---|---|---|
+| [`eline_epl_evpn_vpws/`](configuration/conf/eline_epl_evpn_vpws/) | EPL | EVPN-VPWS, port-based | [AN3](configuration/conf/eline_epl_evpn_vpws/an3_acx7100-48l.conf), [MA1.1](configuration/conf/eline_epl_evpn_vpws/ma1-1_acx7024.conf) |
+| [`eline_epl_l2vpn/`](configuration/conf/eline_epl_l2vpn/) | EPL | BGP L2VPN (Kompella), port-based | [AN3](configuration/conf/eline_epl_l2vpn/an3_acx7100-48l.conf), [MA5](configuration/conf/eline_epl_l2vpn/ma5_mx204.conf) |
+| [`eline_evpl_evpn_vpws_edge/`](configuration/conf/eline_evpl_evpn_vpws_edge/) | EVPL | EVPN-VPWS, edge-terminated | [AN3](configuration/conf/eline_evpl_evpn_vpws_edge/an3_acx7100-48l.conf), [MEG1](configuration/conf/eline_evpl_evpn_vpws_edge/meg1_acx7100-32c.conf), [MEG2](configuration/conf/eline_evpl_evpn_vpws_edge/meg2_acx7509.conf) |
+| [`eline_evpl_evpn_vpws_sh_fabric/`](configuration/conf/eline_evpl_evpn_vpws_sh_fabric/) | EVPL | EVPN-VPWS, single-homed across fabric | [AN3](configuration/conf/eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l.conf), [AN4](configuration/conf/eline_evpl_evpn_vpws_sh_fabric/an4_acx710.conf) |
+| [`eline_evpl_evpn_vpws_mh_e2e/`](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/) | EVPL | EVPN-VPWS, multihomed end-to-end | [AN1](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/an1_mx204.conf), [AN2](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/an2_acx5448.conf), [AN3](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l.conf), [MA1.1](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024.conf), [MA1.2](configuration/conf/eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024.conf) |
+| [`eline_evpl_evpn-fxc_aware_mh/`](configuration/conf/eline_evpl_evpn-fxc_aware_mh/) | EVPL | EVPN-FXC, VLAN-aware multihomed | [MA1.1](configuration/conf/eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024.conf), [MA1.2](configuration/conf/eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024.conf), [MEG1](configuration/conf/eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c.conf), [MEG2](configuration/conf/eline_evpl_evpn-fxc_aware_mh/meg2_acx7509.conf) |
+| [`eline_evpl_evpn-fxc_unaware_sh/`](configuration/conf/eline_evpl_evpn-fxc_unaware_sh/) | EVPL | EVPN-FXC, VLAN-unaware single-homed | [AN3](configuration/conf/eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l.conf), [MSE1](configuration/conf/eline_evpl_evpn-fxc_unaware_sh/mse1_mx304.conf) |
+| [`eline_evpl_floating_pw/`](configuration/conf/eline_evpl_floating_pw/) | EVPL | Floating pseudowire with vESI / Anycast-SID | [MA1.2](configuration/conf/eline_evpl_floating_pw/ma1-2_acx7024.conf), [MSE1](configuration/conf/eline_evpl_floating_pw/mse1_mx304.conf), [MSE2](configuration/conf/eline_evpl_floating_pw/mse2_mx304.conf) |
+| [`eline_evpl_l2ckt_hsb/`](configuration/conf/eline_evpl_l2ckt_hsb/) | EVPL | L2Circuit hot-standby | [AN3](configuration/conf/eline_evpl_l2ckt_hsb/an3_acx7100-48l.conf), [MEG1](configuration/conf/eline_evpl_l2ckt_hsb/meg1_acx7100-32c.conf), [MEG2](configuration/conf/eline_evpl_l2ckt_hsb/meg2_acx7509.conf) |
+| [`eline_evpl_l2vpn_e2e/`](configuration/conf/eline_evpl_l2vpn_e2e/) | EVPL | BGP L2VPN (Kompella), end-to-end | [AN3](configuration/conf/eline_evpl_l2vpn_e2e/an3_acx7100-48l.conf), [MA5](configuration/conf/eline_evpl_l2vpn_e2e/ma5_mx204.conf) |
+| [`eline_evpl_vpls_fapm_ring_p2p/`](configuration/conf/eline_evpl_vpls_fapm_ring_p2p/) | EVPL | BGP-VPLS with FAPM, ring point-to-point | [MA1.2](configuration/conf/eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024.conf), [MA5](configuration/conf/eline_evpl_vpls_fapm_ring_p2p/ma5_mx204.conf) |
 
 ### E-LAN (multipoint) services
 
-| File | MEF service | Technology |
-|---|---|---|
-| [`elan_ep-lan_evpn_elan.conf`](configuration/conf/elan_ep-lan_evpn_elan.conf) | EP-LAN | EVPN-ELAN, port-based |
-| [`elan_evp-lan_evpn-elan_bundle.conf`](configuration/conf/elan_evp-lan_evpn-elan_bundle.conf) | EVP-LAN | EVPN-ELAN, VLAN-bundle multihomed |
-| [`elan_evp-lan_evpn-elan_vlan-based.conf`](configuration/conf/elan_evp-lan_evpn-elan_vlan-based.conf) | EVP-LAN | EVPN-ELAN, VLAN-based multihomed |
-| [`elan_evp-lan_evpn-elan_type-5.conf`](configuration/conf/elan_evp-lan_evpn-elan_type-5.conf) | EVP-LAN | EVPN-ELAN Type-5 with IRB |
-| [`elan_evp-lan_vpls_e2e_ms.conf`](configuration/conf/elan_evp-lan_vpls_e2e_ms.conf) | EVP-LAN | BGP-VPLS end-to-end, multi-segment |
+| Service folder | MEF service | Technology | Devices |
+|---|---|---|---|
+| [`elan_ep-lan_evpn_elan/`](configuration/conf/elan_ep-lan_evpn_elan/) | EP-LAN | EVPN-ELAN, port-based | [AN3](configuration/conf/elan_ep-lan_evpn_elan/an3_acx7100-48l.conf), [MA1.2](configuration/conf/elan_ep-lan_evpn_elan/ma1-2_acx7024.conf), [MA5](configuration/conf/elan_ep-lan_evpn_elan/ma5_mx204.conf) |
+| [`elan_evp-lan_evpn-elan_bundle/`](configuration/conf/elan_evp-lan_evpn-elan_bundle/) | EVP-LAN | EVPN-ELAN, VLAN-bundle multihomed | [AN3](configuration/conf/elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l.conf), [MEG1](configuration/conf/elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c.conf), [MEG2](configuration/conf/elan_evp-lan_evpn-elan_bundle/meg2_acx7509.conf) |
+| [`elan_evp-lan_evpn-elan_vlan-based/`](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/) | EVP-LAN | EVPN-ELAN, VLAN-based multihomed | [AN1](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/an1_mx204.conf), [AN2](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/an2_acx5448.conf), [AN3](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l.conf), [MA1.1](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024.conf), [MA1.2](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024.conf), [MEG1](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c.conf), [MEG2](configuration/conf/elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509.conf) |
+| [`elan_evp-lan_evpn-elan_type-5/`](configuration/conf/elan_evp-lan_evpn-elan_type-5/) | EVP-LAN | EVPN-ELAN Type-5 with IRB | [AN3](configuration/conf/elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l.conf), [MEG1](configuration/conf/elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c.conf), [MEG2](configuration/conf/elan_evp-lan_evpn-elan_type-5/meg2_acx7509.conf), [MSE1](configuration/conf/elan_evp-lan_evpn-elan_type-5/mse1_mx304.conf) |
+| [`elan_evp-lan_vpls_e2e_ms/`](configuration/conf/elan_evp-lan_vpls_e2e_ms/) | EVP-LAN | BGP-VPLS end-to-end, multi-segment | [AN3](configuration/conf/elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l.conf), [MA1.2](configuration/conf/elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024.conf), [MEG2](configuration/conf/elan_evp-lan_vpls_e2e_ms/meg2_acx7509.conf) |
 
 ### E-Tree (rooted-multipoint) services
 
-| File | MEF service | Technology |
-|---|---|---|
-| [`etree_evp-tree_evpn-etree.conf`](configuration/conf/etree_evp-tree_evpn-etree.conf) | EVP-Tree | EVPN-ETREE |
+| Service folder | MEF service | Technology | Devices |
+|---|---|---|---|
+| [`etree_evp-tree_evpn-etree/`](configuration/conf/etree_evp-tree_evpn-etree/) | EVP-Tree | EVPN-ETREE | [MA4](configuration/conf/etree_evp-tree_evpn-etree/ma4_mx204.conf), [MA5](configuration/conf/etree_evp-tree_evpn-etree/ma5_mx204.conf), [MSE1](configuration/conf/etree_evp-tree_evpn-etree/mse1_mx304.conf), [MSE2](configuration/conf/etree_evp-tree_evpn-etree/mse2_mx304.conf) |
 
 ### E-Access (access-only) services
 
-| File | MEF service | Technology |
-|---|---|---|
-| [`eaccess_evpn-vpws_lsw.conf`](configuration/conf/eaccess_evpn-vpws_lsw.conf) | E-Access | EVPN-VPWS local-switch handoff |
-| [`eaccess_l2ckt_lsw.conf`](configuration/conf/eaccess_l2ckt_lsw.conf) | E-Access | L2Circuit local-switch handoff |
+| Service folder | MEF service | Technology | Devices |
+|---|---|---|---|
+| [`eaccess_evpn-vpws_lsw/`](configuration/conf/eaccess_evpn-vpws_lsw/) | E-Access | EVPN-VPWS local-switch handoff | [MA3](configuration/conf/eaccess_evpn-vpws_lsw/ma3_acx7100-48l.conf), [MA5](configuration/conf/eaccess_evpn-vpws_lsw/ma5_mx204.conf) |
+| [`eaccess_l2ckt_lsw/`](configuration/conf/eaccess_l2ckt_lsw/) | E-Access | L2Circuit local-switch handoff | [MA3](configuration/conf/eaccess_l2ckt_lsw/ma3_acx7100-48l.conf), [MA5](configuration/conf/eaccess_l2ckt_lsw/ma5_mx204.conf) |
 
 ## Related JVDs
 
