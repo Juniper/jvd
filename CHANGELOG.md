@@ -6,6 +6,165 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-11-29
 
+The **SP Core & Edge SRv6** snippet library is rebuilt with measured dependencies from the
+13 validated device configurations, and the Config Explorer Roles view now includes it.
+
+### New content
+
+- **[SP Core & Edge SRv6 snippet library](service_provider/srv6_core_edge/configuration/snips)**:
+  284 snippets (198 Junos OS, 86 Junos OS Evolved) measured from the 13 published device
+  configurations replace the earlier 47 topic snippets. They cover the SRv6 micro-SID blocks
+  and locators of each router (one literal snippet per router) and their IS-IS
+  advertisement over Flexible Algorithms FA-0, FA-128 and FA-129, the IS-IS and BGP
+  configuration groups, the inter-AS Option C eBGP sessions and the iBGP route reflection
+  for the SRv6 services, the L3VPN (µDT46 SID, static or dynamic), EVPN Type 5 and
+  EVPN-VPWS (µDX2 SID) service instances, SRv6 dynamic tunnels, routing policies and
+  communities, interfaces and units, the CPE virtual routers and bridge domains, and the
+  system and chassis statements. Block, locator and other object names stay as in the
+  published design; values that differ between devices are `$VAR` placeholders, and every
+  credential is a placeholder variable. Every active statement in the configurations is
+  reproduced by a snippet; only diagnostic `traceoptions`, deactivated configuration and
+  the software version stamps are excluded. Each snippet lists the devices it was
+  validated on, its source instance count and, where verified, its peer.
+- **SP Core & Edge SRv6 dependencies**: 88 snippets list 117 measured `Pair with`
+  prerequisites, and 85 snippets carry 111 typed requirements (for example, an L3VPN
+  instance needs its attachment and loopback units, and an IS-IS stanza needs the Flexible
+  Algorithm definitions it uses). The
+  [per-router dependency links](portal/public/snip-dependencies.json) gain 2,375 answers for
+  this JVD: 383 resolved, 12 not needed, and 1,980 for references that the published
+  configuration of edge2 does not define. The assistant bundle was regenerated: it lists
+  each snippet's Needs and offers the `minimum` form of 29 services, from L3VPN over SRv6
+  on each Flexible Algorithm and EVPN-VPWS to EVPN Type 5, inter-AS Option C and route
+  reflection. The four routers' literal locator definitions, about 1 MB each, come last in
+  the bundle, and a note at its top names them.
+- **Device roles in the Config Explorer**: the Roles view of the
+  [Config Explorer](https://juniper.github.io/jvd/portal/) now includes SP Core & Edge SRv6,
+  with the five roles of the Device roles table of the
+  [JVD datasheet](service_provider/srv6_core_edge/documentation/datasheet.md#device-roles):
+  border router, core router, edge (PE), multi-service edge and the helper CPE routers
+  (13 routers).
+- **Shared variable glossary**: [`var-glossary.json`](.github/glossary/var-glossary.json)
+  gains 12 entries: `$AE_BFD_PEER_V6`, `$IBGP_PEER_V6`, `$INTER_AS_LOCAL_V6`,
+  `$INTER_AS_PEER_V6`, `$KEY_CHAIN_SECRET`, `$LOCATOR_SUPERNET`, `$MGMT_IFD`, `$MGMT_IFL`,
+  `$MGMT_V4_PFX`, `$MICRO_DX2_SID`, `$ROUTE_TAG` and `$ROUTE_TAG2`.
+
+### Fixes and maintenance
+
+- The measurement records (`_bindings.json`, `_peers.json`) of the seventeen rebuilt
+  snippet libraries are refreshed: the measuring tools now resolve approved source
+  exclusions through one index of each configuration, so a library with thousands of
+  excluded blocks is measured in seconds. No other snippet, binding, peer or dependency
+  result changed.
+
+### Known limitations
+
+- The design guide describes 14 features that the validated configurations deactivate on
+  some routers (for example IS-IS hello and LSP authentication on all nine routers other than
+  the CPE routers); they are excluded with the rest of the deactivated configuration. The library
+  [README](service_provider/srv6_core_edge/configuration/snips/README.md#design-features-deactivated-in-the-validated-configurations)
+  lists each feature with its routers.
+- On edge2, 3,974 references name units of the ports `et-5/0/0`, `et-5/0/7` and
+  `et-0/0/6`, which the published configuration does not configure. The snippets reproduce
+  them as configured, and the dependency links and the assistant bundle list them as not
+  defined. See the library
+  [README](service_provider/srv6_core_edge/configuration/snips/README.md#known-limitations-of-the-published-configurations).
+- The published configurations carry `"<REMOVED>"` for every encrypted password and
+  key-chain secret; the snippets use placeholder variables instead.
+- 100 constructs carry no peer claim (constructs without a peer rule and sessions whose
+  peer the configurations do not verify).
+
+### What this means for you
+
+- Build SP Core & Edge SRv6 configurations from snippets that match the published devices
+  exactly, with `$VAR` placeholders for deployment values and credentials. See the library
+  [README](service_provider/srv6_core_edge/configuration/snips/README.md) and
+  [variable glossary](service_provider/srv6_core_edge/configuration/snips/_variables.md).
+- When building from these snippets, include every `Pair with` entry. For needs that depend
+  on your router's configuration, use the Needs list in the JVD AI Assistant bundle, or look
+  up your router in [`snip-dependencies.json`](portal/public/snip-dependencies.json).
+- Links or bookmarks to the earlier snippet file names no longer resolve; use the topic
+  index of the library README.
+
+---
+
+### By the numbers
+
+Changes since the November 29 entries, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 5-Stage EVPN-VXLAN Data Center | 0 | 0 | 0 | 2 | 0 |
+| Data Center / AI Data Center Frontend Fabric for Inference | 0 | 0 | 0 | 2 | 0 |
+| Data Center / AI/ML Multitenancy Backend | 0 | 0 | 0 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric | 0 | 0 | 0 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric with Access Switches | 0 | 0 | 0 | 2 | 0 |
+| Data Center / EVPN-VXLAN Data Center Interconnect | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Advanced Core and Edge Services | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Core and Edge | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Data Center Edge | 0 | 0 | 0 | 2 | 0 |
+| Enterprise WAN / Finance | 0 | 0 | 0 | 2 | 0 |
+| Optical / DCI over IPoDWDM | 0 | 0 | 0 | 2 | 0 |
+| Security / Scale-Out IPsec | 0 | 0 | 0 | 2 | 0 |
+| Security / Scale-Out Stateful Firewall and NAT | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Broadband Edge | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Low Latency QoS Design for 5G | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Metro as a Service | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / Metro Ethernet Business Services | 0 | 0 | 0 | 2 | 0 |
+| Service Provider / SP Core & Edge SRv6 | 290 | 0 | 47 | 13 | 2 |
+| Shared glossary | 0 | 0 | 0 | 1 | 0 |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 5-Stage EVPN-VXLAN Data Center | 2 | 2 | 0 |
+| Data Center / AI Data Center Frontend Fabric for Inference | 2 | 2 | 0 |
+| Data Center / AI/ML Multitenancy Backend | 2 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric | 2 | 2 | 0 |
+| Data Center / Collapsed Data Center Fabric with Access Switches | 2 | 2 | 0 |
+| Data Center / EVPN-VXLAN Data Center Interconnect | 2 | 2 | 0 |
+| Enterprise WAN / Advanced Core and Edge Services | 2 | 2 | 0 |
+| Enterprise WAN / Core and Edge | 2 | 2 | 0 |
+| Enterprise WAN / Data Center Edge | 2 | 2 | 0 |
+| Enterprise WAN / Finance | 2 | 2 | 0 |
+| Optical / DCI over IPoDWDM | 2 | 2 | 0 |
+| Security / Scale-Out IPsec | 2 | 2 | 0 |
+| Security / Scale-Out Stateful Firewall and NAT | 2 | 2 | 0 |
+| Service Provider / Broadband Edge | 2 | 2 | 0 |
+| Service Provider / Low Latency QoS Design for 5G | 2 | 2 | 0 |
+| Service Provider / Metro as a Service | 2 | 2 | 0 |
+| Service Provider / Metro Ethernet Business Services | 3 | 3 | 0 |
+| Service Provider / SP Core & Edge SRv6 | 612267 | 8368 | +603899 |
+| Shared glossary | 84 | 0 | +84 |
+| Portal | 262991 | 10704 | +252287 |
+| **Total** | **875377** | **19107** | **+856270** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Snippet library (`configuration/snips/`, excluding assistant bundles) | 373 | 410455 |
+| JVD AI Assistant bundle (with portal copy) | 21 | 403803 |
+| Snippet catalog (`snips.json`, two copies) | 2 | 37154 |
+| Shared variable glossary (`.github/glossary/var-glossary.json`) | 1 | 84 |
+| Per-router dependency links (`portal/public/snip-dependencies.json`) | 1 | 23881 |
+| **Total** | **398** | **875377** |
+
+</details>
+
+---
+
+## 2026-11-29
+
 The **Metro as a Service** snippet library is rebuilt with measured dependencies from the
 validated service captures, now published as one configuration file per router per service,
 and the Config Explorer Roles view now includes it.

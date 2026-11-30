@@ -1,104 +1,133 @@
-# SRv6 Core Edge JVD — Snip Variables Glossary
+# Snippet variable glossary
 
-This file lists every `$VARIABLE` placeholder used in the `snips/` library
-along with a brief description and a representative example value drawn from
-the sanitized JVD configurations. Values are alphabetized.
+All `.conf` files under `junos/` and `evo/` are templates: identifiers that vary between deployments are written as `$VAR`.
+Render a snippet by substituting each placeholder with your deployment's value. The placeholders each snippet uses
+are listed in its `Variables:` header and in the glossary below. Variable names and meanings follow the shared JVD
+snippet vocabulary; names marked **new** are introduced by this library. Numbered variables (`_1`, `_2`, …) form an
+ordered set; the numbers carry no other meaning.
 
-| Variable | Description | Example value |
+Values left literal on purpose: the names of the configuration groups (`GR-*`, `global`, `re0`, `re1`), routing
+policies, communities, key chains and firewall filters, which other configuration references by name; the SRv6
+locator and block names and their prefixes (the SRv6 stanza of each router is its own snippet); the BGP group names;
+the routing-instance names that are the same on every router; the Flex-Algo numbers, metric types and Transport
+Class colors; route-distinguisher and route-target values that are the same on every router; static SID values that
+are the same on every router; timers, MTUs and port speeds; and the loopback `lo0`. Credentials (passwords and
+key-chain secrets) are variables whose example is a placeholder: supply your own.
+
+## System, management and chassis
+
+| Variable | What it is | Example value |
 |---|---|---|
-| `$AC_IFL` | EVPN-VPWS attachment-circuit IFL on the customer-facing AE | `ae2.1001` |
-| `$AE_NUMBER` | Aggregated-Ethernet bundle number for a core link | `0` |
-| `$ASBR_NEIGHBOR_LIST` | List of `neighbor <addr> { description <peer>; }` blocks for ASBR/BR peers | (per-deployment) |
-| `$ATTACH_IFL` | Per-VRF customer-facing sub-IFL (typically `xe-X/Y/Z.<unit>`) | `xe-2/0/2.501` |
-| `$BD_UNIT` | IRB / bridge-domain unit number (matches VLAN convention) | `601` |
-| `$BFD_MIN_INT` | BFD minimum-interval in ms (per-IFL & LACP-side) | `50` |
-| `$BFD_MULT` | BFD detection multiplier | `3` |
-| `$BRIDGE_UNIT` | Bridge-domain attachment unit on the CPE-facing AE | `601` |
-| `$BRIDGE_VLAN` | Bridge-domain VLAN-id | `601` |
-| `$CE_AS` | Customer-edge BGP autonomous-system number | `65003` |
-| `$CLIENT_NEIGHBOR_LIST` | RR's list of `neighbor <addr> { description <pe>; }` blocks | (per-deployment) |
-| `$COLOR_LIST` | List of BGP colors used for transport-class binding | `128 129 131 132 133` |
-| `$DEFAULT_SVC_LOC` | PE's default per-VRF service locator name | `SL-FA-000` |
-| `$DELAY_ADV_INTERVAL` | Periodic delay-advertisement interval (s) | `30` |
-| `$DELAY_ADV_THRESH` | Delay change threshold for advertisement (units of µs) | `100` |
-| `$DELAY_METRIC` | IS-IS Flex-Algo 128 per-IFL delay metric value | `1000` |
-| `$DELAY_PROBE_COUNT` | Per-IFL TWAMP-Light probe count per measurement window | `10` |
-| `$DELAY_PROBE_INT` | Per-IFL TWAMP-Light probe interval (s) | `1` |
-| `$EBGP_EXPORT_POLICY_LIST` | Inter-AS eBGP export policy chain | `[ PS-EBGP-NHS PS-EBGP-SRV6-EXP ]` |
-| `$EBGP_IMPORT_POLICY` | Inter-AS eBGP import policy | `PS-EBGP-IMP` |
-| `$EBGP_MULTIHOP_TTL` | Inter-AS Option-C eBGP multihop TTL | `5` |
-| `$ESI_BYTES` | 10-byte ESI value (PE-ID in byte 9, service-ID in byte 10) | `00:11:11:11:11:11:11:11:18:d1` |
-| `$ESI_MODE` | Multi-homing mode | `single-active` or `all-active` |
-| `$FA_LIST` | List of Flex-Algo IDs this node participates in | `[ 128 129 ]` (PE) / `[ 128 129 131 132 133 ]` (RR/BR) |
-| `$IBGP_IMPORT_POLICY` | Optional iBGP RR-session import policy on a BR | `PS-IBGP-SRV6-IMP` |
-| `$IPV6_ROUTER_ID` | IPv6 router-id (typically lo0 v6 address) | `2001:db8:bad:cafe::1000:56` |
-| `$IRB_V4` | IRB IPv4 gateway address/mask | `10.104.8.1/30` |
-| `$IRB_V6` | IRB IPv6 gateway address/mask | `2010:104:8::1/126` |
-| `$ISIS_IFL_LIST` | Space-separated list of IS-IS-bearing IFLs (one `interface` line each) | `xe-0/0/0:0.0 xe-0/0/0:1.0 ...` |
-| `$ISIS_NET` | IS-IS NET address (49.<region>.<sysid>.00) | `49.1000.0000.0000.0056.00` |
-| `$JUMBO_HELLO_SIZE` | IS-IS max-hello-size (bytes) | `9106` |
-| `$JUMBO_L2_MTU` | Core L2 MTU (bytes) | `9192` |
-| `$JUMBO_L3_MTU` | Family-level L3 MTU (bytes; L2 minus 86 for SRv6 µSID overhead) | `9106` |
-| `$L3_UNIT` | Plain L3VPN sub-IFL unit on a CPE-facing AE | `10` |
-| `$L3_V6` | Per-sub-IFL IPv6 address | `2020:0:0:1::1/126` |
-| `$L3_VLAN` | Plain L3VPN sub-IFL VLAN-id | `10` |
-| `$LACP_BFD_INTERVAL` | BFD-on-LACP minimum-interval (ms) | `50` |
-| `$LACP_BFD_MULT` | BFD-on-LACP multiplier | `3` |
-| `$LOC` | Per-VRF / per-service SRv6 locator name | `SL-FA-000` |
-| `$LOC_BLOCK_FA_0` | Block name for Flex-Algo 0 (default IGP) | `SB-FA-000` |
-| `$LOC_BLOCK_FA_128` | Block name for Flex-Algo 128 (delay) | `SB-FA-128` |
-| `$LOC_BLOCK_FA_129` | Block name for Flex-Algo 129 (TE) | `SB-FA-129` |
-| `$LOC_BLOCK_PREFIX_0` | µSID block /32 for FA-0 | `5f00:1::/32` |
-| `$LOC_BLOCK_PREFIX_128` | µSID block /32 for FA-128 | `5f00:a1::/32` |
-| `$LOC_BLOCK_PREFIX_129` | µSID block /32 for FA-129 | `5f00:b1::/32` |
-| `$LOC_FA_0` | Locator name for Flex-Algo 0 | `SL-FA-000` |
-| `$LOC_FA_128` | Locator name for Flex-Algo 128 | `SL-FA-128` |
-| `$LOC_FA_129` | Locator name for Flex-Algo 129 | `SL-FA-129` |
-| `$LOC_PREFIX_0` | Per-node /48 locator for FA-0 | `5f00:1:56::/48` |
-| `$LOC_PREFIX_128` | Per-node /48 locator for FA-128 | `5f00:a1:56::/48` |
-| `$LOC_PREFIX_129` | Per-node /48 locator for FA-129 | `5f00:b1:56::/48` |
-| `$LOCAL_AS` | Local BGP autonomous-system number | `65001` |
-| `$LOCAL_BR_V6_LOOPBACK` | Local Border-Router IPv6 loopback for inter-AS eBGP | `2001:db8:bad:cafe::1000:18` |
-| `$LOCAL_USID_LIMIT` | `local-micro-sid maximum-static-sids` per block | `2000` |
-| `$LOCAL_VPWS_ID` | EVPN-VPWS local service-id | `1` |
-| `$LOOPBACK_IFL` | Per-VRF lo0 unit | `lo0.501` |
-| `$LOOPBACK_V4` | Per-VRF lo0 IPv4 address/mask | `195.168.8.1/32` |
-| `$LOOPBACK_V6` | Per-VRF lo0 IPv6 address/mask | `2195:168:8::1/128` |
-| `$MAX_BACKUP_PATHS` | TI-LFA backup paths to install | `2` |
-| `$MEMBER_PORT_LIST` | Space-separated physical IFLs that join the AE bundle | `xe-2/0/0 xe-2/0/1` |
-| `$MLA_DELAY` | Micro-loop avoidance post-convergence delay (ms) | `500` |
-| `$OVERLOAD_TIMEOUT` | IS-IS startup overload timer (s) | `60` |
-| `$PE_CE_LOCAL_V4` | PE-CE local v4 address/mask | `13.1.8.1/30` |
-| `$PE_CE_NEIGHBOR_V4` | PE-CE remote v4 address | `13.1.8.2` |
-| `$PE_CE_V4_LOCAL` | PE-CE local v4 (with mask) | `13.1.8.1/30` |
-| `$PE_CE_V6_LOCAL` | PE-CE local v6 (with mask) | `2013:1:8::1/126` |
-| `$PE_LOCAL_V6` | PE's iBGP local-address (v6 loopback) | `2001:db8:bad:cafe::1006:48` |
-| `$PEER_HOSTNAME` | Description token for AE description | `CR1` |
-| `$PHYS_IFL` | Physical interface name for service attachment | `xe-2/0/2` (MX) / `et-0/0/3` (PTX) |
-| `$RD_ID` | `route-distinguisher-id` seed (typically v4 lo0) | `100.0.0.56` |
-| `$RD_SEED` | RD numeric prefix (typically v4 lo0) | `100.0.6.48` / `200.0.0.60` |
-| `$REF_BANDWIDTH` | IS-IS reference bandwidth | `1000g` |
-| `$REMOTE_AS` | Inter-AS remote autonomous-system | `65000` |
-| `$REMOTE_BR_V6_LOOPBACK` | Remote BR's IPv6 loopback for inter-AS eBGP | `2001:db8:bad:cafe::1000:36` |
-| `$REMOTE_PEER_DESCRIPTION` | Description token for far-AS peer | `PEER-MSE1` |
-| `$REMOTE_VPWS_ID` | EVPN-VPWS remote service-id | `2` |
-| `$ROUTER_ID` | v4 router-id (typically lo0 v4) | `100.0.0.56` |
-| `$RR1_V6` | First RR's v6 loopback (PE-side neighbor) | `2001:db8:bad:cafe::1000:31` |
-| `$RR2_V6` | Second RR's v6 loopback (PE-side neighbor) | `2001:db8:bad:cafe::1000:56` |
-| `$RR_CLUSTER_ID` | RR cluster-id (typically RR's v4 lo0) | `100.0.0.56` |
-| `$RR_LOCAL_V6` | RR's iBGP local-address (v6 loopback) | `2001:db8:bad:cafe::1000:56` |
-| `$RR_PEER_V6` | Peer RR's v6 loopback (RR-mesh side) | `2001:db8:bad:cafe::1000:31` |
-| `$SUMMARY_PREFIX_FA_0` | Inter-AS summary prefix for FA-0 locators | `5f00:1::/24` |
-| `$SUMMARY_PREFIX_FA_128` | Inter-AS summary prefix for FA-128 locators | `5f00:a1::/24` |
-| `$SUMMARY_PREFIX_FA_129` | Inter-AS summary prefix for FA-129 locators | `5f00:b1::/24` |
-| `$TC_NAME_LIST` | Transport-class names | `TC-128 TC-129 TC-131 TC-132 TC-133` |
-| `$TE_METRIC` | IS-IS Flex-Algo 129 ASLA TE metric value | `1000` |
-| `$UNIT` | Per-VLAN AE sub-IFL unit number | `10` |
-| `$VLAN` | Sub-IFL VLAN-id | `10` |
-| `$VPN_ID` | Per-VRF service-id (used in RD/RT and unit numbering) | `501` |
-| `$VPWS_NAME` | EVPN-VPWS routing-instance name | `EVPN-VPWS-AA-DYN-FA000-1` |
-| `$VPWS_UNIT` | EVPN-VPWS AC unit on the CPE-facing AE | `1001` |
-| `$VPWS_VLAN` | EVPN-VPWS AC VLAN-id | `1001` |
-| `$VRF_NAME` | L3VPN routing-instance name | `L3VPN-DYN-FA000-1` |
-| `$VRF_ROUTER_ID` | Per-VRF router-id | `195.168.8.1` |
-| `$VRF_UNIT` | Per-VRF sub-IFL unit on the customer-facing IFL | `501` |
+| `$AE_DEVICE_COUNT` | Number of aggregated Ethernet devices the chassis creates (`aggregated-devices ethernet device-count`). | `10` |
+| `$ENCRYPTED_PASSWORD` | Encrypted (hashed) login password; secret, supplied by the operator (the published value is sanitized). | `"<ENCRYPTED_PASSWORD>"` |
+| `$FPC_SLOT` | FPC slot number. | `0` |
+| `$GROUP_A` | First configuration-group name of an ordered `apply-groups` list. | `global` |
+| `$GROUP_B` | Second configuration-group name of an ordered `apply-groups` list. | `re0` |
+| `$GROUP_C` | Third configuration-group name of an ordered `apply-groups` list. | `re1` |
+| `$HOST_NAME` | System host name. | `br1` |
+| `$KEY_CHAIN_SECRET_1` | **new** Secret of a key in an authentication key chain (`security authentication-key-chains key-chain <name> key <n> secret`). A credential: supply your own. Numbered `_1`, `_2`, … in source order. | `"<KEY_CHAIN_SECRET>"` |
+| `$KEY_CHAIN_SECRET_2` | **new** Secret of a key in an authentication key chain (`security authentication-key-chains key-chain <name> key <n> secret`). A credential: supply your own. Numbered `_1`, `_2`, … in source order. | `"<KEY_CHAIN_SECRET>"` |
+| `$KEY_CHAIN_SECRET_3` | **new** Secret of a key in an authentication key chain (`security authentication-key-chains key-chain <name> key <n> secret`). A credential: supply your own. Numbered `_1`, `_2`, … in source order. | `"<KEY_CHAIN_SECRET>"` |
+| `$MGMT_IFD` | **new** Management interface of the Routing Engine (for example `fxp0`, `em0` or `re0:mgmt-0`). | `re0:mgmt-0` |
+| `$MGMT_IFL` | **new** Management logical interface, unit included (for example the SNMP interface). | `fxp0.0` |
+| `$MGMT_V4_PFX` | **new** IPv4 address with prefix length on the management interface. | `10.216.160.9/21` |
+| `$PIC_PORT_1` | Port number on a PIC whose speed a chassis statement sets (`chassis fpc <n> pic <n> port <n>`). Numbered `_1`, `_2`, … in source order. | `1` |
+| `$PIC_PORT_2` | Port number on a PIC whose speed a chassis statement sets (`chassis fpc <n> pic <n> port <n>`). Numbered `_1`, `_2`, … in source order. | `3` |
+| `$PIC_SLOT` | PIC slot within an FPC. | `1` |
+
+## Interfaces
+
+| Variable | What it is | Example value |
+|---|---|---|
+| `$AC_ADDR_V4` | IPv4 address with prefix length on an attachment (access-facing) Layer 3 unit. | `23.23.23.23/24` |
+| `$AC_ADDR_V4_1` | IPv4 address with prefix length on an attachment (access-facing) Layer 3 unit. Numbered `_1`, `_2`, … in source order. | `10.0.1.2/30` |
+| `$AC_ADDR_V4_2` | IPv4 address with prefix length on an attachment (access-facing) Layer 3 unit. Numbered `_1`, `_2`, … in source order. | `10.1.2.2/30` |
+| `$AC_IFL` | Full logical attachment-circuit interface identifier, including its unit. | `et-0/0/12:2.501` |
+| `$AC_IFL_1` | Full logical attachment-circuit interface identifier, including its unit. Numbered `_1`, `_2`, … in source order. | `xe-1/0/8.1001` |
+| `$AC_IFL_2` | Full logical attachment-circuit interface identifier, including its unit. Numbered `_1`, `_2`, … in source order. | `xe-1/0/10.1001` |
+| `$AC_IFL_3` | Full logical attachment-circuit interface identifier, including its unit. Numbered `_1`, `_2`, … in source order. | `xe-1/1/0.1001` |
+| `$AC_IFL_A` | Attachment-circuit logical interface, one of a lettered set. | `ae2.1` |
+| `$AC_IFL_B` | Full logical attachment-circuit interface identifier, including its unit. | `xe-2/3/1.1` |
+| `$AC_INTF` | Attachment (access-facing) physical interface. | `xe-0/0/3:0.101` |
+| `$AE_BFD_PEER_V6` | **new** IPv6 address of the remote end of a LAG micro-BFD session (`bfd-liveness-detection neighbor` under `aggregated-ether-options`); here the loopback of the peer router. | `2001:db8:bad:cafe::1006:42` |
+| `$AE_BUNDLE` | Aggregated Ethernet interface (`ae<n>`), as configured and as its member ports name it (`802.3ad`). | `ae2` |
+| `$CORE_INTF` | Core- or fabric-facing interface; numbered `_1`, `_2`, … it is a logical interface (with unit) in a per-device form, in source order. | `et-0/0/12:2.10` |
+| `$CORE_V6_ADDR` | IPv6 address with prefix length on a core- or fabric-facing point-to-point link. | `2001:db8:beef::3660:36/120` |
+| `$DESCRIPTION` | Free-text `description` of an interface, unit or BGP neighbor. | `TO-CR1` |
+| `$DESCRIPTION_1` | Free-text `description` of an interface, unit or BGP neighbor. Numbered `_1`, `_2`, … in source order. | `CR1` |
+| `$DESCRIPTION_2` | Free-text `description` of an interface, unit or BGP neighbor. Numbered `_1`, `_2`, … in source order. | `CR2` |
+| `$DESCRIPTION_3` | Free-text `description` of an interface, unit or BGP neighbor. Numbered `_1`, `_2`, … in source order. | `AN3` |
+| `$DESCRIPTION_4` | Free-text `description` of an interface, unit or BGP neighbor. Numbered `_1`, `_2`, … in source order. | `AN1` |
+| `$DESCRIPTION_5` | Free-text `description` of an interface, unit or BGP neighbor. Numbered `_1`, `_2`, … in source order. | `AN2` |
+| `$ESI` | Ethernet segment identifier (10 octets) of a multihomed interface. | `00:11:11:11:11:11:11:11:14:e9` |
+| `$IFD` | Interface-device identifier, excluding a logical unit. | `et-0/0/19` |
+| `$IRB_ADDR` | IPv4 address with prefix length on an IRB unit: the Layer 3 gateway of a VLAN or bridge domain. | `10.101.6.1/30` |
+| `$IRB_IFL` | IRB logical interface (`irb.<unit>`): the Layer 3 interface of a VLAN or bridge domain, or a VRF member. | `irb.601` |
+| `$IRB_UNIT` | irb.X unit number for IRB integration. | `101` |
+| `$LACP_SYS_ID` | LACP system ID of an aggregated Ethernet bundle, shared by the multihoming peers of an ESI-LAG. | `00:00:00:00:00:01` |
+| `$LOOPBACK_ALT_V4_PFX` | Additional lo0 IPv4 address with prefix length, besides the primary (design) and management loopbacks. | `194.2.1.1/32` |
+| `$LOOPBACK_IFL` | Loopback logical interface (`lo0.<unit>`) listed in a routing instance. | `lo0.501` |
+| `$LOOPBACK_V4_PFX` | IPv4 address with prefix length on a loopback unit. | `192.168.6.1/32` |
+| `$LOOPBACK_V4_PFX_1` | IPv4 address with prefix length on a loopback unit. Numbered `_1`, `_2`, … in source order. | `127.0.0.64/32` |
+| `$LOOPBACK_V4_PFX_2` | IPv4 address with prefix length on a loopback unit. Numbered `_1`, `_2`, … in source order. | `10.255.164.46/32` |
+| `$LOOPBACK_V6_PFX` | IPv6 address with prefix length on a loopback unit. | `abcd::10:255:164:46/128` |
+| `$UNIT` | Logical-interface unit number, without the parent interface name. | `10` |
+| `$VLAN` | A single VLAN identifier. | `10` |
+| `$VLAN_BD` | VLAN identifier (`vlan-id`) of a VLAN or bridge-domain entry. | `101` |
+| `$VLAN_NAME` | Name of a VLAN under `vlans`, as defined and as referenced by a trunk member. | `BD-L3VPN-IRB-STATIC-FA000-1` |
+
+## IS-IS, SRv6 and routing options
+
+| Variable | What it is | Example value |
+|---|---|---|
+| `$ASN` | Local device autonomous-system number. | `65001` |
+| `$CLUSTER_ID` | Route-reflector cluster identifier (`cluster`) of an iBGP group. | `100.0.0.56` |
+| `$ISIS_NET` | ISIS NET (area + system-id) configured on lo0. | `47.0005.80ff.f800.0000.0108.0001.0102.5516.4046.00` |
+| `$LOCATOR_SUPERNET_1` | **new** IPv6 aggregate route that summarizes SRv6 locators (blocks of the 5f00::/16 locator space). Numbered `_1`, `_2`, … in source order. | `5f00:0::/32` |
+| `$LOCATOR_SUPERNET_2` | **new** IPv6 aggregate route that summarizes SRv6 locators (blocks of the 5f00::/16 locator space). Numbered `_1`, `_2`, … in source order. | `5f00:a0::/32` |
+| `$LOCATOR_SUPERNET_3` | **new** IPv6 aggregate route that summarizes SRv6 locators (blocks of the 5f00::/16 locator space). Numbered `_1`, `_2`, … in source order. | `5f00:b0::/32` |
+| `$LOOPBACK_SUPERNET` | IPv4 aggregate that contains the deployment's loopback `/32` addresses (loopback route-leak match). | `2001:db8:bad:cafe::1000:0/100` |
+| `$LOOPBACK_V6` | This PE's lo0 IPv6. | `2001:db8:bad:cafe::1000:36` |
+| `$PPLB_NAME` | Name of the per-packet load-balancing policy exported to the forwarding table. | `PS-LOAD-BALANCE` |
+| `$RD_SEED_AUTO` | Seed for automatic Route Distinguisher generation. | `8.8.8.8` |
+| `$ROUTER_ID` | Complete router identifier in IPv4 dotted-decimal form. | `10.255.164.46` |
+| `$ROUTE_TAG` | **new** Route tag that a routing policy sets or matches (`tag`). | `65001` |
+| `$ROUTE_TAG2` | **new** Second route tag of an aggregate route (`tag2`). | `0` |
+
+## BGP
+
+| Variable | What it is | Example value |
+|---|---|---|
+| `$ASN_INTER_AS` | Autonomous-system number of the inter-AS eBGP peers (the other AS of the design). | `65000` |
+| `$IBGP_PEER_V6` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. | `2001:db8:bad:cafe::1000:31` |
+| `$IBGP_PEER_V6_1` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. Numbered `_1`, `_2`, … in source order. | `2001:db8:bad:cafe::1000:56` |
+| `$IBGP_PEER_V6_2` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. Numbered `_1`, `_2`, … in source order. | `2001:db8:bad:cafe::1000:31` |
+| `$IBGP_PEER_V6_3` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. Numbered `_1`, `_2`, … in source order. | `2001:db8:bad:cafe::1006:42` |
+| `$IBGP_PEER_V6_4` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. Numbered `_1`, `_2`, … in source order. | `2001:db8:bad:cafe::1006:48` |
+| `$IBGP_PEER_V6_5` | **new** IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS. Numbered `_1`, `_2`, … in source order. | `2001:db8:bad:cafe::1006:98` |
+| `$INTER_AS_LOCAL_V6` | **new** Local IPv6 address (`local-address`) of an inter-AS eBGP session; here the address of the inter-AS link. | `2001:db8:beef::3660:36` |
+| `$INTER_AS_PEER_V6` | **new** IPv6 address of an inter-AS eBGP neighbor in the other autonomous system of the design (Option C); here the address of the peer on the inter-AS link. | `2001:db8:beef::3660:60` |
+| `$NEXT_HOP_V6` | Explicit IPv6 next hop set by a routing policy. | `2001:db8:bad:cafe::1000:36` |
+
+## Services: L3VPN, EVPN-VPWS and the CPE routing instances
+
+| Variable | What it is | Example value |
+|---|---|---|
+| `$ASN_CUSTOMER` | Customer-facing BGP peer autonomous-system number. | `65002` |
+| `$BD_NAME` | Name of a VLAN or bridge domain inside a routing instance (MAC-VRF or virtual switch), as defined and as a trunk member references it. | `BD-EVPN-VPWS-SA-STATIC-FA000-1` |
+| `$BGP_GROUP` | Name of a BGP peer group. | `TO-RT8` |
+| `$BGP_GROUP_1` | Name of a BGP peer group. Numbered `_1`, `_2`, … in source order. | `TO-AN2` |
+| `$BGP_GROUP_2` | Name of a BGP peer group. Numbered `_1`, `_2`, … in source order. | `TO-AN3` |
+| `$CE_PEER_V4` | IPv4 address of a VRF eBGP neighbor on the customer or external side. | `13.1.6.2` |
+| `$CE_PEER_V4_1` | IPv4 address of a VRF eBGP neighbor on the customer or external side. Numbered `_1`, `_2`, … in source order. | `10.1.2.1` |
+| `$CE_PEER_V4_2` | IPv4 address of a VRF eBGP neighbor on the customer or external side. Numbered `_1`, `_2`, … in source order. | `10.1.3.1` |
+| `$INSTANCE_NAME` | Identity stem of a service instance. | `EVPN-VPWS-AA-DYN-FA000-1` |
+| `$MICRO_DX2_SID` | **new** Static µDX2 SID function value of an EVPN-VPWS instance (`source-packet-routing srv6 locator <name> micro-dx2-sid <value>`). | `63901` |
+| `$PE_LOCAL_V4` | Local IPv4 address (`local-address`) of a VRF eBGP session toward the customer or external side. | `13.1.6.1` |
+| `$PE_LOCAL_V4_1` | Local IPv4 address (`local-address`) of a VRF eBGP session toward the customer or external side. Numbered `_1`, `_2`, … in source order. | `10.1.2.2` |
+| `$PE_LOCAL_V4_2` | Local IPv4 address (`local-address`) of a VRF eBGP session toward the customer or external side. Numbered `_1`, `_2`, … in source order. | `10.1.3.2` |
+| `$RD_SUB_ADMIN` | Route Distinguisher Administrator subfield. | `100.0.0.36` |
+| `$RD_SUB_ASSIGNED` | Route Distinguisher Assigned Number subfield. | `3001` |
+| `$RT_ID` | Route Target Assigned Number subfield. | `3001` |
+| `$VPWS_SVC_ID_LOCAL` | EVPN-VPWS local service-id. | `1` |
+| `$VPWS_SVC_ID_REMOTE` | EVPN-VPWS remote service-id. | `2` |

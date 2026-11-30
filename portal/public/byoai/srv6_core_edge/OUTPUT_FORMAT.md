@@ -1,6 +1,6 @@
 # Output Format
 
-This file is part of the [BYOAI](README.md) corpus. It defines the exact shape every generation must take. Bundled into [`jvd-srv6-snips.md`](jvd-srv6-snips.md) by `regenerate-bundle.sh`.
+This file is part of the [BYOAI](README.md) corpus. It defines the exact shape every generation must take. Bundled into `jvd-srv6-snips.md` by `regenerate-bundle.sh`.
 
 ## 1. `Inputs used:` block (always first)
 
@@ -9,22 +9,15 @@ Every generation begins with a YAML comment block listing **every** value picked
 ```yaml
 # Inputs used:
 # mode: auto                   # or "interview"
-# form: as-deployed            # or "minimum" or "with-overlay"
+# form: minimum
 # devices:
-#   pe1: { name: <hostname>, os: <junos|evo>, loopback6: <addr>, locator: <SL-FA-000|128|129> }
-#   pe2: { ... }
+#   edge2: { name: <hostname>, os: junos }
+#   br1: { name: <hostname>, os: evo }
 # services:
-#   - { kind: <l3vpn-srv6|evpn-vpws-srv6|l3vpn-evpn-t5-srv6|cpe-virtual-router>,
-#       count: <int>,
-#       vpn_id: <int>,
-#       rd_seed: <pe-v4-loopback>,
-#       rt: <target:AS:VPN_ID>,
-#       locator: <SL-FA-000|128|129>,
-#       esi: <hex>,              # for evpn-vpws-srv6
-#       attachment: <pe-ce-direct|pe-ce-irb|cpe-attachment> }
+#   - { kind: <l3vpn-fa000-dynamic-sid|l3vpn-fa000-dynamic-sid-irb|l3vpn-fa000-static-sid|l3vpn-fa000-static-sid-irb|l3vpn-fa128-dynamic-sid|l3vpn-fa128-dynamic-sid-irb|l3vpn-fa128-static-sid|l3vpn-fa128-static-sid-irb|l3vpn-fa129-dynamic-sid|l3vpn-fa129-dynamic-sid-irb|l3vpn-fa129-static-sid|l3vpn-fa129-static-sid-irb|l3vpn-evpn-type-5|l3vpn-evpn-type-5-ebgp-ce|evpn-vpws-fa000-dynamic-sid|evpn-vpws-fa000-static-sid|evpn-vpws-fa128-dynamic-sid|evpn-vpws-fa128-static-sid|evpn-vpws-fa129-dynamic-sid|evpn-vpws-fa129-static-sid|cpe-vr-ebgp|cpe-vr-ebgp-irb|cpe-vr-ebgp-evpn-type-5|srv6-locators|isis-srv6|srv6-dynamic-tunnels|bgp-route-reflector|bgp-rr-client|bgp-inter-as-option-c>,
+#       values: { <$VAR>: <value>, ... } }
 # snips_used:
-#   - junos/services/l3vpn-srv6-vrf.conf
-#   - evo/services/l3vpn-srv6-vrf.conf
+#   - junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf
 #   - ...
 ```
 
@@ -43,18 +36,17 @@ Each device block starts with a `# device:` label and groups its snips with `/* 
 <rendered config block>
 ```
 
-Drop the leading C-style `/* … */` doc header from each snip when emitting. Keep one `/* snips/<path> */` line as the section comment. Reference apply-groups via `apply-groups [ NAME ];` rather than expanding them inline, unless the user asks for flattened config.
+Drop the leading C-style `/* … */` documentation header from each snip when emitting. Keep one `/* snips/<path> */` line as the section comment. Use the snip under the device's own OS folder (`junos/` or `evo/` for br1).
 
 ## 3. `Notes:` section (always last)
 
 Bullets covering:
 
-- Snips intentionally omitted (and why).
-- Inputs defaulted because the user did not provide them.
-- Cross-PE consistency the user must verify (route-targets, VPWS service-ids, ESI values, SRv6 locators).
-- Anything by-pattern rather than validated on that exact device (e.g. a user-supplied hostname not in any snip's `Seen on:` list).
-- **EVO scope:** `br1_ptx10002-36qdd` is the only EVO device and runs **L3VPN-SRv6 only** — EVPN-VPWS, EVPN Type-5, and CPE virtual-router are Junos-only. Flag if the user asks for an EVPN service on EVO.
-- **Overlay assumption:** for `minimum`, remind that `advertise-srv6-service` / `accept-srv6-service` must already be active on the PE's iBGP-to-RR group.
+- The prerequisites the device must already run: the snip's `Pair with:` entries, the applicable entries of its Needs list and the requirements TIERS.md lists under the Blocked entry for that device. Name them; do not render them.
+- What is not included: the snip's "Not included" references (on edge2, units of the unconfigured ports et-5/0/0, et-5/0/7 and et-0/0/6), with the Report link.
+- Inputs defaulted because the user did not provide them; credentials are never defaulted.
+- Cross-device consistency the user must verify: both ends of an L3VPN or EVPN-VPWS service use the same route target and the same Flex-Algo; the two ends of an EVPN-VPWS service swap the local and remote service identifiers; the SRv6 locators of a router are unique to it; the inter-AS Option C neighbors and AS numbers match between the border routers and the MSE routers; the key-chain secrets match on both ends of a session.
+- Anything that is by-pattern rather than validated on that exact device.
 
 ## Refusal
 

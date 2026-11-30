@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "seenOnValidation": "complete",
+  "countValidation": "complete",
+  "peersValidation": "partial",
+  "osScopedMirrors": [
+    {
+      "junos": "junos/chassis/aggregated-devices-ethernet.conf",
+      "evo": "evo/chassis/aggregated-devices-ethernet.conf"
+    },
+    {
+      "junos": "junos/chassis/dump-on-panic.conf",
+      "evo": "evo/chassis/dump-on-panic.conf"
+    },
+    {
+      "junos": "junos/chassis/network-services-enhanced-ip.conf",
+      "evo": "evo/chassis/network-services-enhanced-ip.conf"
+    },
+    {
+      "junos": "junos/groups/gr-bgp-br-mse.conf",
+      "evo": "evo/groups/gr-bgp-br-mse.conf"
+    },
+    {
+      "junos": "junos/groups/gr-core-intf-ipv6-br1-mse1.conf",
+      "evo": "evo/groups/gr-core-intf-ipv6-br1-mse1.conf"
+    },
+    {
+      "junos": "junos/groups/gr-isis-ipv6-br-cr-edge-mse.conf",
+      "evo": "evo/groups/gr-isis-ipv6-br-cr-edge-mse.conf"
+    },
+    {
+      "junos": "junos/groups/gr-l3vpn-br-edge.conf",
+      "evo": "evo/groups/gr-l3vpn-br-edge.conf"
+    },
+    {
+      "junos": "junos/groups/gr-srv6.conf",
+      "evo": "evo/groups/gr-srv6.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-core-gr-core-intf-ipv6-description.conf",
+      "evo": "evo/interfaces/ifd-core-gr-core-intf-ipv6-description.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifd-flexible-ethernet-services.conf",
+      "evo": "evo/interfaces/ifd-flexible-ethernet-services.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-core-vlan-iso-inet6.conf",
+      "evo": "evo/interfaces/ifl-core-vlan-iso-inet6.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-irb-inet.conf",
+      "evo": "evo/interfaces/ifl-irb-inet.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-lo0-unit-0-inet6.conf",
+      "evo": "evo/interfaces/ifl-lo0-unit-0-inet6.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-loopback-inet.conf",
+      "evo": "evo/interfaces/ifl-loopback-inet.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-vlan-bridge.conf",
+      "evo": "evo/interfaces/ifl-vlan-bridge.conf"
+    },
+    {
+      "junos": "junos/interfaces/ifl-vlan-inet.conf",
+      "evo": "evo/interfaces/ifl-vlan-inet.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-loopback-65000.conf",
+      "evo": "evo/policy-options/community/cm-loopback-65000.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-loopback-65001.conf",
+      "evo": "evo/policy-options/community/cm-loopback-65001.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-no-advertise.conf",
+      "evo": "evo/policy-options/community/cm-no-advertise.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-test1-br1-br2.conf",
+      "evo": "evo/policy-options/community/cm-test1-br1-br2.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/cm-test2-br1-br2.conf",
+      "evo": "evo/policy-options/community/cm-test2-br1-br2.conf"
+    },
+    {
+      "junos": "junos/policy-options/community/rt-srv6.conf",
+      "evo": "evo/policy-options/community/rt-srv6.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/per-packet-load-balance-no-term.conf",
+      "evo": "evo/policy-options/policy-statement/per-packet-load-balance-no-term.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-ebgp-imp-br1-br2.conf",
+      "evo": "evo/policy-options/policy-statement/ps-ebgp-imp-br1-br2.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-ebgp-nhs.conf",
+      "evo": "evo/policy-options/policy-statement/ps-ebgp-nhs.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-ebgp-srv6-exp-br1-br2.conf",
+      "evo": "evo/policy-options/policy-statement/ps-ebgp-srv6-exp-br1-br2.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-ibgp-srv6-imp.conf",
+      "evo": "evo/policy-options/policy-statement/ps-ibgp-srv6-imp.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-local-loopback.conf",
+      "evo": "evo/policy-options/policy-statement/ps-local-loopback.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-remote-loopbacks.conf",
+      "evo": "evo/policy-options/policy-statement/ps-remote-loopbacks.conf"
+    },
+    {
+      "junos": "junos/policy-options/policy-statement/ps-vpn-srv6-br1-cr1-cr2.conf",
+      "evo": "evo/policy-options/policy-statement/ps-vpn-srv6-br1-cr1-cr2.conf"
+    },
+    {
+      "junos": "junos/protocols/bgp-global-srv6-br1-br2.conf",
+      "evo": "evo/protocols/bgp-global-srv6-br1-br2.conf"
+    },
+    {
+      "junos": "junos/protocols/bgp-group-gr-ebgp-as65000-srv6.conf",
+      "evo": "evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf"
+    },
+    {
+      "junos": "junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf",
+      "evo": "evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf"
+    },
+    {
+      "junos": "junos/protocols/isis-interface.conf",
+      "evo": "evo/protocols/isis-interface.conf"
+    },
+    {
+      "junos": "junos/protocols/isis-loopback-passive.conf",
+      "evo": "evo/protocols/isis-loopback-passive.conf"
+    },
+    {
+      "junos": "junos/protocols/lldp-interface-management-disable.conf",
+      "evo": "evo/protocols/lldp-interface-management-disable.conf"
+    },
+    {
+      "junos": "junos/protocols/lldp-port-id-interface-name-interface-all.conf",
+      "evo": "evo/protocols/lldp-port-id-interface-name-interface-all.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "evo": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf"
+    },
+    {
+      "junos": "junos/routing-options/autonomous-system.conf",
+      "evo": "evo/routing-options/autonomous-system.conf"
+    },
+    {
+      "junos": "junos/routing-options/flex-algorithm-128-delay-metric.conf",
+      "evo": "evo/routing-options/flex-algorithm-128-delay-metric.conf"
+    },
+    {
+      "junos": "junos/routing-options/flex-algorithm-129-te-metric.conf",
+      "evo": "evo/routing-options/flex-algorithm-129-te-metric.conf"
+    },
+    {
+      "junos": "junos/routing-options/flex-algorithm-132.conf",
+      "evo": "evo/routing-options/flex-algorithm-132.conf"
+    },
+    {
+      "junos": "junos/routing-options/flex-algorithm-133.conf",
+      "evo": "evo/routing-options/flex-algorithm-133.conf"
+    },
+    {
+      "junos": "junos/routing-options/ipv6-router-id.conf",
+      "evo": "evo/routing-options/ipv6-router-id.conf"
+    },
+    {
+      "junos": "junos/routing-options/protect-core.conf",
+      "evo": "evo/routing-options/protect-core.conf"
+    },
+    {
+      "junos": "junos/routing-options/resolution-preserve-nexthop-hierarchy.conf",
+      "evo": "evo/routing-options/resolution-preserve-nexthop-hierarchy.conf"
+    },
+    {
+      "junos": "junos/routing-options/rib-group-remote-loopbacks-mse.conf",
+      "evo": "evo/routing-options/rib-group-remote-loopbacks-mse.conf"
+    },
+    {
+      "junos": "junos/routing-options/rib-inet3-protect-core.conf",
+      "evo": "evo/routing-options/rib-inet3-protect-core.conf"
+    },
+    {
+      "junos": "junos/routing-options/rib-inet6-0-aggregates-locator-blocks.conf",
+      "evo": "evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf"
+    },
+    {
+      "junos": "junos/routing-options/rib-inet6-3-protect-core.conf",
+      "evo": "evo/routing-options/rib-inet6-3-protect-core.conf"
+    },
+    {
+      "junos": "junos/routing-options/route-distinguisher-id.conf",
+      "evo": "evo/routing-options/route-distinguisher-id.conf"
+    },
+    {
+      "junos": "junos/routing-options/router-id.conf",
+      "evo": "evo/routing-options/router-id.conf"
+    },
+    {
+      "junos": "junos/routing-options/transport-class-auto-create-128-129-131-132-133.conf",
+      "evo": "evo/routing-options/transport-class-auto-create-128-129-131-132-133.conf"
+    },
+    {
+      "junos": "junos/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf",
+      "evo": "evo/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf"
+    },
+    {
+      "junos": "junos/system/ports-console-log-out.conf",
+      "evo": "evo/system/ports-console-log-out.conf"
+    }
+  ],
+  "dependencyContractVersion": 3
+}

@@ -1319,6 +1319,90 @@
       "example": "10.92.236.2",
       "notes": "Registered on 2026-11-26; introduced by Scale-Out IPsec. Name and intent approved by Kevin Brown, 2026-11-26.",
       "establishedFrom": "security/scale_out_ipsec/configuration/snips/junos/system/name-server-2-servers.conf"
+    },
+    "AE_BFD_PEER_V6": {
+      "intent": "IPv6 address of the remote end of a LAG micro-BFD session (`bfd-liveness-detection neighbor` under `aggregated-ether-options`); here the loopback of the peer router.",
+      "use": "Used by `junos/interfaces/ifd-ae-core-micro-bfd.conf`.",
+      "example": "2001:db8:bad:cafe::1006:42",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/junos/interfaces/ifd-ae-core-micro-bfd.conf"
+    },
+    "IBGP_PEER_V6": {
+      "intent": "IPv6 address of an internal BGP neighbor (a loopback): a route reflector, a route-reflector client or another iBGP peer of the same AS.",
+      "use": "Used by 9 snippets, for example `evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf`.",
+      "example": "2001:db8:bad:cafe::1000:56",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf"
+    },
+    "INTER_AS_LOCAL_V6": {
+      "intent": "Local IPv6 address (`local-address`) of an inter-AS eBGP session; here the address of the inter-AS link.",
+      "use": "Used by 4 snippets, for example `evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf`.",
+      "example": "2001:db8:beef::3660:36",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf"
+    },
+    "INTER_AS_PEER_V6": {
+      "intent": "IPv6 address of an inter-AS eBGP neighbor in the other autonomous system of the design (Option C); here the address of the peer on the inter-AS link.",
+      "use": "Used by 4 snippets, for example `evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf`.",
+      "example": "2001:db8:beef::3660:60",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf"
+    },
+    "KEY_CHAIN_SECRET": {
+      "intent": "Secret of a key in an authentication key chain (`security authentication-key-chains key-chain <name> key <n> secret`). A credential: supply your own.",
+      "use": "Numbered _1.._n in source order. Used by 3 snippets, for example `evo/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf`.",
+      "example": "\"<KEY_CHAIN_SECRET>\"",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/security/authentication-key-chains-kc-bgp-kc-ebgp-kc-isis.conf"
+    },
+    "LOCATOR_SUPERNET": {
+      "intent": "IPv6 aggregate route that summarizes SRv6 locators (blocks of the 5f00::/16 locator space).",
+      "use": "Numbered _1.._n in source order. Used by 2 snippets, for example `evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf`.",
+      "example": "5f00:0::/32",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf"
+    },
+    "MGMT_IFD": {
+      "intent": "Management interface of the Routing Engine (for example `fxp0`, `em0` or `re0:mgmt-0`).",
+      "use": "Used by 4 snippets, for example `evo/protocols/lldp-interface-management-disable.conf`.",
+      "example": "re0:mgmt-0",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/protocols/lldp-interface-management-disable.conf"
+    },
+    "MGMT_IFL": {
+      "intent": "Management logical interface, unit included (for example the SNMP interface).",
+      "use": "Used by `junos/groups/global-br-cpe-cr-edge-mse.conf`.",
+      "example": "fxp0.0",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/junos/groups/global-br-cpe-cr-edge-mse.conf"
+    },
+    "MGMT_V4_PFX": {
+      "intent": "IPv4 address with prefix length on the management interface.",
+      "use": "Used by 2 snippets, for example `junos/groups/re0.conf`.",
+      "example": "10.216.160.9/21",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/junos/groups/re0.conf"
+    },
+    "MICRO_DX2_SID": {
+      "intent": "Static µDX2 SID function value of an EVPN-VPWS instance (`source-packet-routing srv6 locator <name> micro-dx2-sid <value>`).",
+      "use": "Used by 3 snippets, for example `junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf`.",
+      "example": "63901",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf"
+    },
+    "ROUTE_TAG": {
+      "intent": "Route tag that a routing policy sets or matches (`tag`).",
+      "use": "Used by 4 snippets, for example `evo/policy-options/policy-statement/ps-ebgp-nhs.conf`.",
+      "example": "65001",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/policy-options/policy-statement/ps-ebgp-nhs.conf"
+    },
+    "ROUTE_TAG2": {
+      "intent": "Second route tag of an aggregate route (`tag2`).",
+      "use": "Used by 2 snippets, for example `evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf`.",
+      "example": "0",
+      "notes": "Registered on 2026-11-29; introduced by SRv6 Core/Edge Service Provider. Mirrors the Junos tag2 statement; not a numbered instance (those use _1, _2). Name and intent approved by Kevin Brown, 2026-11-30.",
+      "establishedFrom": "service_provider/srv6_core_edge/configuration/snips/evo/routing-options/rib-inet6-0-aggregates-locator-blocks.conf"
     }
   },
   "notes": [

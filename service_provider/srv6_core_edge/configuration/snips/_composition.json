@@ -1,0 +1,2881 @@
+{
+  "schemaVersion": 1,
+  "jvd": "srv6_core_edge",
+  "description": "Canonical machine-readable composition matrix. Authored service forms, non-service asks and the device role vocabulary; this JVD declares no role bindings or capability selectors. The dependency-contract projection is written by the build tooling.",
+  "forms": [
+    {
+      "id": "l3vpn-fa000-dynamic-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa000-dynamic-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-0 (IGP metric) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-0-igp-metric-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa000-dynamic-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa000-dynamic-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-0 (IGP metric) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-0-igp-metric-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa000-static-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa000-static-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-0 (IGP metric) with a static µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-0-igp-metric-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa000-static-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa000-static-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-0 (IGP metric) with a static µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-0-igp-metric-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa128-dynamic-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa128-dynamic-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-128 (delay) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-128-delay-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa128-dynamic-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa128-dynamic-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-128 (delay) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-128-delay-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa128-static-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa128-static-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-128 (delay) with a static µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-128-delay-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa128-static-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa128-static-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-128 (delay) with a static µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-128-delay-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa129-dynamic-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa129-dynamic-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-129 (TE) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-129-te-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa129-dynamic-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa129-dynamic-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-129 (TE) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-129-te-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa129-static-sid",
+      "family": "l3vpn",
+      "form": "l3vpn-fa129-static-sid",
+      "aliases": [
+        "L3VPN over SRv6 on FA-129 (TE) with a static µDT46 SID and eBGP to the CE on a direct attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-129-te-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-a-direct-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-fa129-static-sid-irb",
+      "family": "l3vpn",
+      "form": "l3vpn-fa129-static-sid-irb",
+      "aliases": [
+        "L3VPN over SRv6 on FA-129 (TE) with a static µDT46 SID and eBGP to the CE on an IRB attachment"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB unit and its bridge domain toward the CE, the VRF loopback unit, the configuration group GR-L3VPN and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP",
+        "$CE_PEER_V4",
+        "$IRB_IFL",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$ROUTER_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#l3vpn-over-srv6-on-fa-129-te-with-a-static-µdt46-sid-and-ebgp-to-the-ce-on-an-irb-attachment",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-evpn-type-5",
+      "family": "l3vpn",
+      "form": "l3vpn-evpn-type-5",
+      "aliases": [
+        "EVPN Type 5 VRF over SRv6 on FA-0 with a dynamic µDT46 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit, the configuration group GR-L3VPN and the FA-0 SRv6 locator.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_IFL",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-type-5-vrf-over-srv6-on-fa-0-with-a-dynamic-µdt46-sid",
+      "status": "supported"
+    },
+    {
+      "id": "l3vpn-evpn-type-5-ebgp-ce",
+      "family": "l3vpn",
+      "form": "l3vpn-evpn-type-5-ebgp-ce",
+      "aliases": [
+        "EVPN Type 5 VRF over SRv6 on FA-0 with a dynamic µDT46 SID and eBGP to the CE"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+          "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit toward the CE, the configuration group GR-L3VPN and the FA-0 SRv6 locator.",
+      "userInputs": [
+        "$AC_IFL",
+        "$AC_IFL_1",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$CE_PEER_V4",
+        "$INSTANCE_NAME",
+        "$LOOPBACK_IFL",
+        "$PE_LOCAL_V4",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-type-5-vrf-over-srv6-on-fa-0-with-a-dynamic-µdt46-sid-and-ebgp-to-the-ce",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa000-dynamic-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa000-dynamic-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-0 (IGP metric) with a dynamic µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-0-igp-metric-with-a-dynamic-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa000-static-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa000-static-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-0 (IGP metric) with a static µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$MICRO_DX2_SID",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-0-igp-metric-with-a-static-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa128-dynamic-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa128-dynamic-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-128 (delay) with a dynamic µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-128-delay-with-a-dynamic-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa128-static-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa128-static-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-128 (delay) with a static µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$MICRO_DX2_SID",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-128-delay-with-a-static-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa129-dynamic-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa129-dynamic-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-129 (TE) with a dynamic µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-129-te-with-a-dynamic-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "evpn-vpws-fa129-static-sid",
+      "family": "evpn-vpws",
+      "form": "evpn-vpws-fa129-static-sid",
+      "aliases": [
+        "EVPN-VPWS (E-Line) over SRv6 on FA-129 (TE) with a static µDX2 SID"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The attachment-circuit unit (VLAN CCC, with its Ethernet segment for multihoming) and the SRv6 locator of the Flex-Algo.",
+      "userInputs": [
+        "$AC_IFL",
+        "$INSTANCE_NAME",
+        "$MICRO_DX2_SID",
+        "$RD_SUB_ADMIN",
+        "$RD_SUB_ASSIGNED",
+        "$RT_ID",
+        "$VPWS_SVC_ID_LOCAL",
+        "$VPWS_SVC_ID_REMOTE"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#evpn-vpws-e-line-over-srv6-on-fa-129-te-with-a-static-µdx2-sid",
+      "status": "supported"
+    },
+    {
+      "id": "cpe-vr-ebgp",
+      "family": "cpe",
+      "form": "cpe-vr-ebgp",
+      "aliases": [
+        "CPE virtual router with eBGP to the PE over direct attachments"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The CPE attachment units toward the PE and the export policy EXPORT-TO-EBGP.",
+      "userInputs": [
+        "$AC_IFL_1",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP_1",
+        "$CE_PEER_V4_1",
+        "$INSTANCE_NAME",
+        "$PE_LOCAL_V4_1"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#cpe-virtual-router-with-ebgp-to-the-pe-over-direct-attachments",
+      "status": "supported"
+    },
+    {
+      "id": "cpe-vr-ebgp-irb",
+      "family": "cpe",
+      "form": "cpe-vr-ebgp-irb",
+      "aliases": [
+        "CPE virtual router with eBGP to the PE over IRB attachments"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The IRB units and bridge domains toward the PE and the export policy EXPORT-TO-EBGP.",
+      "userInputs": [
+        "$AC_IFL_1",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$BGP_GROUP_1",
+        "$CE_PEER_V4_1",
+        "$INSTANCE_NAME",
+        "$PE_LOCAL_V4_1"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#cpe-virtual-router-with-ebgp-to-the-pe-over-irb-attachments",
+      "status": "supported"
+    },
+    {
+      "id": "cpe-vr-ebgp-evpn-type-5",
+      "family": "cpe",
+      "form": "cpe-vr-ebgp-evpn-type-5",
+      "aliases": [
+        "CPE virtual router with eBGP to the PE for an EVPN Type 5 VRF"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The CPE attachment units toward the PE and the export policy EXPORT-TO-EBGP.",
+      "userInputs": [
+        "$AC_IFL_1",
+        "$ASN",
+        "$ASN_CUSTOMER",
+        "$CE_PEER_V4",
+        "$INSTANCE_NAME",
+        "$PE_LOCAL_V4"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#cpe-virtual-router-with-ebgp-to-the-pe-for-an-evpn-type-5-vrf",
+      "status": "supported"
+    },
+    {
+      "id": "srv6-locators",
+      "family": "transport",
+      "form": "srv6-locators",
+      "aliases": [
+        "SRv6 micro-SID blocks and locators of a router"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-options/srv6-locators-br2.conf",
+          "junos/routing-options/srv6-locators-cr1.conf",
+          "junos/routing-options/srv6-locators-cr2.conf",
+          "junos/routing-options/srv6-locators-edge1.conf",
+          "junos/routing-options/srv6-locators-edge2.conf",
+          "junos/routing-options/srv6-locators-edge3.conf",
+          "junos/routing-options/srv6-locators-mse1.conf",
+          "junos/routing-options/srv6-locators-mse2.conf"
+        ],
+        "evo": [
+          "evo/routing-options/srv6-locators-br1.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The configuration group GR-SRV6, which the stanza applies; the locator prefixes are those of the router.",
+      "userInputs": [],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#srv6-micro-sid-blocks-and-locators-of-a-router",
+      "status": "supported"
+    },
+    {
+      "id": "isis-srv6",
+      "family": "transport",
+      "form": "isis-srv6",
+      "aliases": [
+        "IS-IS SRv6 locator advertisement with Flexible Algorithms"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf",
+          "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+          "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf"
+        ],
+        "evo": [
+          "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The SRv6 locators of the router and the Flex-Algo definitions.",
+      "userInputs": [],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#is-is-srv6-locator-advertisement-with-flexible-algorithms",
+      "status": "supported"
+    },
+    {
+      "id": "srv6-dynamic-tunnels",
+      "family": "transport",
+      "form": "srv6-dynamic-tunnels",
+      "aliases": [
+        "SRv6 dynamic tunnels for SID resolution over BGP-learned locators"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/routing-options/dynamic-tunnels-srv6-br2.conf",
+          "junos/routing-options/dynamic-tunnels-srv6-mse1-mse2.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The IPv6 loopback that sources the tunnels.",
+      "userInputs": [
+        "$LOOPBACK_V6"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#srv6-dynamic-tunnels-for-sid-resolution-over-bgp-learned-locators",
+      "status": "supported"
+    },
+    {
+      "id": "bgp-route-reflector",
+      "family": "bgp",
+      "form": "bgp-route-reflector",
+      "aliases": [
+        "iBGP route reflector group for the SRv6 services"
+      ],
+      "osMode": "Junos",
+      "entry": {
+        "junos": [
+          "junos/protocols/bgp-group-gr-ibgp-rr-clients-srv6.conf"
+        ],
+        "evo": []
+      },
+      "pairedConstructs": [],
+      "attachment": "The global BGP settings of the router, which apply the configuration group GR-BGP, and the IPv6 loopback.",
+      "userInputs": [
+        "$CLUSTER_ID",
+        "$DESCRIPTION_1",
+        "$IBGP_PEER_V6_1",
+        "$LOOPBACK_V6"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#ibgp-route-reflector-group-for-the-srv6-services",
+      "status": "supported"
+    },
+    {
+      "id": "bgp-rr-client",
+      "family": "bgp",
+      "form": "bgp-rr-client",
+      "aliases": [
+        "iBGP session to the route reflectors for the SRv6 services"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf",
+          "junos/protocols/bgp-group-gr-ibgp-to-rr-srv6-edge1-edge2-edge3.conf"
+        ],
+        "evo": [
+          "evo/protocols/bgp-group-gr-ibgp-to-rr-srv6-br1-br2.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The global BGP settings of the router, which apply the configuration group GR-BGP, and the IPv6 loopback.",
+      "userInputs": [
+        "$DESCRIPTION_1",
+        "$IBGP_PEER_V6_1",
+        "$LOOPBACK_V6"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#ibgp-session-to-the-route-reflectors-for-the-srv6-services",
+      "status": "supported"
+    },
+    {
+      "id": "bgp-inter-as-option-c",
+      "family": "bgp",
+      "form": "bgp-inter-as-option-c",
+      "aliases": [
+        "Inter-AS Option C multihop eBGP for the SRv6 services"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/protocols/bgp-group-gr-ebgp-as65000-srv6.conf",
+          "junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse1.conf",
+          "junos/protocols/bgp-group-gr-ebgp-as65001-srv6-mse2.conf"
+        ],
+        "evo": [
+          "evo/protocols/bgp-group-gr-ebgp-as65000-srv6.conf"
+        ]
+      },
+      "pairedConstructs": [],
+      "attachment": "The global BGP settings of the router, which apply the configuration group GR-BGP, the inter-AS link unit and the import, export and next-hop policies the group names.",
+      "userInputs": [
+        "$ASN_INTER_AS",
+        "$DESCRIPTION",
+        "$INTER_AS_LOCAL_V6",
+        "$INTER_AS_PEER_V6"
+      ],
+      "tiers": [
+        "minimum",
+        "self-contained",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#inter-as-option-c-multihop-ebgp-for-the-srv6-services",
+      "status": "supported"
+    }
+  ],
+  "nonServiceAsks": [
+    {
+      "id": "device-baseline",
+      "aliases": [
+        "Build the validated baseline for <device>"
+      ],
+      "status": "incomplete",
+      "reason": "Device baseline is the as-deployed tier, which has no resolvable service/device tuple in TIERS."
+    }
+  ],
+  "roles": {
+    "br": "Border Router (BR)",
+    "cr": "Core Router (CR)",
+    "edge": "Edge (PE)",
+    "mse": "Multi-Service Edge (MSE)",
+    "cpe": "CPE (helper)"
+  },
+  "occurrenceEntrySets": {
+    "dependency:evo/routing-options/flex-algorithm-128-delay-metric.conf:source-isis-flex-algorithm": [
+      "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf"
+    ],
+    "dependency:evo/routing-options/flex-algorithm-129-te-metric.conf:source-isis-flex-algorithm": [
+      "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf"
+    ],
+    "dependency:evo/routing-options/flex-algorithm-132.conf:source-isis-flex-algorithm": [
+      "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf"
+    ],
+    "dependency:evo/routing-options/flex-algorithm-133.conf:source-isis-flex-algorithm": [
+      "evo/protocols/isis-srv6-3003-locators-5-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-128-delay-metric-spf.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-128-delay-metric.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-129-te-metric-spf.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-129-te-metric.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-131-igp-metric-spf.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-131.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-132-delay-metric-spf.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-132.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-133-te-metric-spf.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ],
+    "dependency:junos/routing-options/flex-algorithm-133.conf:source-isis-flex-algorithm": [
+      "junos/protocols/isis-srv6-3-locators-2-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3-locators-5-flex-algorithms.conf",
+      "junos/protocols/isis-srv6-3003-locators-2-flex-algorithms.conf"
+    ]
+  },
+  "dependencyContract": {
+    "schemaVersion": 3,
+    "authority": "approved-declaration",
+    "sha256": "f1742d38c41ef4a3756ba233b5bc49d8c02255986a1d256726090a72ce469fed"
+  },
+  "occurrenceBindings": [
+    {
+      "consumer": "evo/groups/apply-global-one.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "evo/groups/global-br1.conf"
+      ],
+      "slots": [
+        "$GROUP_A"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-core-vlan-iso-inet6.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-unit-0-inet-inet6-filter-input.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-core-gr-core-intf-ipv6-description.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-bridge.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/interfaces/ifl-vlan-inet.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "evo/interfaces/ifd-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/protocols/isis-interface-hello-padding-disable-point-to-point.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-core-vlan-iso-inet6.conf"
+      ],
+      "slots": [
+        "$CORE_INTF"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/protocols/isis-interface.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifd-core-gr-core-intf-ipv6-description-unit-0.conf",
+        "evo/interfaces/ifd-core-gr-core-intf-ipv6-description.conf",
+        "evo/interfaces/ifl-unit-0-inet-inet6-filter-input.conf"
+      ],
+      "slots": [
+        "$CORE_INTF"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-loopback-inet.conf",
+        "evo/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "evo/vlans/vlan-interface-l3-interface.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "evo/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "evo/interfaces/ifl-irb-inet.conf",
+        "evo/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "evo/routing-options/forwarding-table-srv6-chain-merge-export-chained-composite-l3vpn-br1.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "evo/policy-options/policy-statement/per-packet-load-balance-no-term.conf"
+      ],
+      "slots": [
+        "$PPLB_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/bridge-domains/bd-vlan-3-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2",
+        "$AC_IFL_3"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/bridge-domains/bridge-domain-irb.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-vlan-bridge.conf"
+      ],
+      "slots": [
+        "$AC_INTF",
+        "irb.$IRB_UNIT"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/bridge-domains/bridge-domain-vlan-2-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-bridge.conf"
+      ],
+      "slots": [
+        "$AC_IFL_A",
+        "$AC_IFL_B"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/groups/apply-global-three.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/global-br-cpe-cr-edge-mse.conf",
+        "junos/groups/global-cpe4-mse1.conf",
+        "junos/groups/re0.conf",
+        "junos/groups/re1.conf"
+      ],
+      "slots": [
+        "$GROUP_A",
+        "$GROUP_B",
+        "$GROUP_C"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/groups/apply-global-two.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/global-br-cpe-cr-edge-mse.conf",
+        "junos/groups/global-cpe2.conf",
+        "junos/groups/global-cpe4-mse1.conf",
+        "junos/groups/global-edge1.conf",
+        "junos/groups/re0.conf"
+      ],
+      "slots": [
+        "$GROUP_A",
+        "$GROUP_B"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifd-ae-core-micro-bfd.conf",
+      "kind": "lag-member",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-lag-member-gigether.conf"
+      ],
+      "slots": [
+        "@source:lag-member"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifd-ae-description-flexible-lacp-fast-system-id.conf",
+      "kind": "lag-member",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-lag-member-gigether.conf"
+      ],
+      "slots": [
+        "@source:lag-member"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifd-ae-flexible-lacp-fast.conf",
+      "kind": "lag-member",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-lag-member-gigether.conf"
+      ],
+      "slots": [
+        "@source:lag-member"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifd-core-gr-core-intf-ipv6-description.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-core-intf-ipv6-br-cr-edge-mse.conf",
+        "junos/groups/gr-core-intf-ipv6-br1-mse1.conf"
+      ],
+      "slots": [
+        "GR-CORE-INTF-IPV6"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-core-vlan-iso-inet6.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services-description.conf",
+        "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf",
+        "junos/interfaces/ifd-vlan-tagging.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-lo0-unit-0-inet6.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-core-gr-core-intf-ipv6-description.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-ae-flexible-lacp-fast.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services-description.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services-speed-10g.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services.conf",
+        "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-bridge.conf",
+      "kind": "lag-member",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-lag-member-gigether.conf"
+      ],
+      "slots": [
+        "@source:lag-member"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-ae-description-flexible-lacp-fast-system-id.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+      "kind": "lag-member",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-lag-member-gigether.conf"
+      ],
+      "slots": [
+        "@source:lag-member"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services-description-speed-10g.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services-description.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-inet-description.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services-speed-10g.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-inet-two-addresses.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services.conf",
+        "junos/interfaces/ifd-flexible-vlan-tagging.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan-inet.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services-description.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services-speed-10g.conf",
+        "junos/interfaces/ifd-flexible-ethernet-services.conf",
+        "junos/interfaces/ifd-flexible-vlan-tagging.conf",
+        "junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/interfaces/ifl-vlan.conf",
+      "kind": "interface-parent",
+      "scope": "object",
+      "providers": [
+        "junos/interfaces/ifd-flexible-ethernet-services.conf"
+      ],
+      "slots": [
+        "@source:interface-parent"
+      ],
+      "presence": "conditional",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/policy-options/policy-statement/ps-ebgp-nhs.conf",
+      "kind": "community",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/community/cm-test1-br1-br2.conf",
+        "junos/policy-options/community/cm-test1-mse1-mse2.conf",
+        "junos/policy-options/community/cm-test2-br1-br2.conf",
+        "junos/policy-options/community/cm-test2-mse1-mse2.conf"
+      ],
+      "slots": [
+        "CM-TEST1",
+        "CM-TEST2"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/protocols/isis-interface-point-to-point.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-core-vlan-iso-inet6.conf"
+      ],
+      "slots": [
+        "$CORE_INTF"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/protocols/isis-interface.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifd-ae-core-micro-bfd.conf",
+        "junos/interfaces/ifd-core-gr-core-intf-ipv6-description-enable.conf",
+        "junos/interfaces/ifd-core-gr-core-intf-ipv6-description.conf",
+        "junos/interfaces/ifd-core-gr-core-intf-ipv6.conf",
+        "junos/interfaces/ifl-core-vlan-iso-inet6.conf"
+      ],
+      "slots": [
+        "$CORE_INTF"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/protocols/isis-loopback-passive.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-lo0-unit-0-inet6-iso.conf",
+        "junos/interfaces/ifl-lo0-unit-0-inet6.conf"
+      ],
+      "slots": [
+        "lo0.0"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-ccc-esi-all-active.conf",
+        "junos/interfaces/ifl-vlan-ccc-esi-single-active.conf"
+      ],
+      "slots": [
+        "$AC_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet-two-addresses.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet-two-addresses.conf",
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet-description.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet-description.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-loopback-inet.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "irb-service",
+      "scope": "object",
+      "providers": [
+        "junos/bridge-domains/bridge-domain-irb.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa000-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa128-static-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-dynamic-micro-dx2-sid.conf",
+        "junos/routing-instances/evpn-vpws/evpn-vpws-srv6-fa129-static-micro-dx2-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-ebgp-ce-edge2-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge2.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-evpn-type-5-dynamic-micro-dt46-sid.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-br-edge-mse.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge1.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-ebgp-ce-edge3.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa000-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa128-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-dynamic-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-ebgp-ce.conf",
+        "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+        "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf"
+      ],
+      "slots": [
+        "@source:irb-service"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "group",
+      "scope": "whole",
+      "providers": [
+        "junos/groups/gr-l3vpn-br-edge.conf",
+        "junos/groups/gr-l3vpn-mse1-mse2.conf"
+      ],
+      "slots": [
+        "GR-L3VPN"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-instances/l3vpn/l3vpn-srv6-fa129-static-micro-dt46-sid-irb-ebgp-ce.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-irb-inet.conf",
+        "junos/interfaces/ifl-loopback-inet.conf"
+      ],
+      "slots": [
+        "$IRB_IFL",
+        "$LOOPBACK_IFL"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/virtual-router/vr-ebgp-3-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-inet-two-addresses.conf",
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2",
+        "$AC_IFL_3"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/virtual-router/vr-ebgp-evpn-t5-2-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-inet.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-instances/virtual-router/vr-ebgp-irb-3-interfaces.conf",
+      "kind": "logical-interface",
+      "scope": "whole",
+      "providers": [
+        "junos/interfaces/ifl-vlan-inet.conf",
+        "junos/interfaces/ifl-vlan.conf"
+      ],
+      "slots": [
+        "$AC_IFL_1",
+        "$AC_IFL_2",
+        "$AC_IFL_3"
+      ],
+      "presence": "required",
+      "unbound": "required",
+      "preferObject": true
+    },
+    {
+      "consumer": "junos/routing-options/forwarding-table-srv6-chain-merge-export-chained-composite-l3vpn-mse1.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/policy-statement/per-packet-load-balance-no-term.conf"
+      ],
+      "slots": [
+        "$PPLB_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    },
+    {
+      "consumer": "junos/routing-options/forwarding-table-srv6-chain-merge-export.conf",
+      "kind": "policy-statement",
+      "scope": "whole",
+      "providers": [
+        "junos/policy-options/policy-statement/per-packet-load-balance-no-term.conf"
+      ],
+      "slots": [
+        "$PPLB_NAME"
+      ],
+      "presence": "required",
+      "unbound": "required"
+    }
+  ],
+  "sourceRequirements": [
+    {
+      "consumer": "evo/routing-options/flex-algorithm-128-delay-metric.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:evo/routing-options/flex-algorithm-128-delay-metric.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "evo/routing-options/flex-algorithm-129-te-metric.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:evo/routing-options/flex-algorithm-129-te-metric.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "evo/routing-options/flex-algorithm-132.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:evo/routing-options/flex-algorithm-132.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "evo/routing-options/flex-algorithm-133.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:evo/routing-options/flex-algorithm-133.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-128-delay-metric-spf.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-128-delay-metric-spf.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-128-delay-metric.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-128-delay-metric.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-129-te-metric-spf.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-129-te-metric-spf.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-129-te-metric.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-129-te-metric.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-131-igp-metric-spf.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-131-igp-metric-spf.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-131.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-131.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-132-delay-metric-spf.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-132-delay-metric-spf.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-132.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-132.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-133-te-metric-spf.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-133-te-metric-spf.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    },
+    {
+      "consumer": "junos/routing-options/flex-algorithm-133.conf",
+      "kind": "isis-flex-algorithm",
+      "entrySet": "dependency:junos/routing-options/flex-algorithm-133.conf:source-isis-flex-algorithm",
+      "basis": "approved-declaration"
+    }
+  ]
+}

@@ -1,46 +1,60 @@
-# SRv6 Core Edge BYOAI — Full Query Menu
+# SP Core and Edge SRv6 BYOAI — Full Query Menu
 
-The always-current catalog of generation asks for the SRv6 Core Edge JVD. Replace `N` with any count (e.g. `Generate 3 …`). All services render on the chosen device(s) with the chosen form tier (`minimum` / `with-overlay` / `as-deployed`).
+The always-current catalog of generation asks for the SP Core and Edge SRv6 JVD. Every service renders on the devices it is validated on, in the `minimum` form.
 
 ## Services — L3VPN over SRv6
 
-- `Generate N L3VPN-SRv6 VRFs with PE-CE eBGP` — µDT46 dual-stack, direct L3 attachment (Junos + EVO)
-- `Generate N L3VPN-SRv6 VRFs with IRB attachment` — PE-CE via bridge-domain + IRB gateway
-- `Generate N L3VPN-SRv6 VRFs on a delay-optimized locator` — service steered onto SL-FA-128 (delay Flex-Algo)
+- `Generate L3VPN over SRv6 on FA-0 (IGP metric) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-0 (IGP metric) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-0 (IGP metric) with a static µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-0 (IGP metric) with a static µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-128 (delay) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-128 (delay) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-128 (delay) with a static µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-128 (delay) with a static µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-129 (TE) with a dynamic µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-129 (TE) with a dynamic µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-129 (TE) with a static µDT46 SID and eBGP to the CE on a direct attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate L3VPN over SRv6 on FA-129 (TE) with a static µDT46 SID and eBGP to the CE on an IRB attachment on br1` — validated on br1, br2, edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN Type 5 VRF over SRv6 on FA-0 with a dynamic µDT46 SID on edge1` — validated on edge1 and edge2
+- `Generate EVPN Type 5 VRF over SRv6 on FA-0 with a dynamic µDT46 SID and eBGP to the CE on edge2` — validated on edge2 and edge3
 
-## Services — EVPN over SRv6 (Junos only)
+## Services — EVPN-VPWS over SRv6
 
-- `Generate N EVPN-VPWS-SRv6 pseudowires` — all-active or single-active multihoming, RFC 9747
-- `Generate N L3VPN EVPN Type-5 (silent-host) services` — PE originates Type-5; CE uses static default
-- `Generate N CPE virtual-router instances` — lightweight CE-side counterpart (no RD/RT)
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-0 (IGP metric) with a dynamic µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-0 (IGP metric) with a static µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-128 (delay) with a dynamic µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-128 (delay) with a static µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-129 (TE) with a dynamic µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
+- `Generate EVPN-VPWS (E-Line) over SRv6 on FA-129 (TE) with a static µDX2 SID on edge1` — validated on edge1, edge2, edge3, mse1 and mse2
 
-## Transport / underlay
+## Services — CPE virtual routers
 
-- `Generate the SRv6 IS-IS + Flex-Algo underlay for <device>` — locators SL-FA-000/128/129, TI-LFA
-- `Generate the iBGP SRv6 overlay to the route reflectors`
-- `Generate the RR-side iBGP overlay for cr1/cr2`
-- `Generate transport classes for color-based steering` — TC ↔ Flex-Algo binding
-- `Generate inter-AS Option C between border routers` — multi-domain SRv6 (eBGP + locator summarization)
+- `Generate CPE virtual router with eBGP to the PE over direct attachments on cpe2` — validated on cpe2 and cpe4
+- `Generate CPE virtual router with eBGP to the PE over IRB attachments on cpe2` — validated on cpe2 and cpe4
+- `Generate CPE virtual router with eBGP to the PE for an EVPN Type 5 VRF on cpe2` — validated on cpe2
 
-## Add a feature to a device
+## Transport — SRv6 and IS-IS
 
-- `Add TWAMP-Light delay measurement to <device>`
-- `Add BFD defaults to <device>`
-- `Add SRv6 redistribution / per-packet load-balance policy to <device>`
+- `Generate SRv6 micro-SID blocks and locators of a router on br1` — validated on br1, br2, cr1, cr2, edge1, edge2, edge3, mse1 and mse2
+- `Generate IS-IS SRv6 locator advertisement with Flexible Algorithms on br1` — validated on br1, br2, cr1, cr2, edge1, edge2, edge3, mse1 and mse2
+- `Generate SRv6 dynamic tunnels for SID resolution over BGP-learned locators on br2` — validated on br2, mse1 and mse2
 
-## Greenfield / turn-up
+## Transport — BGP
 
-- `Build a new MX480 SRv6 PE turn-up end-to-end`
-- `Bootstrap an SRv6 edge with one L3VPN service`
+- `Generate iBGP route reflector group for the SRv6 services on cr1` — validated on cr1 and cr2
+- `Generate iBGP session to the route reflectors for the SRv6 services on br1` — validated on br1, br2, edge1, edge2 and edge3
+- `Generate Inter-AS Option C multihop eBGP for the SRv6 services on br1` — validated on br1, br2, mse1 and mse2
 
 ## Audit / explain
 
-- `Which services are EVO-capable vs Junos-only?`
-- `Explain the SRv6 locator + Flex-Algo model (SL-FA-000/128/129)`
-- `Explain color-based service steering with transport classes`
-- `Explain the EVPN Type-5 silent-host model`
-- `Explain inter-AS Option C for multi-domain SRv6`
+- `Which snippets are validated on edge2?`
+- `What does the FA-128 L3VPN with a static SID need on mse1?`
+- `Explain how Flexible Algorithm 128 uses the delay metric`
+- `Explain inter-AS Option C between the border routers and the MSE routers`
+- `Which design features are deactivated in the validated configurations?`
+- `What does this library not cover?`
 
 ---
 
-Don't see what you need? Describe it and the assistant will tell you whether the SRv6 Core Edge JVD covers it.
+Don't see what you need? Describe it and the assistant will tell you whether the SP Core and Edge SRv6 JVD covers it.
