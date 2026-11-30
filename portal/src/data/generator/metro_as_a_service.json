@@ -8,17 +8,17 @@
     "with-cos": { "label": "With CoS", "description": "Adds CoS binding + the UNI firewall filter for the chosen color mode." }
   },
   "cosSnips": {
-    "evo": ["evo/cos/classifiers", "evo/cos/cos-binding-ieee8021p", "evo/cos/rewrite-rules"],
-    "junos": ["junos/cos/classifiers", "junos/cos/cos-binding-ieee8021p", "junos/cos/rewrite-rules"]
+    "evo": ["template:evo/cos/classifiers", "template:evo/cos/cos-binding-ieee8021p", "template:evo/cos/rewrite-rules"],
+    "junos": ["template:junos/cos/classifiers", "template:junos/cos/cos-binding-ieee8021p", "template:junos/cos/rewrite-rules"]
   },
   "routePolicySnips": {
     "_note": "VRF route-export policy per OS, keyed by color id. The policy defines the policy-statement the service's `vrf-export` references, adding the RT community + the color-mapping community (gold/bronze). Junos has gold only; EVO has gold + bronze.",
     "evo": {
-      "gold": "evo/policy/policy-vpn-rt-export-gold",
-      "bronze": "evo/policy/policy-vpn-rt-export-bronze"
+      "gold": "template:evo/policy/policy-vpn-rt-export-gold",
+      "bronze": "template:evo/policy/policy-vpn-rt-export-bronze"
     },
     "junos": {
-      "gold": "junos/policy/policy-vpn-rt-export-gold"
+      "gold": "template:junos/policy/policy-vpn-rt-export-gold"
     }
   },
   "derivedVars": {
@@ -127,10 +127,10 @@
               "description": "EVPN-signalled point-to-point (modern default).",
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-vpws-vlan-based"],
+                  "service": ["template:evo/services/evpn-vpws-vlan-based"],
                   "interface": {
-                    "single-homed": "evo/interfaces/vlan-ccc",
-                    "multihomed": "evo/interfaces/vlan-ccc-esi"
+                    "single-homed": "template:evo/interfaces/vlan-ccc",
+                    "multihomed": "template:evo/interfaces/vlan-ccc-esi"
                   },
                   "uni": {
                     "modes": [
@@ -139,8 +139,8 @@
                         "label": "Single VLAN",
                         "description": "One customer VLAN, matched end-to-end (no S-VLAN translation).",
                         "interface": {
-                          "single-homed": "evo/interfaces/vlan-ccc",
-                          "multihomed": "evo/interfaces/vlan-ccc-esi"
+                          "single-homed": "template:evo/interfaces/vlan-ccc",
+                          "multihomed": "template:evo/interfaces/vlan-ccc-esi"
                         }
                       },
                       {
@@ -148,20 +148,20 @@
                         "label": "VLAN map (S-VLAN push/pop)",
                         "description": "Normalize the customer VLAN to a provider S-VLAN (input push / output pop).",
                         "interface": {
-                          "single-homed": "evo/interfaces/vlan-ccc-vlan-map",
-                          "multihomed": "evo/interfaces/vlan-ccc-vlan-map-esi"
+                          "single-homed": "template:evo/interfaces/vlan-ccc-vlan-map",
+                          "multihomed": "template:evo/interfaces/vlan-ccc-vlan-map-esi"
                         }
                       }
                     ]
                   },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/evpn-vpws-vlan-based"],
+                  "service": ["template:junos/services/evpn-vpws-vlan-based"],
                   "interface": {
-                    "single-homed": "junos/interfaces/vlan-ccc-vlan-map",
-                    "multihomed": "junos/interfaces/vlan-ccc-vlan-map-esi"
+                    "single-homed": "template:junos/interfaces/vlan-ccc-vlan-map",
+                    "multihomed": "template:junos/interfaces/vlan-ccc-vlan-map-esi"
                   },
                   "uni": {
                     "modes": [
@@ -170,16 +170,16 @@
                         "label": "VLAN map (S-VLAN push/pop)",
                         "description": "Normalize the customer VLAN to a provider S-VLAN (input push / output pop).",
                         "interface": {
-                          "single-homed": "junos/interfaces/vlan-ccc-vlan-map",
-                          "multihomed": "junos/interfaces/vlan-ccc-vlan-map-esi"
+                          "single-homed": "template:junos/interfaces/vlan-ccc-vlan-map",
+                          "multihomed": "template:junos/interfaces/vlan-ccc-vlan-map-esi"
                         }
                       }
                     ]
                   },
                   "interfaceExtras": [],
                   "filter": {
-                    "color-blind": "junos/firewall/filter-ccc-color-blind",
-                    "color-aware": "junos/firewall/filter-ccc-color-aware"
+                    "color-blind": "template:junos/firewall/filter-ccc-color-blind",
+                    "color-aware": "template:junos/firewall/filter-ccc-color-aware"
                   }
                 }
               }
@@ -190,18 +190,18 @@
               "description": "BGP-signalled L2VPN pseudowire (RFC 4761).",
               "os": {
                 "evo": {
-                  "service": ["evo/services/l2vpn-kompella-vlan-based"],
-                  "interface": { "single-homed": "evo/interfaces/vlan-ccc" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "service": ["template:evo/services/l2vpn-kompella-vlan-based"],
+                  "interface": { "single-homed": "template:evo/interfaces/vlan-ccc" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/l2vpn-kompella-vlan-based"],
-                  "interface": { "single-homed": "junos/interfaces/vlan-ccc" },
+                  "service": ["template:junos/services/l2vpn-kompella-vlan-based"],
+                  "interface": { "single-homed": "template:junos/interfaces/vlan-ccc" },
                   "interfaceExtras": [],
                   "filter": {
-                    "color-aware": "junos/firewall/filter-ccc-color-aware",
-                    "color-blind": "junos/firewall/filter-ccc-color-blind"
+                    "color-aware": "template:junos/firewall/filter-ccc-color-aware",
+                    "color-blind": "template:junos/firewall/filter-ccc-color-blind"
                   }
                 }
               }
@@ -212,16 +212,16 @@
               "description": "Point-to-point delivered over BGP-VPLS (RFC 4761 virtual-switch).",
               "os": {
                 "evo": {
-                  "service": ["evo/services/bgp-vpls-p2p"],
-                  "interface": { "single-homed": "evo/interfaces/vlan-bridge" },
+                  "service": ["template:evo/services/bgp-vpls-p2p"],
+                  "interface": { "single-homed": "template:evo/interfaces/vlan-bridge" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "evo/firewall/filter-eswitch-color-blind" }
+                  "filter": { "color-blind": "template:evo/firewall/filter-eswitch-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/bgp-vpls-p2p"],
-                  "interface": { "single-homed": "junos/interfaces/vlan-bridge" },
+                  "service": ["template:junos/services/bgp-vpls-p2p"],
+                  "interface": { "single-homed": "template:junos/interfaces/vlan-bridge" },
                   "interfaceExtras": [],
-                  "filter": { "color-aware": "junos/firewall/filter-bridge-color-aware" }
+                  "filter": { "color-aware": "template:junos/firewall/filter-bridge-color-aware" }
                 }
               }
             },
@@ -233,16 +233,16 @@
               "uniVars": ["UNIT", "VLAN"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-fxc-vlan-unaware-1"],
-                  "interface": { "single-homed": "evo/interfaces/vlan-ccc-1-unit" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "service": ["template:evo/services/evpn-fxc-vlan-unaware-1"],
+                  "interface": { "single-homed": "template:evo/interfaces/vlan-ccc-1-unit" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/evpn-fxc-vlan-unaware-1"],
-                  "interface": { "single-homed": "junos/interfaces/vlan-ccc-1-unit" },
+                  "service": ["template:junos/services/evpn-fxc-vlan-unaware-1"],
+                  "interface": { "single-homed": "template:junos/interfaces/vlan-ccc-1-unit" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "junos/firewall/filter-ccc-color-blind" }
+                  "filter": { "color-blind": "template:junos/firewall/filter-ccc-color-blind" }
                 }
               }
             },
@@ -254,10 +254,10 @@
               "uniVars": ["UNIT", "VLAN", "INPUT_VID", "ESI_ID", "LOCAL_VID", "REMOTE_VID"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-fxc-vlan-aware-1"],
-                  "interface": { "multihomed": "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "service": ["template:evo/services/evpn-fxc-vlan-aware-1"],
+                  "interface": { "multihomed": "template:evo/interfaces/vlan-ccc-vlan-map-esi-1-unit" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 }
               }
             },
@@ -268,11 +268,11 @@
               "hotStandby": true,
               "os": {
                 "evo": {
-                  "service": ["evo/services/l2circuit-hsb-pe"],
-                  "hubService": ["evo/services/l2circuit-hsb-hub"],
-                  "interface": { "single-homed": "evo/interfaces/vlan-ccc-vlan-map" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "service": ["template:evo/services/l2circuit-hsb-pe"],
+                  "hubService": ["template:evo/services/l2circuit-hsb-hub"],
+                  "interface": { "single-homed": "template:evo/interfaces/vlan-ccc-vlan-map" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 }
               }
             },
@@ -282,10 +282,10 @@
               "description": "Static-label pseudowire landing on a pseudowire-subscriber anchor.",
               "os": {
                 "evo": {
-                  "service": ["evo/services/l2circuit-floating-pw"],
-                  "interface": { "single-homed": "evo/interfaces/vlan-ccc" },
+                  "service": ["template:evo/services/l2circuit-floating-pw"],
+                  "interface": { "single-homed": "template:evo/interfaces/vlan-ccc" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind" }
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind" }
                 }
               }
             }
@@ -302,10 +302,10 @@
               "description": "EVPN-signalled point-to-point over a full-port UNI.",
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-vpws-port-based"],
-                  "interface": { "single-homed": "evo/interfaces/ethernet-ccc" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind-l2cp" }
+                  "service": ["template:evo/services/evpn-vpws-port-based"],
+                  "interface": { "single-homed": "template:evo/interfaces/ethernet-ccc" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind-l2cp" }
                 }
               }
             },
@@ -315,16 +315,16 @@
               "description": "BGP-signalled L2VPN pseudowire over a full-port UNI.",
               "os": {
                 "evo": {
-                  "service": ["evo/services/l2vpn-kompella-port-based"],
-                  "interface": { "single-homed": "evo/interfaces/ethernet-ccc" },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-ccc-color-blind-l2cp" }
+                  "service": ["template:evo/services/l2vpn-kompella-port-based"],
+                  "interface": { "single-homed": "template:evo/interfaces/ethernet-ccc" },
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-ccc-color-blind-l2cp" }
                 },
                 "junos": {
-                  "service": ["junos/services/l2vpn-kompella-port-based"],
-                  "interface": { "single-homed": "junos/interfaces/ethernet-ccc" },
+                  "service": ["template:junos/services/l2vpn-kompella-port-based"],
+                  "interface": { "single-homed": "template:junos/interfaces/ethernet-ccc" },
                   "interfaceExtras": [],
-                  "filter": { "color-aware": "junos/firewall/filter-ccc-color-aware-l2cp" }
+                  "filter": { "color-aware": "template:junos/firewall/filter-ccc-color-aware-l2cp" }
                 }
               }
             }
@@ -352,16 +352,16 @@
               "siteVars": ["RD", "ESI_ID"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-elan-vlan-based"],
-                  "interface": { "multihomed": "evo/interfaces/vlan-bridge-esi" },
+                  "service": ["template:evo/services/evpn-elan-vlan-based"],
+                  "interface": { "multihomed": "template:evo/interfaces/vlan-bridge-esi" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "evo/firewall/filter-eswitch-color-blind" }
+                  "filter": { "color-blind": "template:evo/firewall/filter-eswitch-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/evpn-elan-vlan-based"],
-                  "interface": { "multihomed": "junos/interfaces/vlan-bridge-esi" },
+                  "service": ["template:junos/services/evpn-elan-vlan-based"],
+                  "interface": { "multihomed": "template:junos/interfaces/vlan-bridge-esi" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "junos/firewall/filter-bridge-color-blind" }
+                  "filter": { "color-blind": "template:junos/firewall/filter-bridge-color-blind" }
                 }
               }
             },
@@ -373,13 +373,13 @@
               "siteVars": ["RD", "ESI_ID"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-elan-vlan-bundle"],
+                  "service": ["template:evo/services/evpn-elan-vlan-bundle"],
                   "interface": {
-                    "single-homed": "evo/interfaces/vlan-bridge-bundle",
-                    "multihomed": "evo/interfaces/vlan-bridge-esi-bundle"
+                    "single-homed": "template:evo/interfaces/vlan-bridge-bundle",
+                    "multihomed": "template:evo/interfaces/vlan-bridge-esi-bundle"
                   },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-eswitch-color-blind" }
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-eswitch-color-blind" }
                 }
               }
             },
@@ -391,9 +391,9 @@
               "siteVars": ["RD", "SITE_ID", "SITE_NAME"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/bgp-vpls"],
+                  "service": ["template:evo/services/bgp-vpls"],
                   "interface": {
-                    "single-homed": "evo/interfaces/vlan-bridge"
+                    "single-homed": "template:evo/interfaces/vlan-bridge"
                   },
                   "uni": {
                     "modes": [
@@ -401,36 +401,36 @@
                         "id": "single-vlan",
                         "label": "Single VLAN",
                         "description": "One customer VLAN joins the VPLS domain (no S-VLAN translation).",
-                        "interface": { "single-homed": "evo/interfaces/vlan-bridge" }
+                        "interface": { "single-homed": "template:evo/interfaces/vlan-bridge" }
                       },
                       {
                         "id": "vlan-map",
                         "label": "VLAN map (S-VLAN push/pop)",
                         "description": "Normalize the customer VLAN to a provider S-VLAN (input push / output pop).",
-                        "interface": { "single-homed": "evo/interfaces/vlan-bridge-vlan-map" }
+                        "interface": { "single-homed": "template:evo/interfaces/vlan-bridge-vlan-map" }
                       }
                     ]
                   },
-                  "interfaceExtras": ["evo/interfaces/physical-mtu"],
-                  "filter": { "color-blind": "evo/firewall/filter-eswitch-color-blind" }
+                  "interfaceExtras": ["template:evo/interfaces/physical-mtu"],
+                  "filter": { "color-blind": "template:evo/firewall/filter-eswitch-color-blind" }
                 },
                 "junos": {
-                  "service": ["junos/services/bgp-vpls"],
-                  "interface": { "single-homed": "junos/interfaces/vlan-bridge" },
+                  "service": ["template:junos/services/bgp-vpls"],
+                  "interface": { "single-homed": "template:junos/interfaces/vlan-bridge" },
                   "uni": {
                     "modes": [
                       {
                         "id": "single-vlan",
                         "label": "Single VLAN",
                         "description": "One customer VLAN joins the VPLS domain (no S-VLAN translation).",
-                        "interface": { "single-homed": "junos/interfaces/vlan-bridge" }
+                        "interface": { "single-homed": "template:junos/interfaces/vlan-bridge" }
                       }
                     ]
                   },
                   "interfaceExtras": [],
                   "filter": {
-                    "color-blind": "junos/firewall/filter-bridge-color-blind",
-                    "color-aware": "junos/firewall/filter-bridge-color-aware"
+                    "color-blind": "template:junos/firewall/filter-bridge-color-blind",
+                    "color-aware": "template:junos/firewall/filter-bridge-color-aware"
                   }
                 }
               }
@@ -450,16 +450,16 @@
               "siteVars": ["RD", "ESI_ID"],
               "os": {
                 "evo": {
-                  "service": ["evo/services/evpn-elan-port-based"],
-                  "interface": { "single-homed": "evo/interfaces/ethernet-bridge" },
+                  "service": ["template:evo/services/evpn-elan-port-based"],
+                  "interface": { "single-homed": "template:evo/interfaces/ethernet-bridge" },
                   "interfaceExtras": [],
-                  "filter": { "color-blind": "evo/firewall/filter-eswitch-color-blind-l2cp" }
+                  "filter": { "color-blind": "template:evo/firewall/filter-eswitch-color-blind-l2cp" }
                 },
                 "junos": {
-                  "service": ["junos/services/evpn-elan-port-based"],
-                  "interface": { "single-homed": "junos/interfaces/ethernet-bridge" },
+                  "service": ["template:junos/services/evpn-elan-port-based"],
+                  "interface": { "single-homed": "template:junos/interfaces/ethernet-bridge" },
                   "interfaceExtras": [],
-                  "filter": { "color-aware": "junos/firewall/filter-bridge-color-aware-l2cp" }
+                  "filter": { "color-aware": "template:junos/firewall/filter-bridge-color-aware-l2cp" }
                 }
               }
             }
@@ -486,17 +486,17 @@
               "etree": true,
               "os": {
                 "junos": {
-                  "service": ["junos/services/evpn-etree-vlan-based"],
-                  "interface": { "leaf": "junos/interfaces/vlan-bridge-etree-leaf" },
+                  "service": ["template:junos/services/evpn-etree-vlan-based"],
+                  "interface": { "leaf": "template:junos/interfaces/vlan-bridge-etree-leaf" },
                   "rootInterface": {
-                    "single-homed": "junos/interfaces/vlan-bridge-etree-root",
-                    "multihomed": "junos/interfaces/vlan-bridge-esi-etree-root"
+                    "single-homed": "template:junos/interfaces/vlan-bridge-etree-root",
+                    "multihomed": "template:junos/interfaces/vlan-bridge-esi-etree-root"
                   },
-                  "leafInterface": "junos/interfaces/vlan-bridge-etree-leaf",
+                  "leafInterface": "template:junos/interfaces/vlan-bridge-etree-leaf",
                   "interfaceExtras": [],
                   "filter": {
-                    "color-blind": "junos/firewall/filter-bridge-color-blind",
-                    "color-aware": "junos/firewall/filter-bridge-color-aware"
+                    "color-blind": "template:junos/firewall/filter-bridge-color-blind",
+                    "color-aware": "template:junos/firewall/filter-bridge-color-aware"
                   }
                 }
               }
@@ -521,35 +521,35 @@
       "available": true,
       "roleBased": true,
       "transportVars": ["PS_TRANSPORT", "VC_ID", "PW_LABEL_IN", "PW_LABEL_OUT"],
-      "colorCommDef": "evo/policy/communities-tc-color",
+      "colorCommDef": "template:evo/policy/communities-tc-color",
       "colorComms": { "gold": "CM-TC-MAP2GOLD", "bronze": "CM-TC-MAP2BRONZE" },
       "roles": [
         {
           "id": "access",
           "label": "Access node (ACX)",
           "os": "evo",
-          "service": ["evo/services/l2circuit-floating-pw"],
-          "interface": ["evo/interfaces/vlan-ccc-v2"],
-          "interfaceList": ["evo/interfaces/vlan-ccc-list"],
-          "cosSnips": ["evo/cos/classifiers", "evo/cos/cos-binding-ieee8021p", "evo/cos/rewrite-rules"]
+          "service": ["template:evo/services/l2circuit-floating-pw"],
+          "interface": ["template:evo/interfaces/vlan-ccc-v2"],
+          "interfaceList": ["template:evo/interfaces/vlan-ccc-list"],
+          "cosSnips": ["template:evo/cos/classifiers", "template:evo/cos/cos-binding-ieee8021p", "template:evo/cos/rewrite-rules"]
         },
         {
           "id": "headend",
           "label": "Headend (MX ×2, anycast)",
           "os": "junos",
           "service": [
-            "junos/services/l2circuit-floating-pw",
-            "junos/services/evpn-elan-vlan-based-floating-pw"
+            "template:junos/services/l2circuit-floating-pw",
+            "template:junos/services/evpn-elan-vlan-based-floating-pw"
           ],
           "interface": [
-            "junos/interfaces/pseudowire-subscriber",
-            "junos/interfaces/vlan-bridge-esi-v3"
+            "template:junos/interfaces/pseudowire-subscriber",
+            "template:junos/interfaces/vlan-bridge-esi-v3"
           ],
           "cosSnips": [
-            "junos/cos/classifiers",
-            "junos/cos/cos-binding-ieee8021p",
-            "junos/cos/cos-binding-mpls",
-            "junos/cos/rewrite-rules"
+            "template:junos/cos/classifiers",
+            "template:junos/cos/cos-binding-ieee8021p",
+            "template:junos/cos/cos-binding-mpls",
+            "template:junos/cos/rewrite-rules"
           ]
         }
       ],

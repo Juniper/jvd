@@ -7,7 +7,8 @@
  * into a downloadable Junos / Junos EVO configuration.
  *
  * No AI. The decision tree lives in src/data/generator/<jvd>.json; the
- * snip bodies + variables come from src/data/snips.json (via lib/snips).
+ * snip bodies + variables come from src/data/snips.json (via lib/snips), or
+ * from src/data/generator/<jvd>.templates.json for `template:` references.
  */
 
 import type { SnipRecord, SnipVariable } from "@/lib/snips";
@@ -146,6 +147,46 @@ export type GenCatalog = {
 
 /** A variable whose value is computed from another variable's value. */
 export type DerivedVar = { from: string; prefix?: string; suffix?: string };
+
+/* ------------------------------------------------------------------ *
+ * Snippet references
+ *
+ * A reference written `template:<id>` (catalog or code) resolves only from
+ * the generator's templates file (src/data/generator/<jvd>.templates.json);
+ * a missing template throws, it never falls back to the library. A reference
+ * without the prefix resolves only from the snippet library (snips.json).
+ * ------------------------------------------------------------------ */
+
+export const TEMPLATE_PREFIX = "template:";
+
+/** The snippet fields the generator reads when it renders. */
+export type GenSnip = Pick<SnipRecord, "osKey" | "category" | "name" | "variables" | "body">;
+
+/** A generator templates file: snippet bodies keyed by id (without the prefix). */
+export type GenTemplates = { templates: Record<string, GenSnip> };
+
+/** Qualify a catalog reference: library ids get the jvd prefix, template
+ *  references stay as written. */
+export function qualifySnipId(jvd: string, rel: string): string {
+  return rel.startsWith(TEMPLATE_PREFIX) ? rel : `${jvd}/${rel}`;
+}
+
+/** Library snips keyed by id, templates keyed by `template:<id>`. */
+export function snipIndex(snips: SnipRecord[], templates: GenTemplates): Map<string, GenSnip> {
+  const m = new Map<string, GenSnip>();
+  for (const s of snips) m.set(s.id, s);
+  for (const [id, t] of Object.entries(templates.templates)) m.set(`${TEMPLATE_PREFIX}${id}`, t);
+  return m;
+}
+
+/** Look up a qualified reference; a `template:` id that is not in the
+ *  templates file is an error. */
+export function lookupSnip(byId: Map<string, GenSnip>, id: string): GenSnip | undefined {
+  const snip = byId.get(id);
+  if (!snip && id.startsWith(TEMPLATE_PREFIX))
+    throw new Error(`Service Generator: ${id} is not in the templates file`);
+  return snip;
+}
 
 /**
  * Classifies each $VAR for two-endpoint rendering:
@@ -428,8 +469,8 @@ export function fxcUnitSpecs(
   const out: FxcUnitSpec[] = [];
   if (mode === "aware") {
     const rel = awareMap
-      ? "evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
-      : "evo/interfaces/vlan-ccc-esi-1-unit";
+      ? "template:evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      : "template:evo/interfaces/vlan-ccc-esi-1-unit";
     entries.forEach((e, i) => {
       const unit = e.vlan;
       const values: Record<string, string> = {
@@ -449,7 +490,7 @@ export function fxcUnitSpecs(
     if (e.kind === "single") {
       out.push({
         unit: e.vlan,
-        interfaceRel: `${os}/interfaces/vlan-ccc-1-unit`,
+        interfaceRel: `template:${os}/interfaces/vlan-ccc-1-unit`,
         values: { UNIT: e.vlan, VLAN: e.vlan },
       });
       continue;
@@ -459,16 +500,16 @@ export function fxcUnitSpecs(
     if (isBreakoutSide && e.breakout) {
       for (const v of vlans) {
         const rel = e.svlan
-          ? `${os}/interfaces/vlan-ccc-1-unit-qinq`
-          : `${os}/interfaces/vlan-ccc-1-unit`;
+          ? `template:${os}/interfaces/vlan-ccc-1-unit-qinq`
+          : `template:${os}/interfaces/vlan-ccc-1-unit`;
         const values: Record<string, string> = { UNIT: String(v), VLAN: String(v) };
         if (e.svlan) values.SVLAN = e.svlan;
         out.push({ unit: String(v), interfaceRel: rel, values });
       }
     } else {
       const rel = e.svlan
-        ? `${os}/interfaces/vlan-ccc-1-unit-list-push`
-        : `${os}/interfaces/vlan-ccc-1-unit-list`;
+        ? `template:${os}/interfaces/vlan-ccc-1-unit-list-push`
+        : `template:${os}/interfaces/vlan-ccc-1-unit-list`;
       const values: Record<string, string> = { UNIT: start, VLAN_LIST: e.range };
       if (e.svlan) values.SVLAN = e.svlan;
       out.push({ unit: start, interfaceRel: rel, values });
@@ -571,7 +612,7 @@ export function resolveRoleSnipIds(
   const seen = new Set<string>();
   const out: string[] = [];
   for (const r of rel) {
-    const qualified = `${catalog.jvd}/${r}`;
+    const qualified = qualifySnipId(catalog.jvd, r);
     if (!seen.has(qualified)) {
       seen.add(qualified);
       out.push(qualified);
@@ -624,7 +665,7 @@ export function resolveSnipIds(catalog: GenCatalog, sel: GenSelection): string[]
   const seen = new Set<string>();
   const out: string[] = [];
   for (const r of rel) {
-    const qualified = `${catalog.jvd}/${r}`;
+    const qualified = qualifySnipId(catalog.jvd, r);
     if (!seen.has(qualified)) {
       seen.add(qualified);
       out.push(qualified);
@@ -669,7 +710,7 @@ export function resolveEtreeSnipIds(
   const seen = new Set<string>();
   const out: string[] = [];
   for (const r of rel) {
-    const qualified = `${catalog.jvd}/${r}`;
+    const qualified = qualifySnipId(catalog.jvd, r);
     if (!seen.has(qualified)) {
       seen.add(qualified);
       out.push(qualified);
@@ -708,7 +749,7 @@ export function resolveHsbSnipIds(
   const seen = new Set<string>();
   const out: string[] = [];
   for (const r of rel) {
-    const qualified = `${catalog.jvd}/${r}`;
+    const qualified = qualifySnipId(catalog.jvd, r);
     if (!seen.has(qualified)) {
       seen.add(qualified);
       out.push(qualified);
@@ -733,14 +774,11 @@ export function attributeOptions(
 }
 
 /** Unique variables (name + example) across a set of snips, first example wins. */
-export function collectVariables(
-  snipIds: string[],
-  byId: Map<string, SnipRecord>,
-): SnipVariable[] {
+export function collectVariables(snipIds: string[], byId: Map<string, GenSnip>): SnipVariable[] {
   const out: SnipVariable[] = [];
   const seen = new Set<string>();
   for (const id of snipIds) {
-    const snip = byId.get(id);
+    const snip = lookupSnip(byId, id);
     if (!snip) continue;
     for (const v of snip.variables) {
       if (!seen.has(v.name)) {
@@ -845,7 +883,7 @@ export type RenderResult = {
 export function renderConfig(
   snipIds: string[],
   values: Record<string, string>,
-  byId: Map<string, SnipRecord>,
+  byId: Map<string, GenSnip>,
   opts?: {
     stripUniFilter?: boolean;
     stripVrfExport?: boolean;
@@ -865,7 +903,7 @@ export function renderConfig(
   const blocks: string[] = [];
   const used: string[] = [];
   for (const id of snipIds) {
-    const snip = byId.get(id);
+    const snip = lookupSnip(byId, id);
     if (!snip) continue;
     used.push(id);
     const shortPath = `${snip.osKey}/${snip.category}/${snip.name}.conf`;

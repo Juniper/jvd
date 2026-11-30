@@ -11,14 +11,19 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { snipBundle, type SnipRecord, type SnipVariable } from "@/lib/snips";
+import { snipBundle, type SnipVariable } from "@/lib/snips";
 import { track } from "@/lib/analytics";
 import maasCatalog from "@/data/generator/metro_as_a_service.json";
+import maasTemplates from "@/data/generator/metro_as_a_service.templates.json";
 import {
   type GenCatalog,
   type GenOsKey,
   type GenSelection,
+  type GenTemplates,
   type VarSpec,
+  qualifySnipId,
+  snipIndex,
+  lookupSnip,
   resolveOsBlock,
   resolveSnipIds,
   resolveRoleSnipIds,
@@ -445,11 +450,10 @@ function VarField({
 }
 
 export default function ConfigGenerator() {
-  const byId = useMemo(() => {
-    const m = new Map<string, SnipRecord>();
-    for (const s of snipBundle.snips) m.set(s.id, s);
-    return m;
-  }, []);
+  const byId = useMemo(
+    () => snipIndex(snipBundle.snips, maasTemplates as unknown as GenTemplates),
+    [],
+  );
 
   const [sel, setSel] = useState<Selection>({ cos: true, firewall: true });
   const [shared, setShared] = useState<Record<string, string>>({});
@@ -552,7 +556,7 @@ export default function ConfigGenerator() {
   // `vrf-export` (i.e. it's RT-policy driven).
   const serviceHasVrfExport = Boolean(
     osBlockA?.service.some((rel) =>
-      /vrf-export/.test(byId.get(`${CATALOG.jvd}/${rel}`)?.body ?? ""),
+      /vrf-export/.test(lookupSnip(byId, qualifySnipId(CATALOG.jvd, rel))?.body ?? ""),
     ),
   );
   const rtPolicyApplies = serviceHasVrfExport && colorPolOpts.length > 0;
@@ -630,7 +634,7 @@ export default function ConfigGenerator() {
     const seen = new Set<string>();
     const out: string[] = [];
     for (const r of rel) {
-      const id = `${CATALOG.jvd}/${r}`;
+      const id = qualifySnipId(CATALOG.jvd, r);
       if (!seen.has(id)) {
         seen.add(id);
         out.push(id);
@@ -848,16 +852,20 @@ export default function ConfigGenerator() {
     const specs = fxcUnitSpecs(fxcMode, os, isBreakout, fxcEntries, awareMap, base);
     const serviceRel =
       fxcMode === "aware"
-        ? "evo/services/evpn-fxc-vlan-aware-1"
-        : `${os}/services/evpn-fxc-vlan-unaware-1`;
+        ? "template:evo/services/evpn-fxc-vlan-aware-1"
+        : `template:${os}/services/evpn-fxc-vlan-unaware-1`;
     const bodies: string[] = [];
     const miss = new Set<string>();
     for (const spec of specs) {
       const rel = [spec.interfaceRel, serviceRel];
-      if (sel.firewall) rel.push(`${os}/firewall/filter-ccc-color-blind`);
+      if (sel.firewall) rel.push(`template:${os}/firewall/filter-ccc-color-blind`);
       if (sel.cos)
-        rel.push(`${os}/cos/classifiers`, `${os}/cos/cos-binding-ieee8021p`, `${os}/cos/rewrite-rules`);
-      const ids = rel.map((r) => `${CATALOG.jvd}/${r}`);
+        rel.push(
+          `template:${os}/cos/classifiers`,
+          `template:${os}/cos/cos-binding-ieee8021p`,
+          `template:${os}/cos/rewrite-rules`,
+        );
+      const ids = rel.map((r) => qualifySnipId(CATALOG.jvd, r));
       const r = renderConfig(ids, { ...base, ...spec.values }, byId, {
         stripUniFilter: !sel.firewall,
         stripVrfExport: rtPolicy === "rt-only",
