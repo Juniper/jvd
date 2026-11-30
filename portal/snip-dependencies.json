@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "libraryDigest": "8dd3bac333dbd89edb95f288cf24f4cfc5d555d17ff5283c06d4d510639262c8",
+  "libraryDigest": "7f5c6e9943b1d7d3990ad66cc91f076b29a12df5d85a82bd8678d8ba97c42984",
   "dependencyContractVersion": 3,
-  "generatedAt": "2026-11-29T16:39:57.837Z",
+  "generatedAt": "2026-11-29T19:04:42.901Z",
   "resolutions": [
     {
       "jvd": "5stage_evpn_vxlan",
@@ -19688,6 +19688,2953 @@
       "status": "resolved",
       "providers": [
         "low_latency_queueing/junos/policy-options/policy-statement/per-packet-load-balance"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-outer-tag-tpid",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-vpws-2-uni-control-word",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-outer-tag-tpid",
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/bridge-domains/bridge-domain-local-switch",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid",
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_evpn-vpws_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-outer-tag-tpid",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-mtu-9102-ether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-ether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/protocols/l2circuit-lsw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-outer-tag-tpid",
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-list-push-tpid-88a8-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/bridge-domains/bridge-domain-local-switch",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid",
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-mtu-9102-gigether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102-gigether-options-tpid-8100-88a8"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eaccess_l2ckt_lsw/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-outer-tag-tpid-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-aware"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter-description",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-bridge"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter-description",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter-description"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-bridge",
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-bridge-mtu-9192"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-epl-bridge-l2cp-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-mac-vrf-vlan-bundle-no-control-word",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-unit-0-family-bridge-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ethernet-bridge-mtu-9192"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-unit-0-family-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-port-based-fam-bridge-l2cp-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_ep-lan_evpn_elan/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-elan-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-unit-0-family-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-list-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi-bundle",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi-bundle"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi-bundle",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi-bundle"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_bundle/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-bundle",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "source:community:CM-L3VPN-PUB",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-inet-mac",
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy",
+      "requirement": "context-irb-service",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-inet-mac"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "source:community:CM-L3VPN-PUB",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-virtual-gateway",
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "context-irb-service",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-virtual-gateway"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "source:community:CM-L3VPN-PUB",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-virtual-gateway",
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "context-irb-service",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/routing-instances/evpn-elan/ri-evpn-elan-irb"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-irb-virtual-gateway"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/l3vpn/ri-l3vpn-evpn-vrf-policy-rt",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-import-l3vpn",
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-import-l3vpn",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes",
+      "requirement": "source:community:CM-L3VPN-PUB",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-irb-inet",
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb",
+      "requirement": "context-irb-service",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/routing-instances/evpn-elan/ri-virtual-switch-bridge-domain-irb-default-gateway-do-not-advertise"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-l3vpn"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-irb-inet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_type-5/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/l3vpn/ri-vrf-evpn-ip-prefix-routes-irb",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-import-l3vpn",
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-l3vpn-export-tag-public-routes"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an1_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-an1-mx204"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an1_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an1_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "context-interface-parent",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "ref-logical-interface",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an2_acx5448",
+      "snip": "metro_as_a_service/junos/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-bridge-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_evpn-elan_vlan-based/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-elan-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-bridge-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "source:filter:$INPUT_FILTER",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-elan-evpn-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-push-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "elan_evp-lan_vpls_e2e_ms/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-ccc"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-ccc"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_evpn_vpws/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-ethernet-ccc"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "ref-filter",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "source:filter:$INPUT_FILTER",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/l2vpn-kompella-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-unit-0-family-ccc-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ethernet-ccc"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-unit-0-family-ccc-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-port-based-fam-ccc-l2cp-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_epl_l2vpn/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/l2vpn-kompella-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-unit-0-family-ccc-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "not-needed",
+      "providers": []
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-esi",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-esi"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_edge/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-an1-mx204"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+      "snip": "metro_as_a_service/junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an1_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448",
+      "snip": "metro_as_a_service/junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-10k-pbs-10125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-125-pbs-20k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-10k-pbs-20k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448",
+      "snip": "metro_as_a_service/junos/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an2_acx5448",
+      "snip": "metro_as_a_service/junos/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-eline-evpn-vpws-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_mh_e2e/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an4_acx710",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-acx5448-acx710"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an4_acx710",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an4_acx710",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn_vpws_sh_fabric/an4_acx710",
+      "snip": "metro_as_a_service/junos/services/evpn-vpws-port-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-push-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-1_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/vlan-ccc-vlan-map-esi-1-unit"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_aware_mh/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-aware-2-uni-export",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_evpn-fxc_unaware_sh/mse1_mx304",
+      "snip": "metro_as_a_service/junos/routing-instances/evpn-vpws/ri-evpn-fxc-vlan-unaware-2-interfaces",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/l2circuit-floating-pw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifd-ps-transport",
+      "requirement": "source:ps-device-capacity:global",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifd-ps-transport",
+      "requirement": "source:tunnel-pic:0/0",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "source:ps-device-capacity:global",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "source:tunnel-pic:0/0",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-elan-vlan-based-floating-pw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse1_mx304",
+      "snip": "metro_as_a_service/junos/services/l2circuit-floating-pw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifd-ps-transport",
+      "requirement": "source:ps-device-capacity:global",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifd-ps-transport",
+      "requirement": "source:tunnel-pic:0/0",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "source:ps-device-capacity:global",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+      "requirement": "source:tunnel-pic:0/0",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-elan-vlan-based-floating-pw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-esi",
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-esi-all-active-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_floating_pw/mse2_mx304",
+      "snip": "metro_as_a_service/junos/services/l2circuit-floating-pw",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-ps-transport"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/l2circuit-hsb-hub",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg1_acx7100-32c",
+      "snip": "metro_as_a_service/evo/services/l2circuit-hsb-pe",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2ckt_hsb/meg2_acx7509",
+      "snip": "metro_as_a_service/evo/services/l2circuit-hsb-pe",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-push-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-ccc-f-vlan-based-fam-ccc-pcp-discard-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/an3_acx7100-48l",
+      "snip": "metro_as_a_service/evo/services/l2vpn-kompella-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-ethernet"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-ccc-f-vlan-based-fam-ccc-color-blind-default-low"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_l2vpn_e2e/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/l2vpn-kompella-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-ccc-vlan-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifd-vlan-tagging-flexible-ethernet-services"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/firewall/filter-eswitch-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma1-2_acx7024",
+      "snip": "metro_as_a_service/evo/services/bgp-vpls-p2p",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/evo/interfaces/ifl-vlan-bridge-vlan-eswitch-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-vlan-tagging-flexible-ethernet-services"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-1-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "eline_evpl_vpls_fapm_ring_p2p/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/bgp-vpls-p2p",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma4_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-aware-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-aware-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-aware-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf",
+      "requirement": "context-interface-parent",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifd-flexible-vlan-tagging-flexible-ethernet-services-mtu-9102"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/ifl-vlan-bridge-vlan-bridge-filter-etree-leaf"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/ma5_mx204",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/vlan-bridge-esi-etree-root",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/vlan-bridge-esi-etree-root"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse1_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/class-of-service/scheduler-maps/sm-5g-scheduler",
+      "requirement": "ref-scheduler",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/class-of-service/schedulers/schedulers-8class-mx"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high",
+      "requirement": "ref-three-color-policer",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/three-color-policer-high-color-blind-cbs-35k-pbs-35125",
+        "metro_as_a_service/junos/firewall/three-color-policer-low-color-blind-cbs-1500-pbs-35k",
+        "metro_as_a_service/junos/firewall/three-color-policer-medium-color-blind-cbs-35k-pbs-70k"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/interfaces/vlan-bridge-esi-etree-root",
+      "requirement": "ref-filter",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/firewall/filter-bridge-f-vlan-based-fam-bridge-pcp-discard-color-blind-default-high"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "ref-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color",
+      "requirement": "source:community:$COLOR_COMMUNITY",
+      "status": "unresolved",
+      "providers": [],
+      "candidates": [],
+      "reason": "Not defined in the validated source (1 reference)"
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "context-policy-community",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/community/cm-service-rt"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-logical-interface",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/interfaces/vlan-bridge-esi-etree-root"
+      ]
+    },
+    {
+      "jvd": "metro_as_a_service",
+      "device": "etree_evp-tree_evpn-etree/mse2_mx304",
+      "snip": "metro_as_a_service/junos/services/evpn-etree-vlan-based",
+      "requirement": "ref-policy-statement",
+      "status": "resolved",
+      "providers": [
+        "metro_as_a_service/junos/policy-options/policy-statement/ps-export-l2-color"
       ]
     },
     {
@@ -40953,6 +43900,6 @@
       ]
     }
   ],
-  "exportDigest": "6369ef6ed114af76c4ca154a8472807414b1962747641cf9978a793abc56a7e2",
-  "publishedCommit": "992548f8568fa32f0edae7999d869de91cf2a484"
+  "exportDigest": "cacb22ed411eb9315b1fc5aa92baf703539c346aa3cdf80b358f69029e01e2f7",
+  "publishedCommit": "b559e5045480f211b9c63f4d763bb32f58c0fbe9"
 }
