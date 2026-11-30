@@ -8,6 +8,7 @@ import {
   ExternalLink,
   ChevronRight,
   ChevronDown,
+  ChevronLeft,
   Layers,
   X,
   FileCode,
@@ -36,7 +37,8 @@ import { BROWSE_MODES, DEPENDENCY_CONTRACT_VERSION } from "@/lib/snips";
 // ---------------------------------------------------------------------------
 // URL state — single source of truth for shareable links.
 // Hash format:  #snips?mode=tech&q=bgp&os=evo&jvd=bbe&id=...
-// Roles view:   #snips?view=roles&role=<jvd>:<role-key>
+// Roles view:   #snips?view=roles&role=<jvd>:<role-key>[&device=<host>_<platform>][&id=...]
+//                (an id opened from a role keeps the role and device, for "Back to role")
 // ---------------------------------------------------------------------------
 
 type UrlState = {
@@ -47,6 +49,7 @@ type UrlState = {
   jvd: string;
   id: string;
   role: string;
+  device: string;
 };
 
 function parseHash(): UrlState {
@@ -66,6 +69,7 @@ function parseHash(): UrlState {
     jvd: params.get("jvd") || "",
     id: params.get("id") || "",
     role: params.get("role") || "",
+    device: params.get("device") || "",
   };
 }
 
@@ -80,6 +84,7 @@ function writeHash(state: UrlState) {
   if (state.jvd) params.set("jvd", state.jvd);
   if (state.id) params.set("id", state.id);
   if (state.role) params.set("role", state.role);
+  if (state.device) params.set("device", state.device);
   const qs = params.toString();
 
   const currentHash = window.location.hash || "";
@@ -456,12 +461,15 @@ function SnipDetail({
   onSelectSnip,
   onSelectCrossOs,
   onClose,
+  back,
   snipById,
 }: {
   snip: SnipRecord;
   onSelectSnip: (id: string) => void;
   onSelectCrossOs: (id: string) => void;
   onClose: () => void;
+  /** Set when the snippet was opened from a device role. */
+  back?: { label: string; onBack: () => void };
   snipById: Map<string, SnipRecord>;
 }) {
   const [open, setOpen] = useState(SECTION_DEFAULT_OPEN);
@@ -552,6 +560,16 @@ function SnipDetail({
         >
           <X className="h-4 w-4" />
         </button>
+        {back && (
+          <button
+            type="button"
+            onClick={back.onBack}
+            className="mb-3 inline-flex items-center gap-1 pr-10 text-xs font-medium text-primary hover:underline"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            {back.label}
+          </button>
+        )}
         <div className="flex flex-wrap items-center gap-2 pr-10">
           <Pill tone="primary">{snip.jvdLabel}</Pill>
           <Pill tone="outline">{snip.os}</Pill>
@@ -953,49 +971,127 @@ function DetailSection({
 // Role detail (Roles view)
 // ---------------------------------------------------------------------------
 
-type RoleHost = { host: string; platform: string; os: JvdRoleDevice["os"]; folders: string[] };
+type RoleHost = {
+  /** `<host>_<platform>`: the device key used in `device=` links. */
+  key: string;
+  host: string;
+  platform: string;
+  os: JvdRoleDevice["os"];
+  folders: string[];
+  /** The role's device tokens for this host (one per configuration). */
+  devices: string[];
+};
 
 // Role entries are one per configuration. A host captured in several scenario folders
 // (`<folder>/<host>_<platform>`) is one device: show it once, with the folders it appears in.
 function roleHosts(devices: JvdRoleDevice[]): RoleHost[] {
   const hosts = new Map<string, RoleHost>();
   for (const d of devices) {
-    const key = `${d.host}\u0000${d.platform}`;
-    const row = hosts.get(key) ?? { host: d.host, platform: d.platform, os: d.os, folders: [] };
     const slash = d.device.lastIndexOf("/");
+    const key = d.device.slice(slash + 1);
+    const row = hosts.get(key) ?? {
+      key,
+      host: d.host,
+      platform: d.platform,
+      os: d.os,
+      folders: [],
+      devices: [],
+    };
     if (slash > 0) row.folders.push(d.device.slice(0, slash));
+    row.devices.push(d.device);
     hosts.set(key, row);
   }
   return [...hosts.values()];
 }
 
+function findRole(roleRef: string) {
+  const [jvd, key] = roleRef.split(":");
+  const entry = ROLE_JVDS.get(jvd);
+  return { jvd, key, entry, role: entry?.roles.find((r) => r.key === key) };
+}
+
+function seenOnAny(s: SnipRecord, devices: string[]): boolean {
+  return devices.some((d) => s.seenOn.junos.includes(d) || s.seenOn.evo.includes(d));
+}
+
+// Open snippet groups of a role (or of one device in it), kept for the browser session.
+const OPEN_GROUPS_KEY = "jvd-portal:roles:open:";
+
+function readOpenGroups(key: string): Set<string> {
+  try {
+    const raw = window.sessionStorage.getItem(OPEN_GROUPS_KEY + key);
+    const list: unknown = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(list) ? list.filter((c) => typeof c === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function writeOpenGroups(key: string, open: Set<string>) {
+  try {
+    window.sessionStorage.setItem(OPEN_GROUPS_KEY + key, JSON.stringify([...open]));
+  } catch {
+    // Storage unavailable (private mode, quota): the groups simply reopen collapsed.
+  }
+}
+
 function RoleDetail({
   roleRef,
+  device,
+  focusId,
   snips,
   onSelectSnip,
+  onSelectDevice,
   onClose,
 }: {
   roleRef: string;
+  /** Device key (`<host>_<platform>`) the list is filtered to, or "". */
+  device: string;
+  /** Snippet to reveal (its group opened, scrolled into view), e.g. after "Back to role". */
+  focusId: string;
   snips: SnipRecord[];
   onSelectSnip: (id: string) => void;
+  onSelectDevice: (key: string) => void;
   onClose: () => void;
 }) {
-  const [jvd, key] = roleRef.split(":");
-  const entry = ROLE_JVDS.get(jvd);
-  const role = entry?.roles.find((r) => r.key === key);
-  if (!entry || !role) return null;
-  const jvdLabel = snipBundle.jvds.find((j) => j.id === jvd)?.label ?? jvd;
-  const roleSnips = snips.filter(
-    (s) => s.jvd === jvd && rolesForSnip(s).some((r) => r.key === key),
-  );
+  const { jvd, key, entry, role } = findRole(roleRef);
+  const roleSnips =
+    entry && role
+      ? snips.filter((s) => s.jvd === jvd && rolesForSnip(s).some((r) => r.key === key))
+      : [];
+  const hosts = role ? roleHosts(role.devices) : [];
+  const host = hosts.find((h) => h.key === device);
+  const listSnips = host ? roleSnips.filter((s) => seenOnAny(s, host.devices)) : roleSnips;
   const byCategory = new Map<string, SnipRecord[]>();
-  for (const s of roleSnips) {
+  for (const s of listSnips) {
     if (!byCategory.has(s.category)) byCategory.set(s.category, []);
     byCategory.get(s.category)!.push(s);
   }
   const categories = [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b));
-  const hosts = roleHosts(role.devices);
   const showFolders = hosts.some((h) => h.folders.length > 0);
+
+  const storageKey = host ? `${roleRef}:${host.key}` : roleRef;
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => {
+    const open = typeof window !== "undefined" ? readOpenGroups(storageKey) : new Set<string>();
+    const focus = focusId ? listSnips.find((s) => s.id === focusId) : undefined;
+    if (focus) open.add(focus.category);
+    return open;
+  });
+  useEffect(() => writeOpenGroups(storageKey, openGroups), [storageKey, openGroups]);
+  useEffect(() => {
+    if (focusId)
+      document.getElementById(`role-snip-${focusId}`)?.scrollIntoView({ block: "center" });
+  }, [focusId]);
+
+  if (!entry || !role) return null;
+  const jvdLabel = snipBundle.jvds.find((j) => j.id === jvd)?.label ?? jvd;
+  const toggleGroup = (category: string) =>
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) next.delete(category);
+      else next.add(category);
+      return next;
+    });
 
   return (
     <div>
@@ -1034,6 +1130,9 @@ function RoleDetail({
         <section>
           <h3 className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
             Devices · {hosts.length}
+            <span className="ml-2 font-normal normal-case tracking-normal">
+              Select a device to list its snippets.
+            </span>
           </h3>
           <div className="overflow-x-auto rounded-md border border-border">
             <table className="w-full text-xs">
@@ -1043,70 +1142,155 @@ function RoleDetail({
                   <th className="px-3 py-1.5 font-medium">Platform</th>
                   <th className="px-3 py-1.5 font-medium">OS</th>
                   {showFolders && <th className="px-3 py-1.5 font-medium">Folders</th>}
+                  <th className="px-3 py-1.5 text-right font-medium">Snippets</th>
                 </tr>
               </thead>
               <tbody>
-                {hosts.map((d) => (
-                  <tr key={`${d.host}/${d.platform}`} className="border-b border-border last:border-b-0">
-                    <td className="px-3 py-1.5 font-mono text-foreground">{d.host}</td>
-                    <td className="px-3 py-1.5 font-mono text-muted-foreground">{d.platform}</td>
-                    <td className="px-3 py-1.5">{d.os === "evo" ? "Junos EVO" : "Junos"}</td>
-                    {showFolders && (
-                      <td className="px-3 py-1.5 font-mono text-muted-foreground">{d.folders.join(", ")}</td>
-                    )}
-                  </tr>
-                ))}
+                {hosts.map((d) => {
+                  const selected = d.key === host?.key;
+                  return (
+                    <tr
+                      key={d.key}
+                      className={
+                        "border-b border-border last:border-b-0 " +
+                        (selected ? "bg-primary/10" : "")
+                      }
+                    >
+                      <td className="px-3 py-1.5">
+                        <button
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => onSelectDevice(selected ? "" : d.key)}
+                          title={
+                            selected
+                              ? "Show the snippets of every device"
+                              : `Show the snippets of ${d.host}`
+                          }
+                          className="font-mono text-primary hover:underline"
+                        >
+                          {d.host}
+                        </button>
+                      </td>
+                      <td className="px-3 py-1.5 font-mono text-muted-foreground">{d.platform}</td>
+                      <td className="px-3 py-1.5">{d.os === "evo" ? "Junos EVO" : "Junos"}</td>
+                      {showFolders && (
+                        <td className="px-3 py-1.5 font-mono text-muted-foreground">
+                          {d.folders.join(", ")}
+                        </td>
+                      )}
+                      <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">
+                        {roleSnips.filter((s) => seenOnAny(s, d.devices)).length}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         </section>
 
         <section>
-          <h3 className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Snippets for this role · {roleSnips.length}
-          </h3>
+          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {host ? (
+                <>
+                  Snippets on <span className="font-mono normal-case">{host.host}</span> ·{" "}
+                  {listSnips.length}
+                </>
+              ) : (
+                <>Snippets for this role · {listSnips.length}</>
+              )}
+            </h3>
+            {host && (
+              <button
+                type="button"
+                onClick={() => onSelectDevice("")}
+                className="text-xs text-primary hover:underline"
+              >
+                Show all devices
+              </button>
+            )}
+            {categories.length > 0 && (
+              <div className="ml-auto flex gap-2 text-xs">
+                <button
+                  type="button"
+                  aria-label="Expand all snippet groups"
+                  onClick={() => setOpenGroups(new Set(categories.map(([c]) => c)))}
+                  className="rounded-md border border-border bg-surface px-2 py-1 font-medium text-muted-foreground hover:text-foreground"
+                >
+                  Expand all
+                </button>
+                <button
+                  type="button"
+                  aria-label="Collapse all snippet groups"
+                  onClick={() => setOpenGroups(new Set())}
+                  className="rounded-md border border-border bg-surface px-2 py-1 font-medium text-muted-foreground hover:text-foreground"
+                >
+                  Collapse all
+                </button>
+              </div>
+            )}
+          </div>
           {categories.length === 0 ? (
             <p className="text-xs text-muted-foreground">No snippets match your filters.</p>
           ) : (
-            <div className="space-y-4">
-              {categories.map(([category, list]) => (
-                <div key={category}>
-                  <div className="mb-1 text-xs font-semibold text-foreground/90">
-                    {titleize(category)}{" "}
-                    <span className="font-normal text-muted-foreground">· {list.length}</span>
+            <div className="space-y-1">
+              {categories.map(([category, list]) => {
+                const isOpen = openGroups.has(category);
+                return (
+                  <div key={category}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleGroup(category)}
+                      className="flex w-full items-center gap-1.5 rounded-md px-1 py-1 text-left text-xs font-semibold text-foreground/90 hover:bg-surface-2"
+                    >
+                      {isOpen ? (
+                        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                      ) : (
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                      )}
+                      {titleize(category)}{" "}
+                      <span className="font-normal text-muted-foreground">· {list.length}</span>
+                    </button>
+                    {isOpen && (
+                      <ul className="mb-2 space-y-0.5 pl-5">
+                        {list.map((s) => (
+                          <li key={s.id} id={`role-snip-${s.id}`}>
+                            <button
+                              type="button"
+                              onClick={() => onSelectSnip(s.id)}
+                              className={
+                                "flex w-full items-start gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-surface-2 " +
+                                (s.id === focusId ? "bg-primary/10" : "")
+                              }
+                            >
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate font-mono text-[11px] text-primary">
+                                  {s.name}
+                                </span>
+                                <span className="block truncate text-[10px] text-muted-foreground">
+                                  {s.topic || "—"}
+                                </span>
+                              </span>
+                              <span
+                                className={
+                                  "mt-0.5 rounded px-1 py-0.5 text-[9px] font-semibold " +
+                                  (s.osKey === "evo"
+                                    ? "bg-primary/15 text-primary"
+                                    : "bg-surface-2 text-muted-foreground")
+                                }
+                              >
+                                {s.osKey === "evo" ? "EVO" : "Junos"}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  <ul className="space-y-0.5">
-                    {list.map((s) => (
-                      <li key={s.id}>
-                        <button
-                          type="button"
-                          onClick={() => onSelectSnip(s.id)}
-                          className="flex w-full items-start gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-surface-2"
-                        >
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate font-mono text-[11px] text-primary">
-                              {s.name}
-                            </span>
-                            <span className="block truncate text-[10px] text-muted-foreground">
-                              {s.topic || "—"}
-                            </span>
-                          </span>
-                          <span
-                            className={
-                              "mt-0.5 rounded px-1 py-0.5 text-[9px] font-semibold " +
-                              (s.osKey === "evo"
-                                ? "bg-primary/15 text-primary"
-                                : "bg-surface-2 text-muted-foreground")
-                            }
-                          >
-                            {s.osKey === "evo" ? "EVO" : "Junos"}
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -1126,7 +1310,7 @@ export default function SnipLibrary() {
   const [hashState, setHashState] = useState<UrlState>(() =>
     typeof window !== "undefined"
       ? parseHash()
-      : { mode: "jvd", view: "snips", q: "", osKey: "", jvd: "", id: "", role: "" },
+      : { mode: "jvd", view: "snips", q: "", osKey: "", jvd: "", id: "", role: "", device: "" },
   );
 
   const [mode, setMode] = useState<BrowseMode>(hashState.mode);
@@ -1135,7 +1319,10 @@ export default function SnipLibrary() {
   const [osKey, setOsKey] = useState<UrlState["osKey"]>(hashState.osKey);
   const [jvdF, setJvdF] = useState<string>(hashState.jvd);
   const [selectedId, setSelectedId] = useState<string>(hashState.id);
-  const [selectedRole, setSelectedRole] = useState<string>(hashState.id ? "" : hashState.role);
+  const [selectedRole, setSelectedRole] = useState<string>(hashState.role);
+  const [selectedDevice, setSelectedDevice] = useState<string>(hashState.device);
+  // Snippet to reveal in the role detail after "Back to role".
+  const [roleFocus, setRoleFocus] = useState<string>("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   // Listen to hashchange (back button etc.)
@@ -1149,7 +1336,9 @@ export default function SnipLibrary() {
       setOsKey(next.osKey);
       setJvdF(next.jvd);
       setSelectedId(next.id);
-      setSelectedRole(next.id ? "" : next.role);
+      setSelectedRole(next.role);
+      setSelectedDevice(next.device);
+      setRoleFocus("");
     };
     window.addEventListener("hashchange", handler);
     return () => window.removeEventListener("hashchange", handler);
@@ -1166,6 +1355,11 @@ export default function SnipLibrary() {
     )
       ? selectedRole
       : "";
+  const activeRoleEntry = activeRole ? findRole(activeRole).role : undefined;
+  const activeHost = activeRoleEntry
+    ? roleHosts(activeRoleEntry.devices).find((h) => h.key === selectedDevice)
+    : undefined;
+  const activeDevice = activeHost?.key ?? "";
 
   // Persist state to URL when relevant bits change
   useEffect(() => {
@@ -1177,17 +1371,38 @@ export default function SnipLibrary() {
       jvd: jvdF,
       id: selectedId,
       role: activeRole,
+      device: activeDevice,
     });
-  }, [mode, jvdView, query, osKey, jvdF, selectedId, activeRole]);
+  }, [mode, jvdView, query, osKey, jvdF, selectedId, activeRole, activeDevice]);
 
   const selectSnip = (id: string) => {
     setSelectedId(id);
     setSelectedRole("");
+    setSelectedDevice("");
+    setRoleFocus("");
   };
   const selectRole = (ref: string) => {
     setSelectedRole(ref);
+    setSelectedDevice("");
+    setSelectedId("");
+    setRoleFocus("");
+  };
+  const selectDevice = (key: string) => {
+    setSelectedDevice(key);
+    setSelectedId("");
+    setRoleFocus("");
+  };
+  // A snippet opened from a role (or followed from a snippet opened there) keeps the role and
+  // device, so the snippet pane can offer "Back to role".
+  const openFromRole = (id: string) => {
+    setSelectedId(id);
+    setRoleFocus("");
+  };
+  const backToRole = () => {
+    setRoleFocus(selectedId);
     setSelectedId("");
   };
+  const openSnipFromDetail = (id: string) => (activeRole ? openFromRole(id) : selectSnip(id));
 
   // Filter snips → visibleIds
   const visibleSnips = useMemo(
@@ -1212,14 +1427,21 @@ export default function SnipLibrary() {
   // Auto-expand the path to the selected snip so it's visible
   useEffect(() => {
     if (!selectedId) return;
-    const path = findPathToSnip(tree, selectedId);
+    // A snippet opened from a role: expand it under that role rather than its first role.
+    const snip = snipById.get(selectedId);
+    const inRole =
+      !!activeRole &&
+      !!snip &&
+      rolesForSnip(snip).some((r) => `${snip.jvd}:${r.key}` === activeRole);
+    const rolePath = inRole ? findPathToGroup(tree, `roleCat:${activeRole}:${snip!.category}`) : [];
+    const path = rolePath.length ? rolePath : findPathToSnip(tree, selectedId);
     if (!path.length) return;
     setExpanded((prev) => {
       const next = new Set(prev);
       for (const id of path) next.add(id);
       return next;
     });
-  }, [selectedId, tree]);
+  }, [selectedId, tree, activeRole, snipById]);
 
   // Deep links to a role: expand the tree down to that role row.
   useEffect(() => {
@@ -1372,21 +1594,36 @@ export default function SnipLibrary() {
                 <SnipDetail
                   key={selectedSnip.id}
                   snip={selectedSnip}
-                  onSelectSnip={selectSnip}
+                  onSelectSnip={openSnipFromDetail}
                   onSelectCrossOs={(id) => {
                     const target = snipById.get(id);
                     if (target && osKey && osKey !== target.osKey) setOsKey(target.osKey);
-                    selectSnip(id);
+                    openSnipFromDetail(id);
                   }}
-                  onClose={() => setSelectedId("")}
+                  onClose={() => (activeRole ? backToRole() : setSelectedId(""))}
+                  back={
+                    activeRoleEntry
+                      ? {
+                          label: `Back to ${activeRoleEntry.label}${activeHost ? ` · ${activeHost.host}` : ""}`,
+                          onBack: backToRole,
+                        }
+                      : undefined
+                  }
                   snipById={snipById}
                 />
               ) : activeRole ? (
                 <RoleDetail
+                  key={`${activeRole}:${activeDevice}`}
                   roleRef={activeRole}
+                  device={activeDevice}
+                  focusId={roleFocus}
                   snips={visibleSnips}
-                  onSelectSnip={selectSnip}
-                  onClose={() => setSelectedRole("")}
+                  onSelectSnip={openFromRole}
+                  onSelectDevice={selectDevice}
+                  onClose={() => {
+                    setSelectedRole("");
+                    setSelectedDevice("");
+                  }}
                 />
               ) : (
                 <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-3 px-6 py-12 text-center">
