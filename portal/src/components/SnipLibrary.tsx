@@ -26,6 +26,7 @@ import {
   dependencyAlternatives,
   ROLE_JVDS,
   rolesForSnip,
+  EXPLORER_HISTORY_STATE,
   type SnipRecord,
   type BrowseMode,
   type TreeMode,
@@ -52,8 +53,9 @@ type UrlState = {
   device: string;
 };
 
-function parseHash(): UrlState {
-  const h = typeof window !== "undefined" ? window.location.hash : "";
+function parseHash(
+  h: string = typeof window !== "undefined" ? window.location.hash : "",
+): UrlState {
   const qIdx = h.indexOf("?");
   const params = new URLSearchParams(qIdx >= 0 ? h.slice(qIdx + 1) : "");
   const rawMode = params.get("mode") || "jvd";
@@ -73,19 +75,25 @@ function parseHash(): UrlState {
   };
 }
 
-function writeHash(state: UrlState) {
-  if (typeof window === "undefined") return;
-
+// Hash parameters of an explorer state, in the order they are written. Without the search
+// text they identify what is shown, which decides whether a change adds a history entry.
+function hashParams(state: UrlState, withQuery = true): string {
   const params = new URLSearchParams();
   if (state.mode !== "jvd") params.set("mode", state.mode);
   if (state.mode === "jvd" && state.view === "roles") params.set("view", "roles");
-  if (state.q) params.set("q", state.q);
+  if (withQuery && state.q) params.set("q", state.q);
   if (state.osKey) params.set("os", state.osKey);
   if (state.jvd) params.set("jvd", state.jvd);
   if (state.id) params.set("id", state.id);
   if (state.role) params.set("role", state.role);
   if (state.device) params.set("device", state.device);
-  const qs = params.toString();
+  return params.toString();
+}
+
+function writeHash(state: UrlState, how: "push" | "replace") {
+  if (typeof window === "undefined") return;
+
+  const qs = hashParams(state);
 
   const currentHash = window.location.hash || "";
   const inSnipSection = currentHash.startsWith("#snips");
@@ -98,7 +106,8 @@ function writeHash(state: UrlState) {
 
   const next = qs ? `#snips?${qs}` : "#snips";
   if (currentHash !== next) {
-    window.history.replaceState(null, "", next);
+    if (how === "push") window.history.pushState(EXPLORER_HISTORY_STATE, "", next);
+    else window.history.replaceState(EXPLORER_HISTORY_STATE, "", next);
   }
 }
 
@@ -1325,10 +1334,21 @@ export default function SnipLibrary() {
   const [roleFocus, setRoleFocus] = useState<string>("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
+  // Browser history: a user action that changes what is shown (snippet, role, device, view,
+  // browse mode, JVD or OS filter) adds an entry. Typing in search, the first write after
+  // loading and any change that came from the URL itself (Back/Forward, links) replace it.
+  const navIntent = useRef(false);
+  const lastNavKey = useRef<string | null>(null);
+  const userNav = () => {
+    navIntent.current = true;
+  };
+
   // Listen to hashchange (back button etc.)
   useEffect(() => {
-    const handler = () => {
+    const handler = (e: HashChangeEvent) => {
+      navIntent.current = false;
       const next = parseHash();
+      const prev = parseHash(new URL(e.oldURL).hash);
       setHashState(next);
       setMode(next.mode);
       setJvdView(next.view);
@@ -1338,7 +1358,8 @@ export default function SnipLibrary() {
       setSelectedId(next.id);
       setSelectedRole(next.role);
       setSelectedDevice(next.device);
-      setRoleFocus("");
+      // Back from a snippet opened in a role shows it again in the role's list.
+      setRoleFocus(prev.id && !next.id && prev.role && prev.role === next.role ? prev.id : "");
     };
     window.addEventListener("hashchange", handler);
     return () => window.removeEventListener("hashchange", handler);
@@ -1363,7 +1384,7 @@ export default function SnipLibrary() {
 
   // Persist state to URL when relevant bits change
   useEffect(() => {
-    writeHash({
+    const state: UrlState = {
       mode,
       view: jvdView,
       q: query,
@@ -1372,22 +1393,30 @@ export default function SnipLibrary() {
       id: selectedId,
       role: activeRole,
       device: activeDevice,
-    });
+    };
+    const navKey = hashParams(state, false);
+    const push = navIntent.current && lastNavKey.current !== null && navKey !== lastNavKey.current;
+    navIntent.current = false;
+    lastNavKey.current = navKey;
+    writeHash(state, push ? "push" : "replace");
   }, [mode, jvdView, query, osKey, jvdF, selectedId, activeRole, activeDevice]);
 
   const selectSnip = (id: string) => {
+    userNav();
     setSelectedId(id);
     setSelectedRole("");
     setSelectedDevice("");
     setRoleFocus("");
   };
   const selectRole = (ref: string) => {
+    userNav();
     setSelectedRole(ref);
     setSelectedDevice("");
     setSelectedId("");
     setRoleFocus("");
   };
   const selectDevice = (key: string) => {
+    userNav();
     setSelectedDevice(key);
     setSelectedId("");
     setRoleFocus("");
@@ -1395,10 +1424,12 @@ export default function SnipLibrary() {
   // A snippet opened from a role (or followed from a snippet opened there) keeps the role and
   // device, so the snippet pane can offer "Back to role".
   const openFromRole = (id: string) => {
+    userNav();
     setSelectedId(id);
     setRoleFocus("");
   };
   const backToRole = () => {
+    userNav();
     setRoleFocus(selectedId);
     setSelectedId("");
   };
@@ -1487,9 +1518,29 @@ export default function SnipLibrary() {
 
         {/* Controls */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ModeToggle value={mode} onChange={setMode} />
-          {mode === "jvd" && <JvdViewToggle value={jvdView} onChange={setJvdView} />}
-          <OsFilter value={osKey} onChange={setOsKey} />
+          <ModeToggle
+            value={mode}
+            onChange={(m) => {
+              userNav();
+              setMode(m);
+            }}
+          />
+          {mode === "jvd" && (
+            <JvdViewToggle
+              value={jvdView}
+              onChange={(v) => {
+                userNav();
+                setJvdView(v);
+              }}
+            />
+          )}
+          <OsFilter
+            value={osKey}
+            onChange={(o) => {
+              userNav();
+              setOsKey(o);
+            }}
+          />
           <div className="relative min-w-[16rem] flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -1534,7 +1585,10 @@ export default function SnipLibrary() {
           <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
             <span>Filtered to JVD:</span>
             <button
-              onClick={() => setJvdF("")}
+              onClick={() => {
+                userNav();
+                setJvdF("");
+              }}
               className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-primary hover:border-primary/60"
             >
               {snipById.get(visibleSnips[0]?.id)?.jvdLabel ?? jvdF}
@@ -1600,7 +1654,11 @@ export default function SnipLibrary() {
                     if (target && osKey && osKey !== target.osKey) setOsKey(target.osKey);
                     openSnipFromDetail(id);
                   }}
-                  onClose={() => (activeRole ? backToRole() : setSelectedId(""))}
+                  onClose={() => {
+                    userNav();
+                    if (activeRole) backToRole();
+                    else setSelectedId("");
+                  }}
                   back={
                     activeRoleEntry
                       ? {
@@ -1621,6 +1679,7 @@ export default function SnipLibrary() {
                   onSelectSnip={openFromRole}
                   onSelectDevice={selectDevice}
                   onClose={() => {
+                    userNav();
                     setSelectedRole("");
                     setSelectedDevice("");
                   }}
