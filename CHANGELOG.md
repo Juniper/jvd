@@ -4,6 +4,63 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-11-30
+
+The **Config Explorer Roles view** now lists the snippets of each device, groups them in
+collapsible categories, and counts each snippet once in its totals.
+
+### Changes
+
+- **Devices in a role**: select a device in a role's Devices table to list only the
+  snippets seen on it. The table shows each device's snippet count, and the link to the
+  view names the device. Selecting a device captured in several scenario folders (Metro
+  as a Service, EVPN-VXLAN Data Center Interconnect) lists its snippets from every
+  folder.
+- **Collapsible snippet groups**: the snippets of a role or device are grouped by
+  category, collapsed by default, with Expand all and Collapse all. Open groups are
+  remembered for the browser session.
+- **Back to the role**: a snippet opened from a role keeps the role and device in its
+  link and offers **Back to** the role, which shows the snippet again in its group.
+- **Roles view totals**: JVD and solution-area totals count each snippet once. A snippet
+  seen on several roles is still listed under each of them, but Metro Ethernet Business
+  Services now shows its 585 snippets instead of 1,508, and Service Provider 1,369
+  instead of 2,686.
+
+### What this means for you
+
+- Open a role in the
+  [Config Explorer Roles view](https://juniper.github.io/jvd/portal/#snips?view=roles)
+  and select a device to see the snippets for that router.
+- Existing links to roles and snippets keep working.
+
+---
+
+### By the numbers
+
+Changes since the November 29 entries, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 0 | 2 | 0 |
+| **Total** | **0** | **0** | **0** | **2** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 328 | 87 | +241 |
+| **Total** | **328** | **87** | **+241** |
+
+</details>
+
+---
+
 ## 2026-11-29
 
 The **SP Core & Edge SRv6** snippet library is rebuilt with measured dependencies from the
