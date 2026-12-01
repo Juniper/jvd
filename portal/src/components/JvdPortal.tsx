@@ -7,7 +7,7 @@ import ByoaiSection from "@/components/ByoaiSection";
 import ConfigGenerator from "@/components/ConfigGenerator";
 import CommandPalette from "@/components/CommandPalette";
 import { CatalogCarousel } from "@/components/CatalogCarousel";
-import { snipBundle } from "@/lib/snips";
+import { snipBundle, isExplorerHistoryState } from "@/lib/snips";
 import { track } from "@/lib/analytics";
 import { searchJvdIds, didYouMean, type SearchHit } from "@/lib/search";
 
@@ -344,12 +344,20 @@ export default function JvdPortal() {
   // to (no element id matches "snips?jvd=x"), so scroll the base section into
   // view ourselves whenever such a hash is set.
   useEffect(() => {
-    const scrollToDeepLink = () => {
+    const scrollToDeepLink = (e?: HashChangeEvent) => {
       const h = window.location.hash;
       const qIdx = h.indexOf("?");
       if (qIdx < 0) return;
       const el = document.getElementById(h.slice(1, qIdx));
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!el) return;
+      // A Back/Forward step onto an entry the Config Explorer wrote keeps the reader's place
+      // while the explorer fills the middle of the screen. Links and the search palette create
+      // their own entries, so they still scroll to the explorer.
+      const rect = el.getBoundingClientRect();
+      const mid = window.innerHeight / 2;
+      if (e && isExplorerHistoryState(window.history.state) && rect.top < mid && rect.bottom > mid)
+        return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     scrollToDeepLink();
     window.addEventListener("hashchange", scrollToDeepLink);

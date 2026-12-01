@@ -192,6 +192,18 @@ export const BROWSE_MODES: { id: BrowseMode; label: string }[] = [
   { id: "usecase", label: "Use Case" },
 ];
 
+// Browser history entries written by the Config Explorer carry this state, so a hashchange onto
+// one of them is a Back/Forward step inside the explorer, not a link or the search palette.
+export const EXPLORER_HISTORY_STATE = { jvdExplorer: true } as const;
+
+export function isExplorerHistoryState(state: unknown): boolean {
+  return (
+    typeof state === "object" &&
+    state !== null &&
+    (state as { jvdExplorer?: unknown }).jvdExplorer === true
+  );
+}
+
 // The tree can also be built in a "role" organization of the JVD view. This is
 // a sub-view of JVD mode, not a top-level browse mode.
 export type TreeMode = BrowseMode | "role";
