@@ -56,8 +56,25 @@ type UrlState = {
 function parseHash(
   h: string = typeof window !== "undefined" ? window.location.hash : "",
 ): UrlState {
-  const qIdx = h.indexOf("?");
-  const params = new URLSearchParams(qIdx >= 0 ? h.slice(qIdx + 1) : "");
+  // Only the explorer's own hash (`#snips`, `#snips?…`) carries its state. Links of other
+  // sections (`#byoai?jvd=…`, `#generator?jvd=…`) belong to them and give the default state.
+  const raw = h.startsWith("#") ? h.slice(1) : h;
+  const qIdx = raw.search(/\?|%3f/i);
+  const section = qIdx < 0 ? raw : raw.slice(0, qIdx);
+  let query = "";
+  if (section === "snips" && qIdx >= 0) {
+    const literal = raw[qIdx] === "?";
+    query = raw.slice(qIdx + (literal ? 1 : 3));
+    // A %-encoded "?" means the whole query was encoded once more.
+    if (!literal) {
+      try {
+        query = decodeURIComponent(query);
+      } catch {
+        // keep it as written
+      }
+    }
+  }
+  const params = new URLSearchParams(query);
   const rawMode = params.get("mode") || "jvd";
   // `mode=role` was an earlier form of the JVD "Roles" sub-view; migrate it.
   const view: "snips" | "roles" =
