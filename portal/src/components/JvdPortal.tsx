@@ -95,6 +95,36 @@ const LADDER = [
 ];
 
 const SNIP_JVD_IDS = new Set(snipBundle.jvds.map((j) => j.id));
+
+// The home page's journey thread, shown on the Explorer page (which only exists while enabled).
+function JourneyStrip() {
+  const i = LADDER.findIndex((s) => s.section === "snips");
+  const navLabel = (section: string) => NAV.find((n) => n.section === section)?.label ?? "";
+  const prev = LADDER[i - 1];
+  const next = LADDER[i + 1];
+  return (
+    <nav aria-label="Portal journey" className="border-b border-border bg-surface/40">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2 text-xs">
+        {prev && (
+          <a href={href(prev.section)} className="text-muted-foreground hover:text-primary">
+            <span aria-hidden="true">← </span>
+            {navLabel(prev.section)}
+          </a>
+        )}
+        <span className="text-muted-foreground">
+          Stage {i + 1} of {LADDER.length} ·{" "}
+          <span className="font-medium text-foreground">{LADDER[i].stage}</span>
+        </span>
+        {next && (
+          <a href={href(next.section)} className="ml-auto font-medium text-primary hover:underline">
+            Next: {navLabel(next.section)}
+            <span aria-hidden="true"> →</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  );
+}
 // True while the Config Explorer has its own page (routes.json); turning that page off brings
 // the explorer back to the home page.
 const EXPLORER_PAGE = ROUTES.some((r) => r.id === "explorer" && r.enabled);
@@ -609,6 +639,7 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
     return (
       <div className="min-h-screen bg-background text-foreground">
         {chromeTop}
+        <JourneyStrip />
         <SnipLibrary />
         {chromeBottom}
       </div>

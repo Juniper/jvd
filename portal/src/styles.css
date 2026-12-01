@@ -187,6 +187,26 @@
   box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 16%, transparent);
 }
 
+/* Config Explorer search: a soft accent halo at rest, a clear accent ring on focus. */
+.search-glow {
+  border-color: color-mix(in oklab, var(--color-primary) 32%, transparent);
+  box-shadow: 0 0 14px -4px color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+.search-glow:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+.search-glow:focus {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--color-primary) 16%, transparent),
+    0 0 18px -2px color-mix(in oklab, var(--color-primary) 40%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search-glow {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+}
+
 /* Ambient hero network mesh (decorative). */
 .hero-net {
   animation: hero-drift 22s ease-in-out infinite;
