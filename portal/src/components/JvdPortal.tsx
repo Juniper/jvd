@@ -8,6 +8,7 @@ import ConfigGenerator from "@/components/ConfigGenerator";
 import CommandPalette from "@/components/CommandPalette";
 import { CatalogCarousel } from "@/components/CatalogCarousel";
 import { snipBundle, isExplorerHistoryState } from "@/lib/snips";
+import { ROUTES, href } from "@/lib/legacyRedirect";
 import { track } from "@/lib/analytics";
 import { searchJvdIds, didYouMean, type SearchHit } from "@/lib/search";
 
@@ -33,14 +34,15 @@ const AREA_DOC_LINKS: Record<string, string> = {
 };
 const PLATFORMS = ["MX", "QFX", "PTX", "ACX", "SRX", "EX"];
 const OS_OPTIONS = ["Junos", "Junos EVO"];
+// Each entry names a home-page section; href() links to it from whichever page is showing.
 const NAV = [
-  { label: "Home", href: "#home" },
-  { label: "Catalog", href: "#catalog" },
-  { label: "Explorer", href: "#snips" },
-  { label: "Design", href: "#byoai" },
-  { label: "Generator", href: "#generator" },
-  { label: "Automate", href: "#mcp" },
-  { label: "Why JVDs", href: "#about" },
+  { label: "Home", section: "home" },
+  { label: "Catalog", section: "catalog" },
+  { label: "Explorer", section: "snips" },
+  { label: "Design", section: "byoai" },
+  { label: "Generator", section: "generator" },
+  { label: "Automate", section: "mcp" },
+  { label: "Why JVDs", section: "about" },
 ];
 
 // True when focus is in a text field, so the "/" shortcut doesn't hijack typing.
@@ -58,41 +60,44 @@ const LADDER = [
     stage: "Discover",
     title: "JVD Catalog",
     desc: "Find the validated architecture that fits your requirements.",
-    href: "#catalog",
+    section: "catalog",
     cta: "Discover JVDs",
   },
   {
     stage: "Explore",
     title: "Config Explorer",
     desc: "Explore reusable config building blocks traced to their source JVDs.",
-    href: "#snips",
+    section: "snips",
     cta: "Explore Configs",
   },
   {
     stage: "Learn & Design",
     title: "JVD AI Assistant",
     desc: "Explore architecture and design with AI grounded in complete JVD content.",
-    href: "#byoai",
+    section: "byoai",
     cta: "Start Designing",
   },
   {
     stage: "Build",
     title: "Config Generator",
     desc: "Create deterministic configuration from validated JVD building blocks.",
-    href: "#generator",
+    section: "generator",
     cta: "Build Something",
   },
   {
     stage: "Automate",
     title: "JVD MCP Server",
     desc: "Bring validated JVD knowledge and configuration into AI automation.",
-    href: "#mcp",
+    section: "mcp",
     comingSoon: true,
     cta: "See the MCP Server",
   },
 ];
 
 const SNIP_JVD_IDS = new Set(snipBundle.jvds.map((j) => j.id));
+// True while the Config Explorer has its own page (routes.json); turning that page off brings
+// the explorer back to the home page.
+const EXPLORER_PAGE = ROUTES.some((r) => r.id === "explorer" && r.enabled);
 // Which onward steps each JVD supports, so the catalog can show live pills.
 const BYOAI_JVD_IDS = new Set((snipBundle.byoaiJvds ?? []).map((b) => b.jvd));
 const BUILD_JVD_IDS = new Set(["metro_as_a_service"]);
@@ -204,11 +209,11 @@ function JvdCard({ j, className = "" }: { j: Jvd; className?: string }) {
   const families = Array.from(new Set(j.platforms.map(familyOf))).filter(Boolean);
   const steps: StepPill[] = [];
   if (SNIP_JVD_IDS.has(j.id))
-    steps.push({ href: `#snips?jvd=${j.id}`, label: "Explore", Icon: Layers });
+    steps.push({ href: href("snips", `?jvd=${j.id}`), label: "Explore", Icon: Layers });
   if (BYOAI_JVD_IDS.has(j.id))
-    steps.push({ href: `#byoai?jvd=${j.id}`, label: "Design", Icon: Sparkles });
+    steps.push({ href: href("byoai", `?jvd=${j.id}`), label: "Design", Icon: Sparkles });
   if (BUILD_JVD_IDS.has(j.id))
-    steps.push({ href: `#generator?jvd=${j.id}`, label: "Build", Icon: Wrench });
+    steps.push({ href: href("generator", `?jvd=${j.id}`), label: "Build", Icon: Wrench });
   return (
     <article
       className={
@@ -286,7 +291,8 @@ function JvdCard({ j, className = "" }: { j: Jvd; className?: string }) {
   );
 }
 
-export default function JvdPortal() {
+// page: "home", or the id of the page this document shows (routes.json), e.g. "explorer".
+export default function JvdPortal({ page = "home" }: { page?: string }) {
   const data = jvds as Jvd[];
   const [areaF, setAreaF] = useState<string | null>(null);
   const [platformF, setPlatformF] = useState<string | null>(null);
@@ -313,7 +319,7 @@ export default function JvdPortal() {
 
   // Scrollspy: highlight the nav entry for whichever section owns the viewport.
   useEffect(() => {
-    const sections = NAV.map((n) => document.getElementById(n.href.slice(1))).filter(
+    const sections = NAV.map((n) => document.getElementById(n.section)).filter(
       (el): el is HTMLElement => !!el,
     );
     if (sections.length === 0) return;
@@ -330,9 +336,22 @@ export default function JvdPortal() {
     return () => observer.disconnect();
   }, []);
 
+  // The page's own title (the build writes it into the page's index.html too).
+  useEffect(() => {
+    const title = ROUTES.find((r) => r.id === page)?.title;
+    if (title) document.title = title;
+  }, [page]);
+
   // A JVD chosen from the palette: clear filters, pre-fill the catalog search
-  // with its name so its card shows, and jump to the catalog.
+  // with its name so its card shows, and jump to the catalog. On the Config
+  // Explorer page, filter the explorer to that JVD instead when it has snippets.
   const pickJvd = (hit: SearchHit) => {
+    if (page === "explorer") {
+      if (SNIP_JVD_IDS.has(hit.refId))
+        window.location.hash = `#snips?jvd=${encodeURIComponent(hit.refId)}`;
+      else window.location.href = href("catalog");
+      return;
+    }
     setAreaF(null);
     setPlatformF(null);
     setOsF(null);
@@ -347,8 +366,10 @@ export default function JvdPortal() {
     const scrollToDeepLink = (e?: HashChangeEvent) => {
       const h = window.location.hash;
       const qIdx = h.indexOf("?");
-      if (qIdx < 0) return;
-      const el = document.getElementById(h.slice(1, qIdx));
+      // The browser scrolls to a plain #section itself, except on page load, when the section is
+      // not rendered yet: scroll to it once the page has rendered.
+      if (qIdx < 0 && e) return;
+      const el = document.getElementById(qIdx < 0 ? h.slice(1) : h.slice(1, qIdx));
       if (!el) return;
       // A Back/Forward step onto an entry the Config Explorer wrote keeps the reader's place
       // while the explorer fills the middle of the screen. Links and the search palette create
@@ -410,8 +431,9 @@ export default function JvdPortal() {
     return counts;
   }, [data]);
 
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  // The portal header and footer, shared by the home page and the Config Explorer page.
+  const chromeTop = (
+    <>
       {/* Technologies marquee */}
       <div className="marquee-pause overflow-hidden border-b border-border bg-surface">
         <div className="marquee-track flex w-max whitespace-nowrap py-2">
@@ -424,7 +446,10 @@ export default function JvdPortal() {
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
+          <a
+            href={href("home")}
+            className="flex shrink-0 items-center gap-2 font-semibold tracking-tight"
+          >
             <img src={brandLogo} alt="" className="h-7 w-auto" style={{ filter: "invert(1) brightness(1.1)" }} />
             <span className="whitespace-nowrap">JVD Portal</span>
             <span className="rounded-full border border-primary/40 bg-surface px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
@@ -434,9 +459,9 @@ export default function JvdPortal() {
           <nav className="hidden items-center gap-5 md:flex">
             {NAV.map((n) => (
               <a
-                key={n.href}
-                href={n.href}
-                data-active={activeSection === n.href.slice(1)}
+                key={n.section}
+                href={href(n.section)}
+                data-active={activeSection === n.section}
                 className="nav-link whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {n.label}
@@ -478,12 +503,12 @@ export default function JvdPortal() {
             <div className="flex flex-col gap-1">
               {NAV.map((n) => (
                 <a
-                  key={n.href}
-                  href={n.href}
+                  key={n.section}
+                  href={href(n.section)}
                   onClick={() => setMobileOpen(false)}
                   className={
                     "rounded-md px-3 py-2 text-sm transition-colors hover:bg-surface hover:text-foreground " +
-                    (activeSection === n.href.slice(1)
+                    (activeSection === n.section
                       ? "bg-surface text-foreground"
                       : "text-muted-foreground")
                   }
@@ -508,6 +533,90 @@ export default function JvdPortal() {
           </p>
         </div>
       </div>
+    </>
+  );
+  const chromeBottom = (
+    <>
+      {/* Footer */}
+      <footer className="bg-background">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-2 font-semibold">
+              <Network className="h-5 w-5 text-primary" />
+              JVD Portal
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              An index of Juniper Validated Designs.
+            </p>
+          </div>
+          <FooterCol
+            title="Resources"
+            links={[
+              { label: "GitHub Repo", href: "https://github.com/Juniper/jvd" },
+              {
+                label: "JVD Docs",
+                href: "https://www.juniper.net/documentation/validated-designs/",
+              },
+              { label: "Apstra", href: "https://www.juniper.net/us/en/products/network-automation/apstra.html" },
+            ]}
+          />
+          <FooterCol
+            title="Areas"
+            links={[
+              { label: "Data Center", href: href("catalog") },
+              { label: "Enterprise WAN", href: href("catalog") },
+              { label: "Optical", href: href("catalog") },
+              { label: "Security", href: href("catalog") },
+              { label: "Service Provider", href: href("catalog") },
+            ]}
+          />
+          <FooterCol
+            title="Connect"
+            links={[
+              { label: "Juniper.net", href: "https://www.juniper.net" },
+              { label: "Report a problem", href: "https://github.com/Juniper/jvd/issues/new/choose" },
+            ]}
+          />
+        </div>
+        <div className="border-t border-border">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} Juniper Networks, Inc.</span>
+            <span>
+              Built and maintained by HPE Juniper RIS TME.{" "}
+              <a
+                href="https://github.com/Juniper/jvd/issues/new/choose"
+                target="_blank"
+                rel="noreferrer"
+                className="underline hover:text-foreground"
+              >
+                Report a problem
+              </a>
+              .
+            </span>
+          </div>
+        </div>
+      </footer>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onPickJvd={pickJvd}
+      />
+    </>
+  );
+
+  if (page === "explorer")
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        {chromeTop}
+        <SnipLibrary />
+        {chromeBottom}
+      </div>
+    );
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {chromeTop}
 
       {/* Hero */}
       <section
@@ -595,8 +704,8 @@ export default function JvdPortal() {
             <div className="mt-8 grid gap-4 md:grid-cols-5">
               {LADDER.map((s, i) => (
                 <a
-                  key={s.href}
-                  href={s.href}
+                  key={s.section}
+                  href={href(s.section)}
                   className={
                     "premium-card lift glow group relative flex flex-col rounded-xl border border-border bg-surface px-5 pt-5 pb-4 " +
                     ((s as any).comingSoon ? "opacity-75 hover:opacity-100" : "")
@@ -724,8 +833,8 @@ export default function JvdPortal() {
         </div>
       </section>
 
-      {/* Snip Library */}
-      <SnipLibrary />
+      {/* Config Explorer: a launcher while the explorer has its own page, the explorer itself otherwise */}
+      {EXPLORER_PAGE ? <ExplorerLauncher /> : <SnipLibrary />}
 
       {/* BYOAI */}
       <ByoaiSection />
@@ -849,72 +958,60 @@ export default function JvdPortal() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-background">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2 font-semibold">
-              <Network className="h-5 w-5 text-primary" />
-              JVD Portal
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              An index of Juniper Validated Designs.
-            </p>
-          </div>
-          <FooterCol
-            title="Resources"
-            links={[
-              { label: "GitHub Repo", href: "https://github.com/Juniper/jvd" },
-              {
-                label: "JVD Docs",
-                href: "https://www.juniper.net/documentation/validated-designs/",
-              },
-              { label: "Apstra", href: "https://www.juniper.net/us/en/products/network-automation/apstra.html" },
-            ]}
-          />
-          <FooterCol
-            title="Areas"
-            links={[
-              { label: "Data Center", href: "#catalog" },
-              { label: "Enterprise WAN", href: "#catalog" },
-              { label: "Optical", href: "#catalog" },
-              { label: "Security", href: "#catalog" },
-              { label: "Service Provider", href: "#catalog" },
-            ]}
-          />
-          <FooterCol
-            title="Connect"
-            links={[
-              { label: "Juniper.net", href: "https://www.juniper.net" },
-              { label: "Report a problem", href: "https://github.com/Juniper/jvd/issues/new/choose" },
-            ]}
-          />
-        </div>
-        <div className="border-t border-border">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} Juniper Networks, Inc.</span>
-            <span>
-              Built and maintained by HPE Juniper RIS TME.{" "}
-              <a
-                href="https://github.com/Juniper/jvd/issues/new/choose"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-foreground"
-              >
-                Report a problem
-              </a>
-              .
-            </span>
-          </div>
-        </div>
-      </footer>
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onPickJvd={pickJvd}
-      />
+      {chromeBottom}
     </div>
+  );
+}
+
+// Home-page entry to the Config Explorer, which has its own page. Counts come from the data.
+function ExplorerLauncher() {
+  const roleJvds = snipBundle.jvdRoles;
+  const roleCount = roleJvds.reduce((n, j) => n + j.roles.length, 0);
+  const metrics = [
+    { value: snipBundle.counts.total, label: "configuration snippets" },
+    { value: snipBundle.counts.jvds, label: "JVD libraries" },
+    { value: roleCount, label: `device roles in ${roleJvds.length} JVDs` },
+  ];
+  return (
+    <section id="snips" className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Stage 2 · Explore
+        </div>
+        <div className="mt-1 flex items-center gap-2">
+          <Layers className="h-5 w-5 text-primary" />
+          <h2 className="text-3xl font-semibold tracking-tight">Config Explorer</h2>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Reusable configuration building blocks with source lineage, variables and links back to
+          each JVD, browsable by JVD, technology, use case or device role.
+        </p>
+        <div className="mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+          {metrics.map((m) => (
+            <div key={m.label} className="rounded-xl border border-border bg-surface p-4">
+              <div className="text-2xl font-semibold tracking-tight text-primary">
+                {m.value.toLocaleString("en-US")}
+              </div>
+              <div className="mt-1 text-xs text-muted-foreground">{m.label}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={href("snips")}
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Open the Config Explorer <ArrowRight className="h-4 w-4" />
+          </a>
+          <a
+            href={href("snips", "?view=roles")}
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary/60 hover:text-primary"
+          >
+            Browse by device role
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 
