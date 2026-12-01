@@ -1,7 +1,13 @@
 {
-  "$comment": "Portal pages that leave the single home page. The legacy-link redirect (src/lib/legacyRedirect.ts) and the build (scripts/route-pages.mjs) both read this list; a page goes live when enabled is true. sections are the home-page anchors (#snips, ...) whose links move to the page.",
+  "$comment": "Portal pages that leave the single home page. The link redirect (src/lib/legacyRedirect.ts) and the build (scripts/route-pages.mjs) both read this list. sections are the home-page anchors (#snips, ...) the page shows. An enabled page gets its own index.html with its title; a disabled page gets a stub that sends visitors to the home page with the same query and hash.",
   "routes": [
-    { "id": "explorer", "path": "explorer/", "sections": ["snips"], "enabled": false },
+    {
+      "id": "explorer",
+      "path": "explorer/",
+      "sections": ["snips"],
+      "enabled": true,
+      "title": "Config Explorer · JVD Portal"
+    },
     { "id": "generator", "path": "generator/", "sections": ["generator"], "enabled": false },
     { "id": "design", "path": "design/", "sections": ["byoai"], "enabled": false },
     { "id": "catalog", "path": "catalog/", "sections": ["catalog"], "enabled": false }

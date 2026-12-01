@@ -7,8 +7,16 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROUTES, hashSection, legacyTarget, type PortalRoute } from "../src/lib/legacyRedirect";
-import { routePages } from "../scripts/route-pages.mjs";
+import {
+  ROUTES,
+  hashSection,
+  isBounce,
+  legacyTarget,
+  pageAt,
+  sectionHref,
+  type PortalRoute,
+} from "../src/lib/legacyRedirect";
+import { STUB, pageHtml, routePages } from "../scripts/route-pages.mjs";
 
 const BASE = "/jvd/portal/";
 const PORTAL = fileURLToPath(new URL("..", import.meta.url));
@@ -178,6 +186,108 @@ describe("legacy links", () => {
   });
 });
 
+const HOME_SECTION: Record<string, Page> = {
+  snips: "explorer",
+  generator: "generator",
+  byoai: "design",
+  catalog: "catalog",
+};
+
+describe("pages", () => {
+  const explorerOnly = withEnabled((r) => r.id === "explorer");
+  test("pageAt: home, an enabled page, anything else", () => {
+    for (const p of ["/jvd/portal/", "/jvd/portal", "/jvd/portal/index.html"])
+      expect(pageAt(p, BASE, explorerOnly)).toBe("home");
+    for (const p of [
+      "/jvd/portal/explorer/",
+      "/jvd/portal/explorer",
+      "/jvd/portal/explorer/index.html",
+    ])
+      expect(pageAt(p, BASE, explorerOnly)).toBe("explorer");
+    for (const p of [
+      "/jvd/portal/generator/",
+      "/jvd/portal/byoai/x/y.md",
+      "/jvd/portal/og-image.png",
+      "/",
+    ])
+      expect(pageAt(p, BASE, explorerOnly)).toBeNull();
+    expect(
+      pageAt(
+        "/jvd/portal/explorer/",
+        BASE,
+        withEnabled(() => false),
+      ),
+    ).toBeNull();
+  });
+
+  test("sectionHref: a hash on the same page, the owning page's address otherwise", () => {
+    expect(sectionHref("snips", "?jvd=x", "home", BASE, explorerOnly)).toBe(
+      "/jvd/portal/explorer/#snips?jvd=x",
+    );
+    expect(sectionHref("snips", "?jvd=x", "explorer", BASE, explorerOnly)).toBe("#snips?jvd=x");
+    expect(sectionHref("catalog", "", "home", BASE, explorerOnly)).toBe("#catalog");
+    expect(sectionHref("generator", "?jvd=y", "explorer", BASE, explorerOnly)).toBe(
+      "/jvd/portal/#generator?jvd=y",
+    );
+    expect(sectionHref("home", "", "explorer", BASE, explorerOnly)).toBe("/jvd/portal/#home");
+    expect(
+      sectionHref(
+        "snips",
+        "",
+        "home",
+        BASE,
+        withEnabled(() => false),
+      ),
+    ).toBe("#snips");
+    expect(
+      sectionHref(
+        "byoai",
+        "?jvd=z",
+        "explorer",
+        BASE,
+        withEnabled(() => true),
+      ),
+    ).toBe("/jvd/portal/design/#byoai?jvd=z");
+    expect(sectionHref("snips", "", "home", BASE, explorerOnly)).toBe("/jvd/portal/explorer/");
+    expect(sectionHref("snips", "?view=roles", "home", BASE, explorerOnly)).toBe(
+      "/jvd/portal/explorer/#snips?view=roles",
+    );
+  });
+
+  test("isBounce: only a referrer on the target's own page", () => {
+    const here = "https://juniper.github.io/jvd/portal/#snips?jvd=x";
+    const target = "/jvd/portal/explorer/#snips?jvd=x";
+    expect(isBounce("https://juniper.github.io/jvd/portal/explorer/", target, here)).toBe(true);
+    expect(isBounce("https://juniper.github.io/jvd/portal/explorer/#snips", target, here)).toBe(
+      true,
+    );
+    expect(isBounce("https://github.com/Juniper/jvd/blob/main/README.md", target, here)).toBe(
+      false,
+    );
+    expect(isBounce("https://juniper.github.io/jvd/portal/", target, here)).toBe(false);
+    expect(isBounce("", target, here)).toBe(false);
+    expect(isBounce("not a url", target, here)).toBe(false);
+  });
+
+  // Links followed on the Config Explorer page: its own section stays, every other section goes
+  // to the page that shows it (or home), with the hash verbatim.
+  for (const { link } of LINKS.filter((c) => !ABSOLUTE.test(c.link))) {
+    test(`on /explorer/: ${link || "(no hash)"}`, () => {
+      const section = hashSection(link);
+      for (const routes of [explorerOnly, withEnabled(() => true)]) {
+        const loc = { pathname: `${BASE}explorer/`, search: "?utm=x", hash: link };
+        const owner = HOME_SECTION[section];
+        const ownerOn = owner && routes.find((r) => r.id === owner)?.enabled;
+        const want =
+          !section || section === "snips"
+            ? null
+            : `${BASE}${ownerOn ? PAGE_PATH[owner] : ""}?utm=x${link}`;
+        expect(legacyTarget(loc, BASE, routes)).toBe(want);
+      }
+    });
+  }
+});
+
 // Where the inventory looks for links, and what it leaves out.
 const INCLUDE: [string, (f: string) => boolean][] = [
   [".github/", (f) => f.startsWith(".github/")],
@@ -242,28 +352,57 @@ describe(`link inventory (${INCLUDE.map(([n]) => n).join(", ")}; not ${EXCLUDE.m
 
 describe("route pages (scripts/route-pages.mjs)", () => {
   const dist = mkdtempSync(join(tmpdir(), "route-pages-"));
-  writeFileSync(join(dist, "index.html"), "<!doctype html><title>JVD Portal</title>\n");
+  const index = [
+    "<!doctype html><head><title>JVD Portal — Juniper Validated Designs</title>",
+    '<link rel="canonical" href="https://juniper.github.io/jvd/portal/" />',
+    '<meta property="og:title" content="JVD Portal — Juniper Validated Designs" />',
+    '<meta property="og:url" content="https://juniper.github.io/jvd/portal/" />',
+    '<meta name="twitter:title" content="JVD Portal — Juniper Validated Designs" />',
+    "</head>",
+    "",
+  ].join("\n");
+  writeFileSync(join(dist, "index.html"), index);
+  const page = (id: string) => readFileSync(join(dist, id, "index.html"), "utf8");
   afterAll(() => rmSync(dist, { recursive: true, force: true }));
 
-  test("no page enabled: nothing is written", () => {
-    expect(
-      routePages(
-        dist,
-        withEnabled(() => false),
-      ),
-    ).toEqual([]);
-    expect(readdirSync(dist)).toEqual(["index.html"]);
+  test("a disabled page gets the redirect stub", () => {
+    routePages(
+      dist,
+      withEnabled(() => false),
+    );
+    for (const r of ROUTES) expect(page(r.path)).toBe(STUB);
+    expect(STUB).toContain("location.replace(");
+    expect(STUB).toContain('fetch(home, { cache: "reload" })');
+    expect(STUB).toContain('<meta http-equiv="refresh" content="0; url=../" />');
   });
 
-  test("an enabled page gets a copy of index.html", () => {
-    expect(
-      routePages(
-        dist,
-        withEnabled((r) => r.id === "explorer"),
-      ),
-    ).toEqual(["explorer/index.html"]);
-    expect(readFileSync(join(dist, "explorer", "index.html"), "utf8")).toBe(
-      readFileSync(join(dist, "index.html"), "utf8"),
+  test("an enabled page gets index.html with its own title and address", () => {
+    const routes = withEnabled((r) => r.id === "explorer");
+    routePages(dist, routes);
+    const html = page("explorer/");
+    expect(html).toBe(pageHtml(index, routes[0]));
+    expect(html).toContain("<title>Config Explorer · JVD Portal</title>");
+    expect(html).toContain(
+      '<link rel="canonical" href="https://juniper.github.io/jvd/portal/explorer/" />',
     );
+    expect(html).toContain(
+      '<meta property="og:url" content="https://juniper.github.io/jvd/portal/explorer/" />',
+    );
+    expect(html).toContain('<meta property="og:title" content="Config Explorer · JVD Portal" />');
+    expect(html).toContain('<meta name="twitter:title" content="Config Explorer · JVD Portal" />');
+    for (const r of ROUTES.filter((r) => r.id !== "explorer")) expect(page(r.path)).toBe(STUB);
+  });
+
+  test("turning a page off again replaces it with the stub (rollback)", () => {
+    routePages(
+      dist,
+      withEnabled((r) => r.id === "explorer"),
+    );
+    expect(page("explorer/")).not.toBe(STUB);
+    routePages(
+      dist,
+      withEnabled(() => false),
+    );
+    expect(page("explorer/")).toBe(STUB);
   });
 });
