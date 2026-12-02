@@ -309,7 +309,6 @@ function TreeNode({
   parentKey,
   focusKey,
   expanded,
-  forceDepth,
   toggle,
   selectedId,
   onSelectSnip,
@@ -325,8 +324,6 @@ function TreeNode({
   /** Key of the row that takes Tab focus (roving tabindex). */
   focusKey: string;
   expanded: Set<string>;
-  /** Rows above this depth are held open (a search or a JVD filter is active). */
-  forceDepth: number;
   toggle: (id: string) => void;
   selectedId: string;
   onSelectSnip: (id: string) => void;
@@ -345,8 +342,7 @@ function TreeNode({
   const visibleCount = visibleCountOf(node, visibleIds);
   if (visibleCount === 0) return null;
 
-  const forceOpen = depth < forceDepth;
-  const isOpen = forceOpen || expanded.has(node.id);
+  const isOpen = expanded.has(node.id);
   const isLeafGroup = !!node.snipIds;
 
   const padding = { paddingLeft: `${0.5 + depth * 0.75}rem` };
@@ -374,7 +370,6 @@ function TreeNode({
           tabIndex={focusKey === node.id ? 0 : -1}
           data-tree-key={node.id}
           data-tree-parent={parentKey}
-          data-tree-forced={forceOpen ? "true" : undefined}
           className={
             "flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-sm font-medium transition-colors hover:bg-surface-2 " +
             (selectedRole === roleRef ? "bg-primary/10 text-foreground" : "text-foreground/90")
@@ -412,7 +407,6 @@ function TreeNode({
           tabIndex={focusKey === node.id ? 0 : -1}
           data-tree-key={node.id}
           data-tree-parent={parentKey}
-          data-tree-forced={forceOpen ? "true" : undefined}
           className="rounded-md"
         >
           <button
@@ -444,7 +438,6 @@ function TreeNode({
                   parentKey={node.id}
                   focusKey={focusKey}
                   expanded={expanded}
-                  forceDepth={forceDepth}
                   toggle={toggle}
                   selectedId={selectedId}
                   onSelectSnip={onSelectSnip}
@@ -1674,18 +1667,63 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
     userNav();
     setJvdView("snips");
   };
-  // A search opens every group; a JVD filter opens its area and JVD (in Roles down to the roles).
-  const forceDepth = query.trim() ? Infinity : jvdF ? (roleMode ? 2 : Infinity) : 0;
+  // A search or a JVD filter opens the groups with matches: a search every group, a JVD filter its
+  // area and JVD (in Roles down to the roles, in Snips every group).
+  const filtering = !!query.trim() || !!jvdF;
+  const openDepth = query.trim() ? Infinity : roleMode ? 2 : Infinity;
 
   const tree = useMemo(() => buildTree(allSnips, treeMode), [allSnips, treeMode]);
 
-  // Tracks start collapsed by default (compact). While a search query or JVD
-  // filter is active, groups with matches are force-opened at render time (see
-  // `forceOpen` below) so results are always visible without manual expansion.
+  // Groups start collapsed. A search or JVD filter opens the groups with matches, which the user
+  // can then close and reopen. While filtering lasts (from the first search or JVD filter until
+  // both are cleared): `before` is the tree as it was when it started, restored at the end,
+  // `closed` the groups the user closed, which a changed search does not reopen, and `picked` the
+  // snippet or role selected (in the same tree) before it started. The restore shows the
+  // selection again unless it is that one (`keepTree`): a selection that came with the search, or
+  // a tree switched while filtering, is shown.
+  const filterSession = useRef<{
+    active: boolean;
+    before: Set<string> | null;
+    closed: Set<string>;
+    picked: string;
+    keepTree: boolean;
+  }>({ active: false, before: null, closed: new Set(), picked: "", keepTree: false });
+  const selection = `${treeMode}|${selectedId}|${activeRole}`;
+  // The selection of the last committed render (updated after the filtering effect reads it); on
+  // the first render none, so a link that opens with a search and a selection counts as one.
+  const lastSelection = useRef("\u0000");
+  useEffect(() => {
+    const session = filterSession.current;
+    if (!filtering) {
+      if (!session.active) return;
+      const before = session.before;
+      session.keepTree = selection === session.picked;
+      session.active = false;
+      session.before = null;
+      session.closed = new Set();
+      if (before) setExpanded(before);
+      return;
+    }
+    if (!session.active) {
+      session.active = true;
+      session.picked = lastSelection.current;
+    }
+    const open = groupsWithMatches(tree, visibleIds, openDepth).filter(
+      (id) => !session.closed.has(id),
+    );
+    setExpanded((prev) => {
+      if (!session.before) session.before = prev;
+      const missing = open.filter((id) => !prev.has(id));
+      return missing.length ? new Set([...prev, ...missing]) : prev;
+    });
+  }, [filtering, openDepth, tree, visibleIds, selection]);
+  useEffect(() => {
+    lastSelection.current = selection;
+  }, [selection]);
 
   // Auto-expand the path to the selected snip so it's visible
   useEffect(() => {
-    if (!selectedId) return;
+    if (!selectedId || filterSession.current.keepTree) return;
     // A snippet opened from a role: expand it under that role rather than its first role.
     const snip = snipById.get(selectedId);
     const inRole =
@@ -1701,25 +1739,26 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
     const paths = rolePaths.length
       ? rolePaths
       : findAll(tree, (n) => !!n.snipIds?.includes(selectedId)).map((h) => h.path);
-    openOne(paths, forceDepth);
-  }, [selectedId, tree, activeRole, snipById, forceDepth]);
+    openOne(paths);
+    // `filtering`: when filtering ends and the tree is restored, show the selection again.
+  }, [selectedId, tree, activeRole, snipById, filtering]);
 
   // Deep links to a role: expand the tree down to that role row.
   useEffect(() => {
-    if (!activeRole) return;
-    openOne(
-      findAll(tree, isRole(activeRole)).map((h) => h.path.slice(0, -1)),
-      forceDepth,
-    );
-  }, [activeRole, tree, forceDepth]);
+    if (!activeRole || filterSession.current.keepTree) return;
+    openOne(findAll(tree, isRole(activeRole)).map((h) => h.path.slice(0, -1)));
+  }, [activeRole, tree, filtering]);
+  // After the two effects above have seen it (they run in this order).
+  useEffect(() => {
+    filterSession.current.keepTree = false;
+  }, [filtering]);
 
   // The tree row that last had focus (a click or the arrow keys): the user's place in the tree.
   const pickedRow = useRef("");
   // A row can show in several places (a role under each of its JVD's use cases, a snippet under
   // each use case). Nothing changes when one place already shows it. Otherwise open the place
-  // that holds the user's row, else the place that is already most open, else the first. Rows
-  // above `held` depth are held open by a search or JVD filter.
-  function openOne(paths: string[][], held: number) {
+  // that holds the user's row, else the place that is already most open, else the first.
+  function openOne(paths: string[][]) {
     if (!paths.length) return;
     const picked = pickedRow.current;
     const holdsPicked = (path: string[]) =>
@@ -1728,7 +1767,7 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
       const ranked = paths
         .map((path, i) => ({
           i,
-          closed: path.filter((id, depth) => depth >= held && !prev.has(id)),
+          closed: path.filter((id) => !prev.has(id)),
           mine: holdsPicked(path),
         }))
         .sort((a, b) =>
@@ -1741,13 +1780,20 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
     });
   }
 
-  const toggle = (id: string) =>
+  const toggle = (id: string) => {
+    // While filtering, remember what the user closed so a changed search keeps it closed.
+    const session = filterSession.current;
+    if (session.active) {
+      if (expanded.has(id)) session.closed.add(id);
+      else session.closed.delete(id);
+    }
     setExpanded((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+  };
 
   // Keyboard tree (ARIA tree pattern): one row takes Tab focus; arrows, Home/End and Enter/Space
   // move and act. Rows are read from the DOM, so they follow exactly what is rendered.
@@ -1809,7 +1855,7 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
           move(items[i + 1]);
         break;
       case "ArrowLeft":
-        if (ariaExpanded === "true" && item.dataset.treeForced !== "true") toggle(key);
+        if (ariaExpanded === "true") toggle(key);
         else move(items.find((el) => el.dataset.treeKey === item.dataset.treeParent));
         break;
       case "Enter":
@@ -1852,8 +1898,14 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
     />
   );
 
-  const expandAll = () => setExpanded(new Set(collectGroupIds(tree)));
-  const collapseAll = () => setExpanded(new Set());
+  const expandAll = () => {
+    filterSession.current.closed = new Set();
+    setExpanded(new Set(collectGroupIds(tree)));
+  };
+  const collapseAll = () => {
+    if (filterSession.current.active) filterSession.current.closed = new Set(collectGroupIds(tree));
+    setExpanded(new Set());
+  };
 
   const selectedSnip = selectedId ? snipById.get(selectedId) : null;
 
@@ -1990,7 +2042,6 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
                         parentKey=""
                         focusKey={treeFocus}
                         expanded={expanded}
-                        forceDepth={forceDepth}
                         toggle={toggle}
                         selectedId={selectedId}
                         onSelectSnip={selectSnip}
@@ -2053,93 +2104,106 @@ export default function SnipLibrary({ journey = false }: { journey?: boolean } =
           </div>
 
           {/* Right: detail. Before a pick the Roles view shows its hint on desktop only. */}
-          {
-            <div
-              className={
-                "min-w-0 rounded-lg border border-border bg-surface/40" +
-                (roleMode && !selectedSnip && !activeRole ? " hidden lg:block" : "")
-              }
-            >
-              {selectedSnip ? (
-                <SnipDetail
-                  key={selectedSnip.id}
-                  snip={selectedSnip}
-                  onSelectSnip={openSnipFromDetail}
-                  onSelectCrossOs={(id) => {
-                    const target = snipById.get(id);
-                    if (target && osKey && osKey !== target.osKey) setOsKey(target.osKey);
-                    openSnipFromDetail(id);
-                  }}
-                  onClose={() => {
-                    userNav();
-                    if (activeRole) backToRole();
-                    else setSelectedId("");
-                  }}
-                  back={
-                    activeRoleEntry
-                      ? {
-                          label: `Back to ${activeRoleEntry.label}${activeHost ? ` · ${activeHost.host}` : ""}`,
-                          onBack: backToRole,
-                        }
-                      : undefined
-                  }
-                  snipById={snipById}
-                />
-              ) : activeRole ? (
-                <RoleDetail
-                  key={`${activeRole}:${activeDevice}`}
-                  roleRef={activeRole}
-                  device={activeDevice}
-                  focusId={roleFocus}
-                  snips={visibleSnips}
-                  snipsAnyOs={visibleAnyOs}
-                  osKey={osKey}
-                  onSetOs={setOsFromHint}
-                  onSelectSnip={openFromRole}
-                  onSelectDevice={selectDevice}
-                  onClose={() => {
-                    userNav();
-                    setSelectedRole("");
-                    setSelectedDevice("");
-                  }}
-                />
-              ) : (
-                <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-                  <FileCode className="h-10 w-10 text-muted-foreground/50" />
-                  {roleMode ? (
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        Pick a device role — or press{" "}
-                        <kbd className="rounded border border-border bg-surface px-1.5 font-mono text-xs">
-                          /
-                        </kbd>{" "}
-                        to search
-                      </p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Each role lists the devices that play it and the snippets that configure
-                        them.
-                      </p>
-                    </div>
-                  ) : (
-                    <div>
-                      <p className="text-sm font-medium text-foreground">Pick a snip to view</p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Browse by{" "}
-                        <span className="font-medium text-foreground/80">
-                          {BROWSE_MODES.find((m) => m.id === mode)?.label}
-                        </span>{" "}
-                        in the tree, or search above.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          }
+          <div
+            className={
+              "min-w-0 rounded-lg border border-border bg-surface/40" +
+              (roleMode && !selectedSnip && !activeRole ? " hidden lg:block" : "")
+            }
+          >
+            {selectedSnip ? (
+              <SnipDetail
+                key={selectedSnip.id}
+                snip={selectedSnip}
+                onSelectSnip={openSnipFromDetail}
+                onSelectCrossOs={(id) => {
+                  const target = snipById.get(id);
+                  if (target && osKey && osKey !== target.osKey) setOsKey(target.osKey);
+                  openSnipFromDetail(id);
+                }}
+                onClose={() => {
+                  userNav();
+                  if (activeRole) backToRole();
+                  else setSelectedId("");
+                }}
+                back={
+                  activeRoleEntry
+                    ? {
+                        label: `Back to ${activeRoleEntry.label}${activeHost ? ` · ${activeHost.host}` : ""}`,
+                        onBack: backToRole,
+                      }
+                    : undefined
+                }
+                snipById={snipById}
+              />
+            ) : activeRole ? (
+              <RoleDetail
+                key={`${activeRole}:${activeDevice}`}
+                roleRef={activeRole}
+                device={activeDevice}
+                focusId={roleFocus}
+                snips={visibleSnips}
+                snipsAnyOs={visibleAnyOs}
+                osKey={osKey}
+                onSetOs={setOsFromHint}
+                onSelectSnip={openFromRole}
+                onSelectDevice={selectDevice}
+                onClose={() => {
+                  userNav();
+                  setSelectedRole("");
+                  setSelectedDevice("");
+                }}
+              />
+            ) : (
+              <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                <FileCode className="h-10 w-10 text-muted-foreground/50" />
+                {roleMode ? (
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      Pick a device role — or press{" "}
+                      <kbd className="rounded border border-border bg-surface px-1.5 font-mono text-xs">
+                        /
+                      </kbd>{" "}
+                      to search
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Each role lists the devices that play it and the snippets that configure them.
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Pick a snip to view</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Browse by{" "}
+                      <span className="font-medium text-foreground/80">
+                        {BROWSE_MODES.find((m) => m.id === mode)?.label}
+                      </span>{" "}
+                      in the tree, or search above.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>
   );
+}
+
+// Groups above `depth` that hold at least one visible snip.
+function groupsWithMatches(
+  tree: GroupNode[],
+  visible: Set<string>,
+  depth: number,
+  out: string[] = [],
+): string[] {
+  if (depth <= 0) return out;
+  for (const n of tree) {
+    if (!visibleCountOf(n, visible)) continue;
+    out.push(n.id);
+    if (n.children) groupsWithMatches(n.children, visible, depth - 1, out);
+  }
+  return out;
 }
 
 // Every node `hit` matches, with its path of node ids (root first); matched nodes are not searched.

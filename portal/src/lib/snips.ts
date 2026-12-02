@@ -314,7 +314,10 @@ export function buildTree(snips: SnipRecord[], mode: TreeMode): GroupNode[] {
     return [...byUse.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([use, list]) => {
-        const children = roleJvdNodes(list, `useRole:${use}|`);
+        // JVDs in name order, as in the Snips view's use-case tree.
+        const children = roleJvdNodes(list, `useRole:${use}|`).sort((a, b) =>
+          a.label.localeCompare(b.label),
+        );
         return { id: `useRole:${use}`, label: use, count: countDistinct(children), children };
       });
   }
