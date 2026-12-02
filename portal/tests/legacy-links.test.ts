@@ -12,11 +12,14 @@ import {
   hashSection,
   isBounce,
   legacyTarget,
+  linkTarget,
   pageAt,
+  retiredViewHash,
   sectionHref,
   type PortalRoute,
 } from "../src/lib/legacyRedirect";
 import { STUB, pageHtml, routePages } from "../scripts/route-pages.mjs";
+import { hitHref } from "../src/lib/search";
 
 const BASE = "/jvd/portal/";
 const PORTAL = fileURLToPath(new URL("..", import.meta.url));
@@ -71,7 +74,11 @@ const LINKS: { link: string; page: Page | null; covers?: string[] }[] = [
   { link: "#snips?id=srv6_core_edge%2Fevo%2Finterfaces%2Fifd-speed-100g", page: "explorer" },
   { link: "#snips?id=srv6_core_edge/evo/interfaces/ifd-speed-100g", page: "explorer" },
   { link: "#snips?mode=tech&q=EVPN", page: "explorer" },
+  { link: "#snips?view=snips&q=EVPN", page: "explorer" },
+  // The retired Technology view, bare (rewritten to the Snips view on arrival)
+  { link: "#snips?mode=tech", page: "explorer" },
   { link: "#snips?mode=usecase&q=Data%20Center", page: "explorer" },
+  { link: "#snips?mode=usecase&view=snips&q=Data%20Center", page: "explorer" },
   { link: "#snips?q=bgp+peer", page: "explorer" },
   { link: "#snips?q=bgp%20peer", page: "explorer" },
   // The explorer's own state, written for any combination of its parameters
@@ -183,6 +190,81 @@ describe("legacy links", () => {
   test("no page path is taken by a published static file", () => {
     const published = readdirSync(join(PORTAL, "public"));
     for (const r of ROUTES) expect(published).not.toContain(r.path.split("/")[0]);
+  });
+});
+
+// The Technology view is retired: its links open the Snips view with their other parameters.
+describe("retired Technology view links", () => {
+  const explorerOn = withEnabled((r) => r.id === "explorer");
+  const allOff = withEnabled(() => false);
+  const cases: [string, string][] = [
+    ["#snips?mode=tech&q=EVPN", "#snips?view=snips&q=EVPN"],
+    ["#snips?mode=tech", "#snips?view=snips"],
+    [
+      "#snips?mode=tech&q=bgp&os=junos&jvd=srv6_core_edge&id=a%2Fb&role=x%3Ay&device=d",
+      "#snips?view=snips&q=bgp&os=junos&jvd=srv6_core_edge&id=a%2Fb&role=x%3Ay&device=d",
+    ],
+    ["#snips%3Fmode%3Dtech%26q%3Dbgp%26os%3Devo", "#snips?view=snips&q=bgp&os=evo"],
+    ["#snips?q=Chassis&mode=tech", "#snips?view=snips&q=Chassis"],
+    ["#snips?mode=tech&view=roles&q=x", "#snips?view=roles&q=x"],
+  ];
+  for (const [link, hash] of cases) {
+    test(`${link} → ${hash}`, () => {
+      expect(retiredViewHash(link)).toBe(hash);
+      // From home: one redirect to the explorer page, already rewritten.
+      expect(linkTarget({ pathname: BASE, search: "", hash: link }, BASE, explorerOn)).toEqual({
+        url: `${BASE}explorer/${hash}`,
+        inPlace: false,
+      });
+      // On the explorer page, or on home while the explorer page is off: rewritten in place.
+      const onPage = { pathname: `${BASE}explorer/`, search: "", hash: link };
+      expect(linkTarget(onPage, BASE, explorerOn)).toEqual({
+        url: `${BASE}explorer/${hash}`,
+        inPlace: true,
+      });
+      expect(linkTarget({ pathname: BASE, search: "", hash: link }, BASE, allOff)).toEqual({
+        url: `${BASE}${hash}`,
+        inPlace: true,
+      });
+    });
+  }
+  test("a page query travels with the rewritten link", () => {
+    const loc = locationOf(
+      "https://juniper.github.io/jvd/portal/?utm_source=x#snips?mode=tech&q=EVPN",
+    );
+    expect(linkTarget(loc, BASE, explorerOn)?.url).toBe(
+      `${BASE}explorer/?utm_source=x#snips?view=snips&q=EVPN`,
+    );
+  });
+  test("the search palette links Technology and Use Case hits to the Snips view", () => {
+    const hit = (kind: "tech" | "usecase", refId: string) =>
+      hitHref({ key: refId, kind, refId, title: refId, subtitle: "", score: 1 });
+    expect(hit("tech", "Chassis")).toBe("#snips?view=snips&q=Chassis");
+    expect(hit("usecase", "Cloud Metro")).toBe("#snips?mode=usecase&view=snips&q=Cloud%20Metro");
+    expect(retiredViewHash(hit("tech", "Chassis"))).toBeNull();
+  });
+  test("other hashes are not rewritten", () => {
+    for (const h of [
+      "#snips?mode=usecase&q=x",
+      "#snips?q=mode=tech",
+      "#generator?mode=tech",
+      "#snips",
+    ])
+      expect(retiredViewHash(h)).toBeNull();
+  });
+  test("every other inventoried link goes exactly where legacyTarget sends it", () => {
+    const configs = [allOff, explorerOn, withEnabled(() => true), ROUTES];
+    for (const { link } of LINKS.filter((l) => !l.link.includes("mode=tech")))
+      for (const routes of configs)
+        for (const loc of [
+          locationOf(link),
+          { ...locationOf(link), pathname: `${BASE}explorer/` },
+        ]) {
+          const page = legacyTarget(loc, BASE, routes);
+          expect(linkTarget(loc, BASE, routes)).toEqual(
+            page ? { url: page, inPlace: false } : null,
+          );
+        }
   });
 });
 

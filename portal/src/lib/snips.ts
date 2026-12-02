@@ -184,12 +184,11 @@ export function matchesQuery(s: SnipRecord, q: string): boolean {
   return false;
 }
 
-export type BrowseMode = "jvd" | "tech" | "usecase";
+export type BrowseMode = "jvd" | "usecase";
 
 export const BROWSE_MODES: { id: BrowseMode; label: string }[] = [
-  { id: "jvd", label: "JVD" },
-  { id: "tech", label: "Technology" },
-  { id: "usecase", label: "Use Case" },
+  { id: "jvd", label: "JVDs" },
+  { id: "usecase", label: "Use Cases" },
 ];
 
 // Browser history entries written by the Config Explorer carry this state, so a hashchange onto
@@ -204,9 +203,9 @@ export function isExplorerHistoryState(state: unknown): boolean {
   );
 }
 
-// The tree can also be built in a "role" organization of the JVD view. This is
-// a sub-view of JVD mode, not a top-level browse mode.
-export type TreeMode = BrowseMode | "role";
+// The Roles view of either browse mode builds a role tree; it is a view, not a browse mode.
+/** "role": Area → JVD → Role → Category; "useRole": Use Case → JVD → Role → Category. */
+export type TreeMode = BrowseMode | "role" | "useRole";
 
 // Roles view: available for every JVD with generated role metadata. A snip
 // belongs to each role whose devices appear in its `Seen on:` list.
@@ -284,93 +283,40 @@ export function buildTree(snips: SnipRecord[], mode: TreeMode): GroupNode[] {
       }));
   }
 
-  if (mode === "tech") {
-    // Tech family → subfamily → snip
-    const byFam = new Map<string, Map<string, SnipRecord[]>>();
-    for (const s of snips) {
-      if (!byFam.has(s.techFamily)) byFam.set(s.techFamily, new Map());
-      const sub = byFam.get(s.techFamily)!;
-      if (!sub.has(s.subfamily)) sub.set(s.subfamily, []);
-      sub.get(s.subfamily)!.push(s);
-    }
-    return [...byFam.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([fam, subMap]) => ({
-        id: `tech:${fam}`,
-        label: fam,
-        count: [...subMap.values()].reduce((n, arr) => n + arr.length, 0),
-        children: [...subMap.entries()]
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([sub, arr]) => ({
-            id: `sub:${fam}:${sub}`,
-            label: sub,
-            count: arr.length,
-            snipIds: arr.map((s) => s.id),
-          })),
-      }));
-  }
-
   if (mode === "role") {
-    // Beta: Area → JVD → device Role → Category → snip, for JVDs with role
-    // metadata. A snip appears under every role it is seen on; JVD and area
-    // counts count each snip once.
-    const scoped = snips.filter((s) => ROLE_JVDS.has(s.jvd));
-    const byArea = new Map<string, Map<string, Map<string, Map<string, SnipRecord[]>>>>();
-    const roleByKey = new Map<string, JvdRole>();
-    for (const s of scoped) {
-      const roles = rolesForSnip(s);
-      if (!roles.length) continue;
+    // Area → JVD → device Role → Category → snip, for JVDs with role metadata.
+    const byArea = new Map<string, SnipRecord[]>();
+    for (const s of snips) {
+      if (!ROLE_JVDS.has(s.jvd)) continue;
       const area = s.area || "Other";
-      if (!byArea.has(area)) byArea.set(area, new Map());
-      const byJvd = byArea.get(area)!;
-      if (!byJvd.has(s.jvd)) byJvd.set(s.jvd, new Map());
-      const byRole = byJvd.get(s.jvd)!;
-      for (const role of roles) {
-        roleByKey.set(`${s.jvd}:${role.key}`, role);
-        if (!byRole.has(role.key)) byRole.set(role.key, new Map());
-        const byCat = byRole.get(role.key)!;
-        if (!byCat.has(s.category)) byCat.set(s.category, []);
-        byCat.get(s.category)!.push(s);
-      }
+      if (!byArea.has(area)) byArea.set(area, []);
+      byArea.get(area)!.push(s);
     }
-    const countCats = (catMap: Map<string, SnipRecord[]>) =>
-      [...catMap.values()].reduce((n, arr) => n + arr.length, 0);
-    const countRoles = (roleMap: Map<string, Map<string, SnipRecord[]>>) => {
-      const ids = new Set<string>();
-      for (const catMap of roleMap.values())
-        for (const arr of catMap.values()) for (const s of arr) ids.add(s.id);
-      return ids.size;
-    };
     return [...byArea.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([area, jvdMap]) => ({
-        id: `roleArea:${area}`,
-        label: area,
-        count: [...jvdMap.values()].reduce((n, roleMap) => n + countRoles(roleMap), 0),
-        children: [...jvdMap.entries()].map(([jvdId, roleMap]) => ({
-          id: `roleJvd:${jvdId}`,
-          label:
-            roleMap.values().next().value?.values().next().value?.[0]?.jvdLabel ?? jvdId,
-          count: countRoles(roleMap),
-          children: [...roleMap.entries()]
-            .map(([key, catMap]) => [roleByKey.get(`${jvdId}:${key}`)!, catMap] as const)
-            .sort(([a], [b]) => a.label.localeCompare(b.label))
-            .map(([role, catMap]) => ({
-              id: `role:${jvdId}:${role.key}`,
-              label: role.label,
-              count: countCats(catMap),
-              roleRef: { jvd: jvdId, key: role.key },
-              children: [...catMap.entries()]
-                .sort(([a], [b]) => a.localeCompare(b))
-                .map(([cat, arr]) => ({
-                  id: `roleCat:${jvdId}:${role.key}:${cat}`,
-                  label: titleize(cat),
-                  count: arr.length,
-                  snipIds: arr.map((s) => s.id),
-                })),
-            })),
-        })),
-      }));
+      .map(([area, list]) => {
+        const children = roleJvdNodes(list, "");
+        return { id: `roleArea:${area}`, label: area, count: countDistinct(children), children };
+      });
+  }
+
+  if (mode === "useRole") {
+    // Use case → JVD → device Role → Category → snip. Every snip of a JVD carries the JVD's use
+    // cases, so a use case lists whole JVDs, each with its own role tree.
+    const byUse = new Map<string, SnipRecord[]>();
+    for (const s of snips) {
+      if (!ROLE_JVDS.has(s.jvd)) continue;
+      for (const u of s.usecases.length ? s.usecases : ["Untagged"]) {
+        if (!byUse.has(u)) byUse.set(u, []);
+        byUse.get(u)!.push(s);
+      }
+    }
+    return [...byUse.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([use, list]) => {
+        const children = roleJvdNodes(list, `useRole:${use}|`);
+        return { id: `useRole:${use}`, label: use, count: countDistinct(children), children };
+      });
   }
 
   // mode === "usecase": Use case → JVD → snip
@@ -399,4 +345,60 @@ export function buildTree(snips: SnipRecord[], mode: TreeMode): GroupNode[] {
           snipIds: arr.map((s) => s.id),
         })),
     }));
+}
+
+// Distinct snips under a list of nodes (a snip is listed under every role it is seen on).
+function countDistinct(nodes: GroupNode[]): number {
+  const ids = new Set<string>();
+  const walk = (n: GroupNode) => {
+    n.snipIds?.forEach((id) => ids.add(id));
+    n.children?.forEach(walk);
+  };
+  nodes.forEach(walk);
+  return ids.size;
+}
+
+// JVD → device Role → Category → snip for the given snips (each snip listed under every role it
+// is seen on). `idPrefix` keeps node ids unique when the same JVD appears under several parents.
+function roleJvdNodes(snips: SnipRecord[], idPrefix: string): GroupNode[] {
+  const byJvd = new Map<string, Map<string, Map<string, SnipRecord[]>>>();
+  const roleByKey = new Map<string, JvdRole>();
+  for (const s of snips) {
+    const roles = rolesForSnip(s);
+    if (!roles.length) continue;
+    if (!byJvd.has(s.jvd)) byJvd.set(s.jvd, new Map());
+    const byRole = byJvd.get(s.jvd)!;
+    for (const role of roles) {
+      roleByKey.set(`${s.jvd}:${role.key}`, role);
+      if (!byRole.has(role.key)) byRole.set(role.key, new Map());
+      const byCat = byRole.get(role.key)!;
+      if (!byCat.has(s.category)) byCat.set(s.category, []);
+      byCat.get(s.category)!.push(s);
+    }
+  }
+  return [...byJvd.entries()].map(([jvdId, roleMap]) => {
+    const children: GroupNode[] = [...roleMap.entries()]
+      .map(([key, catMap]) => [roleByKey.get(`${jvdId}:${key}`)!, catMap] as const)
+      .sort(([a], [b]) => a.label.localeCompare(b.label))
+      .map(([role, catMap]) => ({
+        id: `${idPrefix}role:${jvdId}:${role.key}`,
+        label: role.label,
+        count: [...catMap.values()].reduce((n, arr) => n + arr.length, 0),
+        roleRef: { jvd: jvdId, key: role.key },
+        children: [...catMap.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([cat, arr]) => ({
+            id: `${idPrefix}roleCat:${jvdId}:${role.key}:${cat}`,
+            label: titleize(cat),
+            count: arr.length,
+            snipIds: arr.map((s) => s.id),
+          })),
+      }));
+    return {
+      id: `${idPrefix}roleJvd:${jvdId}`,
+      label: roleMap.values().next().value?.values().next().value?.[0]?.jvdLabel ?? jvdId,
+      count: countDistinct(children),
+      children,
+    };
+  });
 }
