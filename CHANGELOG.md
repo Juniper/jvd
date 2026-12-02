@@ -4,6 +4,86 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-02
+
+The **Config Explorer** has its own page, opens in the Roles view and, on desktop, keeps
+every way of browsing in one navigation rail. The Technology view is retired, and the
+explorer now works with the keyboard and with the browser's Back and Forward buttons.
+
+### Changes
+
+- **Its own page**: the Config Explorer moves to
+  [juniper.github.io/jvd/portal/explorer/](https://juniper.github.io/jvd/portal/explorer/).
+  The home page keeps a short Config Explorer section with live counts and links to the
+  page. Existing links to `#snips` on the portal home page, including bookmarks, README
+  and JVD AI Assistant bundle links and search results, open the new page with the same
+  selection.
+- **Roles by default**: the explorer opens in the Roles view, which is no longer marked
+  Beta. 18 of the 19 JVDs publish device roles; 3-Stage Data Center, which has no
+  device-role data yet, opens in the Snips view with a short note. Links that name a view
+  keep it.
+- **Use cases by role**: Use Cases has a Roles view too, listing each use case's JVDs with
+  their device roles and categories.
+- **Navigation rail**: on screens 1024 px and wider, the left column holds JVDs or Use
+  Cases, Roles or Snips, the tree, and links on to Design and Build. The toolbar keeps the
+  OS filter and the search box. Smaller screens keep the stacked layout and show the
+  portal journey above the explorer.
+- **Technology view retired**: it grouped 1,637 of the 2,951 snippets under "General".
+  Links to it open the Snips view with their other settings (search, OS, JVD, snippet),
+  and technology families such as Chassis or EVPN stay searchable.
+- **Keyboard navigation**: Tab into the snippet tree, use the arrow keys to move and to
+  open or close groups, Home and End to jump, and Enter or Space to open a snippet or
+  role.
+- **Back and Forward**: the browser's Back and Forward buttons step through the
+  snippets, roles, devices, views and filters you selected. Typing in the search box does
+  not add steps.
+- **Search and empty views**: the search box shows how many snippets it covers. When the
+  OS filter alone empties a JVD, role or device, the explorer says so and offers to switch
+  the filter.
+- **Catalog cards**: the Design and Generator links on a JVD card open Design and the
+  Generator again.
+- **Accessibility**: tree rows are announced by their text, and the clear-search button
+  has a name.
+
+### What this means for you
+
+- Open the [Config Explorer](https://juniper.github.io/jvd/portal/explorer/): it starts
+  in the Roles view; switch to Snips for the full snippet list of each JVD.
+- Existing links keep working, including links to the Technology view, which now open
+  the Snips view.
+- To find snippets by technology, search for the family (for example `Chassis` or
+  `EVPN`).
+
+---
+
+### By the numbers
+
+Changes since the November 30 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 4 | 0 | 0 | 9 | 0 |
+| Portal build workflow (`.github/`) | 0 | 0 | 0 | 1 | 0 |
+| **Total** | **4** | **0** | **0** | **10** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 1813 | 393 | +1420 |
+| Portal build workflow (`.github/`) | 5 | 1 | +4 |
+| **Total** | **1818** | **394** | **+1424** |
+
+</details>
+
+---
+
 ## 2026-11-30
 
 The **Config Explorer Roles view** now lists the snippets of each device, groups them in
