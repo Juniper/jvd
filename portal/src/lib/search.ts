@@ -348,9 +348,11 @@ export function hitHref(hit: SearchHit): string {
     case "snip":
       return `#snips?id=${encodeURIComponent(hit.refId)}`;
     case "tech":
-      return `#snips?mode=tech&q=${encodeURIComponent(hit.refId)}`;
+      // The Technology view is retired; its families are found by searching the Snips view.
+      return `#snips?view=snips&q=${encodeURIComponent(hit.refId)}`;
     case "usecase":
-      return `#snips?mode=usecase&q=${encodeURIComponent(hit.refId)}`;
+      // The Snips view lists a use case's snippets once each (the Roles view repeats them per role).
+      return `#snips?mode=usecase&view=snips&q=${encodeURIComponent(hit.refId)}`;
     case "jvd":
     default:
       return "#catalog";

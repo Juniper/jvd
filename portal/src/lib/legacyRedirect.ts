@@ -79,6 +79,49 @@ export function legacyTarget(
   return `${homeOf(base)}${owner ? owner.path : ""}${loc.search}${loc.hash}`;
 }
 
+/**
+ * A link to the retired Technology view of the Config Explorer (`#snips?mode=tech…`) as the same
+ * link in the Snips view: `mode=tech` is dropped, `view=snips` is added unless the link names a
+ * view, and every other parameter is kept as written. A %-encoded query comes back decoded once,
+ * after a literal `?`. Null for any other hash.
+ */
+export function retiredViewHash(hash: string): string | null {
+  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
+  const q = raw.search(/\?|%3f/i);
+  if (q < 0 || raw.slice(0, q) !== "snips") return null;
+  const literal = raw[q] === "?";
+  let query = raw.slice(q + (literal ? 1 : 3));
+  if (!literal) {
+    try {
+      query = decodeURIComponent(query);
+    } catch {
+      return null;
+    }
+  }
+  const parts = query.split("&").filter(Boolean);
+  if (!parts.includes("mode=tech")) return null;
+  const rest = parts.filter((p) => p !== "mode=tech");
+  if (!rest.some((p) => p.startsWith("view="))) rest.unshift("view=snips");
+  return `#snips?${rest.join("&")}`;
+}
+
+/**
+ * Where the browser should go for a location: the page that shows its section (legacyTarget),
+ * with a retired-view hash rewritten (retiredViewHash). `inPlace`: the page stays and only the
+ * hash changes. Null when the location is already right.
+ */
+export function linkTarget(
+  loc: PortalLocation,
+  base: string,
+  routes: readonly PortalRoute[],
+): { url: string; inPlace: boolean } | null {
+  const hash = retiredViewHash(loc.hash);
+  const page = legacyTarget(hash ? { ...loc, hash } : loc, base, routes);
+  if (page) return { url: page, inPlace: false };
+  if (hash) return { url: `${loc.pathname}${loc.search}${hash}`, inPlace: true };
+  return null;
+}
+
 /** The page this document shows ("home" in tests and for paths no enabled page claims). */
 export const CURRENT_PAGE =
   typeof window !== "undefined"
@@ -108,13 +151,18 @@ export function isBounce(referrer: string, target: string, here: string): boolea
  * Sends a link to the page that shows it before anything renders, and keeps doing so for hash
  * changes made after loading (anchors, the search palette). Returns true when the browser is
  * leaving for another page. On load it never sends the visitor back to the page they came from.
+ * A retired-view hash on the right page is rewritten in place (no reload, no history entry).
  */
 export function redirectLegacyLinks(): boolean {
   const follow = (onLoad: boolean) => {
-    const target = legacyTarget(window.location, import.meta.env.BASE_URL, ROUTES);
+    const target = linkTarget(window.location, import.meta.env.BASE_URL, ROUTES);
     if (!target) return false;
-    if (onLoad && isBounce(document.referrer, target, window.location.href)) return false;
-    window.location.replace(target);
+    if (target.inPlace) {
+      window.history.replaceState(window.history.state, "", target.url);
+      return false;
+    }
+    if (onLoad && isBounce(document.referrer, target.url, window.location.href)) return false;
+    window.location.replace(target.url);
     return true;
   };
   window.addEventListener("hashchange", () => follow(false));

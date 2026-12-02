@@ -96,14 +96,15 @@ const LADDER = [
 
 const SNIP_JVD_IDS = new Set(snipBundle.jvds.map((j) => j.id));
 
-// The home page's journey thread, shown on the Explorer page (which only exists while enabled).
+// The home page's journey thread, shown on the Explorer page (which only exists while enabled)
+// below 1024 px; on desktop the explorer's rail carries the next stages.
 function JourneyStrip() {
   const i = LADDER.findIndex((s) => s.section === "snips");
   const navLabel = (section: string) => NAV.find((n) => n.section === section)?.label ?? "";
   const prev = LADDER[i - 1];
   const next = LADDER[i + 1];
   return (
-    <nav aria-label="Portal journey" className="border-b border-border bg-surface/40">
+    <nav aria-label="Portal journey" className="border-b border-border bg-surface/40 lg:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2 text-xs">
         {prev && (
           <a href={href(prev.section)} className="text-muted-foreground hover:text-primary">
@@ -640,7 +641,7 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       <div className="min-h-screen bg-background text-foreground">
         {chromeTop}
         <JourneyStrip />
-        <SnipLibrary />
+        <SnipLibrary journey />
         {chromeBottom}
       </div>
     );

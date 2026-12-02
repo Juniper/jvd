@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   Search,
@@ -12,7 +12,11 @@ import {
   Layers,
   X,
   FileCode,
+  Sparkles,
+  Wrench,
+  ArrowRight,
 } from "lucide-react";
+import { href } from "@/lib/legacyRedirect";
 import {
   snipBundle,
   matchesQuery,
@@ -37,9 +41,12 @@ import { BROWSE_MODES, DEPENDENCY_CONTRACT_VERSION } from "@/lib/snips";
 
 // ---------------------------------------------------------------------------
 // URL state — single source of truth for shareable links.
-// Hash format:  #snips?mode=tech&q=bgp&os=evo&jvd=bbe&id=...
-// Roles view:   #snips?view=roles&role=<jvd>:<role-key>[&device=<host>_<platform>][&id=...]
+// Hash format:  #snips?mode=usecase&view=snips&q=bgp&os=evo&jvd=bbe&id=...
+// Roles is the default view (no `view`); `view=snips` selects the Snips view. A link without
+// `view` to a JVD that has no device-role data opens in Snips. `view=roles` is still accepted.
+// Roles view:   #snips?role=<jvd>:<role-key>[&device=<host>_<platform>][&id=...]
 //                (an id opened from a role keeps the role and device, for "Back to role")
+// `mode=tech` (the retired Technology view) reads as the Snips view; links are rewritten on load.
 // ---------------------------------------------------------------------------
 
 type UrlState = {
@@ -52,6 +59,13 @@ type UrlState = {
   role: string;
   device: string;
 };
+
+// The view a link opens when it names none: Roles, unless its JVD (the JVD filter, or else the JVD
+// of the snippet it opens) has no device-role data. The hash names the view only when it differs.
+function defaultView(jvd: string, id: string): UrlState["view"] {
+  const linkJvd = jvd || id.split("/")[0];
+  return linkJvd && !ROLE_JVDS.has(linkJvd) ? "snips" : "roles";
+}
 
 function parseHash(
   h: string = typeof window !== "undefined" ? window.location.hash : "",
@@ -76,17 +90,23 @@ function parseHash(
   }
   const params = new URLSearchParams(query);
   const rawMode = params.get("mode") || "jvd";
-  // `mode=role` was an earlier form of the JVD "Roles" sub-view; migrate it.
+  const explicit = params.get("view");
+  const jvd = params.get("jvd") || "";
+  const id = params.get("id") || "";
   const view: "snips" | "roles" =
-    rawMode === "role" || params.get("view") === "roles" ? "roles" : "snips";
-  const mode = rawMode === "role" ? "jvd" : (rawMode as BrowseMode);
+    // `mode=role` was an earlier form of the Roles view.
+    rawMode === "role" || explicit === "roles"
+      ? "roles"
+      : explicit === "snips" || rawMode === "tech"
+        ? "snips"
+        : defaultView(jvd, id);
   return {
-    mode: ["jvd", "tech", "usecase"].includes(mode) ? mode : "jvd",
+    mode: rawMode === "usecase" ? "usecase" : "jvd",
     view,
     q: params.get("q") || "",
     osKey: (params.get("os") as UrlState["osKey"]) || "",
-    jvd: params.get("jvd") || "",
-    id: params.get("id") || "",
+    jvd,
+    id,
     role: params.get("role") || "",
     device: params.get("device") || "",
   };
@@ -97,7 +117,7 @@ function parseHash(
 function hashParams(state: UrlState, withQuery = true): string {
   const params = new URLSearchParams();
   if (state.mode !== "jvd") params.set("mode", state.mode);
-  if (state.mode === "jvd" && state.view === "roles") params.set("view", "roles");
+  if (state.view !== defaultView(state.jvd, state.id)) params.set("view", state.view);
   if (withQuery && state.q) params.set("q", state.q);
   if (state.osKey) params.set("os", state.osKey);
   if (state.jvd) params.set("jvd", state.jvd);
@@ -156,12 +176,24 @@ function Pill({
   );
 }
 
-function ModeToggle({ value, onChange }: { value: BrowseMode; onChange: (v: BrowseMode) => void }) {
+// `full`: the full-width form used in the desktop rail.
+function ModeToggle({
+  value,
+  onChange,
+  full,
+}: {
+  value: BrowseMode;
+  onChange: (v: BrowseMode) => void;
+  full?: boolean;
+}) {
   return (
     <div
       role="group"
       aria-label="Browse by"
-      className="inline-flex rounded-lg border border-border bg-surface p-1 text-xs"
+      className={
+        (full ? "flex w-full" : "inline-flex") +
+        " rounded-lg border border-border bg-surface p-1 text-xs"
+      }
     >
       {BROWSE_MODES.map((m) => (
         <button
@@ -169,6 +201,7 @@ function ModeToggle({ value, onChange }: { value: BrowseMode; onChange: (v: Brow
           aria-pressed={value === m.id}
           onClick={() => onChange(m.id)}
           className={
+            (full ? "flex-1 " : "") +
             "rounded-md px-3 py-1.5 font-medium transition-colors " +
             (value === m.id
               ? "bg-primary text-primary-foreground"
@@ -185,44 +218,46 @@ function ModeToggle({ value, onChange }: { value: BrowseMode; onChange: (v: Brow
 function JvdViewToggle({
   value,
   onChange,
+  full,
 }: {
   value: "snips" | "roles";
   onChange: (v: "snips" | "roles") => void;
+  full?: boolean;
 }) {
+  const views = [
+    {
+      id: "roles",
+      label: "Roles",
+      title: "Group snippets by the device roles published in each JVD's datasheet.",
+    },
+    { id: "snips", label: "Snips", title: undefined },
+  ] as const;
   return (
     <div
       role="group"
       aria-label="View"
-      className="inline-flex rounded-lg border border-border bg-surface p-1 text-xs"
+      className={
+        (full ? "flex w-full" : "inline-flex") +
+        " rounded-lg border border-border bg-surface p-1 text-xs"
+      }
     >
-      <button
-        aria-pressed={value === "snips"}
-        onClick={() => onChange("snips")}
-        className={
-          "rounded-md px-3 py-1.5 font-medium transition-colors " +
-          (value === "snips"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground")
-        }
-      >
-        Snips
-      </button>
-      <button
-        aria-pressed={value === "roles"}
-        onClick={() => onChange("roles")}
-        title="Group snippets by the device roles published in each JVD's datasheet."
-        className={
-          "inline-flex items-center rounded-md px-3 py-1.5 font-medium transition-colors " +
-          (value === "roles"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground")
-        }
-      >
-        Roles
-        <span className="ml-1.5 rounded-sm bg-orange-500/15 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-orange-500">
-          Beta
-        </span>
-      </button>
+      {views.map((v) => (
+        <button
+          key={v.id}
+          aria-pressed={value === v.id}
+          onClick={() => onChange(v.id)}
+          title={v.title}
+          className={
+            (full ? "flex-1 " : "") +
+            "rounded-md px-3 py-1.5 font-medium transition-colors " +
+            (value === v.id
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground")
+          }
+        >
+          {v.label}
+        </button>
+      ))}
     </div>
   );
 }
@@ -274,7 +309,7 @@ function TreeNode({
   parentKey,
   focusKey,
   expanded,
-  forceOpen,
+  forceDepth,
   toggle,
   selectedId,
   onSelectSnip,
@@ -290,7 +325,8 @@ function TreeNode({
   /** Key of the row that takes Tab focus (roving tabindex). */
   focusKey: string;
   expanded: Set<string>;
-  forceOpen: boolean;
+  /** Rows above this depth are held open (a search or a JVD filter is active). */
+  forceDepth: number;
   toggle: (id: string) => void;
   selectedId: string;
   onSelectSnip: (id: string) => void;
@@ -306,10 +342,10 @@ function TreeNode({
       child: c,
       visibleCount: visibleCountOf(c, visibleIds),
     })) ?? [];
-  const labelId = useId();
   const visibleCount = visibleCountOf(node, visibleIds);
   if (visibleCount === 0) return null;
 
+  const forceOpen = depth < forceDepth;
   const isOpen = forceOpen || expanded.has(node.id);
   const isLeafGroup = !!node.snipIds;
 
@@ -321,10 +357,7 @@ function TreeNode({
     <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
   );
   const countBadge = (
-    <span
-      id={roleRef ? `${labelId}-n` : undefined}
-      className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-    >
+    <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
       {visibleCount}
     </span>
   );
@@ -338,7 +371,6 @@ function TreeNode({
           aria-level={depth + 1}
           aria-expanded={isOpen}
           aria-selected={selectedRole === roleRef}
-          aria-labelledby={`${labelId}-l ${labelId}-n`}
           tabIndex={focusKey === node.id ? 0 : -1}
           data-tree-key={node.id}
           data-tree-parent={parentKey}
@@ -349,18 +381,18 @@ function TreeNode({
           }
           style={padding}
         >
+          {/* Mouse-only: the row's own aria-expanded and ←/→ keys expand it, so the chevron stays out
+              of its accessible name (the name is the row's text: label and count). */}
           <button
             type="button"
             tabIndex={-1}
+            aria-hidden="true"
             onClick={() => toggle(node.id)}
-            aria-expanded={isOpen}
-            aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.label}`}
             className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {chevron}
           </button>
           <button
-            id={`${labelId}-l`}
             type="button"
             tabIndex={-1}
             data-tree-action=""
@@ -412,7 +444,7 @@ function TreeNode({
                   parentKey={node.id}
                   focusKey={focusKey}
                   expanded={expanded}
-                  forceOpen={forceOpen}
+                  forceDepth={forceDepth}
                   toggle={toggle}
                   selectedId={selectedId}
                   onSelectSnip={onSelectSnip}
@@ -1444,18 +1476,41 @@ function RoleDetail({
   );
 }
 
+const JVD_LABEL = new Map(snipBundle.jvds.map((j) => [j.id, j.label]));
+
+// Roles view: snippets of JVDs without device-role data are listed only in the Snips view.
+function NoRoleDataNote({ snips, onShow }: { snips: SnipRecord[]; onShow: () => void }) {
+  const names = [...new Set(snips.map((s) => JVD_LABEL.get(s.jvd) ?? s.jvd))].join(", ");
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
+      <span className="flex-1">
+        {snips.length} {snips.length === 1 ? "snippet" : "snippets"} from {names} (no device-role
+        data yet) {snips.length === 1 ? "is" : "are"} listed in the Snips view.
+      </span>
+      <button
+        type="button"
+        onClick={onShow}
+        className="rounded-md border border-border bg-surface px-2.5 py-1 font-medium text-foreground/90 hover:border-primary/60"
+      >
+        Show in Snips
+      </button>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 
-export default function SnipLibrary() {
+/** `journey`: the explorer has its own page, so the rail offers the next portal stages. */
+export default function SnipLibrary({ journey = false }: { journey?: boolean } = {}) {
   const allSnips = snipBundle.snips;
   const snipById = useMemo(() => new Map(allSnips.map((s) => [s.id, s])), [allSnips]);
 
   const [hashState, setHashState] = useState<UrlState>(() =>
     typeof window !== "undefined"
       ? parseHash()
-      : { mode: "jvd", view: "snips", q: "", osKey: "", jvd: "", id: "", role: "", device: "" },
+      : { mode: "jvd", view: "roles", q: "", osKey: "", jvd: "", id: "", role: "", device: "" },
   );
 
   const [mode, setMode] = useState<BrowseMode>(hashState.mode);
@@ -1501,8 +1556,8 @@ export default function SnipLibrary() {
     return () => window.removeEventListener("hashchange", handler);
   }, []);
 
-  const roleMode = mode === "jvd" && jvdView === "roles";
-  const treeMode: TreeMode = roleMode ? "role" : mode;
+  const roleMode = jvdView === "roles";
+  const treeMode: TreeMode = roleMode ? (mode === "usecase" ? "useRole" : "role") : mode;
   // A role detail is shown only in the Roles view, and only for a known role.
   const activeRole =
     roleMode &&
@@ -1600,6 +1655,27 @@ export default function SnipLibrary() {
     userNav();
     setOsKey(o);
   };
+  // Roles view: what the filters match in JVDs without device-role data (shown in Snips only).
+  const noRoleSnips = useMemo(
+    () =>
+      roleMode
+        ? allSnips.filter(
+            (s) =>
+              !ROLE_JVDS.has(s.jvd) &&
+              (!osKey || s.osKey === osKey) &&
+              (!jvdF || s.jvd === jvdF) &&
+              matchesQuery(s, query),
+          )
+        : [],
+    [allSnips, roleMode, osKey, jvdF, query],
+  );
+  const showInSnips = () => {
+    refocusTree.current = true;
+    userNav();
+    setJvdView("snips");
+  };
+  // A search opens every group; a JVD filter opens its area and JVD (in Roles down to the roles).
+  const forceDepth = query.trim() ? Infinity : jvdF ? (roleMode ? 2 : Infinity) : 0;
 
   const tree = useMemo(() => buildTree(allSnips, treeMode), [allSnips, treeMode]);
 
@@ -1616,23 +1692,54 @@ export default function SnipLibrary() {
       !!activeRole &&
       !!snip &&
       rolesForSnip(snip).some((r) => `${snip.jvd}:${r.key}` === activeRole);
-    const rolePath = inRole ? findPathToGroup(tree, `roleCat:${activeRole}:${snip!.category}`) : [];
-    const path = rolePath.length ? rolePath : findPathToSnip(tree, selectedId);
-    if (!path.length) return;
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      for (const id of path) next.add(id);
-      return next;
-    });
-  }, [selectedId, tree, activeRole, snipById]);
+    const rolePaths = inRole
+      ? findAll(tree, isRole(activeRole)).flatMap(({ path, node }) => {
+          const cat = node.children?.find((c) => c.id.endsWith(`:${snip!.category}`));
+          return cat ? [[...path, cat.id]] : [];
+        })
+      : [];
+    const paths = rolePaths.length
+      ? rolePaths
+      : findAll(tree, (n) => !!n.snipIds?.includes(selectedId)).map((h) => h.path);
+    openOne(paths, forceDepth);
+  }, [selectedId, tree, activeRole, snipById, forceDepth]);
 
   // Deep links to a role: expand the tree down to that role row.
   useEffect(() => {
     if (!activeRole) return;
-    const path = findPathToGroup(tree, `role:${activeRole}`);
-    if (!path.length) return;
-    setExpanded((prev) => new Set([...prev, ...path.slice(0, -1)]));
-  }, [activeRole, tree]);
+    openOne(
+      findAll(tree, isRole(activeRole)).map((h) => h.path.slice(0, -1)),
+      forceDepth,
+    );
+  }, [activeRole, tree, forceDepth]);
+
+  // The tree row that last had focus (a click or the arrow keys): the user's place in the tree.
+  const pickedRow = useRef("");
+  // A row can show in several places (a role under each of its JVD's use cases, a snippet under
+  // each use case). Nothing changes when one place already shows it. Otherwise open the place
+  // that holds the user's row, else the place that is already most open, else the first. Rows
+  // above `held` depth are held open by a search or JVD filter.
+  function openOne(paths: string[][], held: number) {
+    if (!paths.length) return;
+    const picked = pickedRow.current;
+    const holdsPicked = (path: string[]) =>
+      !!picked && path.some((id) => picked === id || picked.startsWith(`${id}::`));
+    setExpanded((prev) => {
+      const ranked = paths
+        .map((path, i) => ({
+          i,
+          closed: path.filter((id, depth) => depth >= held && !prev.has(id)),
+          mine: holdsPicked(path),
+        }))
+        .sort((a, b) =>
+          a.closed.length && b.closed.length
+            ? Number(b.mine) - Number(a.mine) || a.closed.length - b.closed.length || a.i - b.i
+            : a.closed.length - b.closed.length,
+        );
+      const need = ranked[0].closed;
+      return need.length ? new Set([...prev, ...need]) : prev;
+    });
+  }
 
   const toggle = (id: string) =>
     setExpanded((prev) => {
@@ -1666,6 +1773,7 @@ export default function SnipLibrary() {
   const onTreeFocus = (e: React.FocusEvent) => {
     const key = (e.target as HTMLElement).closest<HTMLElement>('[role="treeitem"]')?.dataset
       .treeKey;
+    if (key) pickedRow.current = key;
     if (key && key !== treeFocus) setTreeFocus(key);
   };
   const onTreeKeyDown = (e: React.KeyboardEvent) => {
@@ -1716,8 +1824,33 @@ export default function SnipLibrary() {
     e.preventDefault();
   };
   const treeLabel = roleMode
-    ? "Snippets by device role"
-    : `Snippets by ${mode === "jvd" ? "JVD" : (BROWSE_MODES.find((m) => m.id === mode)?.label ?? "").toLowerCase()}`;
+    ? mode === "usecase"
+      ? "Snippets by use case and device role"
+      : "Snippets by device role"
+    : mode === "usecase"
+      ? "Snippets by use case"
+      : "Snippets by JVD";
+
+  const modeToggle = (full = false) => (
+    <ModeToggle
+      full={full}
+      value={mode}
+      onChange={(m) => {
+        userNav();
+        setMode(m);
+      }}
+    />
+  );
+  const viewToggle = (full = false) => (
+    <JvdViewToggle
+      full={full}
+      value={jvdView}
+      onChange={(v) => {
+        userNav();
+        setJvdView(v);
+      }}
+    />
+  );
 
   const expandAll = () => setExpanded(new Set(collectGroupIds(tree)));
   const collapseAll = () => setExpanded(new Set());
@@ -1746,23 +1879,10 @@ export default function SnipLibrary() {
         </div>
 
         {/* Controls */}
+        {/* Below 1024 px every control is here; on desktop the navigation controls are in the rail. */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ModeToggle
-            value={mode}
-            onChange={(m) => {
-              userNav();
-              setMode(m);
-            }}
-          />
-          {mode === "jvd" && (
-            <JvdViewToggle
-              value={jvdView}
-              onChange={(v) => {
-                userNav();
-                setJvdView(v);
-              }}
-            />
-          )}
+          <div className="contents lg:hidden">{modeToggle()}</div>
+          <div className="contents lg:hidden">{viewToggle()}</div>
           <OsFilter
             value={osKey}
             onChange={(o) => {
@@ -1781,6 +1901,8 @@ export default function SnipLibrary() {
             />
             {query && (
               <button
+                type="button"
+                aria-label="Clear search"
                 onClick={() => setQuery("")}
                 className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
               >
@@ -1794,7 +1916,7 @@ export default function SnipLibrary() {
           >
             Showing {visibleSnips.length} of {snipBundle.counts.total}
           </div>
-          <div className="flex gap-2 text-xs">
+          <div className="flex gap-2 text-xs lg:hidden">
             <button
               onClick={expandAll}
               className="rounded-md border border-border bg-surface px-2.5 py-1.5 font-medium text-muted-foreground hover:text-foreground"
@@ -1821,26 +1943,32 @@ export default function SnipLibrary() {
               }}
               className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-primary hover:border-primary/60"
             >
-              {snipById.get(visibleSnips[0]?.id)?.jvdLabel ?? jvdF}
+              {JVD_LABEL.get(jvdF) ?? jvdF}
               <X className="h-3 w-3" />
             </button>
+            {!roleMode && !ROLE_JVDS.has(jvdF) && JVD_LABEL.has(jvdF) && (
+              <span>No device-role data for this JVD yet, so it opens in the Snips view.</span>
+            )}
           </div>
         )}
 
-        {/* Two-pane layout — Roles mode uses full width until a snip is picked. */}
-        <div
-          className={
-            "mt-8 grid grid-cols-1 items-start gap-6 " +
-            (roleMode
-              ? selectedSnip || activeRole
-                ? "lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]"
-                : ""
-              : "lg:grid-cols-[minmax(20rem,24rem)_1fr]")
-          }
-        >
-          {/* Left: tree */}
-          <div className="rounded-lg border border-border bg-surface/40 p-3">
-            <div className="max-h-[calc(100vh-12rem)] overflow-y-auto">
+        {/* Two panes. On desktop the left one is a rail: browse controls, tree and onward links. */}
+        <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(20rem,24rem)_1fr]">
+          {/* Left: rail */}
+          <div className="rounded-lg border border-border bg-surface/40 p-3 lg:sticky lg:top-[4.5rem] lg:flex lg:max-h-[calc(100vh-5.5rem)] lg:flex-col">
+            <div className="mb-3 hidden space-y-2 border-b border-border pb-3 lg:block">
+              {modeToggle(true)}
+              {viewToggle(true)}
+              <div className="flex justify-end gap-3 px-1 text-[11px] text-muted-foreground">
+                <button type="button" onClick={expandAll} className="hover:text-foreground">
+                  Expand all
+                </button>
+                <button type="button" onClick={collapseAll} className="hover:text-foreground">
+                  Collapse all
+                </button>
+              </div>
+            </div>
+            <div className="max-h-[calc(100vh-12rem)] overflow-y-auto lg:max-h-none lg:min-h-0 lg:flex-1">
               {tree.length === 0 ? (
                 <div className="px-2 py-8 text-center text-sm text-muted-foreground">
                   No snips loaded.
@@ -1862,7 +1990,7 @@ export default function SnipLibrary() {
                         parentKey=""
                         focusKey={treeFocus}
                         expanded={expanded}
-                        forceOpen={!!query.trim() || !!jvdF}
+                        forceDepth={forceDepth}
                         toggle={toggle}
                         selectedId={selectedId}
                         onSelectSnip={selectSnip}
@@ -1887,17 +2015,51 @@ export default function SnipLibrary() {
                       }}
                     />
                   </div>
-                ) : (
+                ) : roleMode && noRoleSnips.length > 0 ? null : (
                   <div className="mt-4 rounded-md border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
                     No snips match your filters.
                   </div>
                 ))}
+              {roleMode && noRoleSnips.length > 0 && (
+                <NoRoleDataNote snips={noRoleSnips} onShow={showInSnips} />
+              )}
             </div>
+            {journey && (
+              <nav
+                aria-label="Next in the journey"
+                className="mt-3 hidden border-t border-border pt-3 lg:block"
+              >
+                <div className="px-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Next in the journey
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {[
+                    { to: href("byoai"), label: "Design", Icon: Sparkles },
+                    { to: href("generator"), label: "Build", Icon: Wrench },
+                  ].map(({ to, label, Icon }) => (
+                    <a
+                      key={label}
+                      href={to}
+                      className="flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-2 text-xs font-medium text-foreground/90 hover:border-primary/60 hover:text-primary"
+                    >
+                      <Icon aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+                      {label}
+                      <ArrowRight aria-hidden="true" className="ml-auto h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            )}
           </div>
 
-          {/* Right: detail — always present in Snips mode; in Roles mode once a snip or role is selected */}
-          {(selectedSnip || activeRole || !roleMode) && (
-            <div className="min-w-0 rounded-lg border border-border bg-surface/40">
+          {/* Right: detail. Before a pick the Roles view shows its hint on desktop only. */}
+          {
+            <div
+              className={
+                "min-w-0 rounded-lg border border-border bg-surface/40" +
+                (roleMode && !selectedSnip && !activeRole ? " hidden lg:block" : "")
+              }
+            >
               {selectedSnip ? (
                 <SnipDetail
                   key={selectedSnip.id}
@@ -1944,46 +2106,57 @@ export default function SnipLibrary() {
               ) : (
                 <div className="flex h-full min-h-[16rem] flex-col items-center justify-center gap-3 px-6 py-12 text-center">
                   <FileCode className="h-10 w-10 text-muted-foreground/50" />
-                  <div>
-                    <p className="text-sm font-medium text-foreground">Pick a snip to view</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Browse by{" "}
-                      <span className="font-medium text-foreground/80">
-                        {BROWSE_MODES.find((m) => m.id === mode)?.label}
-                      </span>{" "}
-                      on the left, or switch browse mode above.
-                    </p>
-                  </div>
+                  {roleMode ? (
+                    <div>
+                      <p className="text-sm font-medium text-foreground">
+                        Pick a device role — or press{" "}
+                        <kbd className="rounded border border-border bg-surface px-1.5 font-mono text-xs">
+                          /
+                        </kbd>{" "}
+                        to search
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Each role lists the devices that play it and the snippets that configure
+                        them.
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <p className="text-sm font-medium text-foreground">Pick a snip to view</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Browse by{" "}
+                        <span className="font-medium text-foreground/80">
+                          {BROWSE_MODES.find((m) => m.id === mode)?.label}
+                        </span>{" "}
+                        in the tree, or search above.
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
+          }
         </div>
       </div>
     </section>
   );
 }
 
-function findPathToGroup(tree: GroupNode[], groupId: string, trail: string[] = []): string[] {
+// Every node `hit` matches, with its path of node ids (root first); matched nodes are not searched.
+function findAll(
+  tree: GroupNode[],
+  hit: (n: GroupNode) => boolean,
+  trail: string[] = [],
+  out: { path: string[]; node: GroupNode }[] = [],
+): { path: string[]; node: GroupNode }[] {
   for (const n of tree) {
-    const here = [...trail, n.id];
-    if (n.id === groupId) return here;
-    if (n.children) {
-      const sub = findPathToGroup(n.children, groupId, here);
-      if (sub.length) return sub;
-    }
+    const path = [...trail, n.id];
+    if (hit(n)) out.push({ path, node: n });
+    else if (n.children) findAll(n.children, hit, path, out);
   }
-  return [];
+  return out;
 }
 
-function findPathToSnip(tree: GroupNode[], snipId: string, trail: string[] = []): string[] {
-  for (const n of tree) {
-    const here = [...trail, n.id];
-    if (n.snipIds?.includes(snipId)) return here;
-    if (n.children) {
-      const sub = findPathToSnip(n.children, snipId, here);
-      if (sub.length) return sub;
-    }
-  }
-  return [];
-}
+// Role rows of role `ref` ("<jvd>:<key>").
+const isRole = (ref: string) => (n: GroupNode) =>
+  !!n.roleRef && `${n.roleRef.jvd}:${n.roleRef.key}` === ref;
