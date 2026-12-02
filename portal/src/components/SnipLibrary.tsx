@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   Search,
@@ -271,6 +271,8 @@ function OsFilter({
 function TreeNode({
   node,
   depth,
+  parentKey,
+  focusKey,
   expanded,
   forceOpen,
   toggle,
@@ -283,6 +285,10 @@ function TreeNode({
 }: {
   node: GroupNode;
   depth: number;
+  /** Key of the parent row ("" at the top), for ← in the keyboard tree. */
+  parentKey: string;
+  /** Key of the row that takes Tab focus (roving tabindex). */
+  focusKey: string;
   expanded: Set<string>;
   forceOpen: boolean;
   toggle: (id: string) => void;
@@ -300,6 +306,7 @@ function TreeNode({
       child: c,
       visibleCount: visibleCountOf(c, visibleIds),
     })) ?? [];
+  const labelId = useId();
   const visibleCount = visibleCountOf(node, visibleIds);
   if (visibleCount === 0) return null;
 
@@ -314,7 +321,10 @@ function TreeNode({
     <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
   );
   const countBadge = (
-    <span className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+    <span
+      id={roleRef ? `${labelId}-n` : undefined}
+      className="rounded bg-surface px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+    >
       {visibleCount}
     </span>
   );
@@ -324,6 +334,15 @@ function TreeNode({
       {roleRef ? (
         // Role rows: the chevron expands categories; the label opens the role detail.
         <div
+          role="treeitem"
+          aria-level={depth + 1}
+          aria-expanded={isOpen}
+          aria-selected={selectedRole === roleRef}
+          aria-labelledby={`${labelId}-l ${labelId}-n`}
+          tabIndex={focusKey === node.id ? 0 : -1}
+          data-tree-key={node.id}
+          data-tree-parent={parentKey}
+          data-tree-forced={forceOpen ? "true" : undefined}
           className={
             "flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-sm font-medium transition-colors hover:bg-surface-2 " +
             (selectedRole === roleRef ? "bg-primary/10 text-foreground" : "text-foreground/90")
@@ -332,6 +351,7 @@ function TreeNode({
         >
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => toggle(node.id)}
             aria-expanded={isOpen}
             aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.label}`}
@@ -340,7 +360,10 @@ function TreeNode({
             {chevron}
           </button>
           <button
+            id={`${labelId}-l`}
             type="button"
+            tabIndex={-1}
+            data-tree-action=""
             onClick={() => onSelectRole(roleRef)}
             aria-current={selectedRole === roleRef ? "true" : undefined}
             className="flex-1 truncate rounded-sm text-left hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -350,18 +373,31 @@ function TreeNode({
           {countBadge}
         </div>
       ) : (
-        <button
-          onClick={() => toggle(node.id)}
-          className={
-            "group flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-left text-sm transition-colors hover:bg-surface-2 " +
-            (depth === 0 ? "font-semibold text-foreground" : "font-medium text-foreground/90")
-          }
-          style={padding}
+        <div
+          role="treeitem"
+          aria-level={depth + 1}
+          aria-expanded={isOpen}
+          tabIndex={focusKey === node.id ? 0 : -1}
+          data-tree-key={node.id}
+          data-tree-parent={parentKey}
+          data-tree-forced={forceOpen ? "true" : undefined}
+          className="rounded-md"
         >
-          {chevron}
-          <span className="flex-1 truncate">{node.label}</span>
-          {countBadge}
-        </button>
+          <button
+            tabIndex={-1}
+            data-tree-action=""
+            onClick={() => toggle(node.id)}
+            className={
+              "group flex w-full items-center gap-2 rounded-md py-1.5 pr-3 text-left text-sm transition-colors hover:bg-surface-2 " +
+              (depth === 0 ? "font-semibold text-foreground" : "font-medium text-foreground/90")
+            }
+            style={padding}
+          >
+            {chevron}
+            <span className="flex-1 truncate">{node.label}</span>
+            {countBadge}
+          </button>
+        </div>
       )}
 
       {isOpen && (
@@ -373,6 +409,8 @@ function TreeNode({
                   key={child.id}
                   node={child}
                   depth={depth + 1}
+                  parentKey={node.id}
+                  focusKey={focusKey}
                   expanded={expanded}
                   forceOpen={forceOpen}
                   toggle={toggle}
@@ -390,46 +428,99 @@ function TreeNode({
               const s = snipById.get(id);
               if (!s) return null;
               const active = id === selectedId;
+              const leafKey = `${node.id}::${id}`;
               return (
-                <button
+                <div
                   key={id}
-                  onClick={() => onSelectSnip(id)}
-                  className={
-                    "flex w-full items-start gap-2 rounded-md py-1.5 pr-3 text-left text-xs transition-colors " +
-                    (active
-                      ? "bg-primary/10 text-foreground"
-                      : "text-muted-foreground hover:bg-surface-2 hover:text-foreground")
-                  }
-                  style={{ paddingLeft: `${0.5 + (depth + 1) * 0.75 + 0.875}rem` }}
+                  role="treeitem"
+                  aria-level={depth + 2}
+                  aria-selected={active}
+                  tabIndex={focusKey === leafKey ? 0 : -1}
+                  data-tree-key={leafKey}
+                  data-tree-parent={node.id}
+                  className="rounded-md"
                 >
-                  <FileCode
+                  <button
+                    tabIndex={-1}
+                    data-tree-action=""
+                    onClick={() => onSelectSnip(id)}
                     className={
-                      "mt-0.5 h-3 w-3 shrink-0 " + (active ? "text-primary" : "text-muted-foreground/60")
+                      "flex w-full items-start gap-2 rounded-md py-1.5 pr-3 text-left text-xs transition-colors " +
+                      (active
+                        ? "bg-primary/10 text-foreground"
+                        : "text-muted-foreground hover:bg-surface-2 hover:text-foreground")
                     }
-                  />
-                  <span className="flex-1">
-                    <span className="block truncate font-mono text-[11px] text-foreground/90">
-                      {s.name}
-                    </span>
-                    <span className="block truncate text-[10px] text-muted-foreground">
-                      {s.topic || "—"}
-                    </span>
-                  </span>
-                  <span
-                    className={
-                      "mt-0.5 rounded px-1 py-0.5 text-[9px] font-semibold " +
-                      (s.osKey === "evo"
-                        ? "bg-primary/15 text-primary"
-                        : "bg-surface-2 text-muted-foreground")
-                    }
+                    style={{ paddingLeft: `${0.5 + (depth + 1) * 0.75 + 0.875}rem` }}
                   >
-                    {s.osKey === "evo" ? "EVO" : "Junos"}
-                  </span>
-                </button>
+                    <FileCode
+                      className={
+                        "mt-0.5 h-3 w-3 shrink-0 " +
+                        (active ? "text-primary" : "text-muted-foreground/60")
+                      }
+                    />
+                    <span className="flex-1">
+                      <span className="block truncate font-mono text-[11px] text-foreground/90">
+                        {s.name}
+                      </span>
+                      <span className="block truncate text-[10px] text-muted-foreground">
+                        {s.topic || "—"}
+                      </span>
+                    </span>
+                    <span
+                      className={
+                        "mt-0.5 rounded px-1 py-0.5 text-[9px] font-semibold " +
+                        (s.osKey === "evo"
+                          ? "bg-primary/15 text-primary"
+                          : "bg-surface-2 text-muted-foreground")
+                      }
+                    >
+                      {s.osKey === "evo" ? "EVO" : "Junos"}
+                    </span>
+                  </button>
+                </div>
               );
             })}
         </div>
       )}
+    </div>
+  );
+}
+
+const OS_LABEL = { junos: "Junos", evo: "Junos EVO" } as const;
+
+// U8: shown when the OS filter alone empties a role, device or JVD; offers the switch.
+function OsFilterHint({
+  osKey,
+  scope,
+  onSetOs,
+}: {
+  osKey: "junos" | "evo";
+  scope: string;
+  onSetOs: (os: UrlState["osKey"]) => void;
+}) {
+  const other = osKey === "junos" ? "evo" : "junos";
+  return (
+    <div className="rounded-md border border-dashed border-border p-4 text-xs text-muted-foreground">
+      <p>
+        No {OS_LABEL[osKey]} snippets for {scope} — switch the OS filter to {OS_LABEL[other]} or All
+        OS.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onSetOs(other)}
+          className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 font-medium text-primary hover:bg-primary/20"
+        >
+          Show {OS_LABEL[other]}
+        </button>
+        <button
+          type="button"
+          onClick={() => onSetOs("")}
+          className="rounded-md border border-border bg-surface px-2.5 py-1 font-medium text-foreground/90 hover:border-primary/60"
+        >
+          Show all OS
+        </button>
+      </div>
     </div>
   );
 }
@@ -1066,6 +1157,9 @@ function RoleDetail({
   device,
   focusId,
   snips,
+  snipsAnyOs,
+  osKey,
+  onSetOs,
   onSelectSnip,
   onSelectDevice,
   onClose,
@@ -1076,18 +1170,24 @@ function RoleDetail({
   /** Snippet to reveal (its group opened, scrolled into view), e.g. after "Back to role". */
   focusId: string;
   snips: SnipRecord[];
+  /** The same snippets without the OS filter, to explain an empty list (U8). */
+  snipsAnyOs: SnipRecord[];
+  osKey: UrlState["osKey"];
+  onSetOs: (os: UrlState["osKey"]) => void;
   onSelectSnip: (id: string) => void;
   onSelectDevice: (key: string) => void;
   onClose: () => void;
 }) {
   const { jvd, key, entry, role } = findRole(roleRef);
-  const roleSnips =
-    entry && role
-      ? snips.filter((s) => s.jvd === jvd && rolesForSnip(s).some((r) => r.key === key))
-      : [];
+  const inRole = (s: SnipRecord) => s.jvd === jvd && rolesForSnip(s).some((r) => r.key === key);
+  const roleSnips = entry && role ? snips.filter(inRole) : [];
   const hosts = role ? roleHosts(role.devices) : [];
   const host = hosts.find((h) => h.key === device);
   const listSnips = host ? roleSnips.filter((s) => seenOnAny(s, host.devices)) : roleSnips;
+  const listAnyOs =
+    osKey && listSnips.length === 0 && entry && role
+      ? snipsAnyOs.filter((s) => inRole(s) && (!host || seenOnAny(s, host.devices)))
+      : [];
   const byCategory = new Map<string, SnipRecord[]>();
   for (const s of listSnips) {
     if (!byCategory.has(s.category)) byCategory.set(s.category, []);
@@ -1108,6 +1208,14 @@ function RoleDetail({
     if (focusId)
       document.getElementById(`role-snip-${focusId}`)?.scrollIntoView({ block: "center" });
   }, [focusId]);
+  // The OS hint unmounts once its switch fills the list; keep keyboard focus on the list.
+  const listRef = useRef<HTMLDivElement>(null);
+  const refocusList = useRef(false);
+  useEffect(() => {
+    if (!refocusList.current) return;
+    refocusList.current = false;
+    listRef.current?.querySelector<HTMLElement>("button")?.focus();
+  }, [listSnips.length]);
 
   if (!entry || !role) return null;
   const jvdLabel = snipBundle.jvds.find((j) => j.id === jvd)?.label ?? jvd;
@@ -1258,9 +1366,20 @@ function RoleDetail({
             )}
           </div>
           {categories.length === 0 ? (
-            <p className="text-xs text-muted-foreground">No snippets match your filters.</p>
+            osKey && listAnyOs.length > 0 ? (
+              <OsFilterHint
+                osKey={osKey}
+                scope={host ? "this device" : "this role"}
+                onSetOs={(o) => {
+                  refocusList.current = true;
+                  onSetOs(o);
+                }}
+              />
+            ) : (
+              <p className="text-xs text-muted-foreground">No snippets match your filters.</p>
+            )
           ) : (
-            <div className="space-y-1">
+            <div ref={listRef} className="space-y-1">
               {categories.map(([category, list]) => {
                 const isOpen = openGroups.has(category);
                 return (
@@ -1465,6 +1584,22 @@ export default function SnipLibrary() {
     [allSnips, osKey, jvdF, query, roleMode],
   );
   const visibleIds = useMemo(() => new Set(visibleSnips.map((s) => s.id)), [visibleSnips]);
+  // The same snips without the OS filter, to explain an empty result (U8).
+  const visibleAnyOs = useMemo(
+    () =>
+      osKey
+        ? allSnips.filter((s) => {
+            if (roleMode && !ROLE_JVDS.has(s.jvd)) return false;
+            if (jvdF && s.jvd !== jvdF) return false;
+            return matchesQuery(s, query);
+          })
+        : visibleSnips,
+    [allSnips, osKey, jvdF, query, roleMode, visibleSnips],
+  );
+  const setOsFromHint = (o: UrlState["osKey"]) => {
+    userNav();
+    setOsKey(o);
+  };
 
   const tree = useMemo(() => buildTree(allSnips, treeMode), [allSnips, treeMode]);
 
@@ -1506,6 +1641,83 @@ export default function SnipLibrary() {
       else next.add(id);
       return next;
     });
+
+  // Keyboard tree (ARIA tree pattern): one row takes Tab focus; arrows, Home/End and Enter/Space
+  // move and act. Rows are read from the DOM, so they follow exactly what is rendered.
+  const treeRef = useRef<HTMLDivElement>(null);
+  const [treeFocus, setTreeFocus] = useState("");
+  useLayoutEffect(() => {
+    const t = treeRef.current;
+    if (!t || t.querySelector('[role="treeitem"][tabindex="0"]')) return;
+    const first = t.querySelector<HTMLElement>('[role="treeitem"]');
+    if (first?.dataset.treeKey) setTreeFocus(first.dataset.treeKey);
+  }, [tree, expanded, visibleIds, treeFocus, query, jvdF]);
+  // The OS hint in the tree pane unmounts once its switch fills the tree; keep focus in the pane.
+  const refocusTree = useRef(false);
+  useEffect(() => {
+    if (!refocusTree.current) return;
+    refocusTree.current = false;
+    const t = treeRef.current;
+    (
+      t?.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]') ??
+      t?.querySelector<HTMLElement>('[role="treeitem"]')
+    )?.focus();
+  }, [visibleSnips]);
+  const onTreeFocus = (e: React.FocusEvent) => {
+    const key = (e.target as HTMLElement).closest<HTMLElement>('[role="treeitem"]')?.dataset
+      .treeKey;
+    if (key && key !== treeFocus) setTreeFocus(key);
+  };
+  const onTreeKeyDown = (e: React.KeyboardEvent) => {
+    const t = treeRef.current;
+    const item = (e.target as HTMLElement).closest<HTMLElement>('[role="treeitem"]');
+    // Alt/Cmd/Ctrl + arrow are browser shortcuts (Back/Forward); leave them to the browser.
+    if (!t || !item || e.altKey || e.metaKey || e.ctrlKey) return;
+    const items = [...t.querySelectorAll<HTMLElement>('[role="treeitem"]')];
+    const i = items.indexOf(item);
+    const key = item.dataset.treeKey ?? "";
+    const ariaExpanded = item.getAttribute("aria-expanded");
+    const move = (to: HTMLElement | undefined) => {
+      if (!to) return;
+      setTreeFocus(to.dataset.treeKey ?? "");
+      to.focus();
+    };
+    switch (e.key) {
+      case "ArrowDown":
+        move(items[i + 1]);
+        break;
+      case "ArrowUp":
+        move(items[i - 1]);
+        break;
+      case "Home":
+        move(items[0]);
+        break;
+      case "End":
+        move(items[items.length - 1]);
+        break;
+      case "ArrowRight":
+        if (ariaExpanded === "false") toggle(key);
+        else if (ariaExpanded === "true" && items[i + 1]?.dataset.treeParent === key)
+          move(items[i + 1]);
+        break;
+      case "ArrowLeft":
+        if (ariaExpanded === "true" && item.dataset.treeForced !== "true") toggle(key);
+        else move(items.find((el) => el.dataset.treeKey === item.dataset.treeParent));
+        break;
+      case "Enter":
+      case " ":
+        // On an inner button (focused by a mouse click) the button handles the key itself.
+        if (e.target !== item) return;
+        item.querySelector<HTMLElement>("[data-tree-action]")?.click();
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+  };
+  const treeLabel = roleMode
+    ? "Snippets by device role"
+    : `Snippets by ${mode === "jvd" ? "JVD" : (BROWSE_MODES.find((m) => m.id === mode)?.label ?? "").toLowerCase()}`;
 
   const expandAll = () => setExpanded(new Set(collectGroupIds(tree)));
   const collapseAll = () => setExpanded(new Set());
@@ -1563,8 +1775,9 @@ export default function SnipLibrary() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search topics, variables, or config text…"
-              className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary/60 focus:outline-none"
+              aria-label="Search the Config Explorer"
+              placeholder={`Search ${snipBundle.counts.total.toLocaleString("en-US")} snippets, variables, commands…`}
+              className="search-glow h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary/60 focus:outline-none"
             />
             {query && (
               <button
@@ -1633,28 +1846,52 @@ export default function SnipLibrary() {
                   No snips loaded.
                 </div>
               ) : (
-                tree.map((n) => (
-                  <TreeNode
-                    key={n.id}
-                    node={n}
-                    depth={0}
-                    expanded={expanded}
-                    forceOpen={!!query.trim() || !!jvdF}
-                    toggle={toggle}
-                    selectedId={selectedId}
-                    onSelectSnip={selectSnip}
-                    selectedRole={activeRole}
-                    onSelectRole={selectRole}
-                    visibleIds={visibleIds}
-                    snipById={snipById}
-                  />
-                ))
+                visibleSnips.length > 0 && (
+                  <div
+                    ref={treeRef}
+                    role="tree"
+                    aria-label={treeLabel}
+                    onKeyDown={onTreeKeyDown}
+                    onFocus={onTreeFocus}
+                  >
+                    {tree.map((n) => (
+                      <TreeNode
+                        key={n.id}
+                        node={n}
+                        depth={0}
+                        parentKey=""
+                        focusKey={treeFocus}
+                        expanded={expanded}
+                        forceOpen={!!query.trim() || !!jvdF}
+                        toggle={toggle}
+                        selectedId={selectedId}
+                        onSelectSnip={selectSnip}
+                        selectedRole={activeRole}
+                        onSelectRole={selectRole}
+                        visibleIds={visibleIds}
+                        snipById={snipById}
+                      />
+                    ))}
+                  </div>
+                )
               )}
-              {visibleSnips.length === 0 && (
-                <div className="mt-4 rounded-md border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-                  No snips match your filters.
-                </div>
-              )}
+              {visibleSnips.length === 0 &&
+                (osKey && visibleAnyOs.length > 0 ? (
+                  <div className="mt-4">
+                    <OsFilterHint
+                      osKey={osKey}
+                      scope={jvdF ? "this JVD" : query.trim() ? "this search" : "this view"}
+                      onSetOs={(o) => {
+                        refocusTree.current = true;
+                        setOsFromHint(o);
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="mt-4 rounded-md border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+                    No snips match your filters.
+                  </div>
+                ))}
             </div>
           </div>
 
@@ -1693,6 +1930,9 @@ export default function SnipLibrary() {
                   device={activeDevice}
                   focusId={roleFocus}
                   snips={visibleSnips}
+                  snipsAnyOs={visibleAnyOs}
+                  osKey={osKey}
+                  onSetOs={setOsFromHint}
                   onSelectSnip={openFromRole}
                   onSelectDevice={selectDevice}
                   onClose={() => {
