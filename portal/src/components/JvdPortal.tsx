@@ -24,14 +24,42 @@ type Jvd = {
 
 const AREAS = ["Data Center", "Enterprise WAN", "Optical", "Security", "Service Provider", "Automation"];
 
+// The Juniper Validated Design library in the HPE Networking documentation, and its area pages.
+const JVD_LIBRARY = "https://networkingdocs.hpe.com/documentation/validated-designs/";
 const AREA_DOC_LINKS: Record<string, string> = {
-  "Data Center": "https://www.juniper.net/documentation/validated-designs/us/en/data-center/",
-  "Enterprise WAN": "https://www.juniper.net/documentation/validated-designs/us/en/enterprise-wan/",
-  "Optical": "https://www.juniper.net/documentation/validated-designs/us/en/service-provider-edge/",
-  "Security": "https://www.juniper.net/documentation/validated-designs/us/en/security/",
-  "Service Provider": "https://www.juniper.net/documentation/validated-designs/us/en/service-provider-edge/",
-  "Automation": "https://www.juniper.net/documentation/validated-designs/",
+  "Data Center": `${JVD_LIBRARY}us/en/data-center/`,
+  "Enterprise WAN": `${JVD_LIBRARY}us/en/enterprise-wan/`,
+  // Data center interconnect over IP over DWDM is in the library's Service Provider area.
+  Optical: `${JVD_LIBRARY}us/en/service-provider-edge/`,
+  Security: `${JVD_LIBRARY}us/en/security/`,
+  "Service Provider": `${JVD_LIBRARY}us/en/service-provider-edge/`,
+  Automation: JVD_LIBRARY,
 };
+// What each area of the library covers, in a line (from its HPE area page).
+const AREA_SUMMARY: Record<string, string> = {
+  "Data Center":
+    "Data center and AI cluster fabrics on open standards, with intent-based automation.",
+  "Enterprise WAN":
+    "WAN core and edge designs that pair proven performance with simple automation.",
+  Optical: "Data center interconnect over IP over DWDM, in the Service Provider area.",
+  Security:
+    "Visibility and policy enforcement from the edge to the data center, toward zero trust.",
+  "Service Provider": "Core, edge, cloud metro, and 5G networks for service providers.",
+};
+// Library areas with no designs in this repository.
+const LIBRARY_ONLY_AREAS = [
+  {
+    name: "Branch",
+    href: `${JVD_LIBRARY}us/en/branch/`,
+    summary:
+      "Distributed enterprise branches: wired, wireless, and WAN with client-to-cloud security.",
+  },
+  {
+    name: "Campus",
+    href: `${JVD_LIBRARY}us/en/campus/`,
+    summary: "Wired and wireless campus networks operated with Mist AI.",
+  },
+];
 const PLATFORMS = ["MX", "QFX", "PTX", "ACX", "SRX", "EX"];
 const OS_OPTIONS = ["Junos", "Junos EVO"];
 // Each entry names a home-page section; href() links to it from whichever page is showing.
@@ -308,12 +336,12 @@ function JvdCard({ j, className = "" }: { j: Jvd; className?: string }) {
           <Github className="h-3.5 w-3.5" /> GitHub
         </a>
         <a
-          href={AREA_DOC_LINKS[j.area] ?? "https://www.juniper.net/documentation/validated-designs/"}
+          href={AREA_DOC_LINKS[j.area] ?? JVD_LIBRARY}
           target="_blank"
           rel="noreferrer"
           onClick={() => track("jvd-juniper")}
           className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium transition-colors group-hover:border-primary/60 hover:text-primary"
-          title={`Browse ${j.area} JVDs on juniper.net`}
+          title={`Browse ${j.area} JVDs in the HPE Networking documentation`}
         >
           JVD Docs <ExternalLink className="h-3.5 w-3.5" />
         </a>
@@ -584,11 +612,11 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
             title="Resources"
             links={[
               { label: "GitHub Repo", href: "https://github.com/Juniper/jvd" },
+              { label: "JVD Docs", href: JVD_LIBRARY },
               {
-                label: "JVD Docs",
-                href: "https://www.juniper.net/documentation/validated-designs/",
+                label: "HPE Networking Data Center Director (Apstra)",
+                href: "https://www.hpe.com/us/en/products/networking/data-center-director.html",
               },
-              { label: "Apstra", href: "https://www.juniper.net/us/en/products/network-automation/apstra.html" },
             ]}
           />
           <FooterCol
@@ -604,8 +632,14 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
           <FooterCol
             title="Connect"
             links={[
-              { label: "Juniper.net", href: "https://www.juniper.net" },
-              { label: "Report a problem", href: "https://github.com/Juniper/jvd/issues/new/choose" },
+              {
+                label: "HPE Networking",
+                href: "https://www.hpe.com/us/en/products/networking.html",
+              },
+              {
+                label: "Report a problem",
+                href: "https://github.com/Juniper/jvd/issues/new/choose",
+              },
             ]}
           />
         </div>
@@ -788,16 +822,16 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
               </div>
               <h2 className="mt-1 text-3xl font-semibold tracking-tight">JVD Catalog</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Explore the {data.length} validated designs available in this portal. Visit{" "}
+                Explore the {data.length} validated designs available in this portal. Visit the{" "}
                 <a
-                  href="https://www.juniper.net/documentation/validated-designs/"
+                  href={JVD_LIBRARY}
                   target="_blank"
                   rel="noreferrer"
                   className="text-primary hover:underline"
                 >
-                  juniper.net
+                  HPE Networking documentation
                 </a>{" "}
-                for the complete library of 60+ JVDs.
+                for the complete library of Juniper Validated Designs.
               </p>
             </div>
             <div className="text-sm text-muted-foreground">
@@ -962,16 +996,18 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
               implementation, and lower rollout risk.
             </p>
             <a
-              href="https://www.juniper.net/documentation/validated-designs/"
+              href={JVD_LIBRARY}
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
             >
-              Explore the full Juniper Validated Design library <ExternalLink className="h-3.5 w-3.5" />
+              Explore the full Juniper Validated Design library in the HPE Networking documentation{" "}
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {/* Areas with designs in this portal (count), then library areas with none (labelled). */}
+          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {AREAS.filter((a) => (areaCounts[a] ?? 0) > 0).map((a) => (
               <a
                 key={a}
@@ -983,7 +1019,27 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
                 <div className="text-2xl font-semibold tracking-tight text-primary">
                   {areaCounts[a]}
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground">{a}</div>
+                <div className="mt-1 text-sm font-medium text-foreground">{a}</div>
+                {AREA_SUMMARY[a] && (
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {AREA_SUMMARY[a]}
+                  </p>
+                )}
+              </a>
+            ))}
+            {LIBRARY_ONLY_AREAS.map((a) => (
+              <a
+                key={a.name}
+                href={a.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl border border-dashed border-border p-4 text-left transition-colors hover:border-primary/60"
+              >
+                <span className="inline-block rounded-sm border border-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  HPE library
+                </span>
+                <div className="mt-2 text-sm font-medium text-foreground">{a.name}</div>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{a.summary}</p>
               </a>
             ))}
           </div>
