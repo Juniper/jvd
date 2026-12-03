@@ -157,6 +157,8 @@ function JourneyStrip() {
 // True while the Config Explorer has its own page (routes.json); turning that page off brings
 // the explorer back to the home page.
 const EXPLORER_PAGE = ROUTES.some((r) => r.id === "explorer" && r.enabled);
+// Likewise for the Service Generator: turning its page off brings the generator back to home.
+const GENERATOR_PAGE = ROUTES.some((r) => r.id === "generator" && r.enabled);
 // Which onward steps each JVD supports, so the catalog can show live pills.
 const BYOAI_JVD_IDS = new Set((snipBundle.byoaiJvds ?? []).map((b) => b.jvd));
 const BUILD_JVD_IDS = new Set(["metro_as_a_service"]);
@@ -404,11 +406,14 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
   // A JVD chosen from the palette: clear filters, pre-fill the catalog search
   // with its name so its card shows, and jump to the catalog. On the Config
   // Explorer page, filter the explorer to that JVD instead when it has snippets.
+  // Other pages go to the home catalog; the catalog search can't cross pages.
   const pickJvd = (hit: SearchHit) => {
-    if (page === "explorer") {
-      if (SNIP_JVD_IDS.has(hit.refId))
-        window.location.hash = `#snips?jvd=${encodeURIComponent(hit.refId)}`;
-      else window.location.href = href("catalog");
+    if (page === "explorer" && SNIP_JVD_IDS.has(hit.refId)) {
+      window.location.hash = `#snips?jvd=${encodeURIComponent(hit.refId)}`;
+      return;
+    }
+    if (page !== "home") {
+      window.location.href = href("catalog");
       return;
     }
     setAreaF(null);
@@ -680,6 +685,15 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       </div>
     );
 
+  if (page === "generator")
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        {chromeTop}
+        <GeneratorSection />
+        {chromeBottom}
+      </div>
+    );
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {chromeTop}
@@ -905,42 +919,8 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       {/* BYOAI */}
       <ByoaiSection />
 
-      {/* Generator */}
-      <section id="generator" className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-            Stage 4 · Build
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <h2 className="text-3xl font-semibold tracking-tight">Validated Service Configuration Generator</h2>
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-amber-600 dark:text-amber-400">
-              Beta
-            </span>
-          </div>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
-            Choose a validated service, select the options covered by the solution,
-            enter deployment parameters, and download Junos or Junos EVO configuration
-            rendered directly from the JVD config library. Metro-as-a-Service E-Line,
-            E-LAN, E-Tree, and PWHT are available now, with additional services and
-            JVDs being added.
-          </p>
-          <p className="mt-3 max-w-2xl text-sm font-medium text-foreground">
-            Deterministic generation from validated JVD building blocks &mdash; not AI-generated configuration.
-          </p>
-
-          <div className="mt-5 flex max-w-2xl items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs text-muted-foreground">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <span>
-              Configurations are strictly based on what was built and validated
-              in the JVD. Some otherwise-supported service, platform, or feature
-              combinations may not appear here because they were not covered by
-              the validated design.
-            </span>
-          </div>
-
-          <ConfigGenerator />
-        </div>
-      </section>
+      {/* Service Generator: a launcher while the generator has its own page, the generator itself otherwise */}
+      {GENERATOR_PAGE ? <GeneratorLauncher /> : <GeneratorSection />}
 
       {/* Stage 5: JVD MCP Server */}
       <section id="mcp" className="border-b border-border">
@@ -1096,6 +1076,78 @@ function ExplorerLauncher() {
             className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary/60 hover:text-primary"
           >
             Browse by device role
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// The Service Generator section: on its own page, or on home while that page is off.
+function GeneratorSection() {
+  return (
+    <section id="generator" className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Stage 4 · Build
+        </div>
+        <div className="mt-1 flex items-center gap-2">
+          <h2 className="text-3xl font-semibold tracking-tight">
+            Validated Service Configuration Generator
+          </h2>
+          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            Beta
+          </span>
+        </div>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Choose a validated service, select the options covered by the solution, enter deployment
+          parameters, and download Junos or Junos EVO configuration rendered directly from the JVD
+          config library. Metro-as-a-Service E-Line, E-LAN, E-Tree, and PWHT are available now, with
+          additional services and JVDs being added.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm font-medium text-foreground">
+          Deterministic generation from validated JVD building blocks &mdash; not AI-generated
+          configuration.
+        </p>
+
+        <div className="mt-5 flex max-w-2xl items-start gap-2 rounded-md border border-border bg-surface p-3 text-xs text-muted-foreground">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            Configurations are strictly based on what was built and validated in the JVD. Some
+            otherwise-supported service, platform, or feature combinations may not appear here
+            because they were not covered by the validated design.
+          </span>
+        </div>
+
+        <ConfigGenerator />
+      </div>
+    </section>
+  );
+}
+
+// Home-page entry to the Service Generator, which has its own page.
+function GeneratorLauncher() {
+  return (
+    <section id="generator" className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-6 py-24">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+          Stage 4 · Build
+        </div>
+        <div className="mt-1 flex items-center gap-2">
+          <Wrench className="h-5 w-5 text-primary" />
+          <h2 className="text-3xl font-semibold tracking-tight">Service Generator</h2>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Choose a validated service and its options, enter your deployment parameters, and download
+          Junos or Junos EVO configuration rendered from the JVD configuration library:
+          deterministic generation from validated building blocks, not AI-generated configuration.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={href("generator")}
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Open the Service Generator <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </div>

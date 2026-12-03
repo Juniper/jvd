@@ -336,6 +336,42 @@ describe("pages", () => {
     );
   });
 
+  test("the Generator page (routes.json as committed): links reach it with their query and hash", () => {
+    for (const p of [
+      "/jvd/portal/generator/",
+      "/jvd/portal/generator",
+      "/jvd/portal/generator/index.html",
+    ])
+      expect(pageAt(p, BASE, ROUTES)).toBe("generator");
+    expect(sectionHref("generator", "", "home", BASE, ROUTES)).toBe("/jvd/portal/generator/");
+    expect(sectionHref("generator", "?jvd=y", "home", BASE, ROUTES)).toBe(
+      "/jvd/portal/generator/#generator?jvd=y",
+    );
+    expect(sectionHref("generator", "?jvd=y", "generator", BASE, ROUTES)).toBe("#generator?jvd=y");
+    expect(sectionHref("generator", "", "explorer", BASE, ROUTES)).toBe("/jvd/portal/generator/");
+    expect(sectionHref("snips", "?jvd=x", "generator", BASE, ROUTES)).toBe(
+      "/jvd/portal/explorer/#snips?jvd=x",
+    );
+    expect(sectionHref("catalog", "", "generator", BASE, ROUTES)).toBe("/jvd/portal/#catalog");
+    // From home: a generator link goes to the page with its query and hash as written.
+    expect(
+      legacyTarget(
+        { pathname: BASE, search: "?x=y", hash: "#generator?jvd=metro_as_a_service" },
+        BASE,
+        ROUTES,
+      ),
+    ).toBe("/jvd/portal/generator/?x=y#generator?jvd=metro_as_a_service");
+    // On the generator page: its own hash stays; another home section goes back to home.
+    const onPage = { pathname: `${BASE}generator/`, search: "" };
+    expect(legacyTarget({ ...onPage, hash: "#generator?jvd=x" }, BASE, ROUTES)).toBeNull();
+    expect(legacyTarget({ ...onPage, hash: "#catalog" }, BASE, ROUTES)).toBe(
+      "/jvd/portal/#catalog",
+    );
+    expect(legacyTarget({ ...onPage, hash: "#snips?jvd=x" }, BASE, ROUTES)).toBe(
+      "/jvd/portal/explorer/#snips?jvd=x",
+    );
+  });
+
   test("isBounce: only a referrer on the target's own page", () => {
     const here = "https://juniper.github.io/jvd/portal/#snips?jvd=x";
     const target = "/jvd/portal/explorer/#snips?jvd=x";
@@ -473,6 +509,19 @@ describe("route pages (scripts/route-pages.mjs)", () => {
     expect(html).toContain('<meta property="og:title" content="Config Explorer · JVD Portal" />');
     expect(html).toContain('<meta name="twitter:title" content="Config Explorer · JVD Portal" />');
     for (const r of ROUTES.filter((r) => r.id !== "explorer")) expect(page(r.path)).toBe(STUB);
+  });
+
+  test("routes.json as committed: Explorer and Generator pages, stubs for the rest", () => {
+    routePages(dist, ROUTES);
+    expect(ROUTES.filter((r) => r.enabled).map((r) => r.id)).toEqual(["explorer", "generator"]);
+    const generator = ROUTES.find((r) => r.id === "generator")!;
+    expect(page("generator/")).toBe(pageHtml(index, generator));
+    expect(page("generator/")).toContain("<title>Service Generator · JVD Portal</title>");
+    expect(page("generator/")).toContain(
+      '<link rel="canonical" href="https://juniper.github.io/jvd/portal/generator/" />',
+    );
+    expect(page("explorer/")).toContain("<title>Config Explorer · JVD Portal</title>");
+    for (const r of ROUTES.filter((r) => !r.enabled)) expect(page(r.path)).toBe(STUB);
   });
 
   test("turning a page off again replaces it with the stub (rollback)", () => {

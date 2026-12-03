@@ -8,7 +8,13 @@
       "enabled": true,
       "title": "Config Explorer · JVD Portal"
     },
-    { "id": "generator", "path": "generator/", "sections": ["generator"], "enabled": false },
+    {
+      "id": "generator",
+      "path": "generator/",
+      "sections": ["generator"],
+      "enabled": true,
+      "title": "Service Generator · JVD Portal"
+    },
     { "id": "design", "path": "design/", "sections": ["byoai"], "enabled": false },
     { "id": "catalog", "path": "catalog/", "sections": ["catalog"], "enabled": false }
   ]
