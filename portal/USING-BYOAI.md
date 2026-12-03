@@ -109,6 +109,9 @@ hands-on testing. "Prompt pull" = the AI fetched the full prompt from the URL at
 launch. "Design mode" / "Config mode" = that BYOAI mode was exercised end-to-end.
 "Attach/paste" = the prompt was downloaded and attached or pasted.
 
+VS Code (Copilot Chat, agent mode) is the recommended client for engineers; see
+[Open in VS Code](#open-in-vs-code-github-copilot) above.
+
 > **2026-08-12 — fetch-gate change.** Recent security updates to the web-fetch
 > tools in **both Claude and ChatGPT** began refusing URLs that hadn't first
 > appeared in a search (a provenance check, not a domain block). We updated the
