@@ -100,7 +100,7 @@ const LADDER = [
   },
   {
     stage: "Learn & Design",
-    title: "JVD AI Assistant",
+    title: "BYOAI JVD Assistant",
     desc: "Explore architecture and design with AI grounded in complete JVD content.",
     section: "byoai",
     cta: "Start Designing",
