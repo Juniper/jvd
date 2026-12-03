@@ -188,7 +188,7 @@ export default function ByoaiSection() {
             </div>
             <div className="mt-1 flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              <h2 className="text-3xl font-semibold tracking-tight">JVD AI Assistant</h2>
+              <h2 className="text-3xl font-semibold tracking-tight">BYOAI JVD Assistant</h2>
               <span className="ml-1 inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-primary">
                 Available now
               </span>
@@ -198,6 +198,11 @@ export default function ByoaiSection() {
             </div>
             <p className="mt-2 text-base font-medium text-foreground">
               AI-assisted engineering grounded in validated designs.
+            </p>
+            <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+              Bring Your Own AI: the button opens your own AI tool with a link to this JVD’s
+              published prompt; the assistant reads the JVD’s documentation and snippets from GitHub
+              and answers from them.
             </p>
             <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
               <span className="font-medium text-foreground">Bring Your Own AI (BYOAI)</span> to
@@ -387,7 +392,7 @@ export default function ByoaiSection() {
                 name="VS Code"
                 launchLabel="Install in VS Code"
                 description="GitHub Copilot Chat — installs a reusable /slash-command."
-                tip={`Experimental. Run it with ${vscodeCmd} after installing.`}
+                tip={`Recommended for engineers. Run it with ${vscodeCmd} after installing.`}
                 href={vscodeUrl}
                 disabled={!selected?.vscodePromptUrl || hasQuestion}
                 disabledLabel={hasQuestion ? "Ask via Claude or ChatGPT" : "Coming soon"}
@@ -402,6 +407,14 @@ export default function ByoaiSection() {
                 BYOAI — frequently asked questions
               </summary>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                <div>
+                  <div className="font-medium text-foreground">What does BYOAI mean?</div>
+                  <p className="mt-1">
+                    Bring Your Own AI: the button opens your own AI tool with a link to this JVD’s
+                    published prompt; the assistant reads the JVD’s documentation and snippets from
+                    GitHub and answers from them.
+                  </p>
+                </div>
                 <div>
                   <div className="font-medium text-foreground">Which model should I use?</div>
                   <p className="mt-1">
@@ -434,11 +447,13 @@ export default function ByoaiSection() {
                 <div>
                   <div className="font-medium text-foreground">How does the VS Code option work?</div>
                   <p className="mt-1">
-                    Experimental — it needs VS Code with GitHub Copilot. The button installs the JVD
-                    prompt as a reusable{" "}
-                    <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-xs">{vscodeCmd}</code>{" "}
-                    slash-command (it doesn’t pre-fill the chat); run it after installing. Behavior can
-                    vary by version.
+                    It needs VS Code with GitHub Copilot. The button installs the JVD prompt as a
+                    reusable{" "}
+                    <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-xs">
+                      {vscodeCmd}
+                    </code>{" "}
+                    slash-command (it doesn’t pre-fill the chat); run it after installing. Behavior
+                    can vary by version.
                   </p>
                 </div>
               </div>
