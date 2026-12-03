@@ -4,6 +4,70 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-03
+
+The portal's links to the full Juniper Validated Design library now go to the
+[HPE Networking documentation](https://networkingdocs.hpe.com/documentation/validated-designs/),
+and the **Why JVDs** section says what each area of the library covers. In the **Config
+Explorer**, groups opened by a search can now be closed, and use cases list their JVDs by
+name.
+
+### Changes
+
+- **Library links**: the JVD Docs button on each catalog card, the catalog introduction,
+  the Why JVDs section and the footer link to the Juniper Validated Design library in the
+  HPE Networking documentation, where the juniper.net addresses they used already
+  redirect. The card button's tooltip names the HPE Networking documentation.
+- **Catalog introduction**: it no longer gives a number of designs for the full library.
+- **Why JVDs**: each area tile has one line on what the area covers, in a four-column grid
+  on screens 1024 px and wider. Branch and Campus, library areas with no designs in this
+  repository, follow as tiles marked "HPE library" that link to their area pages.
+- **Footer**: Resources links to HPE Networking Data Center Director (Apstra), and Connect
+  links to HPE Networking.
+- **Config Explorer search**: a search or JVD filter still opens the groups with matches,
+  and those groups can now be closed and reopened while it applies; the search keeps
+  filtering what they list. A group closed during a search stays closed while the search
+  text changes. Clearing both the search and the JVD filter returns the tree to how it was
+  before, and a snippet picked during the search stays in view. With the keyboard, Left
+  Arrow closes an open row during a search, as at any other time.
+- **Use cases by role**: in Use Cases with the Roles view, the JVDs under each use case
+  are listed by name, as in the Snips view.
+
+### What this means for you
+
+- Use the JVD Docs button on a catalog card to open that area of the library in the HPE
+  Networking documentation.
+- For Branch and Campus designs, follow their tiles in Why JVDs to the HPE library.
+- To narrow a long Config Explorer search, close the groups you don't need.
+
+---
+
+### By the numbers
+
+Changes since the December 2 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 0 | 3 | 0 |
+| **Total** | **0** | **0** | **0** | **3** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 259 | 136 | +123 |
+| **Total** | **259** | **136** | **+123** |
+
+</details>
+
+---
+
 ## 2026-12-02
 
 The **Config Explorer** has its own page, opens in the Roles view and, on desktop, keeps
