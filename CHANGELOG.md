@@ -6,6 +6,69 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-03
 
+The **Service Generator** has its own page, and the Design section's assistant is now
+the **BYOAI JVD Assistant**, with a short explanation of Bring Your Own AI where you
+launch it.
+
+### Changes
+
+- **Its own page**: the Service Generator moves to
+  [juniper.github.io/jvd/portal/generator/](https://juniper.github.io/jvd/portal/generator/),
+  titled "Service Generator · JVD Portal", where it works as before. The home page keeps
+  a short Service Generator section with a button to the page, and the Generator link in
+  the navigation and the Build step on the home page open the page.
+- **Existing links**: links to `#generator` on the portal home page, including bookmarks
+  and README links, open the new page with the same address details, in one step, so
+  Back returns to where you were.
+- **Search**: picking a JVD in the portal search on the Service Generator page opens the
+  catalog on the home page.
+- **BYOAI JVD Assistant**: the JVD AI Assistant in the Design section is renamed. One
+  sentence under the heading explains Bring Your Own AI: the button opens your own AI tool
+  with a link to the JVD's published prompt, and the assistant reads the JVD's
+  documentation and snippets from GitHub and answers from them. The same explanation is
+  the first FAQ entry, "What does BYOAI mean?", and the Learn & Design step on the home
+  page uses the new name.
+- **VS Code**: the VS Code tile reads "Recommended for engineers" instead of marking the
+  option experimental, and [Using BYOAI](portal/public/USING-BYOAI.md) names VS Code as
+  the recommended option for engineers.
+
+### What this means for you
+
+- Bookmark the [Service Generator](https://juniper.github.io/jvd/portal/generator/) page.
+  Links to `#generator` you already have keep working and open it.
+- To see what BYOAI means, read the line under the BYOAI JVD Assistant heading in the
+  Design section, or the first entry in its FAQ.
+
+---
+
+### By the numbers
+
+Changes since the earlier December 3 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 0 | 5 | 0 |
+| **Total** | **0** | **0** | **0** | **5** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 174 | 49 | +125 |
+| **Total** | **174** | **49** | **+125** |
+
+</details>
+
+---
+
+## 2026-12-03
+
 The portal's links to the full Juniper Validated Design library now go to the
 [HPE Networking documentation](https://networkingdocs.hpe.com/documentation/validated-designs/),
 and the **Why JVDs** section says what each area of the library covers. In the **Config
