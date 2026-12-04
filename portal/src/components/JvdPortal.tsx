@@ -8,6 +8,7 @@ import ConfigGenerator from "@/components/ConfigGenerator";
 import CommandPalette from "@/components/CommandPalette";
 import { CatalogCarousel } from "@/components/CatalogCarousel";
 import { snipBundle, isExplorerHistoryState } from "@/lib/snips";
+import { GENERATOR_STEPS, MAAS_GENERATOR_FACTS } from "@/lib/generatorCatalog";
 import { ROUTES, href } from "@/lib/legacyRedirect";
 import { track } from "@/lib/analytics";
 import { searchJvdIds, didYouMean, type SearchHit } from "@/lib/search";
@@ -1125,8 +1126,31 @@ function GeneratorSection() {
   );
 }
 
-// Home-page entry to the Service Generator, which has its own page.
+// Home-page entry to the Service Generator, which has its own page. The numbers and the step
+// captions come from (or are checked against) the Generator's catalog.
+const OS_NAMES: Record<string, string> = { junos: "Junos", evo: "Junos EVO" };
+// Keeps hyphenated names (EP-LAN, color-aware) whole when a caption wraps.
+const keepHyphenated = (text: string) =>
+  text.split(/(\s+)/).map((word, i) =>
+    word.includes("-") ? (
+      <span key={i} className="whitespace-nowrap">
+        {word}
+      </span>
+    ) : (
+      word
+    ),
+  );
+
 function GeneratorLauncher() {
+  const facts = MAAS_GENERATOR_FACTS;
+  const osOrder = Object.keys(OS_NAMES);
+  const rank = (k: string) => (osOrder.includes(k) ? osOrder.indexOf(k) : osOrder.length);
+  const os = [...facts.os].sort((a, b) => rank(a) - rank(b)).map((k) => OS_NAMES[k] ?? k);
+  const chips: { value?: number; label: string }[] = [
+    { value: facts.services, label: "Layer 2 VPN services" },
+    { label: os.join(" + ") },
+    { value: facts.parameters, label: "validated parameters" },
+  ];
   return (
     <section id="generator" className="border-b border-border">
       <div className="mx-auto max-w-7xl px-6 py-24">
@@ -1137,11 +1161,55 @@ function GeneratorLauncher() {
           <Wrench className="h-5 w-5 text-primary" />
           <h2 className="text-3xl font-semibold tracking-tight">Service Generator</h2>
         </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Choose a validated service and its options, enter your deployment parameters, and download
-          Junos or Junos EVO configuration rendered from the JVD configuration library:
-          deterministic generation from validated building blocks, not AI-generated configuration.
+        <ul aria-label="The Service Generator at a glance" className="mt-4 flex flex-wrap gap-2">
+          {chips.map((c) => (
+            <li
+              key={c.label}
+              className="inline-flex items-baseline gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground"
+            >
+              {c.value !== undefined && (
+                <span className="font-semibold text-primary">
+                  {c.value.toLocaleString("en-US")}
+                </span>
+              )}{" "}
+              {c.label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Deterministic generation from validated building blocks, not AI-generated configuration.
         </p>
+        <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
+          Choose a validated service and its options, enter your deployment parameters, and download
+          Junos or Junos EVO configuration rendered from the JVD configuration library.
+        </p>
+        <ol className="mt-8 grid max-w-5xl grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
+          {GENERATOR_STEPS.map((step, i) => (
+            <li
+              key={step.title}
+              className="relative rounded-xl border border-border bg-surface p-4"
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-semibold text-primary"
+                >
+                  {i + 1}
+                </span>
+                <span className="text-sm font-medium text-foreground">{step.title}</span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                {keepHyphenated(step.caption)}
+              </p>
+              {i < GENERATOR_STEPS.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="absolute -right-5 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-primary md:block"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={href("generator")}
