@@ -8,6 +8,8 @@ import ConfigGenerator from "@/components/ConfigGenerator";
 import CommandPalette from "@/components/CommandPalette";
 import { CatalogCarousel } from "@/components/CatalogCarousel";
 import { snipBundle, isExplorerHistoryState } from "@/lib/snips";
+import { GENERATOR_STEPS, MAAS_GENERATOR_FACTS } from "@/lib/generatorCatalog";
+import GeneratorFan from "@/components/GeneratorFan";
 import { ROUTES, href } from "@/lib/legacyRedirect";
 import { track } from "@/lib/analytics";
 import { searchJvdIds, didYouMean, type SearchHit } from "@/lib/search";
@@ -1125,8 +1127,20 @@ function GeneratorSection() {
   );
 }
 
-// Home-page entry to the Service Generator, which has its own page.
+// Home-page entry to the Service Generator, which has its own page. The numbers and the step
+// captions come from (or are checked against) the Generator's catalog.
+const OS_NAMES: Record<string, string> = { junos: "Junos", evo: "Junos EVO" };
+
 function GeneratorLauncher() {
+  const facts = MAAS_GENERATOR_FACTS;
+  const osOrder = Object.keys(OS_NAMES);
+  const rank = (k: string) => (osOrder.includes(k) ? osOrder.indexOf(k) : osOrder.length);
+  const os = [...facts.os].sort((a, b) => rank(a) - rank(b)).map((k) => OS_NAMES[k] ?? k);
+  const chips: { value?: number; label: string }[] = [
+    { value: facts.services, label: "Layer 2 VPN services" },
+    { label: os.join(" + ") },
+    { value: facts.parameters, label: "validated parameters" },
+  ];
   return (
     <section id="generator" className="border-b border-border">
       <div className="mx-auto max-w-7xl px-6 py-24">
@@ -1137,19 +1151,54 @@ function GeneratorLauncher() {
           <Wrench className="h-5 w-5 text-primary" />
           <h2 className="text-3xl font-semibold tracking-tight">Service Generator</h2>
         </div>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Choose a validated service and its options, enter your deployment parameters, and download
-          Junos or Junos EVO configuration rendered from the JVD configuration library:
-          deterministic generation from validated building blocks, not AI-generated configuration.
+        <ul aria-label="The Service Generator at a glance" className="mt-4 flex flex-wrap gap-2">
+          {chips.map((c) => (
+            <li
+              key={c.label}
+              className="inline-flex items-baseline gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground"
+            >
+              {c.value !== undefined && (
+                <span className="font-semibold text-primary">
+                  {c.value.toLocaleString("en-US")}
+                </span>
+              )}{" "}
+              {c.label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Deterministic generation from validated building blocks, not AI-generated configuration.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-5">
           <a
             href={href("generator")}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90 motion-reduce:transition-none"
           >
-            Open the Service Generator <ArrowRight className="h-4 w-4" />
+            Open the Service Generator <ArrowRight className="h-5 w-5" />
           </a>
         </div>
+        <GeneratorFan facts={facts} href={href("generator")} />
+        {/* The three steps as one muted ribbon; each step's caption stays available to screen readers. */}
+        <ol className="mt-6 flex max-w-5xl flex-col gap-2 border-y border-border py-2.5 text-sm text-muted-foreground md:h-10 md:flex-row md:items-center md:gap-0 md:py-0">
+          {GENERATOR_STEPS.map((step, i) => (
+            <li key={step.title} className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-semibold text-primary"
+              >
+                {i + 1}
+              </span>
+              <span>{step.title}</span>
+              <span className="sr-only">{`: ${step.caption}`}</span>
+              {i < GENERATOR_STEPS.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="mx-4 hidden h-4 w-4 text-primary md:block"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
