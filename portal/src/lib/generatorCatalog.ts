@@ -7,7 +7,8 @@ export type GeneratorCatalogFacts = {
   /** Distinct deployment (service) labels across the available families. */
   services: number;
   serviceLabels: string[];
-  families: { label: string; tagline: string; deployments: string[] }[];
+  /** Available families: their deployments, and for role-based families (PWHT) their roles. */
+  families: { label: string; tagline: string; deployments: string[]; roles: string[] }[];
   /** OS keys the deployments render for, e.g. "junos", "evo". */
   os: string[];
   /** Validated input parameters (varSpecs entries; "_"-prefixed keys are notes). */
@@ -15,6 +16,8 @@ export type GeneratorCatalogFacts = {
   tiers: string[];
   /** Option axes present in the catalog: policer colors, homing, UNI VLAN modes. */
   options: string[];
+  /** The same options by axis. */
+  optionGroups: { policing: string[]; homing: string[]; uniVlan: string[] };
 };
 
 // Role-based families (PWHT) list their endpoints as roles; a role may carry its own multiplexing.
@@ -56,16 +59,19 @@ export function generatorCatalogFacts(catalog: GenCatalog): GeneratorCatalogFact
           osb.uni?.modes.forEach((m) => addUnique(uniModes, m.label));
         }
       }
-      return { label: f.label, tagline: f.tagline, deployments };
+      const roles = (f.roles ?? []).map((r) => r.label);
+      return { label: f.label, tagline: f.tagline, deployments, roles };
     });
   return {
     services: serviceLabels.length,
     serviceLabels,
     families,
     os,
+    // Deliberately every varSpecs entry: the 42 include 2 derived variables and 6 no template uses.
     parameters: Object.keys(catalog.varSpecs ?? {}).filter((k) => !k.startsWith("_")).length,
     tiers: Object.values(catalog.tiers).map((t) => t.label),
     options: [...colors, ...homing, ...uniModes],
+    optionGroups: { policing: colors, homing, uniVlan: uniModes },
   };
 }
 
@@ -74,7 +80,7 @@ export function generatorCatalogFacts(catalog: GenCatalog): GeneratorCatalogFact
 export const GENERATOR_STEPS = [
   {
     title: "Choose a service",
-    caption: "E-Line · E-LAN · E-Tree · PWHT (EPL, EVPL, EP-LAN, EVP-LAN, EVP-Tree)",
+    caption: "E-Line · E-LAN · E-Tree (EPL, EVPL, EP-LAN, EVP-LAN, EVP-Tree) · PWHT",
   },
   {
     title: "Enter your parameters",
