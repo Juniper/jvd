@@ -6,6 +6,68 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-03
 
+The home page's **Service Generator** section now shows what the Generator covers before
+you open it: its service types, how they break down into technologies and options, and the
+steps from choosing a service to downloading configuration.
+
+### Changes
+
+- **At a glance**: three facts under the heading: 12 Layer 2 VPN services, Junos + Junos
+  EVO, and 42 validated parameters. They are counted from the Generator itself, so they
+  change when it does.
+- **Service fan**: each service type fans out into its technologies, which lead into the
+  options. E-Line has 7 technologies (EVPN-VPWS, L2VPN, BGP-VPLS point-to-point, and two
+  each of EVPN-FXC and L2Circuit), E-LAN has 4 (three EVPN-ELAN variants and BGP-VPLS),
+  E-Tree has EVPN E-Tree, and PWHT shows its two roles, the access node and the headend.
+  The options panel beside the fan lists the tier (Minimum or With CoS), UNI policing
+  (color-agnostic or color-aware), transport color (gold or bronze), homing (single-homed
+  or multihomed) and UNI VLAN (single VLAN or S-VLAN map). Each service type in the fan
+  opens the Service Generator; point at or tab to one to highlight its paths, and screen
+  readers hear each one with its technologies, or PWHT with its roles. On screens narrower
+  than 1024 px the fan is a stacked list.
+- **Three steps**: Choose a service → Enter your parameters → Download Junos or EVO
+  config, under the fan, in one line on screens 768 px and wider.
+- **Open the Service Generator**: the button sits under the facts and opens the
+  [Service Generator](https://juniper.github.io/jvd/portal/generator/) page, which works
+  as before.
+
+### What this means for you
+
+- Check which service types, technologies and options the Service Generator covers on the
+  home page before you open it.
+- Start from "Open the Service Generator": the Generator and the configuration it produces
+  are unchanged.
+
+---
+
+### By the numbers
+
+Changes since the earlier December 3 entries, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 3 | 0 | 0 | 1 | 0 |
+| **Total** | **3** | **0** | **0** | **1** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 771 | 8 | +763 |
+| **Total** | **771** | **8** | **+763** |
+
+</details>
+
+---
+
+## 2026-12-03
+
 The **Service Generator** has its own page, and the Design section's assistant is now
 the **BYOAI JVD Assistant**, with a short explanation of Bring Your Own AI where you
 launch it.
