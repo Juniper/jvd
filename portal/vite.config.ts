@@ -4,10 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import path from "node:path";
 import { seoInject } from "./vite-seo-plugin";
+import { snipsSplit } from "./vite-snips-split";
 
 export default defineConfig({
   base: "/jvd/portal/",
-  plugins: [react(), tailwindcss(), tsconfigPaths(), seoInject()],
+  plugins: [snipsSplit(), react(), tailwindcss(), tsconfigPaths(), seoInject()],
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },

@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, Network, FileCode, Cpu, Tag, CornerDownLeft, ArrowRight } from "lucide-react";
+import {
+  Search,
+  Network,
+  FileCode,
+  Cpu,
+  Tag,
+  CornerDownLeft,
+  ArrowRight,
+  Loader2,
+} from "lucide-react";
 import {
   searchAll,
   groupHits,
@@ -11,6 +20,7 @@ import {
   type ResultKind,
 } from "@/lib/search";
 import { track } from "@/lib/analytics";
+import { loadSnips, useSnipsReady } from "@/lib/snips";
 
 const KIND_ICON: Record<ResultKind, typeof Search> = {
   jvd: Network,
@@ -38,6 +48,8 @@ export default function CommandPalette({ open, onClose, onPickJvd }: Props) {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // Results cover the designs and concepts at once, and the snippets once their records load.
+  const snipsState = useSnipsReady();
 
   // Reset + focus when opened.
   useEffect(() => {
@@ -45,17 +57,22 @@ export default function CommandPalette({ open, onClose, onPickJvd }: Props) {
       setQuery("");
       setActive(0);
       track("search-open");
+      loadSnips().catch(() => {});
       // focus after paint
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
 
-  const starters = useMemo(() => starterTerms(), []);
-  const grouped = useMemo(() => groupHits(searchAll(query)), [query]);
-  const snipTotal = useMemo(() => countSnipMatches(query), [query]);
+  // The search functions read the snippet records, so these are recomputed when they arrive.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const starters = useMemo(() => starterTerms(), [snipsState]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const grouped = useMemo(() => groupHits(searchAll(query)), [query, snipsState]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const snipTotal = useMemo(() => countSnipMatches(query), [query, snipsState]);
   const suggestions = useMemo(
-    () => (query.trim() && grouped.total === 0 ? didYouMean(query) : []),
-    [query, grouped.total],
+    () => (snipsState === "ready" && query.trim() && grouped.total === 0 ? didYouMean(query) : []),
+    [query, grouped.total, snipsState],
   );
 
   // Flat, ordered list of selectable hits (for keyboard nav).
@@ -106,6 +123,31 @@ export default function CommandPalette({ open, onClose, onPickJvd }: Props) {
   const setRow = (el: HTMLButtonElement | null, isActive: boolean) => {
     if (isActive && el) el.scrollIntoView({ block: "nearest" });
   };
+
+  const snipsRow =
+    snipsState === "loading" ? (
+      <div
+        role="status"
+        className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground"
+      >
+        <Loader2
+          aria-hidden="true"
+          className="h-3.5 w-3.5 animate-spin text-primary motion-reduce:animate-none"
+        />
+        Loading snippet library…
+      </div>
+    ) : snipsState === "error" ? (
+      <div role="status" className="px-3 py-2 text-xs text-muted-foreground">
+        Config snippets are not searchable: the snippet library could not load.{" "}
+        <button
+          type="button"
+          onClick={() => loadSnips().catch(() => {})}
+          className="font-medium text-primary hover:underline"
+        >
+          Try again
+        </button>
+      </div>
+    ) : null;
 
   let rowIndex = -1;
   const renderGroup = (kind: ResultKind, hits: SearchHit[]) => {
@@ -202,6 +244,8 @@ export default function CommandPalette({ open, onClose, onPickJvd }: Props) {
                 {GROUP_LABEL.tech.toLowerCase()}, and {GROUP_LABEL.usecase.toLowerCase()}.
               </div>
             </div>
+          ) : grouped.total === 0 && snipsRow ? (
+            <div className="py-6">{snipsRow}</div>
           ) : grouped.total === 0 ? (
             <div className="px-3 py-8 text-center text-xs text-muted-foreground">
               No matches for “{query}”.
@@ -227,6 +271,7 @@ export default function CommandPalette({ open, onClose, onPickJvd }: Props) {
           ) : (
             <>
               {renderGroup("jvd", grouped.jvds)}
+              {snipsRow}
               {renderGroup("snip", grouped.snips)}
               {snipTotal > grouped.snips.length && (
                 <button

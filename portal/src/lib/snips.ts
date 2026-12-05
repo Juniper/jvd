@@ -3,6 +3,7 @@
  * Mirrors the catalog shape produced by the build tooling (generate-snips).
  */
 
+import { useSyncExternalStore } from "react";
 import bundle from "@/data/snips.json";
 
 /** Dependency contract version the catalog projection is generated from; records on any other version carry no usable dependency projection. */
@@ -104,6 +105,134 @@ export type SnipBundle = {
 };
 
 export const snipBundle = bundle as unknown as SnipBundle;
+
+// ---- Loading the snippet records -------------------------------------------------------------
+// The Vite build serves this module without the records and with `dataUrl`, where loadSnips()
+// fetches them (vite-snips-split.ts). Under bun test the records are bundled: nothing to load.
+
+export type SnipsState = "loading" | "ready" | "error";
+
+/** The snippet records could not be fetched, or arrived incomplete. */
+export class SnipsLoadError extends Error {
+  constructor(
+    message: string,
+    readonly url: string,
+    readonly status?: number,
+  ) {
+    super(message);
+    this.name = "SnipsLoadError";
+  }
+}
+
+type SnipsResponse = { ok: boolean; status: number; json(): Promise<unknown> };
+type SnipsFetch = (url: string) => Promise<SnipsResponse>;
+
+const BUNDLED_DATA_URL = (bundle as { dataUrl?: string }).dataUrl;
+let dataUrl = BUNDLED_DATA_URL;
+let fetchSnips: SnipsFetch = (url) => fetch(url);
+let snipsState: SnipsState = dataUrl ? "loading" : "ready";
+let snipsErr: SnipsLoadError | null = null;
+let pending: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+/** Fetch the snippet records once; later and concurrent calls share the same request. A failed load rejects and can be retried. */
+export function loadSnips(): Promise<void> {
+  if (snipsState === "ready") return Promise.resolve();
+  if (pending) return pending;
+  const url = dataUrl!;
+  if (snipsState === "error") {
+    snipsState = "loading";
+    snipsErr = null;
+    notify();
+  }
+  pending = fetchSnips(url)
+    .then(async (res) => {
+      if (!res.ok)
+        throw new SnipsLoadError(
+          `The snippet library could not be loaded (HTTP ${res.status}).`,
+          url,
+          res.status,
+        );
+      const data = (await res.json()) as { snips?: unknown } | null;
+      const records = data?.snips;
+      if (!Array.isArray(records) || records.length !== snipBundle.counts.total)
+        throw new SnipsLoadError(
+          `The snippet library arrived incomplete (${Array.isArray(records) ? records.length : 0} of ${snipBundle.counts.total} snippets).`,
+          url,
+        );
+      snipBundle.snips = records as SnipRecord[];
+      snipsState = "ready";
+      notify();
+    })
+    .catch((e: unknown) => {
+      snipsErr =
+        e instanceof SnipsLoadError
+          ? e
+          : new SnipsLoadError(
+              `The snippet library could not be loaded (${e instanceof Error ? e.message : String(e)}).`,
+              url,
+            );
+      snipsState = "error";
+      pending = null;
+      notify();
+      throw snipsErr;
+    });
+  return pending;
+}
+
+export function snipsLoaded(): boolean {
+  return snipsState === "ready";
+}
+
+export function snipsError(): SnipsLoadError | null {
+  return snipsErr;
+}
+
+const subscribeSnips = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+/** Re-renders the caller when the snippet records arrive or fail to. */
+export function useSnipsReady(): SnipsState {
+  return useSyncExternalStore(
+    subscribeSnips,
+    () => snipsState,
+    () => snipsState,
+  );
+}
+
+/** Test seam: put the library back in its not-yet-loaded state, fetched from `url` with `fetcher`. */
+export function resetSnipsForTest(url: string, fetcher: SnipsFetch): void {
+  snipBundle.snips = [];
+  dataUrl = url;
+  fetchSnips = fetcher;
+  snipsState = "loading";
+  snipsErr = null;
+  pending = null;
+  notify();
+}
+
+// In development, reading the records before they load is a bug: the reader must wait for
+// loadSnips() or useSnipsReady(). Production keeps a plain array.
+if (import.meta.env?.DEV && BUNDLED_DATA_URL) {
+  let records = snipBundle.snips;
+  Object.defineProperty(snipBundle, "snips", {
+    get() {
+      if (snipsState !== "ready")
+        console.error(
+          "snipBundle.snips was read before the snippet library loaded; wait for loadSnips() or useSnipsReady().",
+        );
+      return records;
+    },
+    set(value: SnipRecord[]) {
+      records = value;
+    },
+    enumerable: true,
+    configurable: true,
+  });
+}
 
 export const REPO_BLOB_BASE = "https://github.com/Juniper/jvd/blob/main/";
 
