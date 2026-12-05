@@ -4,6 +4,65 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-04
+
+The portal opens much faster: the page no longer carries the whole snippet library, so it
+appears as soon as its own content has loaded, and the library follows in the background.
+
+### Changes
+
+- **Faster first load**: the portal's page script is 0.67 MB instead of 52.9 MB (about
+  0.17 MB instead of 2.0 MB compressed). In side-by-side tests on one machine, the home
+  page appeared in about 0.5 s instead of 3.5 s, and the Config Explorer page was ready in
+  about 0.9 s instead of 3.9 s. On a slow 1.5 Mbps connection the home page appeared in
+  about 2 s instead of 14 s.
+- **The snippet library loads in the background**: once a page has appeared, the library
+  of 2,951 snippets (about 1.9 MB compressed) downloads on its own. The Config Explorer
+  and Service Generator pages fetch it at once, and opening search or typing in the
+  catalog search starts it straight away. Its file changes only when the library changes,
+  so your browser can reuse it until then.
+- **While it loads**: the Config Explorer and the Service Generator show a loading panel.
+  Search lists matching designs, technologies and use cases at once, with "Loading
+  snippet library…" where the snippet results will appear, and the catalog search applies
+  your text when the library has arrived. If the library cannot load, the panel says so
+  and offers **Try again**.
+- **Unchanged**: search results, Config Explorer views and links, and the configuration
+  the Service Generator produces are the same as before.
+
+### What this means for you
+
+- Pages appear without waiting for the whole snippet library.
+- If you search the moment a page opens, design results show at once and snippet results
+  follow as soon as the library arrives.
+
+---
+
+### By the numbers
+
+Changes since the last December 3 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 3 | 0 | 0 | 5 | 0 |
+| **Total** | **3** | **0** | **0** | **5** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 538 | 48 | +490 |
+| **Total** | **538** | **48** | **+490** |
+
+</details>
+
+---
+
 ## 2026-12-03
 
 The home page's **Service Generator** section now shows what the Generator covers before

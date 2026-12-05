@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import jvds from "@/data/jvds.json";
 import { ArrowRight, Github, ExternalLink, Network, Layers, Info, Search, Sparkles, Wrench, PlugZap, Bell, Menu, X, type LucideIcon } from "lucide-react";
 import brandLogo from "@/assets/hpe-juniper-networking.avif";
@@ -6,8 +6,9 @@ import SnipLibrary from "@/components/SnipLibrary";
 import ByoaiSection from "@/components/ByoaiSection";
 import ConfigGenerator from "@/components/ConfigGenerator";
 import CommandPalette from "@/components/CommandPalette";
+import { SnipsGate } from "@/components/SnipsGate";
 import { CatalogCarousel } from "@/components/CatalogCarousel";
-import { snipBundle, isExplorerHistoryState } from "@/lib/snips";
+import { snipBundle, isExplorerHistoryState, loadSnips, useSnipsReady } from "@/lib/snips";
 import { GENERATOR_STEPS, MAAS_GENERATOR_FACTS } from "@/lib/generatorCatalog";
 import GeneratorFan from "@/components/GeneratorFan";
 import { ROUTES, href } from "@/lib/legacyRedirect";
@@ -354,6 +355,30 @@ function JvdCard({ j, className = "" }: { j: Jvd; className?: string }) {
   );
 }
 
+// Deep links like "#snips?jvd=x" carry a query the browser can't anchor-scroll
+// to (no element id matches "snips?jvd=x"), so scroll the base section into
+// view ourselves whenever such a hash is set. False when that section is not rendered yet.
+function scrollToDeepLink(e?: HashChangeEvent): boolean {
+  const h = window.location.hash;
+  const qIdx = h.indexOf("?");
+  if (!h) return true;
+  // The browser scrolls to a plain #section itself, except on page load, when the section is
+  // not rendered yet: scroll to it once the page has rendered. A plain #section the browser could
+  // not find (still loading) counts as not rendered.
+  if (qIdx < 0 && e) return !!document.getElementById(h.slice(1));
+  const el = document.getElementById(qIdx < 0 ? h.slice(1) : h.slice(1, qIdx));
+  if (!el) return false;
+  // A Back/Forward step onto an entry the Config Explorer wrote keeps the reader's place
+  // while the explorer fills the middle of the screen. Links and the search palette create
+  // their own entries, so they still scroll to the explorer.
+  const rect = el.getBoundingClientRect();
+  const mid = window.innerHeight / 2;
+  if (e && isExplorerHistoryState(window.history.state) && rect.top < mid && rect.bottom > mid)
+    return true;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
 // page: "home", or the id of the page this document shows (routes.json), e.g. "explorer".
 export default function JvdPortal({ page = "home" }: { page?: string }) {
   const data = jvds as Jvd[];
@@ -362,8 +387,26 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
   const [osF, setOsF] = useState<string | null>(null);
   const [queryF, setQueryF] = useState("");
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  // Before the scrollspy sees a section (the Config Explorer's appears once the snippet records
+  // load), the navigation marks the page's own section.
+  const [activeSection, setActiveSection] = useState(
+    page === "explorer" ? "snips" : page === "generator" ? "generator" : "home",
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
+  const snipsState = useSnipsReady();
+
+  // The snippet records are not in the page's script: fetch them once the page is idle, so they
+  // are normally in place before the first search or click. Pages built on them fetch at once.
+  useEffect(() => {
+    const load = () => void loadSnips().catch(() => {});
+    if (page === "explorer" || page === "generator") return load();
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(load, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(load, 1);
+    return () => window.clearTimeout(t);
+  }, [page]);
 
   // Global shortcut: ⌘K / Ctrl+K toggles search; "/" opens it (unless typing).
   useEffect(() => {
@@ -397,7 +440,8 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+    // The Config Explorer's section appears once the snippet records have loaded.
+  }, [snipsState]);
 
   // The page's own title (the build writes it into the page's index.html too).
   useEffect(() => {
@@ -425,37 +469,31 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
     window.location.hash = "#catalog";
   };
 
-  // Deep links like "#snips?jvd=x" carry a query the browser can't anchor-scroll
-  // to (no element id matches "snips?jvd=x"), so scroll the base section into
-  // view ourselves whenever such a hash is set.
+  // A deep link to a section that is not rendered yet (the Config Explorer waits for the snippet
+  // records) is scrolled to once the records have loaded.
+  const scrollPending = useRef(false);
   useEffect(() => {
-    const scrollToDeepLink = (e?: HashChangeEvent) => {
-      const h = window.location.hash;
-      const qIdx = h.indexOf("?");
-      // The browser scrolls to a plain #section itself, except on page load, when the section is
-      // not rendered yet: scroll to it once the page has rendered.
-      if (qIdx < 0 && e) return;
-      const el = document.getElementById(qIdx < 0 ? h.slice(1) : h.slice(1, qIdx));
-      if (!el) return;
-      // A Back/Forward step onto an entry the Config Explorer wrote keeps the reader's place
-      // while the explorer fills the middle of the screen. Links and the search palette create
-      // their own entries, so they still scroll to the explorer.
-      const rect = el.getBoundingClientRect();
-      const mid = window.innerHeight / 2;
-      if (e && isExplorerHistoryState(window.history.state) && rect.top < mid && rect.bottom > mid)
-        return;
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const onHashChange = (e: HashChangeEvent) => {
+      scrollPending.current = !scrollToDeepLink(e);
     };
-    scrollToDeepLink();
-    window.addEventListener("hashchange", scrollToDeepLink);
-    return () => window.removeEventListener("hashchange", scrollToDeepLink);
+    scrollPending.current = !scrollToDeepLink();
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+  useEffect(() => {
+    if (snipsState === "ready" && scrollPending.current)
+      scrollPending.current = !scrollToDeepLink();
+  }, [snipsState]);
 
+  // The text query applies once the snippet records have loaded: filtering on the designs alone
+  // would hide designs that match only by their snippets. If the records fail to load, it
+  // filters on the designs alone and says so.
+  const textFilterReady = snipsState !== "loading";
   const filtered = useMemo(() => {
     // Text query is resolved through the full-text index so a design matches by
     // the technologies, use-cases and snips it actually contains — not just its
     // name/description. Chips (area/platform/os) still filter on metadata.
-    const matchIds = searchJvdIds(queryF);
+    const matchIds = textFilterReady ? searchJvdIds(queryF) : null;
     return data.filter((j) => {
       if (areaF && j.area !== areaF) return false;
       if (platformF && !j.platforms.some((p) => familyOf(p) === platformF)) return false;
@@ -463,12 +501,12 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       if (matchIds && !matchIds.has(j.id)) return false;
       return true;
     });
-  }, [data, areaF, platformF, osF, queryF]);
+  }, [data, areaF, platformF, osF, queryF, textFilterReady]);
 
   // Suggest near terms only when a typed query returns nothing.
   const catalogSuggestions = useMemo(
-    () => (queryF.trim() && filtered.length === 0 ? didYouMean(queryF) : []),
-    [queryF, filtered.length],
+    () => (textFilterReady && queryF.trim() && filtered.length === 0 ? didYouMean(queryF) : []),
+    [queryF, filtered.length, textFilterReady],
   );
 
   // Shuffle once per load so the idle marquee interleaves areas/platforms
@@ -682,7 +720,9 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       <div className="min-h-screen bg-background text-foreground">
         {chromeTop}
         <JourneyStrip />
-        <SnipLibrary journey />
+        <SnipsGate what="Config Explorer" section>
+          <SnipLibrary journey />
+        </SnipsGate>
         {chromeBottom}
       </div>
     );
@@ -864,12 +904,33 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
                 type="search"
                 value={queryF}
                 onChange={(e) => setQueryF(e.target.value)}
-                onFocus={() => track("catalog-search")}
+                onFocus={() => {
+                  track("catalog-search");
+                  loadSnips().catch(() => {});
+                }}
                 placeholder="Search designs by tech, use case, or platform…"
                 aria-label="Search the JVD catalog"
                 className="w-full rounded-lg border-0 bg-transparent py-3 pl-11 pr-3 text-base outline-none placeholder:text-muted-foreground"
               />
             </div>
+            {queryF.trim() && snipsState === "loading" && (
+              <p role="status" className="text-xs text-muted-foreground">
+                Loading the snippet library to search inside the designs…
+              </p>
+            )}
+            {queryF.trim() && snipsState === "error" && (
+              <p role="status" className="text-xs text-muted-foreground">
+                The snippet library could not load, so this search covers the designs&rsquo; names
+                and descriptions only.{" "}
+                <button
+                  type="button"
+                  onClick={() => loadSnips().catch(() => {})}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Try again
+                </button>
+              </p>
+            )}
             <FilterRow label="Area" options={AREAS} value={areaF} onChange={setAreaF} />
             <FilterRow label="Platform" options={PLATFORMS} value={platformF} onChange={setPlatformF} />
             <FilterRow label="OS" options={OS_OPTIONS} value={osF} onChange={setOsF} />
@@ -916,7 +977,13 @@ export default function JvdPortal({ page = "home" }: { page?: string }) {
       </section>
 
       {/* Config Explorer: a launcher while the explorer has its own page, the explorer itself otherwise */}
-      {EXPLORER_PAGE ? <ExplorerLauncher /> : <SnipLibrary />}
+      {EXPLORER_PAGE ? (
+        <ExplorerLauncher />
+      ) : (
+        <SnipsGate what="Config Explorer" section>
+          <SnipLibrary />
+        </SnipsGate>
+      )}
 
       {/* BYOAI */}
       <ByoaiSection />
@@ -1121,7 +1188,9 @@ function GeneratorSection() {
           </span>
         </div>
 
-        <ConfigGenerator />
+        <SnipsGate what="Service Generator">
+          <ConfigGenerator />
+        </SnipsGate>
       </div>
     </section>
   );

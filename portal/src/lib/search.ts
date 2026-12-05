@@ -19,7 +19,7 @@
 
 import jvds from "@/data/jvds.json";
 import readmes from "@/data/jvd-readmes.json";
-import { snipBundle, titleize } from "@/lib/snips";
+import { snipBundle, snipsLoaded, titleize, type SnipRecord } from "@/lib/snips";
 
 export type ResultKind = "jvd" | "snip" | "tech" | "usecase";
 
@@ -89,12 +89,13 @@ type Corpus = {
 
 let corpus: Corpus | null = null;
 
-function build(): Corpus {
+// Without the snippet records (still loading) the corpus has the designs and concepts only.
+function build(records: SnipRecord[]): Corpus {
   const perJvdTags = new Map<string, Set<string>>();
   const perJvdSnipText = new Map<string, string[]>();
   const snipEntries: SnipEntry[] = [];
 
-  for (const s of snipBundle.snips) {
+  for (const s of records) {
     const struct = [
       s.topic,
       s.category,
@@ -159,7 +160,7 @@ function build(): Corpus {
   for (const t of techs) addVocab(t);
   for (const u of usecases) addVocab(u);
   for (const c of snipBundle.categories) addVocab(c);
-  for (const s of snipBundle.snips) {
+  for (const s of records) {
     addVocab(s.name);
     addVocab(s.subfamily);
     addVocab(s.topic);
@@ -170,12 +171,20 @@ function build(): Corpus {
   }
   vocab.delete("");
 
-  corpus = { jvdEntries, snipEntries, techs, usecases, vocab: [...vocab] };
+  return { jvdEntries, snipEntries, techs, usecases, vocab: [...vocab] };
+}
+
+// Only the complete corpus is kept: one built while the records load would hide their matches.
+function getCorpus(): Corpus {
+  if (corpus) return corpus;
+  if (!snipsLoaded()) return build([]);
+  corpus = build(snipBundle.snips);
   return corpus;
 }
 
-function getCorpus(): Corpus {
-  return corpus ?? build();
+/** True while the snippet records are loading: results cover designs and concepts, not snippets. */
+export function isSearchPartial(): boolean {
+  return !snipsLoaded();
 }
 
 // ---- matching --------------------------------------------------------------
