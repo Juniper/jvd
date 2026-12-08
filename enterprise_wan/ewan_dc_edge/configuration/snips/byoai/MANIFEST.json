@@ -2553,8 +2553,8 @@
       "kind": "glossary",
       "topic": "Template variable glossary",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_dc_edge/configuration/snips/_variables.md",
-      "size_bytes": 6446,
-      "sha256": "b3b3ee245fd17a673842bfff0fe74c39410f3de10a2ba9d7b5cac3f37ac79b7c"
+      "size_bytes": 6573,
+      "sha256": "235e4b1ac6581489dec5a5c17ebbf6e5e0e6138b866d5ca4bd65f1c4e85b0ac2"
     },
     {
       "path": "byoai/TIERS.md",

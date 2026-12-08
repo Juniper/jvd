@@ -150,8 +150,9 @@ service interface (`ps0.300`); supply that complete attachment there.
 | Variable               | What it is                                                  | Example value |
 |------------------------|-------------------------------------------------------------|---------------|
 | `$FORWARDING_CLASS`    | Forwarding class a logical unit assigns every packet to. | `REALTIME` |
+| `$CLASSIFIER`          | Name of the DSCP classifier a routing instance applies. | `DSCP` |
 
-`$COS_INTF` is the other class-of-service variable; it is listed with the
+`$COS_INTF` is also a class-of-service variable; it is listed with the
 interfaces above because its value is an interface identifier.
 
 ## OAM (CFM)
