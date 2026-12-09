@@ -4,6 +4,64 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-08
+
+Two snippet libraries now document every placeholder their snippets use: each value a snippet
+asks you for is explained in that JVD's variable glossary, which the BYOAI JVD Assistant also
+reads.
+
+### Changes
+
+- **Metro Ethernet Business Services**: the
+  [variable glossary](service_provider/metro_ethernet_business_services/configuration/snips/_variables.md)
+  now lists `$CLASSIFIER`, the name of the DSCP classifier a routing instance applies
+  (example `DSCP`), used by
+  [`routing-instance-dscp-classifier.conf`](service_provider/metro_ethernet_business_services/configuration/snips/junos/class-of-service/routing-instance-dscp-classifier.conf).
+- **Enterprise WAN / Data Center Edge**: the
+  [variable glossary](enterprise_wan/ewan_dc_edge/configuration/snips/_variables.md) now lists
+  `$GROUP_A` / `$GROUP_B` / `$GROUP_C`, the ordered configuration-group names of an
+  `apply-groups` list (example `global` / `re0` / `re1`), used by the four
+  `groups/apply-global-*` snippets.
+- **Unchanged**: no snippet changed, and the configuration the Service Generator produces is
+  the same as before.
+
+### What this means for you
+
+- When a Metro Ethernet Business Services or Data Center Edge snippet uses one of these
+  placeholders, look it up in that JVD's variable glossary for its meaning and an example.
+
+---
+
+### By the numbers
+
+Changes since the December 4 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `service_provider/metro_ethernet_business_services` | 0 | 0 | 0 | 3 | 0 |
+| `enterprise_wan/ewan_dc_edge` | 0 | 0 | 0 | 3 | 0 |
+| Portal | 0 | 0 | 0 | 7 | 0 |
+| **Total** | **0** | **0** | **0** | **13** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| `service_provider/metro_ethernet_business_services` | 6 | 4 | +2 |
+| `enterprise_wan/ewan_dc_edge` | 4 | 2 | +2 |
+| Portal | 17 | 15 | +2 |
+| **Total** | **27** | **21** | **+6** |
+
+</details>
+
+---
+
 ## 2026-12-04
 
 The portal opens much faster: the page no longer carries the whole snippet library, so it
