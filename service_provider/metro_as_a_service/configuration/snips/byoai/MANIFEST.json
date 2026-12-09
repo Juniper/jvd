@@ -5121,8 +5121,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_as_a_service/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 4320,
-      "sha256": "e261b5a3ebe47d74efad62bda68b6091bb2403aa7cb29707e13cf91cfb03435e"
+      "size_bytes": 4785,
+      "sha256": "3f8056eaafd661ebd2c7e9e0174e85f319bc7621e1b179f51e0af29733266800"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

@@ -9169,16 +9169,16 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/evpn_vxlan_dci/DEFAULTS.md",
-      "size_bytes": 28565,
-      "sha256": "053242fdd1f45aa7b84c4ac893d237055ef1c02c4830698393b7402b64c94a42"
+      "size_bytes": 29030,
+      "sha256": "c8245d5cb8deca54a232a9c13c95f0d5525bde6fdee78f8fe0ef15f1458e28bf"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",
       "kind": "reference",
       "topic": "Required output format",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/evpn_vxlan_dci/OUTPUT_FORMAT.md",
-      "size_bytes": 3401,
-      "sha256": "4efab62689c1bc823a2845c9841a84f54aa17a4021cdff149a56a0a38eb3f0f0"
+      "size_bytes": 3611,
+      "sha256": "9b698fe98524a0646d0727b4d6b049cf070c8d1ba3b4ff698d5af4386092d7fc"
     }
   ]
 }

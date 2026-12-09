@@ -1440,8 +1440,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/collapsed_dc_fabric_with_access/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 2432,
-      "sha256": "19d3c3c9cc11192f70286819d4cb589157cee5a7b17ac42f56568ac34f081dfd"
+      "size_bytes": 2897,
+      "sha256": "a1ae9506e9ff0c56bd1ed4895c15e74c951dd90570a2a819f81120816a85e7d0"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

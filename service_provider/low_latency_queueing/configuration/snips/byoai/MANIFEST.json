@@ -5084,8 +5084,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/low_latency_queueing/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 9177,
-      "sha256": "115585499639e4c2d04f7b793f0523a6fccaff11000409c1b92c583247f29f05"
+      "size_bytes": 9642,
+      "sha256": "907029ba6032872d27afecc241d23af179504be55fa1fa198f4a3a8b0e681f46"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

@@ -9627,6 +9627,10 @@ Lab auto-fill values for the Low Latency QoS Design for 5G JVD. Every value is m
 
 Keep the routers of a service consistent: same instance name and route target; swap the local and remote VPWS service identifiers between the two ends of an EVPN-VPWS service.
 
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
+
 ## byoai/OUTPUT_FORMAT.md
 
 # Output Format

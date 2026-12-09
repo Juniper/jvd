@@ -57,3 +57,7 @@ The two nodes of an MNHA pair share their lo0.1 address (the TLB real service of
 | tlb-fbf-untrust | mx1_mx304 | `$AC_ADDR_V4` 172.16.2.1/30, `$AC_ADDR_V6` 2001:db8:172:2:1::1/126, `$IFD` ae10, `$UNIT` 81, `$VLAN` 81 |
 
 The two nodes of an MNHA pair name each other: each node's `$MNHA_PEER_V4` is the other node's lo0.0 address and its `$MNHA_PEER_ID` the other node's `$MNHA_LOCAL_ID`. The MX TLB real services are the SRX pairs' lo0.1 addresses, and the MX eBGP neighbors are the SRX nodes' VLAN unit addresses.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

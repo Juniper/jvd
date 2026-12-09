@@ -143,7 +143,11 @@ All $UPPER_SNAKE_CASE tokens are user-supplied or auto-filled.
 Never emit a literal `$VAR` in the output — always substitute. The
 meaning of each variable is in _variables.md. The `$junos-*`
 placeholders inside dynamic profiles are resolved at runtime by the
-BNG and must stay literal.
+BNG and must stay literal. The subscriber password ($USER_PASS), RADIUS
+secrets ($RADIUS_SECRET…) and the subscriber-redundancy shared key
+($REDUNDANCY_SHARED_KEY…) are credentials: never auto-fill them with a
+value; ask the user, or emit the angle-bracket placeholder from the snip
+header.
 
 1f — Dependency completeness
 Only the `minimum` form is selectable: render exactly the snips

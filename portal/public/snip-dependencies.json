@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "libraryDigest": "9f800dd18be5027943a5c8a1a76f0970f249fb7bce315666c5972e96aab002c1",
   "dependencyContractVersion": 3,
-  "generatedAt": "2026-12-08T23:08:17.802Z",
+  "generatedAt": "2026-12-09T16:12:46.786Z",
   "resolutions": [
     {
       "jvd": "5stage_evpn_vxlan",

@@ -47,3 +47,7 @@ Lab auto-fill values for the Enterprise WAN Core and Edge JVD. Every value is me
 | NG-MVPN | RD administrator = the VRF loopback `lo0.<n>` address; the PIM group range equals the selective-tunnel group. |
 
 For `N` services, auto-fill increments the per-service number from the example's starting value and keeps the conventions above. Keep the two WAN edges of a service consistent: same instance name and route target; for VRRP the same virtual address with different priorities.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

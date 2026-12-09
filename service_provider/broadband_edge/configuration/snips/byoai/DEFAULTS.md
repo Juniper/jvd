@@ -38,12 +38,12 @@ IPv6 loopbacks are `2001:db8::192:168:0:<n>` with `<n>` the last IPv4 octet in h
 | EVPN-VPWS, access node end | an1 / an2 | `METRO_BBE_EVPN_VPWS_PPPoE_GROUP_1`, `$AC_IFL` ae1.1031, `$VPWS_SVC_ID_LOCAL` 1, `$VPWS_SVC_ID_REMOTE` 21, `$RT_AS:$RT_ID` 60000:1031, `$RD_SUB_ASSIGNED` 1031 |
 | EVPN-VPWS, BNG end | bng1–bng4 | `METRO_BBE_EVPN_VPWS_PPPoE_GROUP_1`, `$AC_IFL` ps0.0, `$VPWS_SVC_ID_LOCAL` 21, `$VPWS_SVC_ID_REMOTE` 1, `$RT_AS:$RT_ID` 60000:1031, `$RD_SUB_ASSIGNED` 1031 |
 | EVPN-VPWS flexible cross-connect | an1 / an2 | `METRO_BBE_EVPN_FXC_IPoE-GROUP_1`, `$IFD` ae0, `$UNIT_A` 1065, `$UNIT_B` 1066, `$SVC_ID_LOCAL` 5002, `$SVC_ID_REMOTE` 6002, `$ESI` `00:15:15:15:00:00:00:15:15:15`, `$RT_AS:$RT_ID` 60000:3001 |
-| PPPoE pseudowire headend | bng1 | `$IFD` ps0, `$ANCHOR_PIC` lt-0/0/0, `$ESI` `00:10:12:12:12:12:12:00:00:31`, `$DF_PREFERENCE` 1000, `$USER_PREFIX` pwht_pppoe, `$DOMAIN_NAME` example.net |
-| DHCP/IPoE pseudowire headend | bng1 | `$IFD` ps11, `$ANCHOR_PIC` lt-0/0/0, `$ESI` `00:10:12:12:12:12:12:00:00:41`, `$DF_PREFERENCE` 1000, `$STATIC_MAC` aa:aa:aa:bb:bb:bb, `$USER_PREFIX` pwht_dhcp |
+| PPPoE pseudowire headend | bng1 | `$IFD` ps0, `$ANCHOR_PIC` lt-0/0/0, `$ESI` `00:10:12:12:12:12:12:00:00:31`, `$DF_PREFERENCE` 1000, `$USER_PREFIX` pwht_pppoe, `$DOMAIN_NAME` example.net, `$USER_PASS` <USER_PASS> |
+| DHCP/IPoE pseudowire headend | bng1 | `$IFD` ps11, `$ANCHOR_PIC` lt-0/0/0, `$ESI` `00:10:12:12:12:12:12:00:00:41`, `$DF_PREFERENCE` 1000, `$STATIC_MAC` aa:aa:aa:bb:bb:bb, `$USER_PREFIX` pwht_dhcp, `$DOMAIN_NAME` example.net, `$USER_PASS` <USER_PASS> |
 | Internet VRF | cr1 | `$AC_IFL` et-0/0/26:1.0, `$CE_PEER_V4` 10.11.110.2 (`$ASN_CUSTOMER_V4` 200), `$CE_PEER_V6` 2001:db8::11:11:110:2 (`$ASN_CUSTOMER_V6` 300), RD 192.168.0.11:1 |
 | RADIUS VRF | bng1 / cr1 | bng1: lo0 unit 7, RD 192.168.117.117:1117. cr1: `$AC_IFL` et-0/0/20:0.0, lo0 unit 11, RD 111.111.111.111:1111, `vrf-target` 11111:111 |
 
-Per-BNG values for the headend: `$DF_PREFERENCE` is 1000 (bng1), 999 (bng2), 800 (bng3) and 700 (bng4); `$ANCHOR_PIC` is lt-2/0/0 on bng4 and lt-0/0/0 on the others. The BNGs share the RADIUS server 192.0.2.2.
+Per-BNG values for the headend: `$DF_PREFERENCE` is 1000 (bng1), 999 (bng2), 800 (bng3) and 700 (bng4); `$ANCHOR_PIC` is lt-2/0/0 on bng4 and lt-0/0/0 on the others. The BNGs share the RADIUS server 192.0.2.2. `$USER_PASS` is a credential: the published configurations carry only the `<USER_PASS>` placeholder, so auto-fill emits that placeholder and the user replaces it.
 
 ## Numbering conventions (hold on every measured instance)
 
@@ -55,3 +55,7 @@ Per-BNG values for the headend: `$DF_PREFERENCE` is 1000 (bng1), 999 (bng2), 800
 | Route distinguishers | `$RD_SUB_ADMIN` is fixed per device and is not the loopback: an1–an5 use 100.100.100.100 … 104.104.104.104; bng1–bng4 use 192.168.107.107 … 192.168.110.110 for EVPN-VPWS. |
 
 For `N` services, auto-fill increments the per-service number from the example's starting value and keeps the conventions above. Keep a pseudowire's access-node and BNG ends consistent: same instance name, route target and the swapped service-ID pair.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

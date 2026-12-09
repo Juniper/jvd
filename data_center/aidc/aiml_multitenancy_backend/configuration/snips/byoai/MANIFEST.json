@@ -1475,8 +1475,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/aidc/aiml_multitenancy_backend/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 3221,
-      "sha256": "d9c8d39cb909e62db2afc417f9b2e1ed4ddea66562ab43fabc3a8dcfdd5c0b25"
+      "size_bytes": 3686,
+      "sha256": "d64f039a8d1fc39afe3a10c1395608813e5e5232e0a83858c22d1edc52cadccf"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

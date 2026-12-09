@@ -19,3 +19,7 @@ Lab auto-fill values for the Collapsed Data Center Fabric JVD. Every value is me
 | evpn-type5-vrf-ebgp | leaf2_qfx5120-48y | `$AC_IFL` xe-0/0/10.199, `$ASN_CUSTOMER` 65000, `$BGP_EXPORT_POL` RoutesToExt-red-external_router, `$BGP_GROUP` l3rtr, `$BGP_IMPORT_POL` RoutesFromExt-red-external_router, `$CE_PEER_V4` 10.200.2.3 |
 
 The MAC-VRF and each Type 5 VRF use the same instance name, VNIs and route target on both leaves; the route distinguisher starts with each leaf's own loopback.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

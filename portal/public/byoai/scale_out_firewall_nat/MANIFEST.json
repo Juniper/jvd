@@ -2164,8 +2164,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/scale_out_firewall_nat/DEFAULTS.md",
-      "size_bytes": 7165,
-      "sha256": "a1faa191a2350bdb101aa11025da9ed76e7d5c32122c508a14dc9ff5cc9dac59"
+      "size_bytes": 7630,
+      "sha256": "afcaff41ce6d12cec52a0111bc53f72e3744ee967e1f09ae8711ff588924676b"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",
