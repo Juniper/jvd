@@ -2487,8 +2487,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/scale_out_ipsec/DEFAULTS.md",
-      "size_bytes": 7833,
-      "sha256": "d4c521ca2d271aa3175b13b1ab36e873ea9a80a3fe5d5b4b5aa5a4d672fe584f"
+      "size_bytes": 8298,
+      "sha256": "13ffcd3c1170ee06a490a552bc79bd054b496c27f1e848a045195f749c4823ce"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

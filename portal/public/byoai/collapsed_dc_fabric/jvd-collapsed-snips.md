@@ -2594,6 +2594,10 @@ Lab auto-fill values for the Collapsed Data Center Fabric JVD. Every value is me
 
 The MAC-VRF and each Type 5 VRF use the same instance name, VNIs and route target on both leaves; the route distinguisher starts with each leaf's own loopback.
 
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
+
 ## byoai/OUTPUT_FORMAT.md
 
 # Output Format
@@ -2639,6 +2643,8 @@ Each device block starts with a `# device:` label and groups its snips with `/* 
 ```
 
 Drop the leading C-style `/* … */` documentation header from each snip when emitting. Keep one `/* snips/<path> */` line as the section comment.
+
+Render every snip line as written, however long the snip: never collapse a multi-line `{ … }` block onto one line, and never summarise or elide repeated blocks (for example the per-VNI blocks of a MAC-VRF).
 
 ## 3. `Notes:` section (always last)
 

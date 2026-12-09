@@ -1011,8 +1011,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/dci_over_ipodwdm/DEFAULTS.md",
-      "size_bytes": 3613,
-      "sha256": "86b944ae97952a2d6cc4b41ecce305eec1ab25cb304a869fe7d49bff5f9f72e2"
+      "size_bytes": 4078,
+      "sha256": "86c3e859b99a2c8e40afc8b2e776b910d663098f244bc653fe460634e3cb8244"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

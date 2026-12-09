@@ -4323,8 +4323,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/ewan_adv_core_edge/DEFAULTS.md",
-      "size_bytes": 4117,
-      "sha256": "6ecba3f010749c3d1da324e84eb848587b44743d4503a6dcf77f5766f360b02a"
+      "size_bytes": 4582,
+      "sha256": "cd24c28f785b7a70d31b785c9180cf16c806cf83c33be6fc35f0730d7465a39b"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

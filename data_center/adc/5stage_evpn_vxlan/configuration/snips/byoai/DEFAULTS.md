@@ -56,3 +56,7 @@ Lab auto-fill values for the 5-Stage EVPN-VXLAN Data Center JVD. Every value is 
 | border-evpn-type5-vrf-ebgp-ospf-pim-oism | services-leaf2_qfx5130-48c | `$AC_ADDR_V4` 100.100.100.100, `$AC_IFL` et-0/0/7.299, `$ASN_CUSTOMER` 65000, `$BGP_EXPORT_POL` RoutesToExt-blue-external_router, `$BGP_GROUP` l3rtr, `$BGP_IMPORT_POL` RoutesFromExt-blue-external_router |
 
 A MAC-VRF or Type 5 VRF uses the same instance name, VNIs and route targets on every leaf that carries it; the route distinguisher starts with each leaf's own loopback.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

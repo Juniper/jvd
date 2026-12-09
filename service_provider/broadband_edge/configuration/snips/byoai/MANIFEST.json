@@ -3524,8 +3524,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/broadband_edge/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 5057,
-      "sha256": "a1bdff876318d8ec86509b2f8eae9667980423be8a158c0569066ab4c7c65f9f"
+      "size_bytes": 5765,
+      "sha256": "359be40f0f40415f5549844db1db52c0058d3a562a41f9edf35af34b65f89b35"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

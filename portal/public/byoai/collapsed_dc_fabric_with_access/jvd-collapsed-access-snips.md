@@ -4885,6 +4885,10 @@ Lab auto-fill values for the Collapsed Data Center Fabric with Access Switches J
 
 The MAC-VRF uses the same instance name, VNIs and route targets on all four switches, and each Type 5 VRF the same on both leaves; the route distinguisher starts with each switch's own loopback.
 
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
+
 ## byoai/OUTPUT_FORMAT.md
 
 # Output Format

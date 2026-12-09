@@ -48,3 +48,7 @@ IRB virtual gateway: `$VG_MAC` is `00:00:5e:00:00:04` on every measured IRB unit
 For `N` services, auto-fill increments the per-service number from the example's starting value and keeps the conventions above. `$RD_SUB_ASSIGNED` on the interconnect and MAC-VRF forms is not tied to another variable in the source; ask, or keep the example value and state it in `Notes:`.
 
 Route distinguishers use the device's own `$LOOPBACK_V4`. The validated leaf MAC-VRF VLAN-bundle instances carry the peer leaf's loopback in the RD; reproduce that only when the user asks for the as-deployed lab values.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

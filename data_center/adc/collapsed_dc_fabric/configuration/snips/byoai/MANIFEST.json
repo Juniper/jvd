@@ -1029,16 +1029,16 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/collapsed_dc_fabric/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 1813,
-      "sha256": "a75ef237d609a139025c59bf2ea69f6fe569f5c537b38fa916faa042b6b2a24e"
+      "size_bytes": 2278,
+      "sha256": "13bd45bcc049b60e75e9d1723124a4f9a4e5dc4b4b51c0a054346392dea6bce3"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",
       "kind": "reference",
       "topic": "Required output format",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/data_center/adc/collapsed_dc_fabric/configuration/snips/byoai/OUTPUT_FORMAT.md",
-      "size_bytes": 2305,
-      "sha256": "c6e70f30b36713d5102eae6ce96e392849c6d604f0e73fc31ebb9edbd8ff1755"
+      "size_bytes": 2515,
+      "sha256": "2ed9e8bd0d600f8162fa7b65bd3470ec9836fc326fbdf84a354eb7432042b617"
     }
   ]
 }

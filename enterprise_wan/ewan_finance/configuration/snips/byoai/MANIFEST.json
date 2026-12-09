@@ -2727,8 +2727,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/enterprise_wan/ewan_finance/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 4440,
-      "sha256": "6be4ce135429c1139ff5cfa7ac9c22f4bb68780c288e83531df27d76739dc77c"
+      "size_bytes": 4905,
+      "sha256": "58a2915e35b2480637d3792a9d740991789ccc3db15eb4effc9895e8e4cc1f70"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

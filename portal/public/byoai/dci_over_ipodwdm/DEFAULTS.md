@@ -49,3 +49,7 @@ dci1 and dci2 address dci3 as 10.1.1.3 (iBGP neighbor, LSP target); dci3 uses 11
 | Local AS | `local-as` = `$ASN` |
 
 For `N` VRFs, auto-fill increments n from the example's starting value and keeps the conventions above. Keep the DCI routers of a VRF consistent: same instance name and route target.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
