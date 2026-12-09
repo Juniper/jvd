@@ -141,3 +141,7 @@ Lab auto-fill values for the EVPN-VXLAN Data Center Interconnect JVD. Every valu
 | evpn-type5-vrf-ebgp-interconnect-dhcp-relay-20-irb-red | dc1-dc4_type2_type5_seamless/dc4_services-leaf2_qfx5130-48c | `$AC_IFL` et-0/0/7.199, `$ASN_CUSTOMER` 65000, `$BGP_EXPORT_POL` RoutesToExt-red-external_router, `$BGP_GROUP` l3rtr, `$BGP_IMPORT_POL` RoutesFromExt-red-external_router, `$CE_PEER_V4` 10.200.3.15 |
 
 A MAC-VRF or Type 5 VRF uses the same instance name, VNIs and route targets on every device of the data center that carries it; an EVPN interconnect uses the same interconnect route target on the DCI gateways of both data centers; route distinguishers start with each device's own loopback.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

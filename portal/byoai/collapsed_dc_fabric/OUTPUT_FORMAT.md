@@ -42,6 +42,8 @@ Each device block starts with a `# device:` label and groups its snips with `/* 
 
 Drop the leading C-style `/* … */` documentation header from each snip when emitting. Keep one `/* snips/<path> */` line as the section comment.
 
+Render every snip line as written, however long the snip: never collapse a multi-line `{ … }` block onto one line, and never summarise or elide repeated blocks (for example the per-VNI blocks of a MAC-VRF).
+
 ## 3. `Notes:` section (always last)
 
 Bullets covering:

@@ -65,3 +65,7 @@ Lab auto-fill values for the Low Latency QoS Design for 5G JVD. Every value is m
 | l3vpn-ebgp-v4-v6 | sag_mx304 | `$AC_IFL` xe-0/1/3:2.1, `$ASN_CUSTOMER` 64516, `$BGP_GROUP_V4` v4ixia, `$BGP_GROUP_V6` v6ixia, `$CE_PEER_V4` 10.18.7.206, `$CE_PEER_V6` 2001:db8::18:1:7:7cf |
 
 Keep the routers of a service consistent: same instance name and route target; swap the local and remote VPWS service identifiers between the two ends of an EVPN-VPWS service.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

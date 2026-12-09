@@ -6024,8 +6024,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/5stage_evpn_vxlan/DEFAULTS.md",
-      "size_bytes": 8922,
-      "sha256": "28c301746a65f945976fa31d41b69fd27acd2ec86d037d71cb3ae48857c29a36"
+      "size_bytes": 9387,
+      "sha256": "cb5a1867cdde3507168f241edb1b7a77938f9adff2ed7adbf345dab7399215d6"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

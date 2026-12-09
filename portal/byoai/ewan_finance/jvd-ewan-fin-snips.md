@@ -6168,8 +6168,8 @@ The six provider devices (WAN edges, access points, P routers) run one iBGP full
 | Service form | Device | Example values |
 |--------------|--------|----------------|
 | NG-MVPN sender VRF | wanedge1 / wanedge2 | `MVPN_INSTANCE1`, `irb.1`, `lo0.1`, `$PE_LOCAL_V4` 172.16.1.1, `$CE_PEER_V4` 172.16.1.2 (`$ASN_CUSTOMER` 64513), RP 10.10.47.101, group range 225.0.0.0/22, `vrf-target` 64512:11, MVPN target 64512:101, RD `<loopback>`:61 |
-| NG-MVPN receiver VRF | ap1 | `MVPN_INSTANCE2`, `$AC_IFL_1` et-0/0/6.2, `$AC_IFL_2` et-0/0/11.2, `lo0.2`, CE peers 10.101.48.6 (AS 64520) and 10.101.49.6 (AS 64521), static RP 10.10.47.102, group range 225.0.4.0/22 |
-| NG-MVPN receiver VRF | ap2 | `MVPN_INSTANCE1`, `$AC_IFL_1` et-0/0/2.1, `$AC_IFL_2` et-0/4/3.1, CE peers 10.101.78.2 (AS 64520) and 10.101.79.2 (AS 64521) |
+| NG-MVPN receiver VRF | ap1 | `MVPN_INSTANCE2`, `$AC_IFL_A` et-0/0/6.2, `$AC_IFL_B` et-0/0/11.2, `lo0.2`, CE peers 10.101.48.6 (AS 64520) and 10.101.49.6 (AS 64521), static RP 10.10.47.102, group range 225.0.4.0/22 |
+| NG-MVPN receiver VRF | ap2 | `MVPN_INSTANCE1`, `$AC_IFL_A` et-0/0/2.1, `$AC_IFL_B` et-0/4/3.1, CE peers 10.101.78.2 (AS 64520) and 10.101.79.2 (AS 64521) |
 | L3VPN VRF over IRB | wanedge1 / wanedge2 | `VRF21`, `irb.21`, `$PE_LOCAL_V4` 172.16.21.1, `$CE_PEER_V4` 172.16.21.2 (AS 64513), `vrf-target` 64512:21, RD `<loopback>`:221 |
 | L3VPN VRF to two customer routers | ap1 | `VRF21`, et-0/0/6.21 and et-0/0/11.21, CE peers 10.101.48.42 (AS 64520) and 10.101.49.42 (AS 64521) |
 | EVPN virtual switch | wanedge1 / wanedge2 | `EVPN_ESI_LAG1`, bridge domain `BD_EVPN_GROUP1`, VLAN 1, `$AC_IFL` ae0.1, `irb.1`, `vrf-target` 61535:1, RD `<loopback>`:1 |
@@ -6185,6 +6185,10 @@ The six provider devices (WAN edges, access points, P routers) run one iBGP full
 - **Customer-router virtual routers** `VIRTUAL-ROUTER-V<n>` use unit `n` on all three interfaces; the virtual routers with PIM (1–10) use RP 10.10.47.`100+n` and group range 225.0.`4(n-1)`.0/22.
 - PE-CE links use one /30 per instance from 10.101.48.x (ap1–cr1), 10.101.49.x (ap1–cr2), 10.101.78.x (ap2–cr1) and 10.101.79.x (ap2–cr2); the access point holds the first host address.
 - Both WAN edges configure the same IRB address and MAC for a given unit, and the same anycast RP address on the VRF loopback unit.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
 
 ## byoai/OUTPUT_FORMAT.md
 

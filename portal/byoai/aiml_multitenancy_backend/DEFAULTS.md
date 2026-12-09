@@ -29,3 +29,7 @@ Lab auto-fill values for the AI/ML Multitenancy Backend JVD. Every value is meas
 | tenant-vrf-evpn-type5-4-links | leaf4_qfx5240-64od | `$AC_IFL_1` et-0/0/12:0.0, `$AC_IFL_2` et-0/0/16:0.0, `$AC_IFL_3` et-0/0/41:0.0, `$AC_IFL_4` et-0/0/41:1.0, `$INSTANCE_NAME` tenant-5, `$IP_PREFIX_EXPORT_POL` BGP-AOS-Policy-tenant-5 |
 
 A tenant VRF uses the same instance name, VNI and route target on every leaf; the route distinguisher starts with each leaf's own loopback.
+
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.

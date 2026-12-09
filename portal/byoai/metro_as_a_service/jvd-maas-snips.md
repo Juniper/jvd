@@ -8518,6 +8518,10 @@ Forwarding classes, classifiers (`CL-8021P`, `CL-MPLS`), rewrite rules (`RR-8021
 (`high_policer`, `medium_policer`, `low_policer`) are literal names: keep them as the snippets write them. `$INPUT_FILTER`
 names the filter the service's UNI uses.
 
+## Missing values
+
+If a value the selected snips need is not listed here and the user did not supply it, ask for it — every missing value in one batch — then generate. A credential may instead take the angle-bracket placeholder shown in the snip header. Never invent a value, and never answer a missing value with the "I cannot generate this from the snip library" refusal: that sentence is reserved for a service, form or device the library does not contain.
+
 ## byoai/OUTPUT_FORMAT.md
 
 # Output Format
