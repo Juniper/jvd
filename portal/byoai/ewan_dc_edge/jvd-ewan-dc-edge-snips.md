@@ -4227,6 +4227,7 @@ names are not used.
 |---|---|---|
 | `$POLICY_NAME` | Policy-statement name where the name is the object the body defines. | `lo0` |
 | `$PPLB_NAME` | Per-packet load-balance policy name. | `load-balance` |
+| `$GROUP_A` / `$GROUP_B` / `$GROUP_C` | Ordered applied-group names; preserve source list order. | `global` / `re0` / `re1` |
 
 ## Literal values
 
