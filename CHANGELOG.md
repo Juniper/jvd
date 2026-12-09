@@ -74,8 +74,8 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/low_latency_queueing` | 0 | 0 | 0 | 3 | 0 |
 | `service_provider/metro_as_a_service` | 0 | 0 | 0 | 3 | 0 |
 | `service_provider/srv6_core_edge` | 0 | 0 | 0 | 3 | 0 |
-| Portal | 0 | 0 | 0 | 58 | 0 |
-| **Total** | **0** | **0** | **0** | **113** | **0** |
+| Portal | 0 | 0 | 0 | 59 | 0 |
+| **Total** | **0** | **0** | **0** | **114** | **0** |
 
 </details>
 
@@ -101,8 +101,8 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/low_latency_queueing` | 10 | 2 | +8 |
 | `service_provider/metro_as_a_service` | 10 | 2 | +8 |
 | `service_provider/srv6_core_edge` | 10 | 2 | +8 |
-| Portal | 217 | 61 | +156 |
-| **Total** | **427** | **119** | **+308** |
+| Portal | 218 | 62 | +156 |
+| **Total** | **428** | **120** | **+308** |
 
 </details>
 
