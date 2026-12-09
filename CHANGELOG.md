@@ -4,6 +4,110 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-09
+
+When the JVD Assistant is missing a value it needs, it now asks for it instead of refusing, in
+17 more assistant libraries. Three libraries also gained lab values or naming fixes that remove
+a refusal or a mismatch.
+
+### Changes
+
+- **17 assistant libraries** (every one except Metro Ethernet Business Services, which
+  already worked this way, and 3-Stage Data Center): each library's lab defaults
+  (`configuration/snips/byoai/DEFAULTS.md`) now say that a value the defaults do not list is
+  asked for, every missing value in one question, and is never answered with the "I cannot
+  generate this from the snip library" refusal. That sentence is kept for a service, form or
+  device the library does not contain.
+- **AI Data Center Frontend Fabric for Inference**: the
+  [lab defaults](data_center/aidc/aiml_inference_frontend/configuration/snips/byoai/DEFAULTS.md)
+  for the frontend cluster VLAN now include its description, `FrontEnd-Cluster-VN3` to
+  `FrontEnd-Cluster-VN6` (one per leaf), the one value of the VLAN and IRB snippet that was
+  not listed.
+- **Metro Fabric Broadband Edge**: the subscriber password (`$USER_PASS`), the RADIUS secrets
+  and the subscriber-redundancy shared key are now treated as credentials: the assistant never
+  fills them in; it asks, or emits the `<USER_PASS>`-style placeholder the published
+  configurations carry. The PPPoE and DHCP pseudowire-headend
+  [lab defaults](service_provider/broadband_edge/configuration/snips/byoai/DEFAULTS.md) now
+  list `$USER_PASS` (the placeholder) and, for DHCP, `$DOMAIN_NAME` (`example.net`).
+- **Enterprise WAN / Finance**: the NG-MVPN receiver
+  [lab defaults](enterprise_wan/ewan_finance/configuration/snips/byoai/DEFAULTS.md) now use
+  the snippets' names for the two attachment interfaces, `$AC_IFL_A` and `$AC_IFL_B` (they
+  said `$AC_IFL_1` and `$AC_IFL_2`).
+- **EVPN-VXLAN DCI and Collapsed DC Fabric**: the assistant's output format now asks for
+  every snippet line to be rendered as written, never condensing a block onto one line or
+  eliding repeated blocks, such as the per-VNI blocks of a large MAC-VRF.
+- **Unchanged**: no snippet changed, and the configuration the Service Generator produces is
+  the same as before.
+
+### What this means for you
+
+- If the JVD Assistant needs a value you did not give and its lab defaults do not cover,
+  answer its question and it generates the configuration.
+- In Broadband Edge output, replace `<USER_PASS>` with your subscriber password before you
+  commit the configuration.
+
+---
+
+### By the numbers
+
+Changes since the December 8 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `data_center/adc/5stage_evpn_vxlan` | 0 | 0 | 0 | 3 | 0 |
+| `data_center/adc/collapsed_dc_fabric` | 0 | 0 | 0 | 4 | 0 |
+| `data_center/adc/collapsed_dc_fabric_with_access` | 0 | 0 | 0 | 3 | 0 |
+| `data_center/adc/evpn_vxlan_dci` | 0 | 0 | 0 | 4 | 0 |
+| `data_center/aidc/aiml_inference_frontend` | 0 | 0 | 0 | 3 | 0 |
+| `data_center/aidc/aiml_multitenancy_backend` | 0 | 0 | 0 | 3 | 0 |
+| `enterprise_wan/ewan_adv_core_edge` | 0 | 0 | 0 | 3 | 0 |
+| `enterprise_wan/ewan_core_edge` | 0 | 0 | 0 | 3 | 0 |
+| `enterprise_wan/ewan_dc_edge` | 0 | 0 | 0 | 3 | 0 |
+| `enterprise_wan/ewan_finance` | 0 | 0 | 0 | 3 | 0 |
+| `optical/dci_over_ipodwdm` | 0 | 0 | 0 | 3 | 0 |
+| `security/scale_out_firewall_nat` | 0 | 0 | 0 | 3 | 0 |
+| `security/scale_out_ipsec` | 0 | 0 | 0 | 3 | 0 |
+| `service_provider/broadband_edge` | 0 | 0 | 0 | 5 | 0 |
+| `service_provider/low_latency_queueing` | 0 | 0 | 0 | 3 | 0 |
+| `service_provider/metro_as_a_service` | 0 | 0 | 0 | 3 | 0 |
+| `service_provider/srv6_core_edge` | 0 | 0 | 0 | 3 | 0 |
+| Portal | 0 | 0 | 0 | 58 | 0 |
+| **Total** | **0** | **0** | **0** | **113** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| `data_center/adc/5stage_evpn_vxlan` | 10 | 2 | +8 |
+| `data_center/adc/collapsed_dc_fabric` | 16 | 4 | +12 |
+| `data_center/adc/collapsed_dc_fabric_with_access` | 10 | 2 | +8 |
+| `data_center/adc/evpn_vxlan_dci` | 16 | 4 | +12 |
+| `data_center/aidc/aiml_inference_frontend` | 18 | 10 | +8 |
+| `data_center/aidc/aiml_multitenancy_backend` | 10 | 2 | +8 |
+| `enterprise_wan/ewan_adv_core_edge` | 10 | 2 | +8 |
+| `enterprise_wan/ewan_core_edge` | 10 | 2 | +8 |
+| `enterprise_wan/ewan_dc_edge` | 10 | 2 | +8 |
+| `enterprise_wan/ewan_finance` | 14 | 6 | +8 |
+| `optical/dci_over_ipodwdm` | 10 | 2 | +8 |
+| `security/scale_out_firewall_nat` | 10 | 2 | +8 |
+| `security/scale_out_ipsec` | 10 | 2 | +8 |
+| `service_provider/broadband_edge` | 26 | 10 | +16 |
+| `service_provider/low_latency_queueing` | 10 | 2 | +8 |
+| `service_provider/metro_as_a_service` | 10 | 2 | +8 |
+| `service_provider/srv6_core_edge` | 10 | 2 | +8 |
+| Portal | 217 | 61 | +156 |
+| **Total** | **427** | **119** | **+308** |
+
+</details>
+
+---
+
 ## 2026-12-08
 
 Two snippet libraries now document every placeholder their snippets use: each value a snippet
