@@ -35,6 +35,7 @@ Replace `N` with any count (e.g. `Generate 3 EVPN-VPWS services`).
 ### L3VPN
 
 - `Generate N L3VPN VRFs with PE-CE eBGP` — `as-override`; both OS
+- `Generate N IPv6 L3VPN VRFs with PE-CE eBGP` — `as-override`; both OS
 - `Generate N L3VPN VRFs with PE-CE OSPF` — area 0 `interface-type p2p`; both OS
 
 ## Audit / explain
@@ -55,6 +56,3 @@ them yet, so the assistant will say so rather than assemble one.
 - **Device feature adds and turn-ups** (CoS, OAM/CFM performance monitoring,
   UNI policers, an ACX7024 access-node turn-up, an MX304 PE bootstrap) — these
   need device-level baselines that this bundle cannot generate yet.
-- **IPv6 L3VPN VRFs with PE-CE eBGP** — validated in the lab on an3, ma3, ma4,
-  mse1 and mse2, but the form tiers have no entry for them yet. Ask for
-  `Generate N L3VPN VRFs with PE-CE eBGP` (IPv4) instead.
