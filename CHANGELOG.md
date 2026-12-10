@@ -9,7 +9,8 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 Two answers in the FAQ of the portal's BYOAI JVD Assistant section now match how the assistant
 is launched and tested today: they describe how the VS Code command loads the prompt, and they
 name the GitHub Copilot model note from the tested-models table. An unused portal component was
-removed.
+removed. The Metro Ethernet Business Services assistant can now generate IPv6 L3VPN VRFs with
+PE-CE eBGP on the five devices the lab validates them on.
 
 ### Changes
 
@@ -24,8 +25,24 @@ removed.
 - **Portal**: the unused resizable-panel component (`portal/src/components/ui/resizable.tsx`)
   and the `react-resizable-panels` package that only it used are removed. Nothing you see on the
   portal changes.
-- **Unchanged**: no snippet, assistant prompt or BYOAI bundle changed, and the configuration the
-  Service Generator produces is the same as before.
+- **Metro Ethernet Business Services assistant, IPv6 L3VPN with PE-CE eBGP**: the
+  [form tiers](service_provider/metro_ethernet_business_services/configuration/snips/byoai/TIERS.md#ipv6-l3vpn-vrfs-with-pe-ce-ebgp)
+  now list the service, with a `minimum` entry on each device the lab validates it on:
+  `an3_acx7100-48l` and `ma3_acx7100-48l` (EVO), `ma4_mx204`, `mse1_mx304` and `mse2_mx304`
+  (Junos). The [menu](service_provider/metro_ethernet_business_services/configuration/snips/byoai/MENU.md)
+  offers `Generate N IPv6 L3VPN VRFs with PE-CE eBGP` and no longer lists it as not yet
+  generatable. As with IPv4, the import and export policies are prerequisites the assistant
+  names; it does not generate them.
+- **Metro Ethernet Business Services lab defaults**: two additions to the
+  [lab defaults](service_provider/metro_ethernet_business_services/configuration/snips/byoai/DEFAULTS.md):
+  - a **PE-CE links v6** row, `2001:db8:100:<site-id>::/64` with the PE on `::1` and the CE on
+    `::2` (RFC 3849 documentation range);
+  - an **IPv6 L3VPN VRF** block: vrf-ids from 3001 and instance names
+    `METRO_BGPv6_L3VPN_<N>`, as the lab numbers and names them, route distinguisher
+    `64512:<N>`, route target `target:64512:<N>`, and the PE and CE IPv6 addresses from the new
+    row with `<site-id>` = `<N>`.
+- **Unchanged**: no snippet and no assistant prompt changed, and the configuration the Service
+  Generator produces is the same as before.
 
 ### What this means for you
 
@@ -33,20 +50,27 @@ removed.
   assistant still needs GitHub to read the JVD content.
 - In GitHub Copilot, choose GPT-5.6 Sol for long configurations (DC MAC-VRF/Type-5, scale-out
   firewall NAT/IPsec, NG-MVPN).
+- In the Metro Ethernet Business Services assistant, ask for IPv6 L3VPN VRFs with PE-CE eBGP on
+  one of the five devices and give the attachment interface; in auto mode it fills the rest. The
+  PE-CE addresses it fills are documentation addresses (`2001:db8:100:<N>::/64`): replace them
+  with your own before you commit the configuration.
 
 ---
 
 ### By the numbers
 
-Changes since the December 9 entry, excluding this changelog and the portal lockfile.
+Changes since the December 9 entry, excluding this changelog, the portal lockfile, the generated
+snippet data (`portal/src/data/snips.json`, `portal/public/snips.json`) and the portal's copy of
+the BYOAI files.
 
 <details>
 <summary>Per-JVD / per-area changes</summary>
 
 | JVD / Area | Added | Renamed | Removed | Modified | READMEs |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| `service_provider/metro_ethernet_business_services` | 0 | 0 | 0 | 6 | 0 |
 | Portal | 0 | 0 | 1 | 2 | 0 |
-| **Total** | **0** | **0** | **1** | **2** | **0** |
+| **Total** | **0** | **0** | **1** | **8** | **0** |
 
 </details>
 
@@ -55,8 +79,9 @@ Changes since the December 9 entry, excluding this changelog and the portal lock
 
 | Area | Lines added | Lines removed | Net |
 | --- | ---: | ---: | ---: |
+| `service_provider/metro_ethernet_business_services` | 193 | 7 | +186 |
 | Portal | 13 | 45 | -32 |
-| **Total** | **13** | **45** | **-32** |
+| **Total** | **206** | **52** | **+154** |
 
 </details>
 
