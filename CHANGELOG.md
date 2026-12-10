@@ -110,8 +110,8 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/low_latency_queueing` | 10 | 2 | +8 |
 | `service_provider/metro_as_a_service` | 10 | 2 | +8 |
 | `service_provider/srv6_core_edge` | 10 | 2 | +8 |
-| Portal | 230 | 64 | +166 |
-| **Total** | **440** | **122** | **+318** |
+| Portal | 231 | 64 | +167 |
+| **Total** | **441** | **122** | **+319** |
 
 </details>
 
