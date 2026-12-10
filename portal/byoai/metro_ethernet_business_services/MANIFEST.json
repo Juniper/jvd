@@ -22935,16 +22935,16 @@
       "kind": "reference",
       "topic": "Generated service tier and selection requirements",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/metro_ethernet_business_services/TIERS.md",
-      "size_bytes": 85383,
-      "sha256": "63434b14027fe2e428fb4a79b936ab34180fd1f61a57c3309d0bfc4c7b8d6d9a"
+      "size_bytes": 88841,
+      "sha256": "2ab810be04549690861b9cb485fd0b587a12ca958efe92d835f62285da666838"
     },
     {
       "path": "byoai/DEFAULTS.md",
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://juniper.github.io/jvd/portal/byoai/metro_ethernet_business_services/DEFAULTS.md",
-      "size_bytes": 7586,
-      "sha256": "1db5fc8043e20f72cb2642e4d97615cdb77f34f66179063701db0798feb976a7"
+      "size_bytes": 8039,
+      "sha256": "9156aa1ed45efc793cd696a9eea1cbcfd8bf94b26486857ceceddc5231f97363"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",

@@ -14,6 +14,7 @@ This file decides how an **already applicable** variable is handled — defaulte
 | PE loopback v6 | `2001:db8:0::<pe-id>/128` | RFC 3849 |
 | PE-PE core links | `198.51.100.<2*link-id>/31` | RFC 5737 (TEST-NET-2) |
 | PE-CE links | `198.51.100.<128 + 2*site-id>/31` | RFC 5737 (TEST-NET-2) |
+| PE-CE links v6 | `2001:db8:100:<site-id>::/64` — PE `::1`, CE `::2` | RFC 3849 |
 | Customer prefixes | `203.0.113.<seq>.0/24`, carve `/28` per VRF site | RFC 5737 (TEST-NET-3) |
 
 ## Autonomous systems
@@ -49,6 +50,15 @@ This file decides how an **already applicable** variable is handled — defaulte
 - Route target: `target:64512:<N>`
 - RT community name: `METRO_BGPv4_L3VPN_<N>` (matches JVD snip pattern)
 - AC interface unit: `<N>`
+
+## IPv6 L3VPN VRF (vrf-id N, sequential from 3001 unless overridden)
+
+- Instance name: `METRO_BGPv6_L3VPN_<N>`
+- Route distinguisher: `64512:<N>`
+- Route target: `target:64512:<N>`
+- RT community name: `METRO_BGPv6_L3VPN_<N>` (matches JVD snip pattern)
+- AC interface unit: `<N>`
+- `$PE_LOCAL_V6` / `$CE_PEER_V6`: from the **PE-CE links v6** row, `<site-id>` = `<N>`
 
 ## EVPN-VPWS service (service number S, sequential from 4001)
 
