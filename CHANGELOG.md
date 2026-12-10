@@ -8,7 +8,9 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 When the JVD Assistant is missing a value it needs, it now asks for it instead of refusing, in
 17 more assistant libraries. Three libraries also gained lab values or naming fixes that remove
-a refusal or a mismatch. The BYOAI guide's table of tested models now includes GitHub Copilot.
+a refusal or a mismatch. The BYOAI guide's table of tested models now includes GitHub Copilot,
+and the Metro Ethernet Business Services assistant follows one consistent set of rules for what
+it asks, what it refuses and what it lists as a prerequisite.
 
 ### Changes
 
@@ -43,6 +45,30 @@ a refusal or a mismatch. The BYOAI guide's table of tested models now includes G
   configuration answer. Claude Sonnet 5 answered design questions cleanly but cut some
   configuration answers off before completion: DC MAC-VRF/Type-5, scale-out firewall NAT/IPsec
   and NG-MVPN.
+- **Metro Ethernet Business Services assistant**: its instructions, lab defaults, output format
+  and menu now agree with each other:
+  - **What it asks**: only the attachment the generated configuration uses (the attachment
+    circuit, or the pseudowire-subscriber anchor for a floating pseudowire). It no longer asks
+    for a UNI port, a transport colour or customer prefixes the `minimum` form does not use,
+    and it never asks again for a value you already gave. A two-ended service requested on one
+    device (EVPN-VPWS, L2Circuit, Kompella L2VPN) is generated for that device, with the far end
+    listed in Notes instead of asked for. The
+    [lab defaults](service_provider/metro_ethernet_business_services/configuration/snips/byoai/DEFAULTS.md)
+    now give the EVPN-VPWS and EVPN-ELAN route-distinguisher and route-target numbers and the
+    VPWS service-id pair (1 and 2; the far end swaps them), as the lab configures them.
+  - **What it refuses**: a request for only the overlay, the underlay or a device turn-up, and
+    any device that is not validated for the requested service (it no longer generates for an
+    unknown device "by pattern"). A request for a larger form or the overlay together with a
+    service now gets the `minimum` service, with the rest listed in Notes. The EVO, Junos and
+    Mixed device shortcuts pick only devices validated for the requested service.
+  - **What it names as a prerequisite**: everything the device must already run, each stated
+    as something that must already exist on the device, for example "`ae11.2400` must already
+    exist on `an3_acx7100-48l` - not generated here".
+  - The [menu](service_provider/metro_ethernet_business_services/configuration/snips/byoai/MENU.md)
+    lists IPv6 L3VPN VRFs with PE-CE eBGP as not yet generatable.
+- **Variable glossary**: `$CLASSIFIER`, the name of the DSCP classifier a routing instance
+  applies, is now registered in the shared
+  [variable glossary](.github/glossary/var-glossary.json).
 - **Unchanged**: no snippet changed, and the configuration the Service Generator produces is
   the same as before.
 
@@ -54,6 +80,9 @@ a refusal or a mismatch. The BYOAI guide's table of tested models now includes G
   commit the configuration.
 - If you use GitHub Copilot in VS Code, choose GPT-5.6 Sol for DC MAC-VRF/Type-5, scale-out
   firewall and NG-MVPN configurations until the Claude Sonnet 5 cut-off is understood.
+- In the Metro Ethernet Business Services assistant, name the device and the attachment
+  circuit; it fills the rest from the lab defaults and lists what your device must already run.
+  If it refuses a device, pick one it offers for that service.
 
 ---
 
@@ -82,9 +111,11 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/broadband_edge` | 0 | 0 | 0 | 5 | 0 |
 | `service_provider/low_latency_queueing` | 0 | 0 | 0 | 3 | 0 |
 | `service_provider/metro_as_a_service` | 0 | 0 | 0 | 3 | 0 |
+| `service_provider/metro_ethernet_business_services` | 0 | 0 | 0 | 7 | 0 |
 | `service_provider/srv6_core_edge` | 0 | 0 | 0 | 3 | 0 |
-| Portal | 0 | 0 | 0 | 60 | 0 |
-| **Total** | **0** | **0** | **0** | **115** | **0** |
+| `.github/glossary` | 0 | 0 | 0 | 1 | 0 |
+| Portal | 0 | 0 | 0 | 68 | 0 |
+| **Total** | **0** | **0** | **0** | **131** | **0** |
 
 </details>
 
@@ -109,9 +140,11 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/broadband_edge` | 26 | 10 | +16 |
 | `service_provider/low_latency_queueing` | 10 | 2 | +8 |
 | `service_provider/metro_as_a_service` | 10 | 2 | +8 |
+| `service_provider/metro_ethernet_business_services` | 191 | 128 | +63 |
 | `service_provider/srv6_core_edge` | 10 | 2 | +8 |
-| Portal | 231 | 64 | +167 |
-| **Total** | **441** | **122** | **+319** |
+| `.github/glossary` | 7 | 0 | +7 |
+| Portal | 495 | 241 | +254 |
+| **Total** | **903** | **427** | **+476** |
 
 </details>
 
