@@ -107,7 +107,12 @@ do this (some free "fast" modes cannot browse). Two paths:
 Model behavior changes over time, so this table is **date-stamped** and reflects
 hands-on testing. "Prompt pull" = the AI fetched the full prompt from the URL at
 launch. "Design mode" / "Config mode" = that BYOAI mode was exercised end-to-end.
-"Attach/paste" = the prompt was downloaded and attached or pasted.
+"Attach/paste" = the prompt was downloaded and attached or pasted. Rows marked
+**GitHub Copilot** come from an automated question suite run through Copilot agent
+mode (design and configuration questions across the published JVD assistants, with
+the published JVD content supplied from a local copy), not hands-on clicks; "Prompt
+pull" and "Attach / paste" do not apply because the prompt loads as a `/jvd-<name>`
+slash command.
 
 VS Code (Copilot Chat, agent mode) is the recommended client for engineers; see
 [Open in VS Code](#open-in-vs-code-github-copilot) above.
@@ -118,7 +123,7 @@ VS Code (Copilot Chat, agent mode) is the recommended client for engineers; see
 > launch message to tell the assistant to web-search for the prompt and retry (or
 > curl it) if the initial fetch is refused; confirmed working again on both.
 
-_Last updated: 2026-08-12_
+_Last updated: 2026-12-09_
 
 > **Bottom line:** ChatGPT **Instant** (5.5) can’t reliably fetch the launch
 > prompt. GPT‑5.6 **Sol-High** may fail on the first attempt but succeeds on
@@ -130,9 +135,15 @@ _Last updated: 2026-08-12_
 > fallback. **Claude Haiku 4.5** fetches the prompt directly and is the fastest,
 > most consistent option; **GPT‑5.6 Sol** works but spends ~1 minute on the
 > search recovery.
+>
+> **On GitHub Copilot in VS Code?** See the two GitHub Copilot rows at the top of
+> the table: GPT‑5.6 Sol completed every configuration answer, while Claude Sonnet 5
+> cut some off before completion.
 
 | AI | Tier | Model / mode | Prompt pull | Design mode | Config mode | Attach / paste | Last tested | Notes |
 |----|------|--------------|:-----------:|:-----------:|:-----------:|:--------------:|-------------|-------|
+| GitHub Copilot | Enterprise | GPT‑5.6 Sol (agent mode, `/jvd-<name>`) | n/a | ✅ | ✅ | n/a | 2026-12-09 | Design and configuration mode on 18 JVD assistants via automated suite; no cut-off answers. |
+| GitHub Copilot | Enterprise | Claude Sonnet 5 (agent mode, `/jvd-<name>`) | n/a | ✅ | ⚠️ | n/a | 2026-12-09 | Design mode clean. Some configuration answers for DC MAC‑VRF/Type‑5, scale‑out firewall NAT/IPsec and NG‑MVPN were cut off before completion, on every attempt; other configurations complete. Prefer GPT‑5.6 Sol for those. |
 | Claude | Pro | Haiku 4.5 (app / web) | ✅ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: fetches the Pages URL directly, clean/instant. Config mode (SRv6 EVPN‑VPWS, MaaS L2VPN) confirmed end-to-end incl. snip-bundle fetch. **Recommended.** |
 | ChatGPT | Plus | GPT‑5.6 Sol | ⚠️ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: refuses the direct fetch, recovers via search-first (~1 min). Config mode (SRv6 EVPN‑VPWS) confirmed end-to-end. |
 | ChatGPT | Plus | GPT‑5.6 Sol Light | ✅ | ✅ | ❓ | ✅ | 2026-08-05 | Transient error on initial fetch resolved without intervention. Design mode confirmed working. |
