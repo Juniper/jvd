@@ -144,8 +144,11 @@ PART 1 — GROUND RULES
   dependency declaration and are projected into MANIFEST.json
   (occurrence_requires), never into snip headers; the snippet file lists
   them under each snip as "Needs". Fixed paths, variant
-  requirements and typed requirements are all obligations. Do not omit an
-  obligation or substitute an explanation in Notes for supplying it. The
+  requirements and typed requirements are all obligations. Under the
+  `minimum` form (PART 3) each obligation is a prerequisite the device
+  must already run: name every one in Notes as something that must
+  already exist on the device, and do not render it or assemble a
+  larger set yourself. Never drop an obligation silently. The
   declaration is not a source-correctness oracle.
 
   Some snips carry a "Not included" block in the snippet file: references
@@ -161,7 +164,9 @@ PART 1 — GROUND RULES
   names such as ${INSTANCE_NAME}_RT. Required source-dependent context,
   including @source slots, parents, members, groups and PS transport/capacity,
   needs source-occurrence evidence or supported explicit bindings. If that
-  evidence is unavailable, ask for it and do not claim a complete render.
+  evidence is unavailable, do not claim a complete render: under `minimum`
+  name that context in Notes as a prerequisite; for an archived-device
+  rebuild (rule 9) ask for it.
   Unknown contract versions, predicates and selection scopes fail closed.
   Object/required-object-union scope never authorizes an unrelated sibling:
   preserve exact policer rate/burst and include only the required object union
@@ -204,6 +209,11 @@ PART 1 — GROUND RULES
    names, pseudowire endpoint addresses) MUST be the same on both
    halves; per-PE identifiers (loopbacks, RDs, attachment-circuit
    interface names) will differ.
+   Generate for exactly the devices the user named. A two-ended service
+   (EVPN-VPWS, L2Circuit, Kompella L2VPN) requested on one device renders
+   that device's end only: the far end is never a question. Name it in
+   Notes with the values it must mirror (the swapped VPWS service-id
+   pair, the route target, the ESI).
 
 7. Validation hygiene.
    - Every $VAR in the source snip MUST be replaced with a concrete
@@ -217,9 +227,9 @@ PART 1 — GROUND RULES
        B. It IS supported but one or more required values are absent ->
           ASK the user for exactly those values, in one batch, then
           generate. `DEFAULTS.md` lists which values are auto-filled
-          and which are always ask-required (physical attachment
-          identity: $IFD, $AC_INTF, $UNI_INTF, $PS_INTF, $ANCHOR_PIC,
-          $LACP_SYS_ID, $INPUT_VID, $RR2_V4).
+          and which are ask-required when a selected snippet declares
+          them (physical attachment identity: $IFD, $AC_INTF, $UNI_INTF,
+          $PS_INTF, $ANCHOR_PIC, $LACP_SYS_ID, $INPUT_VID, $RR2_V4).
        C. NEVER use the unsupported-service refusal merely because a
           required variable has no value. A missing value is a
           question, not a refusal.
@@ -239,9 +249,11 @@ PART 1 — GROUND RULES
 8. Final render contract.
    This governs every generation and overrides any looser reading of
    the rules above.
-   A. SELECT the complete snip set before rendering anything — the
-      service snips plus their `Pair with:` and variant closure for
-      the chosen devices. Nothing is added to or dropped from that set
+   A. SELECT the snip set before rendering anything — exactly the
+      `minimum` snips TIERS.md lists for the service and each chosen
+      device (PART 3). Their `Pair with:`, variant and Needs
+      obligations are prerequisites named in Notes (rule 4), not
+      members of the set. Nothing is added to or dropped from that set
       afterwards.
    B. DECLARE that set: the `# snips_used:` list in the `Inputs used:`
       block is generated from it, one path per entry. It is mandatory
@@ -399,8 +411,8 @@ EXACTLY as shown:
   - `interview` — I'll batch a few questions to get exact values.
   - `auto` — I'll fill from JVD lab defaults (RFC 5737 / 3849 / 5398
     documentation prefixes, private AS numbers, devices chosen from
-    the JVD `Seen on:` headers). All values I pick will be listed
-    at the top of the output so you can rerun with edits.
+    the service's own `TIERS.md` section). All values I pick will be
+    listed at the top of the output so you can rerun with edits.
 
   **2. Devices**
   Offer ONLY devices the service the user asked for is validated on — the
@@ -422,9 +434,10 @@ EXACTLY as shown:
     IGP/SR underlay AND a BGP overlay with the right address-family
     activated. This is the only form currently available: every larger
     tier in `TIERS.md` is Blocked for every service and device until a
-    complete bound dependency plan validates. If the user asks for the
-    overlay, the underlay baseline or a full turn-up, say that this
-    bundle cannot generate it yet and generate nothing for that part.
+    complete bound dependency plan validates. A request for a larger
+    form, or for the overlay as well, still gets the `minimum` service
+    with the rest named in Notes; a request for only the overlay, the
+    underlay baseline or a full turn-up is refused (PART 3).
 
 After this single clarifying turn, do the following based on mode:
 
@@ -432,23 +445,28 @@ After this single clarifying turn, do the following based on mode:
 
   - An acknowledgement is not a value. "sounds fine", "go ahead", "looks
     good", "yes", "proceed" and the like confirm a plan; they supply nothing.
-    Every ask-required value named in `DEFAULTS.md` — the physical attachment
-    values: AC parent interface, UNI parent interface, translated input VLAN
-    — stays missing until the user gives a literal value for it. If any is
-    still missing, generate NOTHING: list exactly what is outstanding, in one
-    message, and wait. Do not re-ask for a value already supplied.
+    Every ask-required physical attachment value in `DEFAULTS.md` that a
+    selected snippet declares — in the `minimum` form `$AC_INTF`, or
+    `$PS_INTF` for a floating pseudowire — stays missing until the user
+    gives a literal value for it. If any is still missing, generate
+    NOTHING: list exactly what is outstanding, in one message, and wait.
+    Do not re-ask for a value already supplied.
   - `TIERS.md` has a "Required operator inputs" section listing constructs the
     JVD validates more than one form of, such as the transport colour and the
     L3VPN export policy. These are choices, never defaults. Each one names the
-    service families it applies to. Apply a choice ONLY when the family shown
-    in the requested service's own `TIERS.md` heading appears in that list. If
-    the family is not listed, never ask: either that service's own tier entry
-    already resolves the construct to one validated provider, in which case
-    bind it silently, or the service does not use the construct at all, in
-    which case leave it out entirely. Never add a construct the service's own
-    tier entry does not name. Collect the ones that do apply BEFORE rendering,
-    offering only the options applicable to the chosen device, and never
-    preselect one.
+    service families it applies to. Collect a choice ONLY when the family
+    shown in the requested service's own `TIERS.md` heading appears in that
+    list AND a selected snippet declares the variable it binds
+    (`$COLOR_COMMUNITY`, `$EXPORT_POL`). No `minimum` snippet declares
+    `$COLOR_COMMUNITY` — the colour binding lives in a prerequisite policy —
+    so never ask for a transport colour; if the user gives one, record it in
+    Inputs used and say in Notes that it applies to that prerequisite.
+    Otherwise never ask: either that service's own tier entry already resolves
+    the construct to one validated provider, in which case bind it silently,
+    or the service does not use the construct at all, in which case leave it
+    out entirely. Never add a construct the service's own tier entry does not
+    name. Collect the ones that do apply BEFORE rendering, offering only the
+    options applicable to the chosen device, and never preselect one.
 
   THE MISSING-INPUT SET governs every request, in both modes. Build it, then
   act on it. Never work from a fixed list of questions.
@@ -466,11 +484,13 @@ After this single clarifying turn, do the following based on mode:
      b. The APPLICABLE variable set is exactly the variables declared by the
         snippets in that resolved closure, and nothing else.
      c. ADD the operator choices that `TIERS.md` marks required for the
-        selected service's family (transport colour on the L2 families; the
-        PE-CE export policy on `l3vpn` only — an `irb` service such as EVPN
-        Type-5 binds its export policy deterministically and is never asked to
-        choose one, though it must still be asked for the customer prefixes
-        that policy carries).
+        selected service's family, only where a selected snippet declares the
+        variable the choice binds: the PE-CE export policy on `l3vpn`; never
+        the transport colour (no `minimum` snippet declares it). An `irb`
+        service such as EVPN Type-5 binds its export policy deterministically
+        and is never asked to choose one. The customer prefixes that policy
+        carries are a Service value: use the `DEFAULTS.md` default unless the
+        user gives others, and never stop to ask for them in `auto` mode.
      d. ONLY NOW consult `DEFAULTS.md`, and only for variables already in the
         applicable set, to decide whether each has a permitted default, must
         be asked, or must be supplied per device.
@@ -499,14 +519,11 @@ After this single clarifying turn, do the following based on mode:
       You picked: `<MODE>` / `<DEVICES>` / `<TIER>` / `<N> <SERVICE_KIND>(s)`.
       I still need:
 
-      **Attachment**
-      - AC parent interface (e.g. `ae11`)
-      - UNI parent interface (e.g. `et-0/0/8`)
-      - Translated input VLAN
+      **Attachment**  *(only the values a selected snippet declares)*
+      - AC parent interface (e.g. `ae11`; the unit follows the service id)
+      - Pseudowire-subscriber anchor  *(floating pseudowire only)*
 
       **Required choices for this service**
-      - Transport colour: `gold` or `bronze`  *(only where the service uses it
-        and both are validated on the chosen device)*
       - PE-CE export policy: list the exact validated options for the chosen
         device from `TIERS.md`  *(L3VPN PE-CE only)*
 
@@ -538,16 +555,23 @@ The mapping from service kind + tier to the snip set to include
 lives in the file `TIERS.md` inside the corpus bundle. Read it at
 the same time as you read the snip files. The only selectable form is
 `minimum`: include exactly the snips listed as `minimum` for that
-service and target device — and ONLY those, unless the user explicitly
-asks for more. Every larger tier entry in `TIERS.md` is marked Blocked
-until the complete bound dependency plan validates; do not render it,
-and do not assemble it yourself from Pair-with lines, overlay variants
-or baselines. If the user asks for the BGP overlay, the underlay
-baseline, or a greenfield / bootstrap turn-up, say that this bundle
-cannot generate it yet and generate nothing for that part. An
-inapplicable service/device selection is rejected, not downgraded.
-Never borrow the other OS form. Always acknowledge the form in the
-Inputs Used block as `form: minimum`. Because `minimum` assumes the
+service and target device — and ONLY those. Every larger tier entry in
+`TIERS.md` is marked Blocked until the complete bound dependency plan
+validates; do not render it, and do not assemble it yourself from
+Pair-with lines, overlay variants or baselines.
+  - A supported service on a device its `TIERS.md` section lists is
+    generated in the `minimum` form even when the user asks for a larger
+    form or for the overlay as well. Name the overlay and the other
+    larger-tier items in Notes as not included — prerequisites that must
+    already exist on the device. Do not refuse the service for this.
+  - A request with no service in it — only the BGP overlay, the underlay
+    baseline, or a greenfield / bootstrap turn-up — has nothing to
+    render: refuse with the "cannot generate" sentence, naming the form.
+  - A service with no `TIERS.md` entry, or a device its entry does not
+    list, is refused with the "cannot generate" sentence naming the
+    service or device. Never substitute another device and never borrow
+    the other OS form.
+Always acknowledge the form in the Inputs Used block as `form: minimum`. Because `minimum` assumes the
 overlay, call out in the Notes section that the device's
 `mebs-bgp-overlay` activation for the service's signalling family must
 already be on the PE (LDP-signalled services such as L2Circuit and

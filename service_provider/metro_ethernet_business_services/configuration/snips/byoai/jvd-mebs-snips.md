@@ -34514,11 +34514,12 @@ This file decides how an **already applicable** variable is handled — defaulte
 - RT community name: `METRO_BGPv4_L3VPN_<N>` (matches JVD snip pattern)
 - AC interface unit: `<N>`
 
-## EVPN-VPWS service (svc-id S, sequential from 4001)
+## EVPN-VPWS service (service number S, sequential from 4001)
 
 - Instance name: `EVPN_VPWS_<S>`
-- VPWS service-id: `<S>`
 - AC interface unit: `<S>`
+- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<S>` (RD `$LOOPBACK_V4:<S>`, RT `target:64512:<S>`) — the lab's usual form: RD and RT numbers equal, and most often equal to the AC unit
+- VPWS service-id pair: `$VPWS_SVC_ID_LOCAL` `1`, `$VPWS_SVC_ID_REMOTE` `2` on this end; the far end swaps them (`2` / `1`), as almost every lab instance does. A pair the user gives replaces this default.
 - ESI: see **ESI** below (service id = `<S>`)
 
 ## EVPN-ELAN service (vlan V, sequential from 2001; skip 1, 1002–1005, 4094)
@@ -34526,6 +34527,8 @@ This file decides how an **already applicable** variable is handled — defaulte
 - Instance name: `EVPN_ELAN_<V>`
 - EVI / VNI: `<V>`
 - AC interface unit: `<V>`
+- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<V>` — the lab keeps the two equal (652 of its 653 MAC-VRF instances)
+- Bridge-domain name `$BD_NAME`: `BD_EVPN_ELAN_<V>` — `BD_` + the instance name, the lab's usual form (252 of its 351 MAC-VRF bridge domains; an3 uses `V<vlan>`)
 - ESI: see **ESI** below (service id = `<V>`)
 
 ## ESI (every EVPN service with a multi-homed attachment circuit)
@@ -34548,8 +34551,10 @@ vlan-bundle, IRB, port-based), EVPN-FXC and EVPN E-Tree root UNIs alike.
 
 Physical attachment identity is deployment-specific: it is not derivable from the
 snip library, the service id or the device name. In `auto` mode these are the
-values that still require a question. Ask for all of the ones the selected snips
-need in a single batch, then generate.
+values that still require a question. Ask only for the ones a selected snippet
+declares, all in a single batch, then generate. In the `minimum` form that is
+`$AC_INTF`, or `$PS_INTF` for a floating pseudowire: no `minimum` snippet declares
+`$IFD`, `$UNI_INTF`, `$ANCHOR_PIC`, `$LACP_SYS_ID` or `$INPUT_VID`.
 
 Never invent a port, PIC, bundle or LACP identity, and never answer a missing
 value with the "cannot generate this from the snip library" refusal — that
@@ -34559,7 +34564,7 @@ sentence is reserved for a service or form the library does not contain.
 |---|---|
 | `$IFD` | Parent interface / bundle carrying the UNI (e.g. `ae11`) |
 | `$AC_INTF` | Attachment-circuit interface; `<ifd>.<unit>` where a unit applies |
-| `$UNI_INTF` | Physical UNI port (port-based and E-Tree forms) |
+| `$UNI_INTF` | Physical UNI port |
 | `$PS_INTF` | Pseudowire-subscriber anchor interface (floating PW) |
 | `$ANCHOR_PIC` | PIC hosting that anchor (floating PW) |
 | `$LACP_SYS_ID` | LACP system-id of the multi-homed bundle |
@@ -34589,13 +34594,15 @@ ask-required by default.
 
 ## Device selection
 
-- If the user names devices → use them verbatim and infer the OS family from the model code in the hostname.
-- Else if `EVO`: `ma3_acx7100-48l` + `meg1_acx7100-32c`
-- Else if `JUNOS`: `mse1_mx304` + `ma4_mx204`
-- Else if `MIXED`: `mse1_mx304` (Junos) + `ma3_acx7100-48l` (EVO)
+Devices come from the requested service's own section in `TIERS.md`, which lists every device that service is validated on (EVO devices first, then Junos).
+
+- If the user names devices → use them verbatim when each one is listed in that section; infer the OS family from the model code in the hostname.
+- Else if `EVO`: the first two EVO devices listed (one if only one is listed).
+- Else if `JUNOS`: the first two Junos devices listed (one if only one is listed).
+- Else if `MIXED`: the first Junos and the first EVO device listed.
 - Else: ask before continuing.
 
-Valid device names are those that appear in any snip's `Seen on:` header. If the user supplies a name not in `Seen on:`, accept it but warn in the Notes that the generated config is by-pattern, not validated against that specific device.
+A shortcut whose OS has no device in that section is unavailable for that service: say so and offer the others. A device the section does not list — including a name that appears in no snip's `Seen on:` header — is refused with the "cannot generate" sentence; never render it by pattern.
 
 ## Scale
 
@@ -34655,10 +34662,10 @@ Drop the leading C-style `/* … */` documentation header from each snip when em
 
 Bullets covering:
 
-- Snips intentionally omitted (and why).
+- The prerequisites the device must already run: each `Pair with:` entry, the applicable entries of the snip's Needs list, the requirements `TIERS.md` lists under the Blocked entry for that device (including the `mebs-bgp-overlay` activation), and the logical unit the service attaches to. Name each one as something that must already exist on the device — for example "`ae11.2400` must already exist on `an3_acx7100-48l` — not generated here" — never only as a value the user supplied. Do not render them.
+- Snips intentionally omitted (and why), including a larger form or the overlay the user asked for.
 - Inputs defaulted because the user did not provide them.
-- Cross-PE consistency the user must verify (RTs, ESIs, pseudowire-id, MAC-VRF names).
-- Anything that is by-pattern rather than validated on that exact device (e.g., user-supplied hostname not in any snip's `Seen on:` list).
+- Cross-PE consistency the user must verify (RTs, ESIs, pseudowire-id, MAC-VRF names), including the far end of a two-ended service requested on one device.
 
 ## Refusal
 
