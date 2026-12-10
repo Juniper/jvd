@@ -34518,8 +34518,8 @@ This file decides how an **already applicable** variable is handled — defaulte
 
 - Instance name: `EVPN_VPWS_<S>`
 - AC interface unit: `<S>`
-- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<S>` (RD `$LOOPBACK_V4:<S>`, RT `target:64512:<S>`) — the lab keeps the RD and RT numbers equal to the AC unit on every instance
-- VPWS service-id pair: `$VPWS_SVC_ID_LOCAL` `1`, `$VPWS_SVC_ID_REMOTE` `2` on this end; the far end swaps them (`2` / `1`), as every lab instance does. A pair the user gives replaces this default.
+- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<S>` (RD `$LOOPBACK_V4:<S>`, RT `target:64512:<S>`) — the lab's usual form: RD and RT numbers equal, and most often equal to the AC unit
+- VPWS service-id pair: `$VPWS_SVC_ID_LOCAL` `1`, `$VPWS_SVC_ID_REMOTE` `2` on this end; the far end swaps them (`2` / `1`), as almost every lab instance does. A pair the user gives replaces this default.
 - ESI: see **ESI** below (service id = `<S>`)
 
 ## EVPN-ELAN service (vlan V, sequential from 2001; skip 1, 1002–1005, 4094)
@@ -34527,7 +34527,7 @@ This file decides how an **already applicable** variable is handled — defaulte
 - Instance name: `EVPN_ELAN_<V>`
 - EVI / VNI: `<V>`
 - AC interface unit: `<V>`
-- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<V>` — the lab keeps the two equal on every instance
+- `$RD_SUB_ASSIGNED` and `$RT_ID`: `<V>` — the lab keeps the two equal (652 of its 653 MAC-VRF instances)
 - Bridge-domain name `$BD_NAME`: `BD_EVPN_ELAN_<V>` — `BD_` + the instance name, the lab's usual form (252 of its 351 MAC-VRF bridge domains; an3 uses `V<vlan>`)
 - ESI: see **ESI** below (service id = `<V>`)
 
