@@ -20,8 +20,7 @@ removed.
 - **BYOAI FAQ, "Does my AI need web access?"**: yes for the Claude and ChatGPT tiles, which fetch
   the prompt from a URL and then read the JVD's documentation and snippets from GitHub. The VS
   Code option is different: the prompt is installed locally as a slash command, so loading it
-  needs no fetch, though the assistant still reads the JVD content from GitHub unless you have
-  the repository checked out.
+  needs no fetch, though the assistant still fetches the JVD content from GitHub.
 - **Portal**: the unused resizable-panel component (`portal/src/components/ui/resizable.tsx`)
   and the `react-resizable-panels` package that only it used are removed. Nothing you see on the
   portal changes.
@@ -31,8 +30,7 @@ removed.
 ### What this means for you
 
 - If you launch the JVD Assistant from VS Code, the prompt loads without web access; the
-  assistant still needs GitHub to read the JVD content unless you have the repository checked
-  out.
+  assistant still needs GitHub to read the JVD content.
 - In GitHub Copilot, choose GPT-5.6 Sol for long configurations (DC MAC-VRF/Type-5, scale-out
   firewall NAT/IPsec, NG-MVPN).
 

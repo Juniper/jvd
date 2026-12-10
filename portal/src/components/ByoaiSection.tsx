@@ -435,8 +435,8 @@ export default function ByoaiSection() {
                     current tiers, including many free ones, can; a few will decline. If yours
                     can’t, download the prompt (left) and paste it in. The VS Code option is
                     different: the prompt is installed locally as a slash-command, so no fetch is
-                    needed to load it, though the assistant still reads the JVD content from GitHub
-                    unless you have the repository checked out. See{" "}
+                    needed to load it, though the assistant still fetches the JVD content from
+                    GitHub. See{" "}
                     <a href={GUIDE_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">
                       what’s tested &amp; working
                     </a>
