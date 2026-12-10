@@ -142,8 +142,8 @@ _Last updated: 2026-12-09_
 
 | AI | Tier | Model / mode | Prompt pull | Design mode | Config mode | Attach / paste | Last tested | Notes |
 |----|------|--------------|:-----------:|:-----------:|:-----------:|:--------------:|-------------|-------|
-| GitHub Copilot | <Enterprise or Business — Kevin fills in> | GPT‑5.6 Sol (agent mode, `/jvd-<name>`) | n/a | ✅ | ✅ | n/a | 2026-12-09 | Design and configuration mode on 18 JVD assistants via automated suite; no cut-off answers. |
-| GitHub Copilot | <Enterprise or Business — Kevin fills in> | Claude Sonnet 5 (agent mode, `/jvd-<name>`) | n/a | ✅ | ⚠️ | n/a | 2026-12-09 | Design mode clean. Some configuration answers for DC MAC‑VRF/Type‑5, scale‑out firewall NAT/IPsec and NG‑MVPN were cut off before completion, on every attempt; other configurations complete. Prefer GPT‑5.6 Sol for those. |
+| GitHub Copilot | Enterprise | GPT‑5.6 Sol (agent mode, `/jvd-<name>`) | n/a | ✅ | ✅ | n/a | 2026-12-09 | Design and configuration mode on 18 JVD assistants via automated suite; no cut-off answers. |
+| GitHub Copilot | Enterprise | Claude Sonnet 5 (agent mode, `/jvd-<name>`) | n/a | ✅ | ⚠️ | n/a | 2026-12-09 | Design mode clean. Some configuration answers for DC MAC‑VRF/Type‑5, scale‑out firewall NAT/IPsec and NG‑MVPN were cut off before completion, on every attempt; other configurations complete. Prefer GPT‑5.6 Sol for those. |
 | Claude | Pro | Haiku 4.5 (app / web) | ✅ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: fetches the Pages URL directly, clean/instant. Config mode (SRv6 EVPN‑VPWS, MaaS L2VPN) confirmed end-to-end incl. snip-bundle fetch. **Recommended.** |
 | ChatGPT | Plus | GPT‑5.6 Sol | ⚠️ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: refuses the direct fetch, recovers via search-first (~1 min). Config mode (SRv6 EVPN‑VPWS) confirmed end-to-end. |
 | ChatGPT | Plus | GPT‑5.6 Sol Light | ✅ | ✅ | ❓ | ✅ | 2026-08-05 | Transient error on initial fetch resolved without intervention. Design mode confirmed working. |
