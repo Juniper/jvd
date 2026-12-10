@@ -50,10 +50,10 @@ Drop the leading C-style `/* … */` documentation header from each snip when em
 
 Bullets covering:
 
-- Snips intentionally omitted (and why).
+- The prerequisites the device must already run: each `Pair with:` entry, the applicable entries of the snip's Needs list, the requirements `TIERS.md` lists under the Blocked entry for that device (including the `mebs-bgp-overlay` activation), and the logical unit the service attaches to. Name each one as something that must already exist on the device — for example "`ae11.2400` must already exist on `an3_acx7100-48l` — not generated here" — never only as a value the user supplied. Do not render them.
+- Snips intentionally omitted (and why), including a larger form or the overlay the user asked for.
 - Inputs defaulted because the user did not provide them.
-- Cross-PE consistency the user must verify (RTs, ESIs, pseudowire-id, MAC-VRF names).
-- Anything that is by-pattern rather than validated on that exact device (e.g., user-supplied hostname not in any snip's `Seen on:` list).
+- Cross-PE consistency the user must verify (RTs, ESIs, pseudowire-id, MAC-VRF names), including the far end of a two-ended service requested on one device.
 
 ## Refusal
 

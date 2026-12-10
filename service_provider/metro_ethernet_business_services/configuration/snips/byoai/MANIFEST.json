@@ -22943,16 +22943,16 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 6483,
-      "sha256": "8d7e2eb650c9a92cb961ba67c6a157b32532dd6959f152cbaf88454f243b164c"
+      "size_bytes": 7390,
+      "sha256": "5c05bb5882e23c914eee63165ff5d85db74f198d0457d6c9a1aca202d8a59e2c"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",
       "kind": "reference",
       "topic": "Required output format",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/byoai/OUTPUT_FORMAT.md",
-      "size_bytes": 2127,
-      "sha256": "95a5803959242a6458884c95cde778a279dc0953edbaaaca405a141271f0c2d6"
+      "size_bytes": 2630,
+      "sha256": "2712bbc91733b6efb2b87ce66e1ef8765b788d69ea282ce24313781211296d66"
     }
   ]
 }
