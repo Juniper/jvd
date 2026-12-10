@@ -54,8 +54,9 @@ it asks, what it refuses and what it lists as a prerequisite.
     device (EVPN-VPWS, L2Circuit, Kompella L2VPN) is generated for that device, with the far end
     listed in Notes instead of asked for. The
     [lab defaults](service_provider/metro_ethernet_business_services/configuration/snips/byoai/DEFAULTS.md)
-    now give the EVPN-VPWS and EVPN-ELAN route-distinguisher and route-target numbers and the
-    VPWS service-id pair (1 and 2; the far end swaps them), as the lab configures them.
+    now give the EVPN-VPWS and EVPN-ELAN route-distinguisher and route-target numbers, the
+    EVPN-ELAN bridge-domain name and the VPWS service-id pair (1 and 2; the far end swaps
+    them), as the lab configures them.
   - **What it refuses**: a request for only the overlay, the underlay or a device turn-up, and
     any device that is not validated for the requested service (it no longer generates for an
     unknown device "by pattern"). A request for a larger form or the overlay together with a
@@ -140,11 +141,11 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/broadband_edge` | 26 | 10 | +16 |
 | `service_provider/low_latency_queueing` | 10 | 2 | +8 |
 | `service_provider/metro_as_a_service` | 10 | 2 | +8 |
-| `service_provider/metro_ethernet_business_services` | 191 | 128 | +63 |
+| `service_provider/metro_ethernet_business_services` | 193 | 128 | +65 |
 | `service_provider/srv6_core_edge` | 10 | 2 | +8 |
 | `.github/glossary` | 7 | 0 | +7 |
-| Portal | 495 | 241 | +254 |
-| **Total** | **903** | **427** | **+476** |
+| Portal | 497 | 241 | +256 |
+| **Total** | **907** | **427** | **+480** |
 
 </details>
 
