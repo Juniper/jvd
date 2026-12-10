@@ -710,6 +710,42 @@
       "status": "supported"
     },
     {
+      "id": "l3vpn-pece-ebgp-v6",
+      "family": "l3vpn",
+      "form": "pe-ce-ebgp-v6",
+      "aliases": [
+        "IPv6 L3VPN VRFs with PE-CE eBGP"
+      ],
+      "osMode": "MIXED",
+      "entry": {
+        "junos": [
+          "junos/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf"
+        ],
+        "evo": [
+          "evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf",
+          "evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy.conf"
+        ]
+      },
+      "pairedConstructs": [
+        "variant:mebs-bgp-overlay families=inet6-vpn"
+      ],
+      "attachment": "family inet6 logical unit toward the CE",
+      "userInputs": [
+        "vrf name",
+        "route target",
+        "CE IPv6 peer address",
+        "customer AS"
+      ],
+      "tiers": [
+        "minimum",
+        "with-overlay",
+        "as-deployed"
+      ],
+      "generator": null,
+      "byoai": "TIERS.md#ipv6-l3vpn-vrfs-with-pe-ce-ebgp",
+      "status": "supported"
+    },
+    {
       "id": "l3vpn-pece-ospf",
       "family": "l3vpn",
       "form": "pe-ce-ospf",

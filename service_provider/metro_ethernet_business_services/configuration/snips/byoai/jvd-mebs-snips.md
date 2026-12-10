@@ -34297,6 +34297,72 @@ Family l3vpn, form pe-ce-ebgp. OS mode MIXED. Attachment: family inet logical un
 
 ---
 
+## IPv6 L3VPN VRFs with PE-CE eBGP
+
+Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logical unit toward the CE.
+
+### an3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-selection-required: community:$INSTANCE_NAME
+  - occurrence-selection-required: community:CM-INET-DEFAULT
+  - occurrence-selection-required: interface-parent:source-occurrence
+
+### ma3_acx7100-48l (evo)
+
+- `minimum`: `evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-selection-required: community:$INSTANCE_NAME
+  - occurrence-selection-required: community:CM-INET-DEFAULT
+  - occurrence-selection-required: interface-parent:source-occurrence
+
+### ma4_mx204 (junos)
+
+- `minimum`: `junos/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-selection-required: community:$INSTANCE_NAME
+  - occurrence-selection-required: community:CM-INET-DEFAULT
+  - occurrence-selection-required: interface-parent:source-occurrence
+
+### mse1_mx304 (junos)
+
+- `minimum`: `junos/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-selection-required: community:$INSTANCE_NAME
+  - occurrence-selection-required: community:CM-INET-DEFAULT
+  - occurrence-selection-required: interface-parent:source-occurrence
+
+### mse2_mx304 (junos)
+
+- `minimum`: `junos/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf`
+- `self-contained` / `as-deployed`: **Blocked until the complete bound dependency plan validates.**
+  - occurrence-selection-required: policy-community:source-occurrence
+  - occurrence-selection-required: logical-interface:$AC_INTF
+  - occurrence-selection-required: policy-statement:$IMPORT_POL
+  - occurrence-selection-required: policy-statement:$EXPORT_POL
+  - occurrence-selection-required: community:$INSTANCE_NAME
+  - occurrence-selection-required: community:CM-INET-DEFAULT
+  - occurrence-selection-required: interface-parent:source-occurrence
+
+---
+
 ## L3VPN VRFs with PE-CE OSPF
 
 Family l3vpn, form pe-ce-ospf. OS mode MIXED. Attachment: family inet logical unit toward the CE.
@@ -34478,6 +34544,7 @@ This file decides how an **already applicable** variable is handled — defaulte
 | PE loopback v6 | `2001:db8:0::<pe-id>/128` | RFC 3849 |
 | PE-PE core links | `198.51.100.<2*link-id>/31` | RFC 5737 (TEST-NET-2) |
 | PE-CE links | `198.51.100.<128 + 2*site-id>/31` | RFC 5737 (TEST-NET-2) |
+| PE-CE links v6 | `2001:db8:100:<site-id>::/64` — PE `::1`, CE `::2` | RFC 3849 |
 | Customer prefixes | `203.0.113.<seq>.0/24`, carve `/28` per VRF site | RFC 5737 (TEST-NET-3) |
 
 ## Autonomous systems
@@ -34513,6 +34580,15 @@ This file decides how an **already applicable** variable is handled — defaulte
 - Route target: `target:64512:<N>`
 - RT community name: `METRO_BGPv4_L3VPN_<N>` (matches JVD snip pattern)
 - AC interface unit: `<N>`
+
+## IPv6 L3VPN VRF (vrf-id N, sequential from 3001 unless overridden)
+
+- Instance name: `METRO_BGPv6_L3VPN_<N>`
+- Route distinguisher: `64512:<N>`
+- Route target: `target:64512:<N>`
+- RT community name: `METRO_BGPv6_L3VPN_<N>` (matches JVD snip pattern)
+- AC interface unit: `<N>`
+- `$PE_LOCAL_V6` / `$CE_PEER_V6`: from the **PE-CE links v6** row, `<site-id>` = `<N>`
 
 ## EVPN-VPWS service (service number S, sequential from 4001)
 
