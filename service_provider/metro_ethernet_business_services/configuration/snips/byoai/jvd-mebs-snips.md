@@ -34528,6 +34528,7 @@ This file decides how an **already applicable** variable is handled — defaulte
 - EVI / VNI: `<V>`
 - AC interface unit: `<V>`
 - `$RD_SUB_ASSIGNED` and `$RT_ID`: `<V>` — the lab keeps the two equal on every instance
+- Bridge-domain name `$BD_NAME`: `BD_EVPN_ELAN_<V>` — `BD_` + the instance name, the lab's usual form (252 of its 351 MAC-VRF bridge domains; an3 uses `V<vlan>`)
 - ESI: see **ESI** below (service id = `<V>`)
 
 ## ESI (every EVPN service with a multi-homed attachment circuit)

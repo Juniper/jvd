@@ -22943,8 +22943,8 @@
       "kind": "reference",
       "topic": "Validated lab defaults",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/byoai/DEFAULTS.md",
-      "size_bytes": 7390,
-      "sha256": "5c05bb5882e23c914eee63165ff5d85db74f198d0457d6c9a1aca202d8a59e2c"
+      "size_bytes": 7554,
+      "sha256": "8abee52e3dcee2dba5f8a3f32c9ef51977ec626cc40d52daa49299f5297b6a06"
     },
     {
       "path": "byoai/OUTPUT_FORMAT.md",
