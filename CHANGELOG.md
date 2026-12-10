@@ -8,7 +8,7 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 When the JVD Assistant is missing a value it needs, it now asks for it instead of refusing, in
 17 more assistant libraries. Three libraries also gained lab values or naming fixes that remove
-a refusal or a mismatch.
+a refusal or a mismatch. The BYOAI guide's table of tested models now includes GitHub Copilot.
 
 ### Changes
 
@@ -36,6 +36,13 @@ a refusal or a mismatch.
 - **EVPN-VXLAN DCI and Collapsed DC Fabric**: the assistant's output format now asks for
   every snippet line to be rendered as written, never condensing a block onto one line or
   eliding repeated blocks, such as the per-VNI blocks of a large MAC-VRF.
+- **BYOAI guide**: the
+  [Tested & confirmed working](portal/public/USING-BYOAI.md#tested--confirmed-working) table
+  now records GitHub Copilot results in agent mode for GPT-5.6 Sol and Claude Sonnet 5, in
+  design and configuration mode across 18 JVD assistants. GPT-5.6 Sol completed every
+  configuration answer. Claude Sonnet 5 answered design questions cleanly but cut some
+  configuration answers off before completion: DC MAC-VRF/Type-5, scale-out firewall NAT/IPsec
+  and NG-MVPN.
 - **Unchanged**: no snippet changed, and the configuration the Service Generator produces is
   the same as before.
 
@@ -45,6 +52,8 @@ a refusal or a mismatch.
   answer its question and it generates the configuration.
 - In Broadband Edge output, replace `<USER_PASS>` with your subscriber password before you
   commit the configuration.
+- If you use GitHub Copilot in VS Code, choose GPT-5.6 Sol for DC MAC-VRF/Type-5, scale-out
+  firewall and NG-MVPN configurations until the Claude Sonnet 5 cut-off is understood.
 
 ---
 
@@ -74,8 +83,8 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/low_latency_queueing` | 0 | 0 | 0 | 3 | 0 |
 | `service_provider/metro_as_a_service` | 0 | 0 | 0 | 3 | 0 |
 | `service_provider/srv6_core_edge` | 0 | 0 | 0 | 3 | 0 |
-| Portal | 0 | 0 | 0 | 59 | 0 |
-| **Total** | **0** | **0** | **0** | **114** | **0** |
+| Portal | 0 | 0 | 0 | 60 | 0 |
+| **Total** | **0** | **0** | **0** | **115** | **0** |
 
 </details>
 
@@ -101,8 +110,8 @@ Changes since the December 8 entry, excluding this changelog.
 | `service_provider/low_latency_queueing` | 10 | 2 | +8 |
 | `service_provider/metro_as_a_service` | 10 | 2 | +8 |
 | `service_provider/srv6_core_edge` | 10 | 2 | +8 |
-| Portal | 218 | 62 | +156 |
-| **Total** | **428** | **120** | **+308** |
+| Portal | 231 | 64 | +167 |
+| **Total** | **441** | **122** | **+319** |
 
 </details>
 
