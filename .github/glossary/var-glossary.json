@@ -1278,6 +1278,13 @@
       "notes": "Registered on 2026-11-26; used by Metro Ethernet Business Services before this entry, and reused by Scale-Out Firewall and NAT. Name and intent approved by Kevin Brown, 2026-11-26.",
       "establishedFrom": "service_provider/metro_ethernet_business_services/configuration/snips/junos/groups/apply-global-three.conf"
     },
+    "CLASSIFIER": {
+      "intent": "Name of the DSCP classifier a routing instance applies.",
+      "use": "Referenced by `class-of-service routing-instances <instance> classifiers dscp`; it names a DSCP classifier that must already be defined on the device.",
+      "example": "DSCP",
+      "notes": "Registered on 2026-12-09; used by Metro Ethernet Business Services before this entry. Name and intent approved by Kevin Brown, 2026-12-09.",
+      "establishedFrom": "service_provider/metro_ethernet_business_services/configuration/snips/junos/class-of-service/routing-instance-dscp-classifier.conf"
+    },
     "AMS_MEMBER_IFD": {
       "intent": "Member service interface of an aggregated multiservices (AMS) interface (`interfaces ams<n> load-balancing-options member-interface`).",
       "use": "Numbered _1.._n for the members of one AMS interface, in source order.",
