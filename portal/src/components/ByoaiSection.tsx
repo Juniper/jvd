@@ -419,18 +419,24 @@ export default function ByoaiSection() {
                   <div className="font-medium text-foreground">Which model should I use?</div>
                   <p className="mt-1">
                     Most current models work well — the assistant does grounded retrieval and
-                    assembly, not heavy reasoning, so a fast utility-tier model (e.g. Claude Haiku or
-                    ChatGPT’s lighter modes) is usually plenty. The main exception is a few ultra-fast
-                    “instant” modes that can’t browse to fetch the prompt — use a standard/thinking
-                    mode, or download and attach the prompt.
+                    assembly, not heavy reasoning, so a fast utility-tier model (e.g. Claude Haiku
+                    or ChatGPT’s lighter modes) is usually plenty. Two exceptions: a few ultra-fast
+                    “instant” modes can’t browse to fetch the prompt — use a standard/thinking mode,
+                    or download and attach the prompt; and in GitHub Copilot, Claude Sonnet 5 can
+                    cut off some longer configuration answers (DC MAC-VRF/Type-5, scale-out firewall
+                    NAT/IPsec, NG-MVPN) — pick GPT-5.6 Sol for those.
                   </p>
                 </div>
                 <div>
                   <div className="font-medium text-foreground">Does my AI need web access?</div>
                   <p className="mt-1">
-                    Yes — it must fetch a URL to load the prompt. Most current tiers, including many
-                    free ones, can; a few will decline. If yours can’t, download the prompt (left) and
-                    paste it in. See{" "}
+                    For the Claude and ChatGPT tiles yes — the assistant fetches a URL to load the
+                    prompt, and then reads the JVD’s documentation and snippets from GitHub. Most
+                    current tiers, including many free ones, can; a few will decline. If yours
+                    can’t, download the prompt (left) and paste it in. The VS Code option is
+                    different: the prompt is installed locally as a slash-command, so no fetch is
+                    needed to load it, though the assistant still fetches the JVD content from
+                    GitHub. See{" "}
                     <a href={GUIDE_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">
                       what’s tested &amp; working
                     </a>

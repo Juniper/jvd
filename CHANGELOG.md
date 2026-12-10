@@ -4,6 +4,64 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-10
+
+Two answers in the FAQ of the portal's BYOAI JVD Assistant section now match how the assistant
+is launched and tested today: they describe how the VS Code command loads the prompt, and they
+name the GitHub Copilot model note from the tested-models table. An unused portal component was
+removed.
+
+### Changes
+
+- **BYOAI FAQ, "Which model should I use?"**: still recommends a fast utility-tier model, and
+  now adds that in GitHub Copilot, Claude Sonnet 5 can cut off some longer configuration answers
+  (DC MAC-VRF/Type-5, scale-out firewall NAT/IPsec, NG-MVPN), with GPT-5.6 Sol as the model to
+  pick for those.
+- **BYOAI FAQ, "Does my AI need web access?"**: yes for the Claude and ChatGPT tiles, which fetch
+  the prompt from a URL and then read the JVD's documentation and snippets from GitHub. The VS
+  Code option is different: the prompt is installed locally as a slash command, so loading it
+  needs no fetch, though the assistant still fetches the JVD content from GitHub.
+- **Portal**: the unused resizable-panel component (`portal/src/components/ui/resizable.tsx`)
+  and the `react-resizable-panels` package that only it used are removed. Nothing you see on the
+  portal changes.
+- **Unchanged**: no snippet, assistant prompt or BYOAI bundle changed, and the configuration the
+  Service Generator produces is the same as before.
+
+### What this means for you
+
+- If you launch the JVD Assistant from VS Code, the prompt loads without web access; the
+  assistant still needs GitHub to read the JVD content.
+- In GitHub Copilot, choose GPT-5.6 Sol for long configurations (DC MAC-VRF/Type-5, scale-out
+  firewall NAT/IPsec, NG-MVPN).
+
+---
+
+### By the numbers
+
+Changes since the December 9 entry, excluding this changelog and the portal lockfile.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 1 | 2 | 0 |
+| **Total** | **0** | **0** | **1** | **2** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 13 | 45 | -32 |
+| **Total** | **13** | **45** | **-32** |
+
+</details>
+
+---
+
 ## 2026-12-09
 
 When the JVD Assistant is missing a value it needs, it now asks for it instead of refusing, in
