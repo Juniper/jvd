@@ -41,8 +41,15 @@ PE-CE eBGP on the five devices the lab validates them on.
     `METRO_BGPv6_L3VPN_<N>`, as the lab numbers and names them, route distinguisher
     `64512:<N>`, route target `target:64512:<N>`, and the PE and CE IPv6 addresses from the new
     row with `<site-id>` = `<N>`.
-- **Unchanged**: no snippet and no assistant prompt changed, and the configuration the Service
-  Generator produces is the same as before.
+- **Metro Ethernet Business Services, IPv6 L3VPN VRF snippets**: the three IPv6 PE-CE eBGP VRF
+  snippets now pair with the `inet6-vpn` member of the BGP overlay
+  (`variant:mebs-bgp-overlay families=inet6-vpn`), and the Junos one also with the `GR-L3VPN`
+  baseline group (`junos/groups/gr-l3vpn.conf`), matching the validated lab: every device they are
+  validated on runs `family inet6-vpn`, and `ma4_mx204`, `mse1_mx304` and `mse2_mx304` apply
+  `GR-L3VPN` to all their L3VPN instances. The IPv4 snippets already declare `inet-vpn` and, on
+  Junos, `GR-L3VPN`.
+- **Unchanged**: no snippet body and no assistant prompt changed, and the configuration the
+  Service Generator produces is the same as before.
 
 ### What this means for you
 
@@ -54,14 +61,19 @@ PE-CE eBGP on the five devices the lab validates them on.
   one of the five devices and give the attachment interface; in auto mode it fills the rest. The
   PE-CE addresses it fills are documentation addresses (`2001:db8:100:<N>::/64`): replace them
   with your own before you commit the configuration.
+- The IPv6 PE-CE eBGP form now lists its overlay-family prerequisite like the IPv4 one: the
+  assistant names the `inet6-vpn` overlay, and on Junos the `GR-L3VPN` group, as something that
+  must already run on the device.
 
 ---
 
 ### By the numbers
 
-Changes since the December 9 entry, excluding this changelog, the portal lockfile, the generated
-snippet data (`portal/src/data/snips.json`, `portal/public/snips.json`) and the portal's copy of
-the BYOAI files.
+Changes since the December 9 entry, counting only hand-written files. Excluded: this changelog,
+the portal lockfile, and builder-generated files (the snippet data `portal/src/data/snips.json`,
+`portal/public/snips.json` and `portal/public/snip-dependencies.json`; each JVD's `TIERS.md`,
+`MANIFEST.json`, bundle and prompt; and the portal's copy of the BYOAI files).
+`_composition.json` is counted, because the IPv6 form in it was written by hand.
 
 <details>
 <summary>Per-JVD / per-area changes</summary>
@@ -79,9 +91,9 @@ the BYOAI files.
 
 | Area | Lines added | Lines removed | Net |
 | --- | ---: | ---: | ---: |
-| `service_provider/metro_ethernet_business_services` | 193 | 7 | +186 |
+| `service_provider/metro_ethernet_business_services` | 52 | 4 | +48 |
 | Portal | 13 | 45 | -32 |
-| **Total** | **206** | **52** | **+154** |
+| **Total** | **65** | **49** | **+16** |
 
 </details>
 
