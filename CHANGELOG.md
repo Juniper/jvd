@@ -4,6 +4,60 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-11
+
+The BYOAI JVD Assistant section no longer marks Claude as the recommended web assistant. ChatGPT
+now works as well, so the two web tiles are presented as equals. The BYOAI guide's tested-models
+table records three new manual tests from December 11, including ChatGPT's free tier.
+
+### Changes
+
+- **BYOAI launch tiles**: the Claude tile no longer carries the Recommended badge, and its tip
+  now reads "Haiku is a fast, consistent option." The Claude and ChatGPT tiles are presented as
+  equals, and the Claude row of the
+  [Tested & confirmed working](portal/public/USING-BYOAI.md#tested--confirmed-working) table no
+  longer ends with a Recommended marker. The VS Code tile's "Recommended for engineers" tip is
+  about the client, not the model, and stays.
+- **BYOAI guide, tested models**: three rows added for manual tests on 2026-12-11, all on the
+  Scale-Out IPsec assistant in both design and configuration mode: Claude Sonnet 5.5 (Medium),
+  ChatGPT GPT-6.2 (High) and ChatGPT's free tier. Each fetched the prompt directly and completed
+  both modes.
+- **Unchanged**: no snippet, assistant prompt or BYOAI bundle changed, and the configuration the
+  Service Generator produces is the same as before.
+
+### What this means for you
+
+- Pick whichever web assistant you already use, Claude or ChatGPT, including ChatGPT's free
+  tier: all are tested in both design and configuration mode.
+
+---
+
+### By the numbers
+
+Changes since the December 10 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 0 | 2 | 0 |
+| **Total** | **0** | **0** | **0** | **2** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 5 | 3 | +2 |
+| **Total** | **5** | **3** | **+2** |
+
+</details>
+
+---
+
 ## 2026-12-10
 
 Two answers in the FAQ of the portal's BYOAI JVD Assistant section now match how the assistant
