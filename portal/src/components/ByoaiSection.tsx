@@ -369,9 +369,8 @@ export default function ByoaiSection() {
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <AiTile
                 name="Claude"
-                recommended
                 description="Launch the selected JVD prompt in Anthropic’s Claude."
-                tip="Recommended — fastest to launch. Haiku is a fast, consistent option."
+                tip="Haiku is a fast, consistent option."
                 href={claudeUrl}
                 disabled={!selected}
                 onLaunch={() => track(`byoai-launch-claude-${selected?.id ?? "none"}`)}
