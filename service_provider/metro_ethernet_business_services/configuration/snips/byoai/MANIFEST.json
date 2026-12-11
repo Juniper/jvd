@@ -4,7 +4,7 @@
     "dependencies": 3,
     "relationships": 2
   },
-  "dependency_declaration_sha256": "362a838ef848ad9d997507bb3d132a4b6adc756a5f9a35fe0bed0e03abad9f1a",
+  "dependency_declaration_sha256": "88bbd2b7245b0a0269bac9b3ec4ae9e8cce5399087b83fdb51c952ea67627845",
   "description": "Fetch required native snippets and contract records. occurrence_requires projects the approved dependency declaration; candidate provider domains are selections, not unconditional unions. Unsupported versions or selection semantics fail closed.",
   "raw_url_base": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips",
   "snip_count": 585,
@@ -10311,14 +10311,21 @@
         "mse2_mx304",
         "an3_acx7100-48l"
       ],
-      "size_bytes": 2382,
+      "size_bytes": 2432,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf",
       "dependency_contract_version": 3,
       "pair_with": [
         "evo/interfaces/ifl-vlan-inet6.conf",
         "evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf"
       ],
-      "variant_requires": [],
+      "variant_requires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "occurrence_requires": [
         {
           "id": "context-policy-community",
@@ -10392,14 +10399,21 @@
       "seen_on": [
         "ma3_acx7100-48l"
       ],
-      "size_bytes": 2193,
+      "size_bytes": 2243,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy.conf",
       "dependency_contract_version": 3,
       "pair_with": [
         "evo/interfaces/ifl-vlan-inet6.conf",
         "evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf"
       ],
-      "variant_requires": [],
+      "variant_requires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "occurrence_requires": [
         {
           "id": "context-policy-community",
@@ -20820,14 +20834,22 @@
         "mse2_mx304",
         "an3_acx7100-48l"
       ],
-      "size_bytes": 2376,
+      "size_bytes": 2459,
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/junos/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy-auto-export.conf",
       "dependency_contract_version": 3,
       "pair_with": [
+        "junos/groups/gr-l3vpn.conf",
         "junos/interfaces/ifl-vlan-inet6.conf",
         "junos/policy-options/policy-statement/ps-import-l3vpn-internet.conf"
       ],
-      "variant_requires": [],
+      "variant_requires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "occurrence_requires": [
         {
           "id": "context-policy-community",
@@ -22935,8 +22957,8 @@
       "kind": "reference",
       "topic": "Generated service tier and selection requirements",
       "raw_url": "https://raw.githubusercontent.com/Juniper/jvd/main/service_provider/metro_ethernet_business_services/configuration/snips/byoai/TIERS.md",
-      "size_bytes": 88841,
-      "sha256": "2ab810be04549690861b9cb485fd0b587a12ca958efe92d835f62285da666838"
+      "size_bytes": 94728,
+      "sha256": "26209af4d1bd3fed3f3654a2fd384e1863677be2ad54378a108cb533f0d31125"
     },
     {
       "path": "byoai/DEFAULTS.md",
