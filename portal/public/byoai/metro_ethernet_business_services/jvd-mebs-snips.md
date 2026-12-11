@@ -15661,6 +15661,7 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  * Pair with:
  *  - evo/interfaces/ifl-vlan-inet6.conf
  *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf
+ *  - variant:mebs-bgp-overlay families=inet6-vpn
  *
  * Variables (example values from an3_acx7100-48l / METRO_BGPv6_L3VPN_2201):
  *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201
@@ -15736,6 +15737,7 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  * Pair with:
  *  - evo/interfaces/ifl-vlan-inet6.conf
  *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf
+ *  - variant:mebs-bgp-overlay families=inet6-vpn
  *
  * Variables (example values from ma3_acx7100-48l / METRO_BGPv6_L3VPN_2201):
  *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201
@@ -30558,8 +30560,10 @@ Needs (MANIFEST.json occurrence_requires; same OS):
  *    an L3 lookup on the inner header.
  *
  * Pair with:
+ *  - junos/groups/gr-l3vpn.conf
  *  - junos/interfaces/ifl-vlan-inet6.conf
  *  - junos/policy-options/policy-statement/ps-import-l3vpn-internet.conf
+ *  - variant:mebs-bgp-overlay families=inet6-vpn
  *
  * Variables (example values from ma4_mx204 / METRO_BGPv6_L3VPN_3001):
  *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_3001
@@ -34312,6 +34316,14 @@ Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logica
   - occurrence-selection-required: community:$INSTANCE_NAME
   - occurrence-selection-required: community:CM-INET-DEFAULT
   - occurrence-selection-required: interface-parent:source-occurrence
+  - occurrence-selection-required: group:GR-BGP-BCP
+  - occurrence-selection-required: policy-statement:PS-BGP-EXPORT
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: policy-statement:PS-LOCAL-LOOPBACK
+  - occurrence-selection-required: policy-statement:PS-REMOTE-LOOPBACKS
+  - occurrence-selection-required: community:CM-LOOPBACK
+  - occurrence-selection-required: community:CM-NO-ADVERTISE
+  - occurrence-selection-required: community:CM-ACCESS-FABRIC
 
 ### ma3_acx7100-48l (evo)
 
@@ -34324,6 +34336,16 @@ Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logica
   - occurrence-selection-required: community:$INSTANCE_NAME
   - occurrence-selection-required: community:CM-INET-DEFAULT
   - occurrence-selection-required: interface-parent:source-occurrence
+  - occurrence-selection-required: group:GR-BGP-BCP
+  - occurrence-selection-required: policy-statement:PS-BGP-TRANSPORT-EXPORT
+  - occurrence-selection-required: policy-statement:nhs1
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: policy-statement:PS-LOCAL-LOOPBACK
+  - occurrence-selection-required: policy-statement:PS-REMOTE-LOOPBACKS
+  - occurrence-selection-required: community:CM-LOOPBACK
+  - occurrence-selection-required: community:CM-NO-ADVERTISE
+  - occurrence-selection-required: community:CM-METRO-RING
+  - occurrence-selection-required: community:CM-METRO-RING
 
 ### ma4_mx204 (junos)
 
@@ -34336,6 +34358,16 @@ Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logica
   - occurrence-selection-required: community:$INSTANCE_NAME
   - occurrence-selection-required: community:CM-INET-DEFAULT
   - occurrence-selection-required: interface-parent:source-occurrence
+  - occurrence-selection-required: group:BGP-BCP
+  - occurrence-selection-required: group:GR-BGP-BCP
+  - occurrence-selection-required: policy-statement:PS-BGP-TRANSPORT-EXPORT
+  - occurrence-selection-required: policy-statement:nhs1
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: policy-statement:PS-LOCAL-LOOPBACK
+  - occurrence-selection-required: policy-statement:PS-REMOTE-LOOPBACKS
+  - occurrence-selection-required: community:CM-LOOPBACK
+  - occurrence-selection-required: community:CM-NO-ADVERTISE
+  - occurrence-selection-required: community:CM-METRO-RING
 
 ### mse1_mx304 (junos)
 
@@ -34348,6 +34380,39 @@ Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logica
   - occurrence-selection-required: community:$INSTANCE_NAME
   - occurrence-selection-required: community:CM-INET-DEFAULT
   - occurrence-selection-required: interface-parent:source-occurrence
+  - occurrence-selection-required: group:GR-BGP-BCP
+  - occurrence-selection-required: policy-statement:PS-AS63535-IMPORT
+  - occurrence-selection-required: policy-statement:PS-EBGP-CR-EXPORT
+  - occurrence-selection-required: policy-statement:IMPORT-BGP
+  - occurrence-selection-required: policy-statement:PS-IBGP-MDR-EXPORT
+  - occurrence-selection-required: policy-statement:PS-MSE-IMPORT
+  - occurrence-selection-required: policy-statement:PS-IBGP-MSE-EXPORT
+  - occurrence-selection-required: policy-statement:IMPORT-BGP
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: policy-statement:PS-REMOTE-LOOPBACKS
+  - occurrence-selection-required: community:CM-NO-ADVERTISE
+  - occurrence-selection-required: community:CM-LOOPBACK
+  - occurrence-selection-required: community:CM-ACCESS-FABRIC
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: prefix-list:PL-AN-REGION
+  - occurrence-selection-required: community:CM-METRO-RING
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: community:CM-METRO-FABRIC
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: condition:Floating-PW-Condition
+  - occurrence-selection-required: prefix-list:PL-MSE-PRIMARY
+  - occurrence-selection-required: l2circuit-interface:$PS_INTF.0
+  - occurrence-selection-required: community:CM-ACCESS-FABRIC
+  - occurrence-selection-required: community:CM-METRO-FABRIC
+  - occurrence-selection-required: community:CM-METRO-RING
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: prefix-list:PL-AN-REGION
+  - occurrence-selection-required: prefix-list:PL-MSE
+  - occurrence-selection-required: community:CM-METRO-FABRIC
 
 ### mse2_mx304 (junos)
 
@@ -34360,6 +34425,39 @@ Family l3vpn, form pe-ce-ebgp-v6. OS mode MIXED. Attachment: family inet6 logica
   - occurrence-selection-required: community:$INSTANCE_NAME
   - occurrence-selection-required: community:CM-INET-DEFAULT
   - occurrence-selection-required: interface-parent:source-occurrence
+  - occurrence-selection-required: group:GR-BGP-BCP
+  - occurrence-selection-required: policy-statement:PS-AS63535-IMPORT
+  - occurrence-selection-required: policy-statement:PS-EBGP-CR-EXPORT
+  - occurrence-selection-required: policy-statement:IMPORT-BGP
+  - occurrence-selection-required: policy-statement:PS-IBGP-MDR-EXPORT
+  - occurrence-selection-required: policy-statement:PS-MSE-IMPORT
+  - occurrence-selection-required: policy-statement:PS-IBGP-MSE-EXPORT
+  - occurrence-selection-required: policy-statement:IMPORT-BGP
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: rib-group:RG-REMOTE-LOOPBACKS
+  - occurrence-selection-required: policy-statement:PS-REMOTE-LOOPBACKS
+  - occurrence-selection-required: community:CM-NO-ADVERTISE
+  - occurrence-selection-required: community:CM-LOOPBACK
+  - occurrence-selection-required: community:CM-ACCESS-FABRIC
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: prefix-list:PL-AN-REGION
+  - occurrence-selection-required: community:CM-METRO-RING
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: community:CM-METRO-FABRIC
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: community:CM-REGION-EDGE
+  - occurrence-selection-required: condition:Floating-PW-Condition
+  - occurrence-selection-required: prefix-list:PL-MSE-PRIMARY
+  - occurrence-selection-required: l2circuit-interface:$PS_INTF.0
+  - occurrence-selection-required: community:CM-ACCESS-FABRIC
+  - occurrence-selection-required: community:CM-METRO-FABRIC
+  - occurrence-selection-required: community:CM-METRO-RING
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: community:CM-SERVICE-EDGE
+  - occurrence-selection-required: prefix-list:PL-AN-REGION
+  - occurrence-selection-required: prefix-list:PL-MSE
+  - occurrence-selection-required: community:CM-METRO-FABRIC
 
 ---
 

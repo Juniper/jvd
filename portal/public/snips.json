@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T20:29:42.348Z",
-  "snippetSourceDigest": "a82daf7fccb994a8565cec973eee224f1f6cde70782a574fe7290e78ac06ba2c",
+  "generatedAt": "2026-12-10T23:30:49.194Z",
+  "snippetSourceDigest": "4de27216973c51d56dae5d72beebb77141f0752d28409aea5d86b36f0ae5c6b9",
   "counts": {
     "total": 2951,
     "junos": 1596,
@@ -203803,7 +203803,7 @@
           ]
         }
       ],
-      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and auto-export\n * Seen on:\n *   Junos: ma4_mx204 mse1_mx304 mse2_mx304\n *   EVO:   an3_acx7100-48l\n * Count:\n *   an3_acx7100-48l 100\n *   ma4_mx204 1000\n *   mse1_mx304 1100\n *   mse2_mx304 1100\n *   total 3300\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`, so the customer's own ASN is rewritten\n *    out of AS_PATH on the return direction.\n *  - `routing-options router-id; auto-export;` — auto-export leaks routes to\n *    the sibling VRFs on the device that share an import route target.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies.\n *    The configured names vary per service, so both are bindings: an3 uses a\n *    `PS-` prefix while ma4, mse1 and mse2 do not.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - evo/interfaces/ifl-vlan-inet6.conf\n *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *\n * Variables (example values from an3_acx7100-48l / METRO_BGPv6_L3VPN_2201):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201\n *   $IMPORT_POL       e.g. PS-METRO_BGPv6_L3VPN_2201-IMPORT\n *   $EXPORT_POL       e.g. PS-METRO_BGPv6_L3VPN_2201-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.2\n *   $AC_INTF          e.g. et-0/0/4.2201\n *   $CE_PEER_V6       e.g. 2001:0:0:0:13:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:13:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63535:2201\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
+      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and auto-export\n * Seen on:\n *   Junos: ma4_mx204 mse1_mx304 mse2_mx304\n *   EVO:   an3_acx7100-48l\n * Count:\n *   an3_acx7100-48l 100\n *   ma4_mx204 1000\n *   mse1_mx304 1100\n *   mse2_mx304 1100\n *   total 3300\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`, so the customer's own ASN is rewritten\n *    out of AS_PATH on the return direction.\n *  - `routing-options router-id; auto-export;` — auto-export leaks routes to\n *    the sibling VRFs on the device that share an import route target.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies.\n *    The configured names vary per service, so both are bindings: an3 uses a\n *    `PS-` prefix while ma4, mse1 and mse2 do not.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - evo/interfaces/ifl-vlan-inet6.conf\n *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *  - variant:mebs-bgp-overlay families=inet6-vpn\n *\n * Variables (example values from an3_acx7100-48l / METRO_BGPv6_L3VPN_2201):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201\n *   $IMPORT_POL       e.g. PS-METRO_BGPv6_L3VPN_2201-IMPORT\n *   $EXPORT_POL       e.g. PS-METRO_BGPv6_L3VPN_2201-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.2\n *   $AC_INTF          e.g. et-0/0/4.2201\n *   $CE_PEER_V6       e.g. 2001:0:0:0:13:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:13:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63535:2201\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
       "relationships": {
         "schemaVersion": 2,
         "disposition": "held-stronger-semantics",
@@ -203855,6 +203855,14 @@
         }
       ],
       "jvdServiceMapping": [],
+      "variantRequires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}",
       "bytes": 718,
       "lineCount": 28,
@@ -203868,7 +203876,7 @@
         "Route Reflector",
         "Mobile Backhaul"
       ],
-      "recordSha256": "c0c691e2ccd57b07bae580dc371625b90a051db8c09d71ee37b0774d68aab867"
+      "recordSha256": "052e6b0345e608c0433403dca6029b2bbf854254e02f99bcba1f5efd0d0e8f27"
     },
     {
       "id": "metro_ethernet_business_services/evo/routing-instances/l3vpn/ri-l3vpn-bgp-v6-vrf-policy",
@@ -203978,7 +203986,7 @@
           ]
         }
       ],
-      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and no auto-export\n * Seen on:\n *   Junos: (none)\n *   EVO:   ma3_acx7100-48l\n * Count:\n *   ma3_acx7100-48l 100\n *   total 100\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`.\n *  - `routing-options router-id;` is the only routing-options child. Without\n *    `auto-export` the VRF does not leak routes to the other local VRFs that\n *    share an import route target; reachability comes only from the policy\n *    pair.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies,\n *    whose configured names vary per service.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - evo/interfaces/ifl-vlan-inet6.conf\n *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *\n * Variables (example values from ma3_acx7100-48l / METRO_BGPv6_L3VPN_2201):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201\n *   $IMPORT_POL       e.g. METRO_BGPv6_L3VPN_2201-IMPORT\n *   $EXPORT_POL       e.g. METRO_BGPv6_L3VPN_2201-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.15\n *   $AC_INTF          e.g. et-0/0/5.2201\n *   $CE_PEER_V6       e.g. 2001:0:0:0:115:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:115:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63536:2201\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
+      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and no auto-export\n * Seen on:\n *   Junos: (none)\n *   EVO:   ma3_acx7100-48l\n * Count:\n *   ma3_acx7100-48l 100\n *   total 100\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`.\n *  - `routing-options router-id;` is the only routing-options child. Without\n *    `auto-export` the VRF does not leak routes to the other local VRFs that\n *    share an import route target; reachability comes only from the policy\n *    pair.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies,\n *    whose configured names vary per service.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - evo/interfaces/ifl-vlan-inet6.conf\n *  - evo/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *  - variant:mebs-bgp-overlay families=inet6-vpn\n *\n * Variables (example values from ma3_acx7100-48l / METRO_BGPv6_L3VPN_2201):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_2201\n *   $IMPORT_POL       e.g. METRO_BGPv6_L3VPN_2201-IMPORT\n *   $EXPORT_POL       e.g. METRO_BGPv6_L3VPN_2201-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.15\n *   $AC_INTF          e.g. et-0/0/5.2201\n *   $CE_PEER_V6       e.g. 2001:0:0:0:115:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:115:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63536:2201\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
       "relationships": {
         "schemaVersion": 2,
         "disposition": "held-stronger-semantics",
@@ -204030,6 +204038,14 @@
         }
       ],
       "jvdServiceMapping": [],
+      "variantRequires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}",
       "bytes": 693,
       "lineCount": 27,
@@ -204043,7 +204059,7 @@
         "Route Reflector",
         "Mobile Backhaul"
       ],
-      "recordSha256": "9ddaad8faccc29ff161f39c62bc0a7eac3867d360421191b739b6ece47f6e993"
+      "recordSha256": "657c155ae71d8440a63011642f444cb42dcb7b9c62f29993c4403b972fc4c13f"
     },
     {
       "id": "metro_ethernet_business_services/evo/routing-instances/l3vpn/ri-l3vpn-bgp-vrf-policy",
@@ -230100,6 +230116,11 @@
       ],
       "pairWith": [
         {
+          "raw": "junos/groups/gr-l3vpn.conf",
+          "id": "metro_ethernet_business_services/junos/groups/gr-l3vpn",
+          "note": null
+        },
+        {
           "raw": "junos/interfaces/ifl-vlan-inet6.conf",
           "id": "metro_ethernet_business_services/junos/interfaces/ifl-vlan-inet6",
           "note": null
@@ -230176,7 +230197,7 @@
           ]
         }
       ],
-      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and auto-export\n * Seen on:\n *   Junos: ma4_mx204 mse1_mx304 mse2_mx304\n *   EVO:   an3_acx7100-48l\n * Count:\n *   an3_acx7100-48l 100\n *   ma4_mx204 1000\n *   mse1_mx304 1100\n *   mse2_mx304 1100\n *   total 3300\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`, so the customer's own ASN is rewritten\n *    out of AS_PATH on the return direction.\n *  - `routing-options router-id; auto-export;` — auto-export leaks routes to\n *    the sibling VRFs on the device that share an import route target.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies.\n *    The configured names vary per service, so both are bindings: an3 uses a\n *    `PS-` prefix while ma4, mse1 and mse2 do not.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - junos/interfaces/ifl-vlan-inet6.conf\n *  - junos/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *\n * Variables (example values from ma4_mx204 / METRO_BGPv6_L3VPN_3001):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_3001\n *   $IMPORT_POL       e.g. METRO_BGPv6_L3VPN_3001-IMPORT\n *   $EXPORT_POL       e.g. METRO_BGPv6_L3VPN_3001-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.16\n *   $AC_INTF          e.g. xe-0/1/4.3001\n *   $CE_PEER_V6       e.g. 2001:0:0:0:17:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:17:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63536:43001\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
+      "sourceText": "/*\n * Topic:   IPv6 L3VPN VRF with PE-CE eBGP and auto-export\n * Seen on:\n *   Junos: ma4_mx204 mse1_mx304 mse2_mx304\n *   EVO:   an3_acx7100-48l\n * Count:\n *   an3_acx7100-48l 100\n *   ma4_mx204 1000\n *   mse1_mx304 1100\n *   mse2_mx304 1100\n *   total 3300\n *\n * Highlights:\n *  - `instance-type vrf` carrying customer IPv6 routes; PE-CE eBGP under\n *    `protocols bgp group v6Ixia` with `family inet6 { any; }`, `peer-as\n *    <CUST_ASN>` and `as-override`, so the customer's own ASN is rewritten\n *    out of AS_PATH on the return direction.\n *  - `routing-options router-id; auto-export;` — auto-export leaks routes to\n *    the sibling VRFs on the device that share an import route target.\n *  - `vrf-import / vrf-export` name the per-VRF import and export policies.\n *    The configured names vary per service, so both are bindings: an3 uses a\n *    `PS-` prefix while ma4, mse1 and mse2 do not.\n *  - `vrf-table-label` enables one MPLS label per VRF, so the egress PE does\n *    an L3 lookup on the inner header.\n *\n * Pair with:\n *  - junos/groups/gr-l3vpn.conf\n *  - junos/interfaces/ifl-vlan-inet6.conf\n *  - junos/policy-options/policy-statement/ps-import-l3vpn-internet.conf\n *  - variant:mebs-bgp-overlay families=inet6-vpn\n *\n * Variables (example values from ma4_mx204 / METRO_BGPv6_L3VPN_3001):\n *   $INSTANCE_NAME    e.g. METRO_BGPv6_L3VPN_3001\n *   $IMPORT_POL       e.g. METRO_BGPv6_L3VPN_3001-IMPORT\n *   $EXPORT_POL       e.g. METRO_BGPv6_L3VPN_3001-EXPORT\n *   $ROUTER_ID        e.g. 1.1.0.16\n *   $AC_INTF          e.g. xe-0/1/4.3001\n *   $CE_PEER_V6       e.g. 2001:0:0:0:17:3:0:2\n *   $PE_LOCAL_V6      e.g. 2001:0:0:0:17:3:0:1\n *   $ASN_CUSTOMER          e.g. 64514\n *   $RD               e.g. 63536:43001\n */\nrouting-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}\n",
       "relationships": {
         "schemaVersion": 2,
         "disposition": "held-stronger-semantics",
@@ -230228,6 +230249,14 @@
         }
       ],
       "jvdServiceMapping": [],
+      "variantRequires": [
+        {
+          "group": "mebs-bgp-overlay",
+          "families": [
+            "inet6-vpn"
+          ]
+        }
+      ],
       "body": "routing-instances {\n    $INSTANCE_NAME {\n        instance-type vrf;\n        routing-options {\n            router-id $ROUTER_ID;\n            auto-export;\n        }\n        protocols {\n            bgp {\n                group v6Ixia {\n                    family inet6 {\n                        any;\n                    }\n                    neighbor $CE_PEER_V6 {\n                        local-address $PE_LOCAL_V6;\n                        peer-as $ASN_CUSTOMER;\n                        as-override;\n                    }\n                }\n            }\n        }\n        interface $AC_INTF;\n        route-distinguisher $RD;\n        vrf-import $IMPORT_POL;\n        vrf-export $EXPORT_POL;\n        vrf-table-label;\n    }\n}",
       "bytes": 718,
       "lineCount": 28,
@@ -230241,7 +230270,7 @@
         "Route Reflector",
         "Mobile Backhaul"
       ],
-      "recordSha256": "57be81c9cd1fee7c444d8d2c8ed433a930776df9a19978528dd163875cd402af"
+      "recordSha256": "92d527938f55361ffd967091dceab59aaf6281a0ceebf323572af0d29eb410a4"
     },
     {
       "id": "metro_ethernet_business_services/junos/routing-instances/l3vpn/ri-l3vpn-bgp-vrf-policy-auto-export",
@@ -256448,5 +256477,5 @@
       ]
     }
   ],
-  "exportDigest": "9f800dd18be5027943a5c8a1a76f0970f249fb7bce315666c5972e96aab002c1"
+  "exportDigest": "4cd20437b71a31a0ebeb47310d12b85b639d22f8fe3a164420eef0d4da0d307b"
 }
