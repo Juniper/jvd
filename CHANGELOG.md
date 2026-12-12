@@ -21,7 +21,8 @@ table records three new manual tests from December 11, including ChatGPT's free 
 - **BYOAI guide, tested models**: three rows added for manual tests on 2026-12-11, all on the
   Scale-Out IPsec assistant in both design and configuration mode: Claude Sonnet 5.5 (Medium),
   ChatGPT GPT-6.2 (High) and ChatGPT's free tier. Each fetched the prompt directly and completed
-  both modes.
+  both modes. The guide's bottom-line callout and its last-updated date now reflect these
+  tests.
 - **Unchanged**: no snippet, assistant prompt or BYOAI bundle changed, and the configuration the
   Service Generator produces is the same as before.
 
@@ -51,8 +52,8 @@ Changes since the December 10 entry, excluding this changelog.
 
 | Area | Lines added | Lines removed | Net |
 | --- | ---: | ---: | ---: |
-| Portal | 5 | 3 | +2 |
-| **Total** | **5** | **3** | **+2** |
+| Portal | 8 | 7 | +1 |
+| **Total** | **8** | **7** | **+1** |
 
 </details>
 
