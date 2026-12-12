@@ -123,7 +123,7 @@ VS Code (Copilot Chat, agent mode) is the recommended client for engineers; see
 > launch message to tell the assistant to web-search for the prompt and retry (or
 > curl it) if the initial fetch is refused; confirmed working again on both.
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-11_
 
 > **Bottom line:** ChatGPT **Instant** (5.5) can’t reliably fetch the launch
 > prompt. GPT‑5.6 **Sol-High** may fail on the first attempt but succeeds on
@@ -132,9 +132,8 @@ _Last updated: 2026-12-09_
 >
 > As of **2026-08-12** the launch is **gate-aware**: if a model’s fetch tool
 > refuses the URL (a provenance safety check), it recovers via a search-first
-> fallback. **Claude Haiku 4.5** fetches the prompt directly and is the fastest,
-> most consistent option; **GPT‑5.6 Sol** works but spends ~1 minute on the
-> search recovery.
+> fallback. As of **2026-12-11**, current Claude and ChatGPT models (including
+> ChatGPT’s free tier) fetch the prompt directly on the first try; see the table.
 >
 > **On GitHub Copilot in VS Code?** See the two GitHub Copilot rows at the top of
 > the table: GPT‑5.6 Sol completed every configuration answer, while Claude Sonnet 5
