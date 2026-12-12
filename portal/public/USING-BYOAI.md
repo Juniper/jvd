@@ -123,7 +123,7 @@ VS Code (Copilot Chat, agent mode) is the recommended client for engineers; see
 > launch message to tell the assistant to web-search for the prompt and retry (or
 > curl it) if the initial fetch is refused; confirmed working again on both.
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-11_
 
 > **Bottom line:** ChatGPT **Instant** (5.5) can’t reliably fetch the launch
 > prompt. GPT‑5.6 **Sol-High** may fail on the first attempt but succeeds on
@@ -132,9 +132,8 @@ _Last updated: 2026-12-09_
 >
 > As of **2026-08-12** the launch is **gate-aware**: if a model’s fetch tool
 > refuses the URL (a provenance safety check), it recovers via a search-first
-> fallback. **Claude Haiku 4.5** fetches the prompt directly and is the fastest,
-> most consistent option; **GPT‑5.6 Sol** works but spends ~1 minute on the
-> search recovery.
+> fallback. As of **2026-12-11**, current Claude and ChatGPT models (including
+> ChatGPT’s free tier) fetch the prompt directly on the first try; see the table.
 >
 > **On GitHub Copilot in VS Code?** See the two GitHub Copilot rows at the top of
 > the table: GPT‑5.6 Sol completed every configuration answer, while Claude Sonnet 5
@@ -144,7 +143,10 @@ _Last updated: 2026-12-09_
 |----|------|--------------|:-----------:|:-----------:|:-----------:|:--------------:|-------------|-------|
 | GitHub Copilot | Enterprise | GPT‑5.6 Sol (agent mode, `/jvd-<name>`) | n/a | ✅ | ✅ | n/a | 2026-12-09 | Design and configuration mode on 18 JVD assistants via automated suite; no cut-off answers. |
 | GitHub Copilot | Enterprise | Claude Sonnet 5 (agent mode, `/jvd-<name>`) | n/a | ✅ | ⚠️ | n/a | 2026-12-09 | Design mode clean. Some configuration answers for DC MAC‑VRF/Type‑5, scale‑out firewall NAT/IPsec and NG‑MVPN were cut off before completion, on every attempt; other configurations complete. Prefer GPT‑5.6 Sol for those. |
-| Claude | Pro | Haiku 4.5 (app / web) | ✅ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: fetches the Pages URL directly, clean/instant. Config mode (SRv6 EVPN‑VPWS, MaaS L2VPN) confirmed end-to-end incl. snip-bundle fetch. **Recommended.** |
+| Claude | Pro | Sonnet 5.5 · Medium (app / web) | ✅ | ✅ | ✅ | ✅ | 2026-12-11 | Manual test on Scale-Out IPsec: prompt fetched directly on the first try; design and configuration mode both completed end-to-end. |
+| ChatGPT | Plus | GPT‑6.2 · High | ✅ | ✅ | ✅ | ✅ | 2026-12-11 | Manual test on Scale-Out IPsec: prompt fetched directly on the first try; design and configuration mode both completed end-to-end. |
+| ChatGPT | Free | Default free model | ✅ | ✅ | ✅ | ✅ | 2026-12-11 | Manual test on Scale-Out IPsec on the free tier (model not shown by ChatGPT): prompt fetched directly; design and configuration mode both completed. |
+| Claude | Pro | Haiku 4.5 (app / web) | ✅ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: fetches the Pages URL directly, clean/instant. Config mode (SRv6 EVPN‑VPWS, MaaS L2VPN) confirmed end-to-end incl. snip-bundle fetch. |
 | ChatGPT | Plus | GPT‑5.6 Sol | ⚠️ | ❓ | ✅ | ✅ | 2026-08-12 | Gate-aware launch: refuses the direct fetch, recovers via search-first (~1 min). Config mode (SRv6 EVPN‑VPWS) confirmed end-to-end. |
 | ChatGPT | Plus | GPT‑5.6 Sol Light | ✅ | ✅ | ❓ | ✅ | 2026-08-05 | Transient error on initial fetch resolved without intervention. Design mode confirmed working. |
 | ChatGPT | Plus | GPT‑5.6 Sol-High | ⚠️ | ✅ | ❓ | ✅ | 2026-08-05 | First attempt failed to pull prompt; second attempt succeeded. Design mode confirmed working. |
