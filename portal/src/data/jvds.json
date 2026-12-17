@@ -250,6 +250,19 @@
     "repoPath": "data_center/aidc/aiml_multitenancy_backend"
   },
   {
+    "id": "aiml_twinplane_multitenancy_backend",
+    "name": "AI Data Center Twin Plane and Multitenancy Backend",
+    "area": "Data Center",
+    "description": "Validated twin-plane GPU Backend fabric for NVIDIA HGX B300 servers: two independent, active/active QFX5241-64OD leaf-spine planes with an IPv6 underlay, an EVPN/VXLAN Type 5 overlay and one IP-VRF per rail.",
+    "platforms": [
+      "QFX5241-64OD"
+    ],
+    "os": [
+      "Junos EVO"
+    ],
+    "repoPath": "data_center/aidc/aiml_twinplane_multitenancy_backend"
+  },
+  {
     "id": "ewan_adv_core_edge",
     "name": "Enterprise WAN: Advanced Core/Edge",
     "area": "Enterprise WAN",
