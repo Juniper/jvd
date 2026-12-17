@@ -24,5 +24,6 @@ A typical Juniper AI cluster uses a **rail-optimized stripe architecture** on th
 | Subfolder | Fabric | JVD |
 |---|---|---|
 | [`aiml_multitenancy_backend/`](aiml_multitenancy_backend/) | Backend (GPU) | EVPN/VXLAN GPU Backend Fabric for Multitenancy (GPUaaS) |
+| [`aiml_twinplane_multitenancy_backend/`](aiml_twinplane_multitenancy_backend/) | Backend (GPU) | AI Data Center Twin Plane and Multitenancy Fabric with NVIDIA HGX B300 GPU Servers |
 
 Frontend and storage fabric JVDs will be added as separate sibling folders following the same `aiml_<topic>_<fabric>/` naming pattern.

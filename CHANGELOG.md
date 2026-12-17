@@ -4,6 +4,80 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-17
+
+Added the GPU Backend configurations of the **AI Data Center Twin Plane and Multitenancy Fabric
+with NVIDIA HGX B300 GPU Servers** JVD: two independent QFX5241-64OD planes, in hierarchical and
+`set` format.
+
+### New content
+
+- **[AI Data Center Twin Plane and Multitenancy Fabric with NVIDIA HGX B300 GPU Servers](data_center/aidc/aiml_twinplane_multitenancy_backend)**
+  (JVD-AIDCFABRIC-B300-TWINPLANE-MULTITENANCY-01-01): the GPU Backend fabric of the twin-plane AI
+  data center design. Two independent, active/active planes connect the NVIDIA HGX B300 servers.
+  Each NVIDIA ConnectX-8 SuperNIC has one 400GbE link to each plane. Each plane is a QFX5241-64OD
+  leaf-spine fabric with an IPv6 eBGP underlay and an EVPN/VXLAN Type 5 overlay, with one IP-VRF
+  per rail. There are 8 device configurations, two spines and two leaves per plane, and the README
+  links the published JVD.
+- **[AI/ML Data Center](data_center/aidc)**: the folder table lists the new JVD.
+- **Portal JVD catalog**: lists the new JVD, and its README is included in the catalog search.
+
+### Changes
+
+- **Portal**: routine patch and minor updates to the portal's build dependencies. Nothing visible
+  changes.
+
+### What this means for you
+
+- Building a twin-plane GPU Backend for NVIDIA HGX B300 servers: start from the
+  [twin-plane configurations](data_center/aidc/aiml_twinplane_multitenancy_backend). Each plane has
+  its own spines, leaves, IP-VRFs and VNIs.
+- Read the published JVD, linked from the README, for the design, sizing and validation scope.
+
+---
+
+### By the numbers
+
+Changes since the December 11 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / AI Twin Plane and Multitenancy (B300) | 17 | 0 | 0 | 0 | 1 |
+| Data Center / AI/ML Data Center folder | 0 | 0 | 0 | 1 | 1 |
+| Portal | 0 | 0 | 0 | 4 | 0 |
+| **Total** | **17** | **0** | **0** | **5** | **2** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / AI Twin Plane and Multitenancy (B300) | 28527 | 0 | +28527 |
+| Data Center / AI/ML Data Center folder | 1 | 0 | +1 |
+| Portal | 152 | 147 | +5 |
+| **Total** | **28680** | **147** | **+28533** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Device configurations, hierarchical (`configuration/conf/`) | 8 | 20999 |
+| Device configurations, `set` format (`configuration/set/`) | 8 | 7497 |
+| README | 1 | 31 |
+| **Total** | **17** | **28527** |
+
+</details>
+
+---
+
 ## 2026-12-11
 
 The BYOAI JVD Assistant section no longer marks Claude as the recommended web assistant. ChatGPT
