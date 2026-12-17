@@ -20,6 +20,7 @@ with NVIDIA HGX B300 GPU Servers** JVD: two independent QFX5241-64OD planes, in 
   per rail. There are 8 device configurations, two spines and two leaves per plane, and the README
   links the published JVD.
 - **[AI/ML Data Center](data_center/aidc)**: the folder table lists the new JVD.
+- **Portal JVD catalog**: lists the new JVD, and its README is included in the catalog search.
 
 ### Changes
 
@@ -46,8 +47,8 @@ Changes since the December 11 entry, excluding this changelog.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Data Center / AI Twin Plane and Multitenancy (B300) | 17 | 0 | 0 | 0 | 1 |
 | Data Center / AI/ML Data Center folder | 0 | 0 | 0 | 1 | 1 |
-| Portal | 0 | 0 | 0 | 2 | 0 |
-| **Total** | **17** | **0** | **0** | **3** | **2** |
+| Portal | 0 | 0 | 0 | 4 | 0 |
+| **Total** | **17** | **0** | **0** | **5** | **2** |
 
 </details>
 
@@ -58,8 +59,8 @@ Changes since the December 11 entry, excluding this changelog.
 | --- | ---: | ---: | ---: |
 | Data Center / AI Twin Plane and Multitenancy (B300) | 28527 | 0 | +28527 |
 | Data Center / AI/ML Data Center folder | 1 | 0 | +1 |
-| Portal | 138 | 146 | -8 |
-| **Total** | **28666** | **146** | **+28520** |
+| Portal | 152 | 147 | +5 |
+| **Total** | **28680** | **147** | **+28533** |
 
 </details>
 
