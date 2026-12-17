@@ -173,3 +173,11 @@ Each POD was deployed and managed with Juniper Apstra. Its exported blueprint is
 | QPOD1 | [`qpod1-blueprint.json.gz`](configuration/apstra/qpod1-blueprint.json.gz) |
 | QPOD2 | [`qpod2-blueprint.json.gz`](configuration/apstra/qpod2-blueprint.json.gz) |
 | QPOD3 | [`qpod3-blueprint.json.gz`](configuration/apstra/qpod3-blueprint.json.gz) |
+
+## Building blocks
+
+Optional additions to this design. Each folder holds only the added statements, in hierarchical and `set` form.
+
+| Building block | Adds | Applies to |
+|---|---|---|
+| [Unknown Unicast Discard](configuration/building-blocks/unknown-unicast-discard/) | Per-VLAN discard of unknown-unicast traffic in MAC-VRF `evpn-1` | ESI-LAG server leaves, QFX5120 family |
