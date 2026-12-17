@@ -6,6 +6,57 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-17
 
+Added the first building block to the **3-Stage Data Center Update**: **Unknown Unicast Discard**,
+the statements that drop unknown-unicast traffic per VLAN in MAC-VRF `evpn-1` on the ESI-LAG
+server leaves.
+
+### New content
+
+- **[Unknown Unicast Discard](data_center/adc/3stage_dc_update/configuration/building-blocks/unknown-unicast-discard)**:
+  a building block for the [3-Stage Data Center Update](data_center/adc/3stage_dc_update). It sets
+  unknown-unicast forwarding to `drop` for the 50 VLANs of MAC-VRF `evpn-1` on an ESI-LAG server
+  leaf of the QFX5120 family, in hierarchical and `set` form. It was captured on a development build
+  of Junos OS; no validated release is listed yet.
+- **[3-Stage Data Center Update](data_center/adc/3stage_dc_update)**: the README has a new Building
+  blocks section.
+
+### What this means for you
+
+- To stop flooding unknown-unicast traffic in a VLAN on a QFX5120 ESI-LAG server leaf, add the
+  [Unknown Unicast Discard](data_center/adc/3stage_dc_update/configuration/building-blocks/unknown-unicast-discard)
+  statement for that VLAN to your `evpn-1` MAC-VRF.
+- Check the release before you deploy: the building block lists no validated release yet.
+
+---
+
+### By the numbers
+
+Changes since the previous December 17 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center Update | 3 | 0 | 0 | 1 | 2 |
+| **Total** | **3** | **0** | **0** | **1** | **2** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center Update | 232 | 0 | +232 |
+| **Total** | **232** | **0** | **+232** |
+
+</details>
+
+---
+
+## 2026-12-17
+
 Added the GPU Backend configurations of the **AI Data Center Twin Plane and Multitenancy Fabric
 with NVIDIA HGX B300 GPU Servers** JVD: two independent QFX5241-64OD planes, in hierarchical and
 `set` format.
