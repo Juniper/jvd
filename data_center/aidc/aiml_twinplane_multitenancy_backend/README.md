@@ -5,6 +5,7 @@
 Validated configurations for the GPU Backend fabric of the HPE Juniper Validated Design *"AI Data Center Twin Plane and Multitenancy Fabric Architecture with NVIDIA HGX B300 GPU Servers"* (JVD-AIDCFABRIC-B300-TWINPLANE-MULTITENANCY-01-01). The GPU Backend fabric is built as two independent, active/active planes with no links between them. Each NVIDIA ConnectX-8 SuperNIC in an HPE Compute XD690 server splits its 800GbE connection into two 400GbE links, one to each plane. Each plane is a two-tier leaf-spine fabric of QFX5241-64OD switches, managed by HPE Networking Apstra Data Center Director, with an IPv6 eBGP underlay and an EVPN/VXLAN overlay that carries IPv6 Type 5 IP prefix routes. Tenants are isolated in IP-VRFs: these configurations define one IP-VRF per rail in each plane (`Plane1_Rail_0` to `Plane1_Rail_7`, and the same in plane 2), each with its own VNI. Traffic is distributed with ECMP and flowlet-based Dynamic Load Balancing (DLB), and congestion is managed with DCQCN using ECN and PFC. The configurations cover two spine and two leaf switches in each plane.
 
 * JVD landing page: <https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-aidcfabric-b300-twinplane-multitenancy-01-01/index.html>
+* Documentation: [design guide](documentation/design-guide.md) · [solution overview](documentation/solution-overview.md) · [test report brief](documentation/test-report-brief.md) · [datasheet](documentation/datasheet.md)
 
 ## Hardware
 
