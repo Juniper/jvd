@@ -6,6 +6,68 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-17
 
+Added the documentation of the **AI Data Center Twin Plane and Multitenancy Fabric with NVIDIA HGX
+B300 GPU Servers** JVD, converted to markdown from its publication on networkingdocs.hpe.com.
+
+### New content
+
+- **[Twin-plane B300 documentation](data_center/aidc/aiml_twinplane_multitenancy_backend/documentation)**:
+  the design guide in full (narrative, tables, all 41 figures and the configuration examples), the
+  solution overview, the test report brief with its NCCL and inference results tables, and a
+  one-page datasheet.
+- **[AI Data Center Twin Plane and Multitenancy Fabric with NVIDIA HGX B300 GPU Servers](data_center/aidc/aiml_twinplane_multitenancy_backend)**:
+  the README links the four documents. The configurations are unchanged.
+- **Portal catalog search**: picks up the README's new documentation links.
+
+### What this means for you
+
+- Read the twin-plane design, its tenancy models and its test results next to the configurations,
+  without leaving the repository. The publication on hpe.com remains the source of truth.
+
+---
+
+### By the numbers
+
+Changes since the previous December 17 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / AI Twin Plane and Multitenancy (B300) | 46 | 0 | 0 | 1 | 2 |
+| Portal | 0 | 0 | 0 | 1 | 0 |
+| **Total** | **46** | **0** | **0** | **2** | **2** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / AI Twin Plane and Multitenancy (B300) | 3136 | 0 | +3136 |
+| Portal | 1 | 1 | 0 |
+| **Total** | **3137** | **1** | **+3136** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Documentation (`documentation/*.md`) | 4 | 3088 |
+| Figures and their README (`documentation/images/`) | 42 | 47 |
+| README | 1 | 1 |
+| **Total** | **47** | **3136** |
+
+</details>
+
+---
+
+## 2026-12-17
+
 Added the first building block to the **3-Stage Data Center Update**: **Unknown Unicast Discard**,
 the statements that drop unknown-unicast traffic per VLAN in MAC-VRF `evpn-1` on the ESI-LAG
 server leaves.
