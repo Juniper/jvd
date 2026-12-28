@@ -17,11 +17,13 @@ current validation has the plain name; the earlier one is marked with its year.
   [3-Stage Data Center (2025, archived)](data_center/adc/3stage_dc). The Config Explorer and the
   assistant launcher show the same names. No folder moved, so existing links keep working.
 - **[3-Stage Data Center (2025, archived)](data_center/adc/3stage_dc)**: the README now says that
-  the folder holds version 2.1 of the JVD (Junos OS 23.4R2-S3, published May 2025) and links to the
-  current validation.
-- **JVD AI Assistant for 3-Stage Data Center (2025, archived)**: the assistant says at the start
-  which validation it covers and links to the design guide and configurations of the current one.
-  When something is not in the 2025 validation, it says so and points to the current one.
+  the folder holds version 2.1 of the JVD (published 2025; its configurations were captured on
+  Junos OS 22.2R3-S3) and links to the current validation. The README of the
+  [current validation](data_center/adc/3stage_dc_update) uses the new names too.
+- **JVD AI Assistant for 3-Stage Data Center (2025, archived)**: the assistant is instructed to
+  say at the start which validation it covers and to link to the design guide and configurations of
+  the current one. When something is not in the 2025 validation, it is instructed to say so and
+  point to the current one.
 
 ### What this means for you
 
@@ -40,9 +42,10 @@ Changes since the previous December 28 entry, excluding this changelog.
 
 | JVD / Area | Added | Renamed | Removed | Modified | READMEs |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Data Center / 3-Stage Data Center (2025, archived) | 0 | 0 | 0 | 3 | 1 |
-| Portal | 0 | 0 | 0 | 7 | 0 |
-| **Total** | **0** | **0** | **0** | **10** | **1** |
+| Data Center / 3-Stage Data Center (2025, archived) | 0 | 0 | 0 | 7 | 2 |
+| Data Center / 3-Stage Data Center | 0 | 0 | 0 | 1 | 1 |
+| Portal | 0 | 0 | 0 | 11 | 0 |
+| **Total** | **0** | **0** | **0** | **19** | **3** |
 
 </details>
 
@@ -51,9 +54,10 @@ Changes since the previous December 28 entry, excluding this changelog.
 
 | Area | Lines added | Lines removed | Net |
 | --- | ---: | ---: | ---: |
-| Data Center / 3-Stage Data Center (2025, archived) | 38 | 1 | +37 |
-| Portal | 273 | 225 | +48 |
-| **Total** | **311** | **226** | **+85** |
+| Data Center / 3-Stage Data Center (2025, archived) | 87 | 12 | +75 |
+| Data Center / 3-Stage Data Center | 2 | 2 | 0 |
+| Portal | 341 | 240 | +101 |
+| **Total** | **430** | **254** | **+176** |
 
 </details>
 

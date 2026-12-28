@@ -1,9 +1,9 @@
 # 3-Stage EVPN/VXLAN Data Center Design (2025, archived)
 
-> **Earlier validation.** This folder holds version 2.1 of the 3-Stage Data Center JVD (Junos OS 23.4R2-S3,
-> published May 2025). The current validation is in [3-Stage Data Center](../3stage_dc_update/), and its design
-> guide is on [HPE Networking](https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-3-stage-datacenterdesign-with-juniper-apstra/index.html).
-> The configurations, snippet library and assistant here describe the 2025 validation only.
+> **Earlier validation.** This folder holds version 2.1 of the 3-Stage Data Center JVD (published 2025; recommended
+> release Junos OS 23.4R2-S3). Its device configurations were captured on Junos OS 22.2R3-S3. The current validation
+> is in [3-Stage Data Center](../3stage_dc_update/), and its design guide is on [HPE Networking](https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-3-stage-datacenterdesign-with-juniper-apstra/index.html).
+> The configurations, snippet library and assistant here describe this earlier validation only.
 
 > Validated EVPN/VXLAN data center fabric with Edge-Routed Bridging overlay and lean spine underlay, managed by Juniper Apstra.
 

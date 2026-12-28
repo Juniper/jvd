@@ -3,7 +3,7 @@
     "id": "3stage_dc",
     "name": "3-Stage Data Center (2025, archived)",
     "area": "Data Center",
-    "description": "Earlier validation (2025, Junos OS 23.4) of the 3-stage EVPN/VXLAN ERB fabric with lean spine underlay, Apstra-managed. Superseded by 3-Stage Data Center.",
+    "description": "Earlier validation (2025), superseded by 3-Stage Data Center. EVPN/VXLAN ERB fabric with lean spine underlay, Apstra-managed.",
     "platforms": [
       "ACX7100-32C",
       "ACX7100-48L",
