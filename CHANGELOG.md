@@ -6,6 +6,57 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-28
 
+The design guide of the **3-Stage Data Center with IPv6 Underlay and Overlay** JVD is now in that
+JVD's own folder, next to its configurations.
+
+### Changes
+
+- **[3-Stage Data Center with IPv6 Underlay and Overlay](data_center/adc/3stage_dc_ipv6_update)**: the
+  [design guide](data_center/adc/3stage_dc_ipv6_update/documentation/design-guide.md) moved here from the
+  documentation of [3-Stage Data Center (2025, archived)](data_center/adc/3stage_dc), and the README
+  has a Documentation section that also links the publication. Only the guide's relative links
+  changed; its text is unchanged.
+- **JVD AI Assistant for 3-Stage Data Center (2025, archived)**: the assistant no longer lists the
+  IPv6 design guide among its documents. It is instructed to point to the IPv6 JVD instead.
+
+### What this means for you
+
+- Update any link you saved to the guide's old address in the `3stage_dc` folder.
+
+---
+
+### By the numbers
+
+Changes since the previous December 28 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center with IPv6 Underlay and Overlay | 1 | 1 | 0 | 1 | 1 |
+| Data Center / 3-Stage Data Center (2025, archived) | 0 | 0 | 0 | 6 | 2 |
+| Portal | 0 | 0 | 0 | 4 | 0 |
+| **Total** | **1** | **1** | **0** | **11** | **3** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center with IPv6 Underlay and Overlay | 15 | 5 | +10 |
+| Data Center / 3-Stage Data Center (2025, archived) | 46 | 52 | -6 |
+| Portal | 61 | 69 | -8 |
+| **Total** | **122** | **126** | **-4** |
+
+</details>
+
+---
+
+## 2026-12-28
+
 The two validations of the **3-Stage Data Center** JVD now carry names that tell them apart. The
 current validation has the plain name; the earlier one is marked with its year.
 
@@ -4654,7 +4705,7 @@ and diagram from the published documents.
 - **3-Stage EVPN/VXLAN Fabric — three full design guides** — the
   [base 3-Stage guide](data_center/adc/3stage_dc/documentation/design-guide.md), the
   [VMware NSX-T integration guide](data_center/adc/3stage_dc/documentation/design-guide-nsxt-integration.md),
-  and the [IPv6-underlay guide](data_center/adc/3stage_dc/documentation/design-guide-ipv6-underlay.md)
+  and the [IPv6-underlay guide](data_center/adc/3stage_dc_ipv6_update/documentation/design-guide.md)
   are all restored with their complete walkthroughs, validation results, and tables.
 
 #### Security

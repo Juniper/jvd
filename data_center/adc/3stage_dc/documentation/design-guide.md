@@ -1934,6 +1934,6 @@ are specified in this JVD.
 ## Sources
 
 - Published document: [3-Stage EVPN/VXLAN Fabric with Juniper Apstra JVD](https://www.juniper.net/documentation/us/en/software/jvd/3stage-evpn-vxlan-apstra/index.html)
-- Related: [NSX-T integration](design-guide-nsxt-integration.md) · [IPv6 underlay](design-guide-ipv6-underlay.md)
+- Related: [NSX-T integration](design-guide-nsxt-integration.md) · [IPv6 underlay](../../3stage_dc_ipv6_update/documentation/design-guide.md)
 - Companion docs: [`solution-overview.md`](solution-overview.md), [`test-report-brief.md`](test-report-brief.md), [`datasheet.md`](datasheet.md)
 - Configs: [`../configuration/conf/`](../configuration/conf/)

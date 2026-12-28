@@ -19,9 +19,9 @@ Referenced from [design-guide.md](../design-guide.md).
 
 Referenced from [design-guide-nsxt-integration.md](../design-guide-nsxt-integration.md).
 
-## IPv6 underlay variant
+## IPv6 underlay
 
-No figures are mirrored for the IPv6 underlay variant — its source is a pre-publication Word document. Add topology figures here once the IPv6 underlay JVD (`JVD-DCFABRIC-3STAGE-IPV6-01-01`) is published as a PDF on juniper.net.
+The IPv6 underlay design is a separate JVD. Its [design guide](../../../3stage_dc_ipv6_update/documentation/design-guide.md) has its own copy of the reference architecture figure.
 
 ## Regenerating
 

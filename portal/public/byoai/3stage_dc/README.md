@@ -19,8 +19,7 @@ Two modes:
 - **Design mode** — explore the architecture, grounded in the JVD documentation
   corpus ([`../../../documentation/`](../../../documentation/)): datasheet,
   design guide, solution overview, and test report brief, plus the **NSX-T
-  integration** and **IPv6 underlay** variant guides. Answers are cited to the
-  docs.
+  integration** guide. Answers are cited to the docs.
 
 ## Quick start
 
@@ -65,7 +64,7 @@ architecture questions, grounded and cited:
 - [`../../../documentation/design-guide.md`](../../../documentation/design-guide.md)
 - [`../../../documentation/solution-overview.md`](../../../documentation/solution-overview.md)
 - [`../../../documentation/test-report-brief.md`](../../../documentation/test-report-brief.md)
-- Variants: [`design-guide-nsxt-integration.md`](../../../documentation/design-guide-nsxt-integration.md) · [`design-guide-ipv6-underlay.md`](../../../documentation/design-guide-ipv6-underlay.md)
+- NSX-T integration: [`design-guide-nsxt-integration.md`](../../../documentation/design-guide-nsxt-integration.md)
 
 The snip bundle is not required for Design mode.
 
