@@ -4,6 +4,48 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ---
 
+## 2026-12-28
+
+Maintenance of the portal's build dependencies. Nothing visible on the site changes.
+
+### Changes
+
+- **Portal**: three packages used only by the portal's build and lint tooling (`cross-spawn`,
+  `minimatch` and `semver`) are raised to patched versions, and the other build dependencies
+  receive routine patch and minor updates. Nothing visible changes.
+- **Portal dependency audit**: the weekly audit of the portal's locked dependencies now also runs
+  on pull requests that change them.
+
+---
+
+### By the numbers
+
+Changes since the December 17 entries, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Portal | 0 | 0 | 0 | 2 | 0 |
+| Portal dependency audit workflow (`.github/`) | 0 | 0 | 0 | 1 | 0 |
+| **Total** | **0** | **0** | **0** | **3** | **0** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Portal | 213 | 145 | +68 |
+| Portal dependency audit workflow (`.github/`) | 5 | 0 | +5 |
+| **Total** | **218** | **145** | **+73** |
+
+</details>
+
+---
+
 ## 2026-12-17
 
 Added the documentation of the **AI Data Center Twin Plane and Multitenancy Fabric with NVIDIA HGX

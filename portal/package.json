@@ -82,7 +82,9 @@
     "vite": "^7.3.8"
   },
   "overrides": {
-    "minimatch": "^11.0.1",
+    "cross-spawn": "^7.1.0",
+    "minimatch": "^11.0.7",
+    "semver": "^7.8.6",
     "source-map-js": "^1.2.2"
   }
 }
