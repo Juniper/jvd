@@ -1727,7 +1727,7 @@ The Internet Engineering Task Force (IETF) open standard document RFC 9135, Inte
 
    Leaf1 does not host 500 as shown in the following output.
 
-```
+````
     {master:0}
     root@dc1-single-001-leaf1> show ethernet-switching mac-ip-table instance evpn-1 vlan-name vn500
 
@@ -1757,9 +1757,9 @@ The Internet Engineering Task Force (IETF) open standard document RFC 9135, Inte
     </pre>
 2.  On receipt of the packet on leaf1, leaf1 first performs IP lookup (10.1.0.1/23) in route table red.inet.0 and determines that the packet is to be routed using L3VNI ‘red’. Here the route prefix is shown.
     <div class="codeblock">
-```
+````
 
-```
+````
 {master:0}
 root@dc1-single-001-leaf1> show route table red.inet.0 10.1.0.1
 
@@ -1803,7 +1803,7 @@ Restart Complete
                     to 10.0.1.30 via et-0/0/48.0
                     >  to 10.0.1.62 via et-0/0/49.0
 ```
-```
+````
 
 ```
 3.  The packet is routed towards leaf2 using the L3VNI. The packet is encapsulated with VXLAN headers with L3VNI (20001).
@@ -2529,3 +2529,5 @@ set apply-groups PROTECT_RE_CONFIGLET
 ## Validated Platforms and Software
 
 Review all network devices and Junos/ Junos Evo OS versions validated for compatibility with the JVD solution.
+
+The table on the [published page](https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-3-stage-datacenterdesign-with-juniper-apstra/validated-platforms.html) is generated when the page loads and is not reproduced here; see Table 2 above and the [test report brief](test-report-brief.md) for the releases under test.

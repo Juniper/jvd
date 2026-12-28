@@ -45,8 +45,8 @@ Changes since the previous December 28 entry, excluding this changelog.
 
 | Area | Lines added | Lines removed | Net |
 | --- | ---: | ---: | ---: |
-| Data Center / 3-Stage Data Center | 3156 | 0 | +3156 |
-| **Total** | **3156** | **0** | **+3156** |
+| Data Center / 3-Stage Data Center | 3158 | 0 | +3158 |
+| **Total** | **3158** | **0** | **+3158** |
 
 </details>
 
@@ -55,10 +55,10 @@ Changes since the previous December 28 entry, excluding this changelog.
 
 | Content | Files | Lines added |
 | --- | ---: | ---: |
-| Documentation (`documentation/*.md`) | 4 | 3068 |
+| Documentation (`documentation/*.md`) | 4 | 3070 |
 | Figures and their README (`documentation/images/`) | 72 | 77 |
 | README | 1 | 11 |
-| **Total** | **77** | **3156** |
+| **Total** | **77** | **3158** |
 
 </details>
 

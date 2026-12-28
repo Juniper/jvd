@@ -17,7 +17,7 @@ This is the most common Juniper data center fabric architecture. It is built on 
 
 ## Documentation
 
-In-repo design corpus — faithful markdown conversions of the published JVD documents:
+In-repo design corpus: the design guide, solution overview and test report brief are faithful markdown conversions of the published documents; the datasheet is a one-page summary drawn from them.
 
 | Doc | Contents |
 |---|---|

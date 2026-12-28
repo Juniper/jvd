@@ -12,11 +12,11 @@ A prescriptive **3-stage (spine / leaf) EVPN-VXLAN data center fabric** with an 
 | **JVD** | 3-Stage EVPN-VXLAN Fabric with HPE Networking Apstra Data Center Director |
 | **Track** | Data Center (ADC) |
 | **Architecture** | 3-stage Clos, ERB (distributed VXLAN routing with EVPN), lean spines; with or without an access switch layer |
-| **Transport** | IPv4 eBGP underlay on `/31` fabric links; multihop eBGP EVPN overlay between loopbacks; VXLAN data plane |
+| **Transport** | IPv4 eBGP underlay on `/31` fabric links; the tested fabrics also carry IPv6 link addresses and IPv6 underlay sessions; multihop eBGP EVPN overlay, which peers over IPv4 loopbacks; VXLAN data plane |
 | **Services** | Layer 2 MAC-VRF instances (EVPN Type 2), several per leaf · Layer 3 VRFs (EVPN Type 5) · Type 2 and Type 5 route coexistence |
 | **Orchestration** | HPE Networking Apstra Data Center Director 6.2 (blueprints, configlets, telemetry, Intent-Based Analytics) |
 | **Validation** | Blueprint deployment, device upgrade, incremental provisioning, telemetry and analytics, scale, failure scenarios, end-to-end traffic |
-| **Validated software** | Junos OS **25.2R2** (QFX), Junos OS Evolved **25.2X100-D30** (QFX), Junos OS Evolved **25.4R1** (PTX, ACX), Junos OS **23.4R2-S8** (EX), Apstra **6.2**. See hpe.com for the current matrix. |
+| **Validated software** | QFX: Junos OS **25.2R2** (design guide; devices under test ran 25.2R2-S2) and Junos OS Evolved **25.2X100-D30**. PTX, ACX: Junos OS Evolved **25.4R1**. EX: Junos OS **23.4R2-S8**. Apstra **6.2**. See Table 2 of the [design guide](design-guide.md#table-2-hpe-juniper-networking-software-and-version) and the [test report brief](test-report-brief.md). |
 
 ## Device roles
 
@@ -33,11 +33,11 @@ Devices as listed in Table 1 of the design guide. Software from its Table 2.
 
 | Role | Devices | Software |
 |------|---------|----------|
-| Spine | QFX5120-32C · QFX5200-32C · QFX5210-64C | Junos OS 25.2R2 |
+| Spine | QFX5120-32C · QFX5200-32C · QFX5210-64C | Junos OS 25.2R2 (design guide; devices under test ran 25.2R2-S2) |
 | Spine | QFX5130-32CD / QFX5130E-32CD · QFX5130-48C / 48CM · QFX5140-24CD · QFX5220-32CD · QFX5230-64CD · QFX5240-64OD / 64QD · QFX5700 / 5700E | Junos OS Evolved 25.2X100-D30 |
-| Server leaf | QFX5110-48S · QFX5120-48Y / 48YM | Junos OS 25.2R2 |
+| Server leaf | QFX5110-48S · QFX5120-48Y / 48YM | Junos OS 25.2R2 (design guide; devices under test ran 25.2R2-S2) |
 | Server leaf | QFX5130-32CD / QFX5130E-32CD · QFX5130-48C / 48CM · QFX5140-24CD · QFX5700 / 5700E | Junos OS Evolved 25.2X100-D30 |
-| Border leaf | QFX5120-48Y / 48YM · QFX5120-32C | Junos OS 25.2R2 |
+| Border leaf | QFX5120-48Y / 48YM · QFX5120-32C | Junos OS 25.2R2 (design guide; devices under test ran 25.2R2-S2) |
 | Border leaf | QFX5130-32CD / QFX5130E-32CD · QFX5130-48C / 48CM · QFX5140-24CD · QFX5700 / 5700E | Junos OS Evolved 25.2X100-D30 |
 | Border leaf | ACX7100-48L · ACX7100-32C · PTX10001-36MR | Junos OS Evolved 25.4R1 |
 | Access switch | EX4400 · EX4100 | Junos OS 23.4R2-S8 |
@@ -46,8 +46,8 @@ The [test report brief](test-report-brief.md#platforms-controllers-and-roles) li
 
 ## Protocols & functions
 
-- **Underlay:** eBGP between leaves and spines on IPv4 `/31` links; BFD (1000 ms, multiplier 3); ECMP with fast reroute.
-- **Overlay:** multihop eBGP EVPN between loopbacks, BFD (3000 ms, multiplier 3); VXLAN; EVPN Type 2 and Type 5 routes.
+- **Underlay:** eBGP between leaves and spines on IPv4 `/31` links; the tested fabrics also carry IPv6 link addresses (`/127`) and IPv6 underlay sessions; BFD (1000 ms, multiplier 3); ECMP with fast reroute.
+- **Overlay:** multihop eBGP EVPN over IPv4 loopbacks, BFD (3000 ms, multiplier 3); VXLAN; EVPN Type 2 and Type 5 routes.
 - **Layer 2:** MAC-VRF instances (switching zones in Apstra), VLAN-aware, one VNI per VLAN; VLAN translation for overlapping VLANs.
 - **Layer 3:** anycast IRB gateways, 9000-byte MTU; symmetric IRB for Type 2 routes; inter-VRF routing through an external router with route policies.
 - **Access:** ESI-LAG all-active multihoming with LACP; single-homed access links; IPv4 and IPv6 hosts.
@@ -63,11 +63,11 @@ The [test report brief](test-report-brief.md#platforms-controllers-and-roles) li
 | **Layer 3 tenant routing** | Routing within a tenant, with a distributed gateway | VRF with anycast IRB, symmetric IRB, EVPN Type 5 |
 | **External and inter-VRF routing** | Exit to external networks and controlled routing between tenants | eBGP from each VRF on the border leaves to an external router |
 
-Out of scope of this design, according to the design guide: data center interconnect and the IPv6 underlay and overlay, which have their own validated designs, and connectivity towards NSX-managed hosts.
+Out of scope of this design, according to the design guide: data center interconnect and the IPv6 underlay and overlay, which have their own validated designs, and connectivity towards NSX-managed hosts. The test report brief nevertheless exercises over-the-top DCI between the three test fabrics.
 
 ## Scale under test
 
-From the [test report brief](test-report-brief.md#scale). These are the multidimensional values of the test, not device maximums.
+Values from the [Scale table of the test report brief](test-report-brief.md#scale).
 
 | Item | Value |
 |---|---:|
