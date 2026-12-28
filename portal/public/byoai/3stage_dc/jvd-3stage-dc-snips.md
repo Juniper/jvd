@@ -3042,7 +3042,10 @@ Bullets covering:
 If the request cannot be fulfilled from the snip library, do not apologise. Say exactly:
 
 ```
-I cannot generate this from the snip library because <one reason>.
+I cannot generate this from the 2025 validation's snip library because <one reason>.
+A newer validation is published and may differ; I have not read it:
+https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-3-stage-datacenterdesign-with-juniper-apstra/index.html
+https://github.com/Juniper/jvd/tree/main/data_center/adc/3stage_dc_update
 ```
 
 …and stop.

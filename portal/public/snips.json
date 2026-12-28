@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T23:30:49.194Z",
+  "generatedAt": "2026-12-28T22:28:40.187Z",
   "snippetSourceDigest": "4de27216973c51d56dae5d72beebb77141f0752d28409aea5d86b36f0ae5c6b9",
   "counts": {
     "total": 2951,
@@ -74,7 +74,7 @@
   "jvds": [
     {
       "id": "3stage_dc",
-      "label": "3-Stage Data Center",
+      "label": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "repoPath": "data_center/adc/3stage_dc",
       "counts": {
@@ -286,7 +286,7 @@
     {
       "id": "3stage_dc/evo/bootstrap/chassis-port-config",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -355,12 +355,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "b8c989afbc18f19cff2f46141fa3f71aa406a8e95cf4d6eba28a6666d5cda4ed"
+      "recordSha256": "e7a638d0236db8396c2b8d7d731496f27b5d3189a46e64c87bc9a7d59a071f61"
     },
     {
       "id": "3stage_dc/evo/bootstrap/grpc-certificate",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -411,12 +411,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "242fdc13c9644262c8d07db476656f067e92db67229a64be4f8d2bd7e5f1a306"
+      "recordSha256": "16bd42be61ec021ccee9fd33c34d72e5ee8188ccda835930864bd244a199f207"
     },
     {
       "id": "3stage_dc/evo/interfaces/external-vlan-tagged",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -493,12 +493,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "c3711f6a1a8b155b5728f7fbd898c320a999fd4f4b56ce0f0b0ae52017dfb343"
+      "recordSha256": "9a8ac28d04db08b128d5887ad51c317971389242617a1246524103e5d10f1da4"
     },
     {
       "id": "3stage_dc/evo/interfaces/fabric-uplink",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -567,12 +567,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "697a2307e6760381185591bbab2b316c1a81fe9ed47482f56b4f5784d4e66730"
+      "recordSha256": "cf6f38590fc452c9a4999f8b99bcbf4c3eb001e7212e6f9f4a2ad29641820eb8"
     },
     {
       "id": "3stage_dc/evo/interfaces/irb-gateway",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -642,12 +642,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "8f877addac5e116d4cea3780ec8f0424554ea6d3c420e2bebe0e4d5d66958fa6"
+      "recordSha256": "68da4e4e9168cc3698b9a95103a080e4d1dd5a11404e08f0c4e7eaa58eb71733"
     },
     {
       "id": "3stage_dc/evo/interfaces/loopback-multi-unit",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -717,12 +717,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "dae835d0c00945ad0d5c4b156649e9315d363f0c071c8bac083bfdc009d05755"
+      "recordSha256": "cb02632bccaf3d30237b2202f2be749d314fdbf33cb58004df6aefe351661f2c"
     },
     {
       "id": "3stage_dc/evo/oam/ipv6-router-advertisement",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -774,12 +774,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "0deae6393a28c68048619c0e23730721bb5dd5737c8cd4be1778e52ba333f5a1"
+      "recordSha256": "d3e0cff48807ec699850ba6bfb19fd0700a61a39c9880b04fd0a12c9b3b5d556"
     },
     {
       "id": "3stage_dc/evo/oam/l2-learning-telemetry",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -820,12 +820,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "098c52af4ec553d06f384d28de799f0bad6ba84cf9404eca7519e144b3a2e3a8"
+      "recordSha256": "6f6afd94c8cebd0d3d1d5ca47db868deab5527104deee44d84f1ed40040219b2"
     },
     {
       "id": "3stage_dc/evo/oam/lldp-discovery",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -866,12 +866,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "dd300d3000591635d5994ca15c84f0b329ebbe7e9b071b405b1f0b86b06f63e5"
+      "recordSha256": "9f9040a04eba40ac158da3c204a21942aa156186c81f0a74bb21cb7ff9e0b651"
     },
     {
       "id": "3stage_dc/evo/oam/rstp-bridge",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -916,12 +916,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "3ff680b5f3d60e22b1ccaff84ae16794a0e7a7105fa6fc0494d443deafdd5402"
+      "recordSha256": "d348902f03a1fd7ab268e4ecf14b3befe597886590faabcb137b3c1fc627c79c"
     },
     {
       "id": "3stage_dc/evo/oam/sflow-telemetry",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -979,12 +979,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "e08956f25d8e1076c187a5b5ddedd4ac12c6de5d23c858a219488f8499458aa0"
+      "recordSha256": "02325aea79b79aec7275a0adc8b8b8ca6bfd8782d6f2ea2dd41e64dbbb6c8e6a"
     },
     {
       "id": "3stage_dc/evo/policy/bgp-aos-export-policy",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1046,12 +1046,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "89e5afd470b83518ac622a4f8fc13172c8c17ee4096344d905172b05a2a64940"
+      "recordSha256": "9e9b8227b68d074ea37e2a5ae3f74e7d24c73e64117c2c59e16e8894b5589ff1"
     },
     {
       "id": "3stage_dc/evo/policy/community-definitions",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1147,12 +1147,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "f47de3441af685dbe22423e8e401afabd71ddf18f7e21dd76023f449ea91af9c"
+      "recordSha256": "11ead4705cf650f0116d6570d8e5fc697adfa5db7e6f3ab3c67ea84e30b8d3f7"
     },
     {
       "id": "3stage_dc/evo/policy/external-route-export",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1213,12 +1213,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "795e16afcda093a3118118518770c8a6bfacedc15af0dc9329ee3848fabc83a2"
+      "recordSha256": "7ec35cfd8808487e19f0a9a505b97c09c093987efd38fc7cf1eb2c83338fcb80"
     },
     {
       "id": "3stage_dc/evo/policy/external-route-import",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1287,12 +1287,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "1567608b051e77b5ae51ac995193cd1d06708b05fa0e9a6063c00d20cdb987c1"
+      "recordSha256": "a87934e034f8ec7077349ff64d6951a5c5adb3a4cbbfa4436d8fb9acef8099a8"
     },
     {
       "id": "3stage_dc/evo/policy/leaf-to-spine-evpn-filter",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1342,12 +1342,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "f951e512a8580001cb3b606d45164fca766102a7a41bc37ba25de9f458971e33"
+      "recordSha256": "05b98a3d444e835a98cc394057fef9f8836e484f1ae4ff1383d6a99e3e1fda37"
     },
     {
       "id": "3stage_dc/evo/policy/leaf-to-spine-fabric-filter",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1397,12 +1397,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "a1dd826d8e1f76b331da3162e49ab207989b4081108cf8706fdcbbe4b2472481"
+      "recordSha256": "8bc28fe21126cd65119fb11636e4446609363d4dbe09985e5c6c4aabb80e5711"
     },
     {
       "id": "3stage_dc/evo/policy/per-packet-load-balance",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1450,12 +1450,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "4cb6385973d67e12a2a3fa2c058dc2c59ef4fdfc2d75fc1a643774efed7915cc"
+      "recordSha256": "83ff9538de015ffc48fe3c03b85d059c4db8a405b6bcc63bccac82042b87288b"
     },
     {
       "id": "3stage_dc/evo/policy/pod-network-export",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1520,12 +1520,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "53366393712b03aab2165ad34589ea72deb404cb9b4154cfa610af981f005846"
+      "recordSha256": "be508ead431e496fb8e19e9749e2130fe5e03246ed9ca521bba1b10375325919"
     },
     {
       "id": "3stage_dc/evo/policy/route-filter-lists",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1585,12 +1585,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "e419eb88d51ab60bd2ec289b2bb94dfa33e5f03fd038dc19ac90ecdf70f017aa"
+      "recordSha256": "dc337f7b08d8118e1f7639f2a55ab79daed19ee0269f8a884e25a4b72977c251"
     },
     {
       "id": "3stage_dc/evo/services/vrf-evpn-ip-prefix",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1725,12 +1725,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "f7246a40cb9bc2278cfe990eed4fcb06723b32a4ba976ec6436fc7c22c8aba59"
+      "recordSha256": "b1ef9f254991773bcc51228874603544fb019ebfebaf5ba74dd50468efcc9e12"
     },
     {
       "id": "3stage_dc/evo/transport/bgp-evpn-overlay",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1813,12 +1813,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "0293e7fb7ea68d3ec709935357913af59047e452958d479baec6d02af4934ace"
+      "recordSha256": "4c5f8e37c98eab631d3b1014652c973bef84d5aa3d515420643b323eafd589d4"
     },
     {
       "id": "3stage_dc/evo/transport/bgp-underlay-fabric",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1911,12 +1911,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "daf833ae159c7e1f08035094cf8168196a6524ce8bd7d49526712a9771b7a969"
+      "recordSha256": "c32fa331c5c8b4788f0cfec3dcaaf2795bdef25b70c100fc6b71b433d44bafc3"
     },
     {
       "id": "3stage_dc/evo/transport/forwarding-table-ecmp",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos EVO",
       "osKey": "evo",
@@ -1973,12 +1973,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "bc464aad41b25b9769a1910bdbf5a52e4ee05eeb34248b8b049a4b8cdfbdbe50"
+      "recordSha256": "5283f52e34ebd33bd93de84623f41a65c63c4d9f6a809804cddaeaa341031809"
     },
     {
       "id": "3stage_dc/junos/bootstrap/chassis-port-config",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2046,12 +2046,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "a839bf236bb940832e20bb250ce5a1e23d44a27be711b23b32f8de73491a7a14"
+      "recordSha256": "69bccb12c15f767f38eb2fb8e3d82d8a98463020320592a16d9edc694b29351e"
     },
     {
       "id": "3stage_dc/junos/bootstrap/grpc-certificate",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2103,12 +2103,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "21e1e12b0f3bf088314540ff421397b4554af72eddf91c478871024f137f4417"
+      "recordSha256": "75fbaef160a2a4978c37993e48dccae88a1444c914f2d5339a579545fa567586"
     },
     {
       "id": "3stage_dc/junos/interfaces/external-vlan-tagged",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2167,12 +2167,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "fc23a2f2d08857ab17c934738ba46ff406a2cb95217319a74f51053a72e4c975"
+      "recordSha256": "143270a5cf222affe6e365c12db1670c5881c74e89a041aba30426e13edc7376"
     },
     {
       "id": "3stage_dc/junos/interfaces/fabric-uplink",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2242,12 +2242,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "3c606888ac649360522991891354bf4dcc6b6066abf1c42d3950b672db92e7bd"
+      "recordSha256": "1fc7003899777fd40b1291051d46880460eb34e3db080b9a0958280645136e27"
     },
     {
       "id": "3stage_dc/junos/interfaces/irb-gateway",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2333,12 +2333,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "7b8e126fc5eeb6d747dcf677a19446ed056f2d0f4a11fad5cf662a73131868fd"
+      "recordSha256": "8c30f250aae3f141ba2202a2a94b6ca0d4951f52c81208567bf1418bbb1a83e7"
     },
     {
       "id": "3stage_dc/junos/interfaces/lag-esi-access",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2425,12 +2425,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "7384dc96aa50ecf6d201ce6761541037b1c6f20140387edcff409c1429662248"
+      "recordSha256": "f21d8908d1cff5e8c4da1319ce96ebfdcaec9e90c3ba03112072c1b04f9838c6"
     },
     {
       "id": "3stage_dc/junos/interfaces/loopback-multi-unit",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2501,12 +2501,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "2133064e7cfa3b915f5803124c0f7015932e377631ecace5542470e8f9f5f5e2"
+      "recordSha256": "3ebe040666971936125f73e1d522565bea542ad8bb88ccc4bc00ba183d4ab921"
     },
     {
       "id": "3stage_dc/junos/interfaces/trunk-access-port",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2570,12 +2570,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "a741684c917c7e44d1df16822742e7d5bf48631b3380d3062f97ffb5fce29495"
+      "recordSha256": "d689db8f6a3ba8e6d9d8f9509288c8a084380d940d1ea49b078c80ca31d6cbf1"
     },
     {
       "id": "3stage_dc/junos/interfaces/vlan-vxlan-domain",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2659,12 +2659,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "cb90896b278e6ed4059a7cf8e9c3192b07a8cdb4a2bc10536019770bb469a1bc"
+      "recordSha256": "71aca1830302cf5ba189f7743c3b5ebe49cbe8ce33bcba3c9a50e229bbe8d0ec"
     },
     {
       "id": "3stage_dc/junos/oam/ipv6-router-advertisement",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2722,12 +2722,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "9264c040b86d2da5d4936f298cf06744929303fe4d3ae2b789dbd20a7f526037"
+      "recordSha256": "9f9c669f8860fe2e1afabd662be6cbd8e2b2245b6700de02db4618723c41e02d"
     },
     {
       "id": "3stage_dc/junos/oam/l2-learning-telemetry",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2768,12 +2768,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "5e49e9bdf2a6a3d8eeae8e3abf8c99ea43d8aad5ef9bed7ddce08d5c23aee917"
+      "recordSha256": "9af54b27cb9ba41a2c4dcd7ab20f3ba64be11beaa61765019aa1eebf7e21e57b"
     },
     {
       "id": "3stage_dc/junos/oam/lldp-discovery",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2815,12 +2815,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "143654b61c8df98bdc5f3b7c7e414bcb754ace291e58fd9395fe1bcdf9e9e4e4"
+      "recordSha256": "f2492e6e8ed6fe8a378dad3b7d58f2ab5fd17154f1dc233f2143d2a35457cdec"
     },
     {
       "id": "3stage_dc/junos/oam/rstp-bridge",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2866,12 +2866,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "8dbfcea8cbbc92f75f55d8c40cea15a18d0e4eaa13f87770671764d83c09ed2a"
+      "recordSha256": "70df6731d8d73b5d5c3866273b345baf3bee0d95f336c482d4a0c7bf71c28df1"
     },
     {
       "id": "3stage_dc/junos/oam/sflow-telemetry",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -2931,12 +2931,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "06a024a9337c8784f0ea8b2dc84d1c9211a0e0a1b43510ed041a2ca451d3203e"
+      "recordSha256": "d5e8305238e55bfb8847c19a80cd97ed882e469b7f559c05e5ab87b0a35e2ad0"
     },
     {
       "id": "3stage_dc/junos/policy/bgp-aos-export-policy",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3000,12 +3000,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "2ed67bb5eec815c9529244c4718e43d6b2061f6bd233e7ed0669e506007c49fa"
+      "recordSha256": "5936ea94a0491d30ade7c64f66050d59580ea701b8a5a151abdff41b81dc3e8e"
     },
     {
       "id": "3stage_dc/junos/policy/community-definitions",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3103,12 +3103,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "0406bb2145009039635eee6fb4449e75cb9dd6968f46afb3e95be2782418940b"
+      "recordSha256": "3a17b6b7dc43170df57858c4d443c1bf7f2fb82872a28ec3169aadc86e3c4c6b"
     },
     {
       "id": "3stage_dc/junos/policy/external-route-export",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3171,12 +3171,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "da0862f91741f16094f65f2d4cfbf5833206636b52d75aebe6557ed333057614"
+      "recordSha256": "d0e46f9b2b6f895c9c5cdfa07a284b7e0f45f4e038e89b95a2e8ef9c8c4f49c3"
     },
     {
       "id": "3stage_dc/junos/policy/external-route-import",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3247,12 +3247,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "92f1597bc839aa239457349f59f8046b6f3d1d4b336eaed76b89992fd535fbc6"
+      "recordSha256": "d4c5f70d8d6ab5ca17fd20b83cfe21bdb6a142ddb8c9b00caf5af471a49806eb"
     },
     {
       "id": "3stage_dc/junos/policy/leaf-to-spine-evpn-filter",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3303,12 +3303,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "5069007519eb8f8e6d26041410de77807b35832610000a26656d51c831d5428b"
+      "recordSha256": "c3f2c25440298300a9d76c2fbb743172d2a41757f21f2c40de0d20fafe104f53"
     },
     {
       "id": "3stage_dc/junos/policy/leaf-to-spine-fabric-filter",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3359,12 +3359,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "cf3018dd45f555ec7340cf9481ea741c04b4f3975df8953eddfc03f3d4cc642c"
+      "recordSha256": "152a3683bbe647fe229ad5906c77f5ae653d29dc51d3cfd52a5b1931399efa6f"
     },
     {
       "id": "3stage_dc/junos/policy/per-packet-load-balance",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3412,12 +3412,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "8494b12056fac7f78a6735edcada422186ff998032cdbfb8a980eff85c091c86"
+      "recordSha256": "08922c2b8d85c5c9cf0770f1831b0711f61c5c50b281ad2ae39985b35cb016fd"
     },
     {
       "id": "3stage_dc/junos/policy/pod-network-export",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3485,12 +3485,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "ad7f727d64dd11750eecfd26bb5bf898df21585169abe26cf31be67f8eeeb4ab"
+      "recordSha256": "755169d7835fd9326aadc8bdd69ac6008ccb8b57c5dfc90e731bc79bb7f1d44f"
     },
     {
       "id": "3stage_dc/junos/policy/route-filter-lists",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3553,12 +3553,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "f3af563cd5ae8fc5771440353df29c52d1474adabf2d26c25eadf923274215c7"
+      "recordSha256": "01487b2da2e98d48cdb1a1e42805ab5f5cb2d9f3c331ad9a45ea104e8d1add6e"
     },
     {
       "id": "3stage_dc/junos/services/mac-vrf-evpn-vxlan",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3677,12 +3677,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "be80d50a1d348adf5938ce3e206e9b4bfefb095f0f18133719216355f51f58db"
+      "recordSha256": "9badc953d7ba27111ee2f08b717b88d2864909aaee104c298b71045171bc93cc"
     },
     {
       "id": "3stage_dc/junos/services/vrf-evpn-ip-prefix",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3820,12 +3820,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "3d5473a172b88cd450e3c8829c275615ced09a40b97601b51cf686320e5effcb"
+      "recordSha256": "da07388987c215e63bbcea5533248afd8a05da6d8c6739e2fb31f8b35aa41895"
     },
     {
       "id": "3stage_dc/junos/transport/bgp-evpn-overlay",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -3909,12 +3909,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "d004a2c8da8438b35106d26eb8c956d6fa1271ced271c547a893ccdc32015e3c"
+      "recordSha256": "34567f68f7cc4d1a2a2de353b992171327c69ff95e4cb9633c63791da391a303"
     },
     {
       "id": "3stage_dc/junos/transport/bgp-underlay-fabric",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -4008,12 +4008,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "e07c592b79ff63e33a1870caddc0f72a2d1dec721559d559ac368d3c21e8d6f4"
+      "recordSha256": "d2d8f99e2f920582d78575aa10199530260b2ae75d0040c7147a44bfe3d18b92"
     },
     {
       "id": "3stage_dc/junos/transport/evpn-vxlan-shared-tunnels",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -4077,12 +4077,12 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "aac1f0338cd789510b912e3e2ee31a26195f51fad997026b68602107abf329d1"
+      "recordSha256": "6a1057e77b2574d32a8ba25fa4e801a6607049bd233217733caeeba29737eb07"
     },
     {
       "id": "3stage_dc/junos/transport/forwarding-table-ecmp",
       "jvd": "3stage_dc",
-      "jvdLabel": "3-Stage Data Center",
+      "jvdLabel": "3-Stage Data Center (2025, archived)",
       "area": "Data Center",
       "os": "Junos",
       "osKey": "junos",
@@ -4146,7 +4146,7 @@
         "Data Center Fabric",
         "Apstra-Managed Fabric"
       ],
-      "recordSha256": "ad36d5421385778942fc7f80f2e1d6710a505d3b9f1c14aa83bc234b440dbebd"
+      "recordSha256": "f922e22521a12ffc8f9a89c8834a64656af81121968ab527780677cf7ad5f78a"
     },
     {
       "id": "5stage_evpn_vxlan/evo/chassis/aggregated-devices-ethernet",
@@ -256477,5 +256477,5 @@
       ]
     }
   ],
-  "exportDigest": "4cd20437b71a31a0ebeb47310d12b85b639d22f8fe3a164420eef0d4da0d307b"
+  "exportDigest": "5bad0a06c833ead6b76c10a24ee718442937800461385c15cc6d0d30335a2270"
 }

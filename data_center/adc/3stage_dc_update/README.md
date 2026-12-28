@@ -1,8 +1,8 @@
-# 3-Stage EVPN/VXLAN Data Center Design — Update
+# 3-Stage EVPN/VXLAN Data Center Design
 
 > Validated EVPN/VXLAN data center fabric with an Edge-Routed Bridging overlay and a lean spine underlay, managed by Juniper Apstra.
 
-Validated configurations from the updated validation of the Juniper Validated Design *"3-Stage Data Center Design with Juniper Apstra."* The update covers new platforms, larger scale and a later Apstra release. The configurations of the earlier release are in [3-Stage Data Center](../3stage_dc/).
+Validated configurations from the updated validation of the Juniper Validated Design *"3-Stage Data Center Design with Juniper Apstra."* The update covers new platforms, larger scale and a later Apstra release. The configurations of the earlier release are in [3-Stage Data Center (2025, archived)](../3stage_dc/).
 
 This is the most common Juniper data center fabric architecture. It is built on EVPN/VXLAN with an **Edge-Routed Bridging (ERB)** overlay and a **lean spine** underlay.
 

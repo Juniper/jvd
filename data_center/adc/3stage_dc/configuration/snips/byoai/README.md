@@ -1,5 +1,7 @@
 # BYOAI — Bring Your Own AI (3-Stage Data Center · EVPN-VXLAN)
 
+> Note: this assistant covers the 2025 validation of the 3-Stage Data Center JVD (version 2.1; device configurations captured on Junos OS 22.2R3-S3). A newer validation is published.
+
 Generate validated Junos / Junos Evolved configuration for the **3-Stage
 Data Center (EVPN-VXLAN)** JVD using any AI you already have (Claude,
 ChatGPT, Gemini, a local model). The AI is grounded in this JVD's published,

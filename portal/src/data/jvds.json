@@ -1,9 +1,9 @@
 [
   {
     "id": "3stage_dc",
-    "name": "3-Stage Data Center",
+    "name": "3-Stage Data Center (2025, archived)",
     "area": "Data Center",
-    "description": "Data center fabric with EVPN/VXLAN ERB overlay and lean spine underlay, Apstra-managed.",
+    "description": "Earlier validation (2025), superseded by 3-Stage Data Center. EVPN/VXLAN ERB fabric with lean spine underlay, Apstra-managed.",
     "platforms": [
       "ACX7100-32C",
       "ACX7100-48L",
@@ -163,9 +163,9 @@
   },
   {
     "id": "3stage_dc_update",
-    "name": "3-Stage Data Center Update",
+    "name": "3-Stage Data Center",
     "area": "Data Center",
-    "description": "Updated 3-stage EVPN/VXLAN ERB fabric validation: new platforms, larger scale, multiple MAC-VRF instances and overlapping VLANs, Apstra-managed.",
+    "description": "Current validation of the 3-stage EVPN/VXLAN ERB fabric: six PODs, multiple MAC-VRF instances and overlapping VLANs, Apstra-managed.",
     "platforms": [
       "ACX7100-48L",
       "EX4100-48P",

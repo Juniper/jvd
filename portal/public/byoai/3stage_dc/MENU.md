@@ -50,4 +50,4 @@ The always-current catalog of generation asks for the **3-Stage Data Center (EVP
 
 ---
 
-Don't see what you need? Describe it and the assistant will tell you whether the 3-Stage Data Center JVD covers it.
+Don't see what you need? Describe it and the assistant will tell you whether the 2025 validation covers it.
