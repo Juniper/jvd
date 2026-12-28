@@ -6,6 +6,61 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-28
 
+The two validations of the **3-Stage Data Center** JVD now carry names that tell them apart. The
+current validation has the plain name; the earlier one is marked with its year.
+
+### Changes
+
+- **Portal JVD catalog**: the current validation is now listed as
+  [3-Stage Data Center](data_center/adc/3stage_dc_update) (previously "3-Stage Data Center
+  Update"), and the earlier one as
+  [3-Stage Data Center (2025, archived)](data_center/adc/3stage_dc). The Config Explorer and the
+  assistant launcher show the same names. No folder moved, so existing links keep working.
+- **[3-Stage Data Center (2025, archived)](data_center/adc/3stage_dc)**: the README now says that
+  the folder holds version 2.1 of the JVD (Junos OS 23.4R2-S3, published May 2025) and links to the
+  current validation.
+- **JVD AI Assistant for 3-Stage Data Center (2025, archived)**: the assistant says at the start
+  which validation it covers and links to the design guide and configurations of the current one.
+  When something is not in the 2025 validation, it says so and points to the current one.
+
+### What this means for you
+
+- Starting a new 3-stage fabric: use the configurations in
+  [3-Stage Data Center](data_center/adc/3stage_dc_update).
+- Running the 2025 validation: its configurations, snippets and assistant stay where they are.
+
+---
+
+### By the numbers
+
+Changes since the previous December 28 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center (2025, archived) | 0 | 0 | 0 | 3 | 1 |
+| Portal | 0 | 0 | 0 | 7 | 0 |
+| **Total** | **0** | **0** | **0** | **10** | **1** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center (2025, archived) | 38 | 1 | +37 |
+| Portal | 273 | 225 | +48 |
+| **Total** | **311** | **226** | **+85** |
+
+</details>
+
+---
+
+## 2026-12-28
+
 Maintenance of the portal's build dependencies. Nothing visible on the site changes.
 
 ### Changes
