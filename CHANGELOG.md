@@ -6,6 +6,66 @@ Release notes for the Juniper Validated Design (JVD) configuration repository.
 
 ## 2026-12-28
 
+Added the documentation of the current **3-Stage Data Center** validation, converted to markdown
+from its publication on networkingdocs.hpe.com.
+
+### New content
+
+- **[3-Stage Data Center documentation](data_center/adc/3stage_dc_update/documentation)**: the design guide of version
+  3.1 in full (narrative, tables, all 71 figures and the configuration examples), the solution
+  overview, the test report brief with its devices, scale and test lists, and a one-page datasheet
+  with the version history.
+- **[3-Stage Data Center](data_center/adc/3stage_dc_update)**: the README links the four documents.
+  The configurations are unchanged.
+
+### What this means for you
+
+- Read the current 3-stage design next to its configurations: multiple MAC-VRF instances,
+  overlapping VLANs, symmetric IRB, Routing Engine protection and the Apstra 6.2 walkthrough. The
+  publication on hpe.com remains the source of truth.
+
+---
+
+### By the numbers
+
+Changes since the previous December 28 entry, excluding this changelog.
+
+<details>
+<summary>Per-JVD / per-area changes</summary>
+
+| JVD / Area | Added | Renamed | Removed | Modified | READMEs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center | 76 | 0 | 0 | 1 | 2 |
+| **Total** | **76** | **0** | **0** | **1** | **2** |
+
+</details>
+
+<details>
+<summary>Net lines added/removed by area</summary>
+
+| Area | Lines added | Lines removed | Net |
+| --- | ---: | ---: | ---: |
+| Data Center / 3-Stage Data Center | 3158 | 0 | +3158 |
+| **Total** | **3158** | **0** | **+3158** |
+
+</details>
+
+<details>
+<summary>Content breakdown</summary>
+
+| Content | Files | Lines added |
+| --- | ---: | ---: |
+| Documentation (`documentation/*.md`) | 4 | 3070 |
+| Figures and their README (`documentation/images/`) | 72 | 77 |
+| README | 1 | 11 |
+| **Total** | **77** | **3158** |
+
+</details>
+
+---
+
+## 2026-12-28
+
 The design guide of the **3-Stage Data Center with IPv6 Underlay and Overlay** JVD is now in that
 JVD's own folder, next to its configurations.
 

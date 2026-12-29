@@ -15,6 +15,17 @@ This is the most common Juniper data center fabric architecture. It is built on 
 - ESI-LAG multihoming for server redundancy
 - Apstra-managed, with the exported blueprint for each POD included
 
+## Documentation
+
+In-repo design corpus: the design guide, solution overview and test report brief are faithful markdown conversions of the published documents; the datasheet is a one-page summary drawn from them.
+
+| Doc | Contents |
+|---|---|
+| [Datasheet](documentation/datasheet.md) | One-page quick reference |
+| [Solution overview](documentation/solution-overview.md) | Executive summary, device roles, benefits, supported platforms |
+| [Design guide](documentation/design-guide.md) | Architecture, Apstra walkthrough, multiple MAC-VRF instances, symmetric IRB, Routing Engine protection |
+| [Test report brief](documentation/test-report-brief.md) | Devices under test, scale, features, events and triggers, known limitations |
+
 ## Hardware
 
 | Juniper Product | Role | PODs | Devices | Software |
