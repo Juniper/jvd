@@ -7,7 +7,7 @@
 > Overview are summarized and linked out to
 > [`../configuration/conf/`](../configuration/conf/), which holds the complete
 > validated configurations. This JVD extends the
-> [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](design-guide.md) (IPv4 underlay)
+> [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](../../3stage_dc/documentation/design-guide.md) (IPv4 underlay)
 > with an IPv6 underlay.
 
 # EVPN/VXLAN 3-Stage Data Center with an IPv6 Underlay — Juniper Validated Design (JVD)
@@ -85,7 +85,7 @@ validate an EVPN-VXLAN fabric with an IPv6 underlay solution deployed using HPE
 Juniper Apstra. The Juniper switches qualified in this JVD support EVPN-VXLAN with an
 IPv6 underlay and are validated in the respective Spine and leaf roles.
 
-![3-Stage Architecture: Lean Spines, Server leaf Switches and Border Leaf Switches](images/base/reference-architecture.png)
+![3-Stage Architecture: Lean Spines, Server leaf Switches and Border Leaf Switches](images/reference-architecture.png)
 *Figure 1: 3-Stage Architecture — Lean Spines, Server leaf Switches and Border Leaf Switches.*
 
 ## Solution Architecture
@@ -186,7 +186,7 @@ Intent-Based DC Reference).
 > Configuration Overview are not reproduced inline in this summary. They are
 > reproduced in full in the published JVD and in the validated device configurations
 > under [`../configuration/conf/`](../configuration/conf/). The Apstra provisioning
-> steps mirror those of the base [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](design-guide.md)
+> steps mirror those of the base [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](../../3stage_dc/documentation/design-guide.md)
 > design guide, with the underlay configured for IPv6.
 
 ## Validation Framework
@@ -354,6 +354,6 @@ set firewall family inet filter cpp-filter-v1 term icmp then policer police-5mbp
 ## Sources
 
 - Published JVD: EVPN VXLAN 3-Stage IPv6 Data Center with Apstra (JVD-DCFABRIC-3STAGE-IPV6-01-01)
-- Base JVD: [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](design-guide.md) (IPv4 underlay)
-- Companion docs: [`solution-overview.md`](solution-overview.md), [`test-report-brief.md`](test-report-brief.md), [`datasheet.md`](datasheet.md)
+- Base JVD: [3-Stage EVPN/VXLAN Fabric with Juniper Apstra](../../3stage_dc/documentation/design-guide.md) (IPv4 underlay)
+- Companion docs: [`solution-overview.md`](../../3stage_dc/documentation/solution-overview.md), [`test-report-brief.md`](../../3stage_dc/documentation/test-report-brief.md), [`datasheet.md`](../../3stage_dc/documentation/datasheet.md)
 - Configs: [`../configuration/conf/`](../configuration/conf/)

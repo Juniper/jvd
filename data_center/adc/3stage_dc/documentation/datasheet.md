@@ -73,7 +73,7 @@ The IPv4 base flavor (`JVD-DCFABRIC-3STAGE-02-01`) evolved across releases:
 |--------|--------|----------|------------------------|------|
 | **IPv4 underlay (base)** | JVD-DCFABRIC-3STAGE-02-01 | Junos 23.4R2-S3 · Apstra 4.2.1 | IPv4 /31 fabric; IPv6 for loopback only | [design-guide.md](design-guide.md) |
 | **NSX-T integration** | JVDE (Inline Mode) | Junos 22.2R3-S3 · Apstra 4.2.1 · NSX-T 3.2 | VMware NSX-T edge terminates on border leaves; Geneve↔EVPN-VXLAN; T0/T1 BGP peering | [design-guide-nsxt-integration.md](design-guide-nsxt-integration.md) · [datasheet-nsxt-integration.md](datasheet-nsxt-integration.md) |
-| **IPv6 underlay** | JVD-DCFABRIC-3STAGE-IPV6-01-01 | Junos 25.2 · Apstra 6.1 | IPv6 link-local (unnumbered) fabric, BGP auto-discovery, RFC 5549 | [design-guide-ipv6-underlay.md](design-guide-ipv6-underlay.md) |
+| **IPv6 underlay** | JVD-DCFABRIC-3STAGE-IPV6-01-01 | Junos 25.2 · Apstra 6.1 | IPv6 link-local (unnumbered) fabric, BGP auto-discovery, RFC 5549 | [IPv6 design guide](../../3stage_dc_ipv6_update/documentation/design-guide.md) |
 
 > The repo's snip library and rendered configs represent the **IPv4 base flavor** (ERB EVPN-VXLAN, spine/leaf/border-leaf).
 

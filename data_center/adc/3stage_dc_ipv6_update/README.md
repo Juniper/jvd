@@ -11,6 +11,16 @@ Validated configurations for a 3-stage EVPN/VXLAN data center fabric that uses I
 - ESI-LAG multihoming for server redundancy
 - Apstra-managed, with the exported blueprint for each POD included
 
+## Documentation
+
+In-repo design corpus — faithful markdown conversion of the published JVD document:
+
+| Doc | Contents |
+|---|---|
+| [Design guide](documentation/design-guide.md) | Architecture, validated functionality, IPv6 underlay with BGP auto-discovery, validation results |
+
+* Publication: <https://networkingdocs.hpe.com/documentation/us/en/software/jvd/jvd-dcfabric-3stage-ipv6/about_this_document.html>
+
 ## Hardware
 
 | Juniper Product | Role | PODs | Devices | Software |
